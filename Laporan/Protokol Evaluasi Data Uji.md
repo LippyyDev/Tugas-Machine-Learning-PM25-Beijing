@@ -22,7 +22,7 @@ Tujuan: membuat pembukaan data uji terjadi satu kali dengan aturan yang sudah di
 3. **Metrik yang dilaporkan.** RMSE sebagai metrik utama dan MAE sebagai pendamping (arah panduan, lihat berkas konteks). Dilaporkan terpisah untuk 9 stasiun latih dan 3 stasiun uji (per stasiun dan rata-rata), beserta *naive forecast* pada periode uji yang sama.
 4. **Satu kali buka lewat `buka_data_uji()`** di *notebook* bagian 03.3. Prediksi uji disimpan ke berkas pada pembukaan pertama. Analisis kesalahan (Tahap 7) memakai prediksi tersimpan itu, bukan membuka berkas uji lagi.
 5. **Bila skor uji buruk.** Skor pertama dilaporkan. Boleh ditambahkan analisis penyebab (misalnya pergeseran musim atau distribusi), tetapi tanpa melatih ulang untuk memperbaiki skor.
-6. **Pembukaan 3 stasiun uji** memakai model yang sama, tanpa dilatih ulang pada stasiun itu, dan dicatat di log sebagai berkas terpisah. Stasiun uji tidak boleh dipakai untuk latih, *tuning*, imputasi, *scaling*, atau pemilihan fitur, dan harus ditetapkan sebelum periode uji dibuka.
+6. **Pembukaan 3 stasiun uji** memakai model yang sama, tanpa dilatih ulang pada stasiun itu, dan dicatat di log dalam satu pembukaan `fitur_uji.csv` (12 stasiun sekaligus, kolom `kelompok_uji` memisahkan 9 stasiun latih dan 3 stasiun uji; diselaraskan 29 Nov 2026). Stasiun uji tidak boleh dipakai untuk latih, *tuning*, imputasi, *scaling*, atau pemilihan fitur, dan harus ditetapkan sebelum periode uji dibuka.
 7. **Keterbukaan.** Dua hal sudah tercatat di `Laporan/Ringkasan Hasil Per Tahapan.md`: statistik ringkas periode uji pernah terlihat (profil awal 7 Nov dan ringkasan berkas fitur uji 15 Nov), dan tidak dipakai untuk keputusan apa pun.
 
 ## Keputusan penulis 29 Nov 2026
@@ -47,7 +47,7 @@ Tidak bisa:
 
 ## Daftar periksa sebelum membuka data uji
 
-- [ ] Konfigurasi model final sudah di-*commit*, dan *hash commit* dicatat.
+- [x] Konfigurasi model final sudah di-*commit* (bagian 07.1 *notebook*, 29 Nov 2026), dan *hash commit* dicatat otomatis di log oleh sel 07.2.
 - [ ] Aturan pemilihan (butir 2) diterapkan pada tabel validasi, tanpa mengubah aturan setelah melihat hasil.
 - [x] Persetujuan penulis atas protokol ini sudah ada (29 Nov 2026).
 - [ ] Tiga stasiun uji sudah ditetapkan dengan aturan tertulis, dan tidak ada datanya yang dipakai untuk latih atau *tuning*.
