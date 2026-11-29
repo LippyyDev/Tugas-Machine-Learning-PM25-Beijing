@@ -22,3 +22,4 @@ Dua belas grafik dari *notebook* (`Notebook/Tahap 2 EDA dan Praproses.ipynb`), s
 | `t5_05_ridge_vs_rf_per_fold.png` | Pembanding | RMSE tiap *fold* untuk *naive*, Ridge, dan RF |
 | `t5_03_tuning_ridge.png` | *Tuning* Ridge | Rata-rata RMSE validasi silang Ridge terhadap `alpha` (skala log), dengan garis *naive* |
 | `t6_01_kalibrasi.png` | Diagnosis | Kalibrasi validasi: rata-rata prediksi lawan rata-rata sebenarnya untuk Ridge dan empat kandidat |
+| `t6_02_learning_curve.png` | Diagnosis | *Learning curve* RMSE latih dan validasi untuk Ridge dan RF (rata-rata ± sd antar *fold*), dengan garis *naive* |

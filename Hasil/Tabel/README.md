@@ -27,3 +27,5 @@ Dibuat ulang setiap *notebook* tahap 2 dijalankan.
 | `t6_tabel_percobaan_underestimasi.csv` | Lima model (Ridge acuan dan empat kandidat) pada validasi 5 *fold*: RMSE, MAE, selisih terhadap Ridge, RMSE dan bias di atas 250, *recall* dan alarm palsu di atas 150 (bagian 06.1) |
 | `t6_tabel_percobaan_per_fold.csv` | RMSE tiap *fold* untuk kelima model bagian 06.1 |
 | `t6_tabel_kalibrasi.csv` | Rata-rata prediksi dan rata-rata sebenarnya menurut rentang prediksi, untuk kelima model (bagian 06.1) |
+| `t6_tabel_learning_curve.csv` | RMSE dan MAE latih dan validasi (rata-rata dan sd antar *fold*) untuk Ridge dan RF pada 10, 25, 50, 75, 100 persen data latih terbaru (bagian 06.2) |
+| `t6_tabel_learning_curve_per_fold.csv` | Hasil per *fold* dan per ukuran untuk *learning curve* (jam dan baris latih, RMSE, MAE) |

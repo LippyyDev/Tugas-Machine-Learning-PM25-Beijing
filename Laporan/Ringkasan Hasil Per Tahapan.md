@@ -9,7 +9,7 @@ Berisi inti hasil tiap tahap, diperbarui setiap satu tahap selesai. Rincian leng
 | 3. Skema validasi | Desain 9/3 sudah diimplementasikan dan dijalankan 21 Nov 2026 (skema, pengecekan otomatis, alasan, dan keterbatasan ada di *notebook* bagian 03). Penjaga pembukaan data uji ada di bagian 03.3 dan protokol (disetujui penulis 29 Nov 2026) di `Protokol Evaluasi Data Uji.md`. Penjaga hanya mencegah pembukaan ganda yang tidak disengaja, dan baru teruji saat data uji dibuka. Literatur pendukung: lihat `Proposal/Catatan Verifikasi Referensi.md` (aturan `gap` sama dengan horizon belum punya sumber *peer review* yang terbaca) |
 | 4. *Baseline* | Selesai, hasil validasi 9 stasiun latih (dijalankan 21 Nov 2026) |
 | 5. Model lanjutan dan *tuning* | Selesai sebagian: model lanjutan Ridge `alpha=1000` (RMSE 72,83 ± 19,38 lawan *naive* 86,82), fitur F1. Pembanding *random forest* (RMSE 72,91 ± 19,40, tidak terbedakan dari Ridge). Belum: pembekuan konfigurasi. Data uji belum dibuka |
-| 6. Evaluasi dan diagnosis | Sebagian (29 Nov 2026): percobaan memperbaiki *underestimation* di rentang tinggi selesai (bagian 06.1 *notebook*, tidak ada kandidat yang menggantikan Ridge). Belum: *learning curve*, diagnosis bias dan varians, pembekuan konfigurasi, evaluasi final |
+| 6. Evaluasi dan diagnosis | Sebagian (29 Nov 2026): percobaan memperbaiki *underestimation* (06.1, tidak ada kandidat yang menggantikan Ridge) dan *learning curve* dengan diagnosis bias dan varians (06.2) selesai. Belum: pembekuan konfigurasi dan evaluasi final |
 | 7. Analisis kesalahan dan etika | Belum dikerjakan |
 
 ## Revisi desain evaluasi (16 Nov 2026)
@@ -147,3 +147,19 @@ Dijalankan di bagian 06.1 *notebook* pada 5 *fold* validasi yang sama dengan Tah
 * **Keterbatasan:** kandidat dinilai pada *fold* yang sama dengan pemilihan Tahap 5 (optimisme bertambah), K3 dan K4 tanpa *tuning*, ambang 150 µg/m³ bersifat deskriptif, dan dugaan penyebab (cuaca esok hari tidak ada di fitur) belum diuji.
 * Tabel: `Hasil/Tabel/t6_tabel_percobaan_underestimasi.csv`, `t6_tabel_percobaan_per_fold.csv`, `t6_tabel_kalibrasi.csv`. Gambar: `Hasil/Gambar/t6_01_kalibrasi.png`.
 * **Keputusan penulis 29 Nov 2026:** data uji dibuka satu kali untuk Ridge dan *random forest* dengan *naive* sebagai acuan, model final tetap Ridge, *grid* tidak diperluas (lihat `Protokol Evaluasi Data Uji.md`).
+
+### Tahap 6 (sebagian). *Learning curve* dan diagnosis bias dan varians (29 Nov 2026)
+
+Bagian 06.2 *notebook*, 5 *fold* validasi yang sama, model dilatih pada 10, 25, 50, 75, dan 100 persen data latih **terbaru** tiap *fold* (jam unik, semua stasiun ikut). Desain dan aturan membaca ditulis sebelum dijalankan. **Data uji tidak dibuka.** Keputusan penulis 29 Nov 2026: model tetap Ridge, fokus laporan RMSE dan MAE.
+
+| Model | RMSE latih (100%) | RMSE validasi 50% | RMSE validasi 100% | Penurunan 50 ke 100% (sd selisih) | Celah relatif |
+|---|---|---|---|---|---|
+| Ridge `alpha=1000` | 66,97 | 74,22 | 72,83 | 1,39 (1,60) | 0,08 |
+| *Random forest* | 58,56 | 75,54 | 72,91 | 2,62 (2,69) | 0,197 |
+
+Acuan validasi: tebakan rata-rata latih 81,12 ± 19,77, *naive* 86,82.
+
+* **Kurva datar sejak 50 persen data dan celah kecil.** Data tambahan tidak diharapkan memperbaiki banyak, dan tidak ada tanda *overfitting* yang jelas (RF di perbatasan ambang 0,2).
+* **Kedua galat tinggi:** RMSE latih Ridge sendiri 66,97, dan RMSE validasi hanya sekitar 10 persen di bawah tebakan rata-rata latih. Pola ini cocok dengan bias atau galat yang tidak bisa dijelaskan fitur pada horizon 24 jam, bukan dengan varians. Keyakinan sedang, dan kurva tidak bisa memisahkan bias model dari galat tak tereduksi.
+* **Keterbatasan:** celah bercampur dengan perbedaan periode, ukuran kecil tidak stabil (Ridge 25 persen: 93,24, lebih buruk dari *naive*), RF hanya satu konfigurasi yang sangat teregularisasi.
+* Tabel: `t6_tabel_learning_curve.csv` dan `t6_tabel_learning_curve_per_fold.csv`. Gambar: `t6_02_learning_curve.png`.
