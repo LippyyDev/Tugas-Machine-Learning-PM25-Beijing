@@ -4,7 +4,7 @@
 |---|---|
 | `Deklarasi Penggunaan AI.md` | Catatan penggunaan AI per perubahan. Menjadi lampiran laporan akhir |
 | `Penjelasan Proyek dan Alur Tahapan.md` | Penjelasan topik, *dataset*, rumusan masalah, tujuan, dan alur tahap 1 sampai 7 dalam bahasa sederhana |
-| `Protokol Evaluasi Data Uji.md` | [Usulan, menunggu persetujuan] aturan pemilihan model, metrik, dan penjaga agar data uji dibuka satu kali |
+| `Protokol Evaluasi Data Uji.md` | [Disetujui penulis 29 Nov 2026] aturan pemilihan model, metrik, dan penjaga agar data uji dibuka satu kali |
 | `Ringkasan Hasil Per Tahapan.md` | Catatan hasil tiap tahap yang sudah dikerjakan. Bahan laporan, bukan laporan akhir |
 
 Laporan akhir (PDF, 8 sampai 12 halaman) belum dibuat.

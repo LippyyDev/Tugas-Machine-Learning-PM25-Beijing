@@ -1,6 +1,6 @@
 # Protokol Evaluasi Data Uji
 
-Status: **[Usulan] menunggu persetujuan penulis.** Direvisi 16 Nov 2026 mengikuti desain 9 stasiun latih dan 3 stasiun uji (lihat `Konteks/Konteks Proyek ML PM25.md` bagian 10.1 butir 4 dan 5). Isi yang bertanda [Panduan] bersumber dari panduan dosen (lihat `Konteks/Konteks Proyek ML PM25.md`, Tahap 6 dan daftar periksa). Selain itu, semua butir adalah usulan Claude dan belum menjadi aturan sampai disetujui.
+Status: **disetujui penulis (29 Nov 2026).** Direvisi 16 Nov 2026 mengikuti desain 9 stasiun latih dan 3 stasiun uji (lihat `Konteks/Konteks Proyek ML PM25.md` bagian 10.1 butir 4 dan 5). Isi yang bertanda [Panduan] bersumber dari panduan dosen (lihat `Konteks/Konteks Proyek ML PM25.md`, Tahap 6 dan daftar periksa). Selain itu, semua butir adalah usulan Claude yang sudah disetujui penulis pada 29 Nov 2026.
 
 Tujuan: membuat pembukaan data uji terjadi satu kali dengan aturan yang sudah ditulis sebelum skor uji terlihat, sehingga hasil uji tidak ikut menentukan model.
 
@@ -8,7 +8,7 @@ Tujuan: membuat pembukaan data uji terjadi satu kali dengan aturan yang sudah di
 
 | Butir | Isi | Sumber |
 |---|---|---|
-| Data uji | 20% periode terakhir (mulai 2016-05-12 19:00, batas sama untuk semua stasiun) dari 12 stasiun: 9 stasiun latih dan 3 stasiun uji (Dingling, Wanliu, Shunyi, ditetapkan penulis 16 Nov 2026 dengan dasar aturan di *notebook* 02.2). Berkas fitur uji hasil pilot Tiantan sudah dihapus (16 Nov 2026). Desain ini memakai satu berkas `fitur_uji.csv` dengan kolom `kelompok_uji`, dibuat saat *notebook* dijalankan lagi | Pembagian 80/20 dan satu kali buka: [Panduan]. Desain 9/3: keputusan penulis 16 Nov 2026, belum dikonfirmasi dosen |
+| Data uji | 20% periode terakhir (mulai 2016-05-12 19:00, batas sama untuk semua stasiun) dari 12 stasiun: 9 stasiun latih dan 3 stasiun uji (Dingling, Wanliu, Shunyi, ditetapkan penulis 16 Nov 2026 dengan dasar aturan di *notebook* 02.2). Berkas fitur uji hasil pilot Tiantan sudah dihapus (16 Nov 2026). Desain ini memakai satu berkas `fitur_uji.csv` dengan kolom `kelompok_uji`, dibuat saat *notebook* dijalankan lagi | Pembagian 80/20 dan satu kali buka: [Panduan]. Desain 9/3: keputusan penulis 16 Nov 2026 |
 | Satu kali buka | Setelah model final dipilih dari validasi silang, data uji dibuka satu kali | [Panduan] |
 | Skor uji jauh lebih buruk dari skor validasi | Jangan menyetel ulang. Laporkan dan analisis selisihnya | [Panduan] |
 
@@ -41,7 +41,7 @@ Tidak bisa:
 
 - [ ] Konfigurasi model final sudah di-*commit*, dan *hash commit* dicatat.
 - [ ] Aturan pemilihan (butir 2) diterapkan pada tabel validasi, tanpa mengubah aturan setelah melihat hasil.
-- [ ] Persetujuan penulis atas protokol ini sudah ada.
+- [x] Persetujuan penulis atas protokol ini sudah ada (29 Nov 2026).
 - [ ] Tiga stasiun uji sudah ditetapkan dengan aturan tertulis, dan tidak ada datanya yang dipakai untuk latih atau *tuning*.
 - [ ] `Hasil/Tabel/log_pembukaan_data_uji.csv` belum ada atau belum memuat berkas yang sama.
 - [ ] Sebelum menutup: log di-*commit* bersama prediksi uji dan skor pertama.
