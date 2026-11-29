@@ -9,7 +9,7 @@ Berisi inti hasil tiap tahap, diperbarui setiap satu tahap selesai. Rincian leng
 | 3. Skema validasi | Desain 9/3 sudah diimplementasikan dan dijalankan 21 Nov 2026 (skema, pengecekan otomatis, alasan, dan keterbatasan ada di *notebook* bagian 03). Penjaga pembukaan data uji ada di bagian 03.3 dan protokol (disetujui penulis 29 Nov 2026) di `Protokol Evaluasi Data Uji.md`. Penjaga hanya mencegah pembukaan ganda yang tidak disengaja, dan baru teruji saat data uji dibuka. Literatur pendukung: lihat `Proposal/Catatan Verifikasi Referensi.md` (aturan `gap` sama dengan horizon belum punya sumber *peer review* yang terbaca) |
 | 4. *Baseline* | Selesai, hasil validasi 9 stasiun latih (dijalankan 21 Nov 2026) |
 | 5. Model lanjutan dan *tuning* | Selesai sebagian: model lanjutan Ridge `alpha=1000` (RMSE 72,83 ± 19,38 lawan *naive* 86,82), fitur F1. Pembanding *random forest* (RMSE 72,91 ± 19,40, tidak terbedakan dari Ridge). Belum: pembekuan konfigurasi. Data uji belum dibuka |
-| 6. Evaluasi dan diagnosis | Belum dikerjakan |
+| 6. Evaluasi dan diagnosis | Sebagian (29 Nov 2026): percobaan memperbaiki *underestimation* di rentang tinggi selesai (bagian 06.1 *notebook*, tidak ada kandidat yang menggantikan Ridge). Belum: *learning curve*, diagnosis bias dan varians, pembekuan konfigurasi, evaluasi final |
 | 7. Analisis kesalahan dan etika | Belum dikerjakan |
 
 ## Revisi desain evaluasi (16 Nov 2026)
@@ -128,3 +128,22 @@ Parameter RF yang dikunci: `n_estimators=100`, `max_depth=None`, `max_samples=0,
 ![RMSE tiap fold untuk naive, Ridge, dan random forest](../Hasil/Gambar/t5_05_ridge_vs_rf_per_fold.png)
 
 Rincian lengkap: `Laporan/Tabel Hasil Percobaan Tahap 5.md` (tabel 14 konfigurasi) dan berkas CSV di `Hasil/Tabel/` (`t5_tabel_*`).
+
+## Tahap 6 (sebagian). Percobaan memperbaiki *underestimation* di rentang tinggi (29 Nov 2026)
+
+Dijalankan di bagian 06.1 *notebook* pada 5 *fold* validasi yang sama dengan Tahap 5 (9 stasiun latih). **Data uji tidak dibuka.** Kandidat dan aturan keputusan ditulis sebelum dijalankan. Sebelum percobaan, *notebook* dijalankan ulang penuh dan angka Tahap 4 dan 5 sama persis dengan repo.
+
+| Model | RMSE ± sd | Selisih RMSE vs K0 | RMSE di atas 250 | *Recall* di atas 150 | Alarm palsu |
+|---|---|---|---|---|---|
+| K0 Ridge `alpha=1000` (acuan) | 72,83 ± 19,38 | 0 | 216,67 | 0,13 | 0,49 |
+| K1 Ridge berbobot sampel | 77,67 ± 18,24 | +4,83 | 176,08 | 0,45 | 0,57 |
+| K2 Ridge log-target | 77,29 ± 18,50 | +4,46 | 234,27 | 0,11 | 0,62 |
+| K3 HGB galat kuadrat | 75,29 ± 20,65 | +2,45 | 216,85 | 0,22 | 0,53 |
+| K4 HGB kuantil 0,75 | 81,04 ± 17,16 | +8,21 | 180,58 | 0,50 | 0,60 |
+
+* **Tidak ada kandidat yang memenuhi aturan keputusan**, jadi Ridge tetap. K1 menurunkan galat di rentang tinggi, tetapi RMSE keseluruhan lebih buruk di 5 dari 5 *fold* dan alarm palsu naik.
+* **Pertukarannya nyata:** menaikkan *recall* episode tinggi hanya bisa dengan membayar RMSE dan alarm palsu. Bahkan kandidat terbaik menangkap sekitar separuh baris di atas 150 µg/m³ dengan 57 sampai 60 persen alarm palsu.
+* **Kalibrasi:** Ridge hanya 76 kali memprediksi di atas 250, padahal ada 10.007 baris sebenarnya di atas 250, dan rata-rata nilai sebenarnya pada 76 prediksi itu 108,9. Pada rentang prediksi lain Ridge cukup terkalibrasi.
+* **Keterbatasan:** kandidat dinilai pada *fold* yang sama dengan pemilihan Tahap 5 (optimisme bertambah), K3 dan K4 tanpa *tuning*, ambang 150 µg/m³ bersifat deskriptif, dan dugaan penyebab (cuaca esok hari tidak ada di fitur) belum diuji.
+* Tabel: `Hasil/Tabel/t6_tabel_percobaan_underestimasi.csv`, `t6_tabel_percobaan_per_fold.csv`, `t6_tabel_kalibrasi.csv`. Gambar: `Hasil/Gambar/t6_01_kalibrasi.png`.
+* **Keputusan penulis 29 Nov 2026:** data uji dibuka satu kali untuk Ridge dan *random forest* dengan *naive* sebagai acuan, model final tetap Ridge, *grid* tidak diperluas (lihat `Protokol Evaluasi Data Uji.md`).

@@ -1,0 +1,26 @@
+Model,Rentang prediksi,Jumlah baris,Rata-rata prediksi,Rata-rata sebenarnya
+K0 Ridge (acuan),sampai 35,11815,23.7,27.8
+K0 Ridge (acuan),35 sampai 75,75016,58.5,55.7
+K0 Ridge (acuan),75 sampai 150,105946,101.2,99.1
+K0 Ridge (acuan),150 sampai 250,8234,168.4,172.5
+K0 Ridge (acuan),di atas 250,76,270.8,108.9
+K1 Ridge berbobot,sampai 35,8924,23.0,25.9
+K1 Ridge berbobot,35 sampai 75,46510,58.6,46.5
+K1 Ridge berbobot,75 sampai 150,112111,107.0,82.0
+K1 Ridge berbobot,150 sampai 250,31576,182.8,143.9
+K1 Ridge berbobot,di atas 250,1778,281.3,167.3
+K2 Ridge log-target,sampai 35,9290,28.4,29.4
+K2 Ridge log-target,35 sampai 75,85983,57.5,62.2
+K2 Ridge log-target,75 sampai 150,96982,100.9,97.6
+K2 Ridge log-target,150 sampai 250,9195,176.1,141.6
+K2 Ridge log-target,di atas 250,384,294.0,144.2
+K3 HGB galat kuadrat,sampai 35,12428,27.3,36.3
+K3 HGB galat kuadrat,35 sampai 75,85204,56.9,58.2
+K3 HGB galat kuadrat,75 sampai 150,88166,100.5,97.5
+K3 HGB galat kuadrat,150 sampai 250,13874,184.4,152.3
+K3 HGB galat kuadrat,di atas 250,1792,279.3,164.7
+"K4 HGB kuantil 0,75",sampai 35,5015,26.9,27.0
+"K4 HGB kuantil 0,75",35 sampai 75,50422,58.0,44.9
+"K4 HGB kuantil 0,75",75 sampai 150,105890,108.0,80.6
+"K4 HGB kuantil 0,75",150 sampai 250,36489,185.2,132.5
+"K4 HGB kuantil 0,75",di atas 250,3866,275.6,173.3
