@@ -29,3 +29,7 @@ Dibuat ulang setiap *notebook* tahap 2 dijalankan.
 | `t6_tabel_kalibrasi.csv` | Rata-rata prediksi dan rata-rata sebenarnya menurut rentang prediksi, untuk kelima model (bagian 06.1) |
 | `t6_tabel_learning_curve.csv` | RMSE dan MAE latih dan validasi (rata-rata dan sd antar *fold*) untuk Ridge dan RF pada 10, 25, 50, 75, 100 persen data latih terbaru (bagian 06.2) |
 | `t6_tabel_learning_curve_per_fold.csv` | Hasil per *fold* dan per ukuran untuk *learning curve* (jam dan baris latih, RMSE, MAE) |
+| `log_pembukaan_data_uji.csv` | Log pembukaan data uji (waktu, *hash* berkas, *hash* konfigurasi, *hash commit*). Satu baris: 29 Nov 2026 |
+| `t7_tabel_hasil_uji_kelompok.csv` | RMSE, MAE, dan perbaikan terhadap *naive* data uji per kelompok (9 stasiun latih, 3 stasiun uji, semua) untuk *naive*, Ridge, RF (bagian 07) |
+| `t7_tabel_hasil_uji_stasiun.csv` | RMSE dan MAE data uji per stasiun untuk tiga model |
+| `t7_prediksi_uji.csv` | Prediksi dan nilai sebenarnya tiap baris uji (stasiun, kelompok, aktual, *naive*, Ridge, RF), untuk analisis kesalahan Tahap 7 |

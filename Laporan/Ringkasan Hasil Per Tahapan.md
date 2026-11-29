@@ -9,7 +9,7 @@ Berisi inti hasil tiap tahap, diperbarui setiap satu tahap selesai. Rincian leng
 | 3. Skema validasi | Desain 9/3 sudah diimplementasikan dan dijalankan 21 Nov 2026 (skema, pengecekan otomatis, alasan, dan keterbatasan ada di *notebook* bagian 03). Penjaga pembukaan data uji ada di bagian 03.3 dan protokol (disetujui penulis 29 Nov 2026) di `Protokol Evaluasi Data Uji.md`. Penjaga hanya mencegah pembukaan ganda yang tidak disengaja, dan baru teruji saat data uji dibuka. Literatur pendukung: lihat `Proposal/Catatan Verifikasi Referensi.md` (aturan `gap` sama dengan horizon belum punya sumber *peer review* yang terbaca) |
 | 4. *Baseline* | Selesai, hasil validasi 9 stasiun latih (dijalankan 21 Nov 2026) |
 | 5. Model lanjutan dan *tuning* | Selesai sebagian: model lanjutan Ridge `alpha=1000` (RMSE 72,83 ± 19,38 lawan *naive* 86,82), fitur F1. Pembanding *random forest* (RMSE 72,91 ± 19,40, tidak terbedakan dari Ridge). Belum: pembekuan konfigurasi. Data uji belum dibuka |
-| 6. Evaluasi dan diagnosis | Sebagian (29 Nov 2026): percobaan memperbaiki *underestimation* (06.1, tidak ada kandidat yang menggantikan Ridge) dan *learning curve* dengan diagnosis bias dan varians (06.2) selesai. Belum: pembekuan konfigurasi dan evaluasi final |
+| 6. Evaluasi dan diagnosis | Sebagian (29 Nov 2026): percobaan memperbaiki *underestimation* (06.1, tidak ada kandidat yang menggantikan Ridge) dan *learning curve* dengan diagnosis bias dan varians (06.2) selesai. Konfigurasi dibekukan (commit `f3b811f`) dan evaluasi final pada data uji dijalankan satu kali (29 Nov 2026): Ridge RMSE 72,27 dan MAE 50,46 pada data uji |
 | 7. Analisis kesalahan dan etika | Belum dikerjakan |
 
 ## Revisi desain evaluasi (16 Nov 2026)
@@ -163,3 +163,24 @@ Acuan validasi: tebakan rata-rata latih 81,12 ± 19,77, *naive* 86,82.
 * **Kedua galat tinggi:** RMSE latih Ridge sendiri 66,97, dan RMSE validasi hanya sekitar 10 persen di bawah tebakan rata-rata latih. Pola ini cocok dengan bias atau galat yang tidak bisa dijelaskan fitur pada horizon 24 jam, bukan dengan varians. Keyakinan sedang, dan kurva tidak bisa memisahkan bias model dari galat tak tereduksi.
 * **Keterbatasan:** celah bercampur dengan perbedaan periode, ukuran kecil tidak stabil (Ridge 25 persen: 93,24, lebih buruk dari *naive*), RF hanya satu konfigurasi yang sangat teregularisasi.
 * Tabel: `t6_tabel_learning_curve.csv` dan `t6_tabel_learning_curve_per_fold.csv`. Gambar: `t6_02_learning_curve.png`.
+
+### Tahap 6. Evaluasi final pada data uji (29 Nov 2026, dibuka satu kali)
+
+Konfigurasi dibekukan di *commit* `f3b811f` sebelum data uji dibuka, dan *hash* itu tercatat di `Hasil/Tabel/log_pembukaan_data_uji.csv`. Model dilatih pada seluruh data latih 9 stasiun, lalu dipakai tanpa dilatih ulang. Ridge adalah model final sesuai protokol, *random forest* pembanding, *naive* acuan. Ini **skor pertama dan tidak disetel ulang**.
+
+| Kelompok (baris) | Model | RMSE | MAE | Perbaikan RMSE vs *naive* |
+|---|---|---|---|---|
+| 9 stasiun latih (60.630) | *Naive* | 89,66 | 58,51 | 0 |
+| | Ridge (final) | 73,66 | 51,23 | 17,8% |
+| | RF (pembanding) | 73,12 | 49,84 | 18,5% |
+| 3 stasiun uji (20.074) | *Naive* | 83,48 | 54,82 | 0 |
+| | Ridge (final) | 67,88 | 48,13 | 18,7% |
+| | RF (pembanding) | 67,31 | 46,91 | 19,4% |
+| Semua (80.704) | *Naive* | 88,16 | 57,59 | 0 |
+| | Ridge (final) | 72,27 | 50,46 | 18,0% |
+| | RF (pembanding) | 71,72 | 49,11 | 18,6% |
+
+* **Dekat dengan CV** (Ridge 72,83 ± 19,38), tetapi periode uji hanya sekitar 9,5 bulan dan RMSE antar *fold* CV berkisar 50 sampai 93, jadi kedekatan ini bukan bukti stabilitas lintas musim.
+* **Tidak terlihat biaya pergeseran stasiun:** perbaikan terhadap *naive* di 3 stasiun uji (18,7%) sama dengan di 9 stasiun latih (17,8%). Hanya tiga stasiun dan satu periode.
+* **RF sedikit lebih rendah dari Ridge** (RMSE gabungan selisih 0,55, MAE 1,35; RMSE lebih rendah di 11 dari 12 stasiun, bukan 12 bukti independen). Jauh di bawah sd antar *fold*. Model final tetap Ridge dan tidak diubah oleh skor uji.
+* Tabel: `t7_tabel_hasil_uji_kelompok.csv`, `t7_tabel_hasil_uji_stasiun.csv`, `t7_prediksi_uji.csv` (untuk Tahap 7). Gambar: `t7_01_rmse_uji_per_stasiun.png`. Berkas uji tidak dibuka lagi.

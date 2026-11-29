@@ -1,0 +1,13 @@
+stasiun,kelompok_uji,baris,RMSE naive,MAE naive,RMSE ridge,MAE ridge,RMSE rf,MAE rf
+Aotizhongxin,stasiun_latih,6778,90.51,59.276,73.338,52.445,72.042,50.272
+Changping,stasiun_latih,6824,78.111,50.585,63.77,44.022,63.675,43.754
+Dingling,stasiun_uji,6623,73.158,48.785,58.62,42.525,58.24,42.103
+Dongsi,stasiun_latih,6463,97.931,64.246,80.54,55.986,79.623,54.363
+Guanyuan,stasiun_latih,6704,89.481,59.343,72.961,52.171,71.88,50.031
+Gucheng,stasiun_latih,6756,94.771,61.647,79.123,52.632,79.472,51.391
+Huairou,stasiun_latih,6810,75.313,49.682,61.789,43.433,60.924,42.647
+Nongzhanguan,stasiun_latih,6799,93.448,61.294,76.313,53.792,75.618,52.25
+Shunyi,stasiun_uji,6628,90.23,58.551,73.022,50.697,72.397,49.723
+Tiantan,stasiun_latih,6804,88.248,58.34,73.155,51.833,72.706,50.4
+Wanliu,stasiun_uji,6823,86.011,57.068,70.998,51.082,70.334,48.848
+Wanshouxigong,stasiun_latih,6692,96.927,62.574,80.054,55.114,80.045,53.807

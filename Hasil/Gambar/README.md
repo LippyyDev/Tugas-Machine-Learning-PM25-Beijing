@@ -23,3 +23,4 @@ Dua belas grafik dari *notebook* (`Notebook/Tahap 2 EDA dan Praproses.ipynb`), s
 | `t5_03_tuning_ridge.png` | *Tuning* Ridge | Rata-rata RMSE validasi silang Ridge terhadap `alpha` (skala log), dengan garis *naive* |
 | `t6_01_kalibrasi.png` | Diagnosis | Kalibrasi validasi: rata-rata prediksi lawan rata-rata sebenarnya untuk Ridge dan empat kandidat |
 | `t6_02_learning_curve.png` | Diagnosis | *Learning curve* RMSE latih dan validasi untuk Ridge dan RF (rata-rata ± sd antar *fold*), dengan garis *naive* |
+| `t7_01_rmse_uji_per_stasiun.png` | Evaluasi final | RMSE data uji per stasiun untuk *naive*, Ridge, dan RF |
