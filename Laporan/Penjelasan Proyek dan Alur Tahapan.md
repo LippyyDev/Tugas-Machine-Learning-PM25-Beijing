@@ -140,6 +140,21 @@ Pengaturan RF lain dikunci: 100 pohon, kedalaman tidak dibatasi, tiap pohon mema
 
 Memeriksa apakah model terlalu sederhana (*underfitting*) atau terlalu menghafal (*overfitting*) dengan *learning curve*. Setelah model final dipilih, **data uji dibuka satu kali**, untuk 9 stasiun latih dan 3 stasiun uji. Jika skornya jauh lebih buruk dari validasi, model tidak disetel ulang. Selisihnya dilaporkan dan dianalisis.
 
+
+**Yang dikerjakan (29 Nov 2026):**
+
+* **Percobaan memperbaiki *underestimation* di rentang tinggi** (data validasi): empat kandidat, aturan keputusan ditulis sebelum dijalankan. Tidak ada yang lolos karena menaikkan *recall* episode tinggi hanya bisa dengan RMSE yang memburuk (misalnya 72,83 menjadi 77,67) dan alarm palsu yang naik. Model tetap Ridge.
+* ***Learning curve*:** kurva datar sejak 50 persen data, celah latih dan validasi kecil, dan RMSE latih Ridge sendiri masih 66,97. Pola ini cocok dengan bias atau informasi yang tidak ada di fitur pada horizon 24 jam, bukan varians (keyakinan sedang).
+* **Evaluasi final:** konfigurasi dibekukan di *commit* `f3b811f`, lalu data uji dibuka satu kali. Ridge adalah model final, *random forest* pembanding, *naive* acuan.
+
+| Model (12 stasiun, 80.704 baris) | RMSE | MAE |
+|---|---|---|
+| *Naive forecast* | 88,16 | 57,59 |
+| Ridge (final) | 72,27 | 50,46 |
+| *Random forest* (pembanding) | 71,72 | 49,11 |
+
+Ridge mengalahkan *naive* di semua 12 stasiun dan skornya dekat dengan validasi silang (72,83 ± 19,38), meski itu bukan bukti stabilitas lintas musim karena periode uji hanya sekitar 9,5 bulan. Perbaikan terhadap *naive* di 3 stasiun uji (18,7%) sama dengan di 9 stasiun latih (17,8%), jadi tidak terlihat biaya pergeseran stasiun (hanya tiga stasiun dan satu periode). RF sedikit lebih rendah, tetapi selisihnya jauh di bawah sd antar *fold* dan model final tidak diubah oleh skor uji. Rincian: `Laporan/Ringkasan Hasil Per Tahapan.md`.
+
 ## Tahap 7. Analisis kesalahan dan etika
 
 Mencari di mana model paling sering salah (jam, musim, stasiun, rentang konsentrasi), fitur mana yang paling berpengaruh, dan siapa yang dirugikan jika prediksi terlalu rendah. Model dipakai sebagai alat bantu peringatan, bukan pengambil keputusan otomatis.
