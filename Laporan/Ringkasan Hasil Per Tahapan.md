@@ -129,58 +129,22 @@ Parameter RF yang dikunci: `n_estimators=100`, `max_depth=None`, `max_samples=0,
 
 Rincian lengkap: `Laporan/Tabel Hasil Percobaan Tahap 5.md` (tabel 14 konfigurasi) dan berkas CSV di `Hasil/Tabel/` (`t5_tabel_*`).
 
-## Tahap 6 (sebagian). Percobaan memperbaiki *underestimation* di rentang tinggi (29 Nov 2026)
+## Tahap 6. Evaluasi dan diagnosis (29 Nov 2026)
 
-Dijalankan di bagian 06.1 *notebook* pada 5 *fold* validasi yang sama dengan Tahap 5 (9 stasiun latih). **Data uji tidak dibuka.** Kandidat dan aturan keputusan ditulis sebelum dijalankan. Sebelum percobaan, *notebook* dijalankan ulang penuh dan angka Tahap 4 dan 5 sama persis dengan repo.
+**Evaluasi final.** Konfigurasi dibekukan di *commit* `f3b811f`, lalu data uji dibuka satu kali (tercatat di `log_pembukaan_data_uji.csv`). Ridge model final, *random forest* pembanding, *naive* acuan. Skor pertama, tidak disetel ulang.
 
-| Model | RMSE ± sd | Selisih RMSE vs K0 | RMSE di atas 250 | *Recall* di atas 150 | Alarm palsu |
-|---|---|---|---|---|---|
-| K0 Ridge `alpha=1000` (acuan) | 72,83 ± 19,38 | 0 | 216,67 | 0,13 | 0,49 |
-| K1 Ridge berbobot sampel | 77,67 ± 18,24 | +4,83 | 176,08 | 0,45 | 0,57 |
-| K2 Ridge log-target | 77,29 ± 18,50 | +4,46 | 234,27 | 0,11 | 0,62 |
-| K3 HGB galat kuadrat | 75,29 ± 20,65 | +2,45 | 216,85 | 0,22 | 0,53 |
-| K4 HGB kuantil 0,75 | 81,04 ± 17,16 | +8,21 | 180,58 | 0,50 | 0,60 |
+| Model (12 stasiun, 80.704 baris) | RMSE | MAE | RMSE rata-rata antar stasiun ± sd |
+|---|---|---|---|
+| *Naive* | 88,16 | 57,59 | 87,84 ± 8,26 |
+| **Ridge (final)** | **72,27** | **50,46** | 71,97 ± 7,16 |
+| RF (pembanding) | 71,72 | 49,11 | 71,41 ± 7,21 |
 
-* **Tidak ada kandidat yang memenuhi aturan keputusan**, jadi Ridge tetap. K1 menurunkan galat di rentang tinggi, tetapi RMSE keseluruhan lebih buruk di 5 dari 5 *fold* dan alarm palsu naik.
-* **Pertukarannya nyata:** menaikkan *recall* episode tinggi hanya bisa dengan membayar RMSE dan alarm palsu. Bahkan kandidat terbaik menangkap sekitar separuh baris di atas 150 µg/m³ dengan 57 sampai 60 persen alarm palsu.
-* **Kalibrasi:** Ridge hanya 76 kali memprediksi di atas 250, padahal ada 10.007 baris sebenarnya di atas 250, dan rata-rata nilai sebenarnya pada 76 prediksi itu 108,9. Pada rentang prediksi lain Ridge cukup terkalibrasi.
-* **Keterbatasan:** kandidat dinilai pada *fold* yang sama dengan pemilihan Tahap 5 (optimisme bertambah), K3 dan K4 tanpa *tuning*, ambang 150 µg/m³ bersifat deskriptif, dan dugaan penyebab (cuaca esok hari tidak ada di fitur) belum diuji.
-* Tabel: `Hasil/Tabel/t6_tabel_percobaan_underestimasi.csv`, `t6_tabel_percobaan_per_fold.csv`, `t6_tabel_kalibrasi.csv`. Gambar: `Hasil/Gambar/t6_01_kalibrasi.png`.
-* **Keputusan penulis 29 Nov 2026:** data uji dibuka satu kali untuk Ridge dan *random forest* dengan *naive* sebagai acuan, model final tetap Ridge, *grid* tidak diperluas (lihat `Protokol Evaluasi Data Uji.md`).
+* Ridge mengalahkan *naive* di semua 12 stasiun (perbaikan RMSE 18,0%). Skor dekat dengan CV (72,83 ± 19,38), tetapi RMSE antar *fold* CV berkisar 50 sampai 93 dan periode uji hanya sekitar 9,5 bulan, jadi ini bukan bukti stabilitas lintas musim. Sd antar stasiun bukan ketidakpastian antar periode.
+* Tidak terlihat biaya pergeseran stasiun: perbaikan terhadap *naive* di 3 stasiun uji 18,7%, di 9 stasiun latih 17,8% (tiga stasiun, satu periode). Per kelompok: 9 stasiun latih RMSE 73,66 dan MAE 51,23, 3 stasiun uji RMSE 67,88 dan MAE 48,13.
+* RF sedikit lebih rendah (selisih RMSE 0,55), jauh di bawah sd antar *fold* dan stasiun saling berkorelasi. Model final tetap Ridge dan tidak diubah oleh skor uji.
 
-### Tahap 6 (sebagian). *Learning curve* dan diagnosis bias dan varians (29 Nov 2026)
+**Diagnosis (*learning curve*, 5 *fold* validasi).** Kurva datar sejak 50 persen data (Ridge 74,22 menjadi 72,83, penurunan 1,39 dengan sd selisih 1,60) dan celah latih dengan validasi kecil (0,08). RMSE latih Ridge sendiri 66,97 dan validasi hanya sekitar 10 persen di bawah tebakan rata-rata latih (81,12). Kesimpulan: cenderung *underfitting* atau keterbatasan informasi fitur pada horizon 24 jam, bukan *overfitting* (keyakinan sedang, keduanya tidak bisa dipisahkan dari kurva).
 
-Bagian 06.2 *notebook*, 5 *fold* validasi yang sama, model dilatih pada 10, 25, 50, 75, dan 100 persen data latih **terbaru** tiap *fold* (jam unik, semua stasiun ikut). Desain dan aturan membaca ditulis sebelum dijalankan. **Data uji tidak dibuka.** Keputusan penulis 29 Nov 2026: model tetap Ridge, fokus laporan RMSE dan MAE.
+**Percobaan tambahan (06.1).** Empat kandidat memperbaiki *underestimation* di rentang tinggi, tidak ada yang lolos aturan keputusan: menaikkan *recall* episode tinggi hanya dengan membayar RMSE (misalnya 72,83 menjadi 77,67) dan alarm palsu. Dilaporkan sebagai keterbatasan.
 
-| Model | RMSE latih (100%) | RMSE validasi 50% | RMSE validasi 100% | Penurunan 50 ke 100% (sd selisih) | Celah relatif |
-|---|---|---|---|---|---|
-| Ridge `alpha=1000` | 66,97 | 74,22 | 72,83 | 1,39 (1,60) | 0,08 |
-| *Random forest* | 58,56 | 75,54 | 72,91 | 2,62 (2,69) | 0,197 |
-
-Acuan validasi: tebakan rata-rata latih 81,12 ± 19,77, *naive* 86,82.
-
-* **Kurva datar sejak 50 persen data dan celah kecil.** Data tambahan tidak diharapkan memperbaiki banyak, dan tidak ada tanda *overfitting* yang jelas (RF di perbatasan ambang 0,2).
-* **Kedua galat tinggi:** RMSE latih Ridge sendiri 66,97, dan RMSE validasi hanya sekitar 10 persen di bawah tebakan rata-rata latih. Pola ini cocok dengan bias atau galat yang tidak bisa dijelaskan fitur pada horizon 24 jam, bukan dengan varians. Keyakinan sedang, dan kurva tidak bisa memisahkan bias model dari galat tak tereduksi.
-* **Keterbatasan:** celah bercampur dengan perbedaan periode, ukuran kecil tidak stabil (Ridge 25 persen: 93,24, lebih buruk dari *naive*), RF hanya satu konfigurasi yang sangat teregularisasi.
-* Tabel: `t6_tabel_learning_curve.csv` dan `t6_tabel_learning_curve_per_fold.csv`. Gambar: `t6_02_learning_curve.png`.
-
-### Tahap 6. Evaluasi final pada data uji (29 Nov 2026, dibuka satu kali)
-
-Konfigurasi dibekukan di *commit* `f3b811f` sebelum data uji dibuka, dan *hash* itu tercatat di `Hasil/Tabel/log_pembukaan_data_uji.csv`. Model dilatih pada seluruh data latih 9 stasiun, lalu dipakai tanpa dilatih ulang. Ridge adalah model final sesuai protokol, *random forest* pembanding, *naive* acuan. Ini **skor pertama dan tidak disetel ulang**.
-
-| Kelompok (baris) | Model | RMSE | MAE | Perbaikan RMSE vs *naive* |
-|---|---|---|---|---|
-| 9 stasiun latih (60.630) | *Naive* | 89,66 | 58,51 | 0 |
-| | Ridge (final) | 73,66 | 51,23 | 17,8% |
-| | RF (pembanding) | 73,12 | 49,84 | 18,5% |
-| 3 stasiun uji (20.074) | *Naive* | 83,48 | 54,82 | 0 |
-| | Ridge (final) | 67,88 | 48,13 | 18,7% |
-| | RF (pembanding) | 67,31 | 46,91 | 19,4% |
-| Semua (80.704) | *Naive* | 88,16 | 57,59 | 0 |
-| | Ridge (final) | 72,27 | 50,46 | 18,0% |
-| | RF (pembanding) | 71,72 | 49,11 | 18,6% |
-
-* **Dekat dengan CV** (Ridge 72,83 ± 19,38), tetapi periode uji hanya sekitar 9,5 bulan dan RMSE antar *fold* CV berkisar 50 sampai 93, jadi kedekatan ini bukan bukti stabilitas lintas musim.
-* **Tidak terlihat biaya pergeseran stasiun:** perbaikan terhadap *naive* di 3 stasiun uji (18,7%) sama dengan di 9 stasiun latih (17,8%). Hanya tiga stasiun dan satu periode.
-* **RF sedikit lebih rendah dari Ridge** (RMSE gabungan selisih 0,55, MAE 1,35; RMSE lebih rendah di 11 dari 12 stasiun, bukan 12 bukti independen). Jauh di bawah sd antar *fold*. Model final tetap Ridge dan tidak diubah oleh skor uji.
-* Tabel: `t7_tabel_hasil_uji_kelompok.csv`, `t7_tabel_hasil_uji_stasiun.csv`, `t7_prediksi_uji.csv` (untuk Tahap 7). Gambar: `t7_01_rmse_uji_per_stasiun.png`. Berkas uji tidak dibuka lagi.
+Tabel dan gambar: `Hasil/Tabel/t6_*` dan `t7_*`, `Hasil/Gambar/t6_02_learning_curve.png` dan `t7_01_rmse_uji_per_stasiun.png`. Berkas uji tidak dibuka lagi.
