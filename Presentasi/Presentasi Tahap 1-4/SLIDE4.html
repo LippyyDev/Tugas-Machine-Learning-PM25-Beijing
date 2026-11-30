@@ -178,8 +178,8 @@ svg .hov{cursor:pointer}
   <div class="kicker"><h1>Skema Validasi</h1></div>
 
   <div class="copy">
-    <div class="blk" id="b1"><span class="lbl">01 · Pemisahan Kronologis</span>
-      <p>Pemisahan dilakukan secara kronologis (tanpa acak) agar model selalu belajar dari masa lalu untuk memprediksi masa depan. <b>20% data terakhir</b> (mulai 12 Mei 2016 pukul 19.00) disisihkan sebagai <em>test set</em>.</p></div>
+    <div class="blk" id="b1"><span class="lbl">01 · Pembagian Data Latih &amp; Uji</span>
+      <p>Data dibagi secara berurutan tanpa diacak terlebih dahulu untuk mempertahankan urutan waktu dan mencegah kebocoran informasi masa depan. Sebanyak <b>20% data terakhir</b> (mulai 12 Mei 2016 pukul 19.00) disisihkan sebagai <em>test set</em>.</p></div>
     <div class="blk" id="b2"><span class="lbl">02 · Validasi Silang 5 <em>Fold</em></span>
       <p>Pada <b>80% data awal</b>, pemilihan model menggunakan <code>TimeSeriesSplit</code> (<b>5 <em>fold</em></b>) dengan skema <em>expanding window</em>: jendela latih terus melebar sementara blok validasi selalu berada di periode berikutnya.</p></div>
     <div class="blk" id="b3"><span class="lbl">03 · <em>Gap</em> 24 Jam</span>
