@@ -190,8 +190,8 @@ svg .fade{transition:opacity .45s ease}
       <p><b>Ridge</b> adalah model linear yang <b>mengecilkan semua bobot</b> fitur, tetapi tidak ada yang jadi nol.</p></div>
     <div class="blk" id="b4"><span class="lbl">04 · <em>Random Forest</em></span>
       <p><b><em>Random forest</em></b> adalah kumpulan <b>100 pohon keputusan</b>. Tiap pohon dilatih pada sampel dan subset fitur yang diacak, lalu prediksinya <b>dirata-ratakan</b>.</p></div>
-    <div class="blk" id="b5"><span class="lbl">05 · Nilai yang Dicoba</span>
-      <p>Daftar nilai ditetapkan <b>sebelum</b> dijalankan: Ridge <b>5 nilai</b> <em>alpha</em>, <em>random forest</em> <b>6 kombinasi</b>. Tiap konfigurasi diuji di 5 <em>fold</em>, dan dipilih yang RMSE rata-ratanya paling rendah.</p></div>
+    <div class="blk" id="b5"><span class="lbl">05 · Pengaturan Hiperparameter</span>
+      <p>Sebelum <em>tuning</em> dijalankan, ditetapkan <b>5 nilai <em>alpha</em></b> untuk Ridge dan <b>6 kombinasi pengaturan</b> untuk <em>Random Forest</em>. Tiap konfigurasi diuji pada 5 <em>fold</em> validasi, lalu dipilih yang rata-rata RMSE-nya terendah.</p></div>
     <div class="blk" id="b6"><span class="lbl">06 · Diuji Sama Seperti <em>Naive</em></span>
       <p>Fitur, lima <em>fold</em>, baris yang dinilai, dan praproses sama dengan <em>naive forecast</em> dan sama untuk kedua model, jadi angkanya bisa dibandingkan langsung. <b>Data uji tidak dibuka.</b> Bedanya, model dilatih dan setelannya dipilih di <em>fold</em> yang sama, sehingga skornya sedikit optimistis.</p></div>
     <div class="blk" id="b7"><span class="lbl">07 · Hasil <em>Tuning</em> Ridge</span>
