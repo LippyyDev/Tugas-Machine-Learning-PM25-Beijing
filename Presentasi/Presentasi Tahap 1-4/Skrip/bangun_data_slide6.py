@@ -93,6 +93,20 @@ kasus = {
 }
 
 
+# Gambar 18 tahap 2 dan 3: contoh garis lurus pada 15 titik nyata (PM2.5 jam ini lawan PM2.5 24 jam ke depan),
+# Ridge pada x terbaku. Nilai alpha dibuat besar relatif terhadap 15 titik supaya efek penalti terlihat;
+# pada 246 ribu baris efeknya jauh lebih kecil.
+cand = dd[(dd["PM2.5"] <= 250) & (dd["target"] <= 350)].dropna(subset=["PM2.5"])
+t15 = cand.sample(15, random_state=11)
+x15, y15 = t15["PM2.5"].values, t15["target"].values
+mu, sdv = x15.mean(), x15.std()
+alf = [0, 2, 5, 10, 20, 40]
+gar = {"titik": np.c_[x15, y15].round(0).tolist(), "alpha": alf, "a": [], "b": []}
+for a_ in alf:
+    m_ = Ridge(alpha=a_).fit(((x15 - mu) / sdv).reshape(-1, 1), y15)
+    b_ = m_.coef_[0] / sdv
+    gar["b"].append(round(float(b_), 4)); gar["a"].append(round(float(m_.intercept_ - b_ * mu), 2))
+
 # Gambar 18 kiri (versi lama, tidak dipakai lagi di slide): sebaran
 sm = d.dropna(subset=["PM2.5_lag1", "PM2.5_lag2"])
 # Gambar 18 kanan (versi lama): rata-rata target menurut kelompok kecepatan angin x titik embun
@@ -127,7 +141,7 @@ out = {
     "r_lag12": round(float(sm["PM2.5_lag1"].corr(sm["PM2.5_lag2"])), 3),
     "koef_fitur": ["lag 1", "lag 2", "lag 3", "lag 6", "rata 6j"], "koef": koef, "korelasi_5_min": float(r5.min().round(2)), "korelasi_5_maks": float(r5.max().round(2)),
     "pohon": tebak[:5].round(0).tolist(), "rata_pohon": float(tebak.mean().round(1)), "n_pohon": int(len(tebak)), "pohon_min": float(tebak.min().round(0)), "pohon_maks": float(tebak.max().round(0)),
-    "kasus": kasus,
+    "kasus": kasus, "garis15": gar,
     "n_baris_latih": int(len(d)),
     "angin": list(P.index.astype(str)), "embun": list(P.columns.astype(str)),
     "peta": P.round(1).values.tolist(), "peta_n": N.values.tolist(),
