@@ -189,9 +189,9 @@ svg .fade{transition:opacity .45s ease}
     <div class="blk" id="b3"><span class="lbl">03 · Pengaturan Hiperparameter</span>
       <p>Sebelum <em>tuning</em> dijalankan, ditetapkan <b>5 nilai <em>alpha</em></b> untuk Ridge dan <b>6 kombinasi pengaturan</b> untuk <em>Random Forest</em>. Tiap konfigurasi diuji pada 5 <em>fold</em> validasi, lalu dipilih yang rata-rata RMSE-nya terendah.</p></div>
     <div class="blk" id="b4"><span class="lbl">04 · Hasil <em>Tuning</em> Ridge</span>
-      <p>Kurvanya <b>hampir datar</b>: RMSE hanya bergeser 72,94 sampai 72,83 untuk <em>alpha</em> 0,1 sampai 1000, jadi hasil tidak bergantung pada angka <em>alpha</em>. Terpilih <em>alpha</em> 1000, yang berada di tepi daftar (keterbatasan).</p></div>
+      <p>Kurva validasi cenderung <b>datar</b> dengan pergeseran RMSE hanya 72,94 ke 72,83 pada rentang <em>alpha</em> 0,1 sampai 1000. Performa model cukup stabil terhadap perubahan <em>alpha</em>, dengan hasil terbaik pada <em>alpha</em> = 1000 yang berada di batas atas rentang uji.</p></div>
     <div class="blk" id="b5"><span class="lbl">05 · Hasil <em>Tuning Random Forest</em></span>
-      <p>RMSE berkisar <b>72,91 sampai 75,79</b>. Turun saat <em>min_samples_leaf</em> membesar dan <em>max_features</em> mengecil. Terpilih <em>min_samples_leaf</em> 200 dan <em>max_features</em> 0,33, keduanya di tepi daftar (keterbatasan).</p></div>
+      <p>RMSE turun dari <b>75,79 menjadi 72,91</b> ketika <em>min_samples_leaf</em> dinaikkan dan <em>max_features</em> diturunkan. Konfigurasi optimal diperoleh pada <em>min_samples_leaf</em> 200 dan <em>max_features</em> 0,33, yang keduanya berada tepat di tepi batas pencarian.</p></div>
     <div class="blk" id="b6"><span class="lbl">06 · RMSE di Lima <em>Fold</em></span>
       <p>Di <b>setiap <em>fold</em></b>, kedua model lebih rendah dari <em>naive</em>. Rata-rata lima <em>fold</em>: <em>naive</em> <b>86,82</b>, Ridge <b>72,83</b>, <em>random forest</em> <b>72,91</b>. <em>Random forest</em> lebih baik di 3 dari 5 <em>fold</em>.</p></div>
     <div class="blk" id="b7"><span class="lbl">07 · Total RMSE, MAE, dan Selisihnya</span>
