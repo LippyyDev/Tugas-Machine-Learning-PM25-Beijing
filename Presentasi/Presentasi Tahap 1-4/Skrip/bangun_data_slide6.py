@@ -46,7 +46,8 @@ samp = sm[(sm["PM2.5_lag1"] <= 300) & (sm["PM2.5_lag2"] <= 300)].sample(350, ran
 # fitur dibakukan seperti di notebook (median lalu StandardScaler). Dilatih ulang untuk tiap alpha di grid tuning.
 dd = d.dropna(subset=["target"])
 KOL = [c for c in dd.columns if c not in ("waktu", "stasiun", "target")]
-Xs = StandardScaler().fit_transform(SimpleImputer(strategy="median").fit_transform(dd[KOL]))
+imp = SimpleImputer(strategy="median"); esk = StandardScaler()
+Xs = esk.fit_transform(imp.fit_transform(dd[KOL]))
 ys = dd["target"].values
 FIT5 = ["PM2.5_lag1", "PM2.5_lag2", "PM2.5_lag3", "PM2.5_lag6", "PM2.5_rata6j"]
 ix = [KOL.index(c) for c in FIT5]
@@ -61,6 +62,36 @@ rf = RandomForestRegressor(n_estimators=100, max_depth=None, max_samples=0.5, bo
                            max_features=0.33, random_state=42, n_jobs=2).fit(Xs, ys)
 baris = 234830
 tebak = np.array([e.predict(Xs[baris:baris + 1])[0] for e in rf.estimators_])
+
+# Studi kasus Gambar 18: satu baris data latih (Wanshouxigong, 17 Des 2014 19.00). Semua angka dari model yang dilatih pada data latih.
+baris_d = dd.iloc[baris]
+mentah = imp.transform(dd[KOL].iloc[[baris]])[0]
+nilai = lambda c: float(mentah[KOL.index(c)])
+rdg = Ridge(alpha=1000).fit(Xs, ys)
+kontrib = rdg.coef_ * Xs[baris]
+urut = np.argsort(-np.abs(kontrib))[:5]
+NAMA = {"PRES": "tekanan udara", "NO2": "NO2", "O3": "O3", "DEWP": "titik embun", "bulan_cos": "musim (bulan)",
+        "PM2.5": "PM2.5 jam ini", "PM2.5_lag1": "PM2.5 1 jam lalu", "PM2.5_lag2": "PM2.5 2 jam lalu", "CO": "CO", "SO2": "SO2",
+        "PM10": "PM10", "WSPM": "angin", "PM2.5_rata6j": "rata-rata PM2.5 6 jam", "PM2.5_rata24j": "rata-rata PM2.5 24 jam"}
+lain = float(rdg.predict(Xs[baris:baris + 1])[0] - rdg.intercept_ - kontrib[urut].sum())
+jalur = []
+for t in range(3):
+    e = rf.estimators_[t]; tr = e.tree_
+    node = e.decision_path(Xs[baris:baris + 1]).indices[:-1][:3]
+    q = []
+    for n in node:
+        f = tr.feature[n]; thr = float(tr.threshold[n] * esk.scale_[f] + esk.mean_[f]); v = float(mentah[f])
+        q.append({"fitur": NAMA.get(KOL[f], KOL[f]), "batas": round(thr, 1), "nilai": round(v, 1), "ya": bool(v <= thr)})
+    jalur.append({"tanya": q, "tebakan": float(round(e.predict(Xs[baris:baris + 1])[0], 0))})
+kasus = {
+    "judul": str(baris_d["stasiun"]) + ", " + baris_d["waktu"].strftime("%d-%m-%Y %H.%M"), "aktual": float(baris_d["target"]),
+    "fitur": [[NAMA[c], round(nilai(c), 1)] for c in ["PM2.5", "PM2.5_lag1", "PM2.5_lag2", "PM2.5_rata24j", "NO2", "PRES", "DEWP", "WSPM"]],
+    "ridge_awal": float(round(rdg.intercept_, 1)),
+    "ridge_langkah": [[NAMA[KOL[j]], float(round(kontrib[j], 1))] for j in urut] + [["fitur lain", float(round(lain, 1))]],
+    "ridge_ramal": float(round(rdg.predict(Xs[baris:baris + 1])[0], 1)),
+    "rf_jalur": jalur,
+}
+
 
 # Gambar 18 kiri (versi lama, tidak dipakai lagi di slide): sebaran
 sm = d.dropna(subset=["PM2.5_lag1", "PM2.5_lag2"])
@@ -96,6 +127,7 @@ out = {
     "r_lag12": round(float(sm["PM2.5_lag1"].corr(sm["PM2.5_lag2"])), 3),
     "koef_fitur": ["lag 1", "lag 2", "lag 3", "lag 6", "rata 6j"], "koef": koef, "korelasi_5_min": float(r5.min().round(2)), "korelasi_5_maks": float(r5.max().round(2)),
     "pohon": tebak[:5].round(0).tolist(), "rata_pohon": float(tebak.mean().round(1)), "n_pohon": int(len(tebak)), "pohon_min": float(tebak.min().round(0)), "pohon_maks": float(tebak.max().round(0)),
+    "kasus": kasus,
     "n_baris_latih": int(len(d)),
     "angin": list(P.index.astype(str)), "embun": list(P.columns.astype(str)),
     "peta": P.round(1).values.tolist(), "peta_n": N.values.tolist(),
@@ -106,6 +138,7 @@ out = {
     "rf": [{"leaf": int(a), "mf": float(b), "rmse": float(r)} for a, b, r in zip(trf["min_samples_leaf"], trf["max_features"], trf["RMSE rata-rata"])],
 }
 KELUAR.write_text(json.dumps(out, ensure_ascii=False))
+print(json.dumps(out['kasus'],ensure_ascii=False))
 print(out['koef'], out['korelasi_5_min'], out['korelasi_5_maks'], out['pohon'], out['rata_pohon'])
 print('r lag1 lag2', out['r_lag12'], out['garis_lag'])
 print("korelasi maks/rata:", out["korelasi_maks_luar_diagonal"], out["korelasi_rata_luar_diagonal"])
