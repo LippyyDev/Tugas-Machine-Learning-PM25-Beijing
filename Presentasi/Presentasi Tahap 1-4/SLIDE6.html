@@ -414,45 +414,32 @@ function animA(){ anim(SCN[6],ms=>{
   pR.setAttribute('opacity',seg(t,300,600)); pF.setAttribute('opacity',seg(t,800,1100)); pA.setAttribute('opacity',seg(t,1400,1700)); noteH.setAttribute('opacity',seg(t,1900,2300));
 }); }
 
-/* ═════════ Gambar 19: efek dijumlahkan (cara Ridge) lawan interaksi, dua fitur ═════════ */
+/* ═════════ Gambar 19: angin kencang menurunkan PM2.5, tetapi besarnya berbeda ═════════ */
 const sb=$('#svg-banding'); const GB=[]; const gB=fade(sb); GB.push(gB);
-const AD=D6.adit, GCW=44, GCH=46, GY0=104, GXS=[100,404,708];
-tx(gB,'DUA FITUR SAJA: KECEPATAN ANGIN DAN TITIK EMBUN. RATA-RATA PM2.5 JAM t+24 (µg/m³)',[24,24],12,GREY,{'letter-spacing':'.08em'});
-const JUDUL=['A. Data nyata','B. Efek dijumlahkan (cara Ridge)','C. Selisih A dikurangi B'];
-JUDUL.forEach((t,i)=>tx(gB,t,[GXS[i],72],15,'#f1f2f6',{'font-family':SANS,'font-weight':600}));
-const EL=['<-15','-10','0','10','>15'], EB=['<-15','-15 s.d. -5','-5 s.d. 5','5 s.d. 15','>15'];
-const sgn=v=>(v>0?'+':'')+fd(v,1);
-function grid(gx,vals,warna,teks,tipf){ const cells=[];
-  vals.forEach((row,i)=>row.forEach((v,j)=>{ const g=mk('g',{opacity:0},gB), x=gx+j*GCW, y=GY0+i*GCH;
-    const w=warna(v); mk('rect',{x:x,y:y,width:GCW-3,height:GCH-3,fill:w[0],'fill-opacity':w[1]},g);
-    tx(g,teks(v),[x+(GCW-3)/2,y+GCH/2+3],12,'#f1f2f6',{'text-anchor':'middle'});
-    const h=mk('rect',{x:x,y:y,width:GCW-3,height:GCH-3,fill:'transparent'},g); hov(h,tipf(i,j,v)); cells.push({g:g,i:i,j:j}); }));
-  EL.forEach((t,j)=>tx(gB,t,[gx+j*GCW+(GCW-3)/2,GY0+4*GCH+14],11,GREY,{'text-anchor':'middle'}));
-  tx(gB,'titik embun (°C)',[gx+(5*GCW-3)/2,GY0+4*GCH+34],12,GREY,{'text-anchor':'middle'});
-  return cells; }
-['0-1','1-2','2-4','>4'].forEach((t,i)=>tx(gB,t,[GXS[0]-8,GY0+i*GCH+GCH/2+3],12,GREY,{'text-anchor':'end'})); tx(gB,'angin (m/s)',[GXS[0]-8,GY0-10],11,GREY,{'text-anchor':'end'});
-const bl=v=>[BLUE,.1+.8*Math.min(1,v/120)];
-const tipP=(nm)=>(i,j,v)=>'<b>angin '+D6.angin[i]+' m/s, titik embun '+EB[j]+' °C</b><br>'+nm+' '+fd(v,1)+' µg/m³<br>'+fd(D6.peta_n[i][j],0)+' jam data latih';
-const cA=grid(GXS[0],D6.peta,bl,v=>fd(v,0),tipP('rata-rata nyata'));
-const cB=grid(GXS[1],AD.peta_aditif,bl,v=>fd(v,0),tipP('jumlahan efek'));
-const cC=grid(GXS[2],AD.selisih,v=>[v>0?AMB:'#7aa7ff',.12+.78*Math.min(1,Math.abs(v)/40)],sgn,(i,j,v)=>'<b>angin '+D6.angin[i]+' m/s, titik embun '+EB[j]+' °C</b><br>nyata dikurangi jumlahan: '+sgn(v)+' µg/m³');
-let mi=[0,0]; AD.selisih.forEach((r,i)=>r.forEach((v,j)=>{ if(Math.abs(v)>Math.abs(AD.selisih[mi[0]][mi[1]])) mi=[i,j]; }));
-const ringC=mk('rect',{x:GXS[2]+mi[1]*GCW-2,y:GY0+mi[0]*GCH-2,width:GCW+1,height:GCH+1,fill:'none',stroke:'#fff','stroke-width':3,opacity:0},gB);
-const noteC=tx(gB,'terbesar: '+sgn(AD.selisih[mi[0]][mi[1]])+' (kotak putih)',[GXS[2],GY0+4*GCH+58],12,'#fff',{opacity:0});
-/* ukuran dampaknya pada RMSE */
-const TY=372, TW=[[D6.sd_target,'tanpa fitur',GREY],[AD.rmse_aditif,'efek dijumlahkan',BLUE],[AD.rmse_sel,'boleh berinteraksi',AMB]];
-tx(gB,'RMSE DALAM SAMPEL, DATA LATIH, DUA FITUR SAJA (µg/m³)',[24,TY-8],12,GREY,{'letter-spacing':'.08em'});
-const tiles=TW.map((t,i)=>{ const g=mk('g',{opacity:0},gB), x=24+i*300;
-  panel(g,x,TY+6,280,64);
-  tx(g,fd(t[0],2),[x+16,TY+50],30,t[2]===GREY?'#f1f2f6':t[2],{'font-weight':500}); tx(g,t[1],[x+122,TY+44],13,'#c4c7d4',{}); return g; });
-const gap=tx(gB,'Interaksi ada, tetapi hanya menurunkan RMSE '+fd(AD.rmse_aditif-AD.rmse_sel,2)+'. Ilustrasi dua fitur, bukan hasil model akhir (29 fitur).',[24,484],14,AMB,{opacity:0});
-function animB(){ anim(11000,ms=>{
-  cA.forEach(c=>c.g.setAttribute('opacity',seg(ms,300+c.i*260+c.j*60,550+c.i*260+c.j*60)));
-  cB.forEach(c=>c.g.setAttribute('opacity',seg(ms,2600+c.i*260+c.j*60,2850+c.i*260+c.j*60)));
-  cC.forEach(c=>c.g.setAttribute('opacity',seg(ms,4900+c.i*260+c.j*60,5150+c.i*260+c.j*60)));
-  ringC.setAttribute('opacity',seg(ms,6500,6900)*(.7+.3*Math.sin(ms/240))); noteC.setAttribute('opacity',seg(ms,6900,7300));
-  tiles.forEach((g,i)=>g.setAttribute('opacity',seg(ms,7500+i*600,7900+i*600))); gap.setAttribute('opacity',seg(ms,9500,9900));
-  const fo=1-seg(ms,10300,11000); gB.setAttribute('opacity',.3+.7*fo);
+const AD=D6.adit, BH=116;
+const KOL=[{x0:170,j:1,t:'Udara dingin dan kering',s:'titik embun -15 sampai -5 °C'},{x0:560,j:4,t:'Udara hangat dan lembap',s:'titik embun di atas 15 °C'}];
+const BARIS=[{yb:236,nm:['Data nyata'],src:D6.peta,col:BLUE,sel:true},{yb:430,nm:['Dijumlahkan','(cara Ridge)'],src:AD.peta_aditif,col:'#9aa0b4',sel:false}];
+tx(gB,'DUA FITUR SAJA: ANGIN DAN TITIK EMBUN. PM2.5 JAM t+24 (µg/m³)',[24,24],12,GREY,{'letter-spacing':'.08em'});
+KOL.forEach(k=>{ tx(gB,k.t,[k.x0,62],17,'#f1f2f6',{'font-family':SANS,'font-weight':600}); tx(gB,k.s,[k.x0,82],12,GREY,{}); });
+const rows=BARIS.map(b=>{ b.nm.forEach((t,i)=>tx(gB,t,[24,b.yb-56+i*18],14,'#c4c7d4',{'font-family':SANS}));
+  mk('line',{x1:130,x2:900,y1:b.yb,y2:b.yb,stroke:'rgba(255,255,255,.25)'},gB);
+  const items=KOL.map(k=>{ const g=mk('g',{opacity:0},gB), v0=b.src[0][k.j], v1=b.src[3][k.j], h0=v0/120*BH, h1=v1/120*BH;
+    const r0=mk('rect',{x:k.x0,y:b.yb-h0,width:72,height:h0,fill:b.col,'fill-opacity':.85},g), r1=mk('rect',{x:k.x0+130,y:b.yb-h1,width:72,height:h1,fill:b.col,'fill-opacity':.85},g);
+    tx(g,fd(v0,0),[k.x0+36,b.yb-h0-8],16,'#f1f2f6',{'text-anchor':'middle'}); tx(g,fd(v1,0),[k.x0+166,b.yb-h1-8],16,'#f1f2f6',{'text-anchor':'middle'});
+    tx(g,'angin pelan',[k.x0+36,b.yb+18],12,GREY,{'text-anchor':'middle'}); tx(g,'angin kencang',[k.x0+166,b.yb+18],12,GREY,{'text-anchor':'middle'});
+    const d=mk('g',{opacity:0},gB); tx(d,'turun '+fd(v0-v1,0),[k.x0+101,b.yb-BH-16],20,AMB,{'text-anchor':'middle','font-weight':500});
+    hov(r0,'<b>'+k.t+', angin 0 sampai 1 m/s</b><br>'+fd(v0,1)+' µg/m³'); hov(r1,'<b>'+k.t+', angin di atas 4 m/s</b><br>'+fd(v1,1)+' µg/m³');
+    return {g:g,d:d}; });
+  return items; });
+const kesim=[ tx(gB,'Besar penurunannya sangat berbeda.',[24,486],15,'#f1f2f6',{opacity:0,'font-family':SANS}),
+              tx(gB,'Penjumlahan menganggap penurunannya sama.',[24,486],15,'#f1f2f6',{opacity:0,'font-family':SANS}) ];
+const dampak=tx(gB,'Pohon bisa membedakannya, tetapi RMSE dalam sampel hanya turun '+fd(AD.rmse_aditif-AD.rmse_sel,2)+' (dua fitur, data latih).',[24,508],13,AMB,{opacity:0});
+function animB(){ anim(10500,ms=>{
+  rows[0].forEach((it,i)=>{ it.g.setAttribute('opacity',seg(ms,400+i*500,800+i*500)); it.d.setAttribute('opacity',seg(ms,1800+i*400,2200+i*400)); });
+  kesim[0].setAttribute('opacity',seg(ms,2900,3300)*(1-seg(ms,5200,5500)));
+  rows[1].forEach((it,i)=>{ it.g.setAttribute('opacity',seg(ms,5600+i*500,6000+i*500)); it.d.setAttribute('opacity',seg(ms,6800+i*400,7200+i*400)); });
+  kesim[1].setAttribute('opacity',seg(ms,7800,8200)); dampak.setAttribute('opacity',seg(ms,8800,9200));
+  const fo=1-seg(ms,9800,10500); gB.setAttribute('opacity',.3+.7*fo);
 }); }
 
 /* ═════════ Gambar 20: pengaturan hiperparameter ═════════ */
@@ -594,7 +581,7 @@ const GAPS=[300,260,300,160,90,260];
 function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff(); play(GRP[i], GAPS[i]); }
 const STEPS=[
   ()=>{ blocks(0); setView(0); animA(); readoutNow('Studi kasus','satu <span class=\"u\">jam nyata</span>'); caption('Satu jam nyata diramal dua model. Ridge menjumlahkan sumbangan fitur, Random Forest merata-ratakan jawaban banyak pohon.'); },
-  ()=>{ blocks(1); setView(1); animB(); readoutNow('Efek interaksi','78,33 <span class="u">→</span> 78,01'); caption('Angin dan titik embun berinteraksi (sel C), tetapi RMSE hanya turun sedikit. Ilustrasi dua fitur, <b>bukan hasil model</b>.'); },
+  ()=>{ blocks(1); setView(1); animB(); readoutNow('Angin kencang','turun beda <span class="u">atau</span> sama'); caption('Angin kencang menurunkan PM2.5, tetapi besarnya bergantung titik embun. Ilustrasi dua fitur, <b>bukan hasil model</b>.'); },
   ()=>{ blocks(2); setView(2); animG(); readoutNow('Konfigurasi','11 <span class="u">diuji</span>'); caption('Tiap konfigurasi diuji di 5 <em>fold</em> validasi. Dipilih yang RMSE rata-ratanya paling rendah (kuning).'); },
   ()=>{ blocks(3); setView(3); animT(); readoutNow('RMSE terbaik','72,83 · 72,91 <span class="u">µg/m³</span>'); caption('Ridge hampir tidak berubah terhadap <em>alpha</em>, <em>random forest</em> berubah jelas. Kedua yang terbaik ada di tepi batas pencarian, jadi nilai di luar daftar belum diuji.'); },
   ()=>{ blocks(4); setView(4); readoutNow('Rata-rata 5 fold','86,82 · 72,83 · 72,91'); caption('Di <b>setiap</b> <em>fold</em>, kedua model lebih rendah dari <em>naive</em>. <em>Random forest</em> lebih rendah dari Ridge di fold 3, 4, dan 5.'); },
