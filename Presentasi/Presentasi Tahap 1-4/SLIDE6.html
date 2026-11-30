@@ -291,13 +291,13 @@ const KRF=D6.rf, KR=D6.ridge;
 const sa=$('#svg-alasan'); const GA=[]; const gA=fade(sa); GA.push(gA);
 const K=D6.kasus; const CORAL='#ff8a80';
 panel(gA,24,16,894,494,'rgba(125,180,255,.55)');
-const SCN=[0,5000,10500,16000,21500,28500,37500,43000];
+const SCN=[0,2000,5000,8000,11200,14800,17800];
 const scene=i=>mk('g',{opacity:0},gA);
-const S=[0,1,2,3,4,5,6].map(scene);
+const S=[0,1,2,3,4,5,6].map(scene); const SS=[S[0],S[1],S[3],S[4],S[5],S[6]];
 const head=(g,t,sub)=>{ tx(g,t,[46,56],26,'#f1f2f6',{'font-family':SANS,'font-weight':600}); tx(g,sub,[46,84],12,BLUE,{'letter-spacing':'.1em'}); };
 /* penanda tahap di bawah */
-const NAMA_S=['1 Kasus','2 Garis','3 Penalti','4 Bobot','5 Ridge 29','6 Pohon','7 Hasil'];
-const stg=NAMA_S.map((n,i)=>tx(gA,n,[46+i*126,494],13,GREY,{}));
+const NAMA_S=['1 Kasus','2 Garis','3 Bobot','4 Ridge 29','5 Pohon','6 Hasil'];
+const stg=NAMA_S.map((n,i)=>tx(gA,n,[46+i*150,494],13,GREY,{}));
 
 /* 1. kasus */
 head(S[0],'Studi kasus','SATU JAM NYATA DARI DATA LATIH');
@@ -340,21 +340,8 @@ const fG2=tx(S[1],'x = PM2.5 jam ini',[664,228],15,GREY,{'font-family':SANS,opac
 const fG3=tx(S[1],'Garis ditarik sedekat mungkin',[664,268],15,BLUE,{'font-family':SANS,opacity:0});
 const fG4=tx(S[1],'ke semua titik (regresi linear).',[664,290],15,BLUE,{'font-family':SANS,opacity:0});
 const lineAt=(ln,a,b)=>{ ln.setAttribute('x1',pxx(0)); ln.setAttribute('y1',pyy(a)); ln.setAttribute('x2',pxx(250)); ln.setAttribute('y2',pyy(a+b*250)); };
-const dotsP=scat(S[2],'Ridge: penalti L2','PENALTI MENARIK GARIS LEBIH DATAR SAAT ALPHA NAIK');
-const lnO=mk('line',{stroke:'rgba(255,255,255,.55)','stroke-width':2,'stroke-dasharray':'6 5',opacity:0},S[2]); lineAt(lnO,GL.a[0],GL.b[0]);
-const lnP=mk('line',{stroke:BLUE,'stroke-width':4,opacity:0},S[2]);
-tx(S[2],'garis putus = tanpa penalti',[664,300],13,GREY,{});
-tx(S[2],'alpha',[760,196],14,GREY,{'text-anchor':'middle'});
-const alP=tx(S[2],'0',[760,240],36,AMB,{'text-anchor':'middle','font-weight':500});
-const kemP=tx(S[2],'kemiringan 0,84',[760,274],15,'#c4c7d4',{'text-anchor':'middle','font-family':SANS});
-tx(S[2],'Contoh 15 titik; alpha dibuat',[664,400],12,GREY,{});
-tx(S[2],'besar agar terlihat. Pada 246',[664,418],12,GREY,{});
-tx(S[2],'ribu baris latih efeknya kecil.',[664,436],12,GREY,{});
-function ridgeAt(u){ const k=Math.min(GL.alpha.length-2,Math.floor(u)), f=u-k;
-  return {a:GL.a[k]*(1-f)+GL.a[k+1]*f, b:GL.b[k]*(1-f)+GL.b[k+1]*f, al:GL.alpha[Math.min(GL.alpha.length-1,Math.round(u))]}; }
-
 /* 3b. penalti pada bobot: balok mengecil saat alpha naik */
-head(S[3],'Ridge: bobot mengecil','5 FITUR RIWAYAT YANG BERKORELASI ERAT, SEMUA DATA LATIH');
+head(S[3],'Ridge: bobot mengecil','PENALTI L2 MENGECILKAN BOBOT: 5 FITUR RIWAYAT, SEMUA DATA LATIH');
 const KO=D6.koef, KA=['0','0.1','1','10','100','1000'], NB=D6.koef_fitur.length;
 const BY0=130, BY1=380, BVH=8, BVL=-2, byy=v=>BY0+(BVH-v)/(BVH-BVL)*(BY1-BY0), BX0=110, BSL=(780-BX0)/NB, BW=64;
 mk('line',{x1:BX0,x2:780,y1:byy(0),y2:byy(0),stroke:'rgba(255,255,255,.35)'},S[3]);
@@ -409,28 +396,25 @@ const mkP=(v,col,lab,dy,dash,an)=>{ an=an||'middle'; const ox=an==='end'?-12:(an
 const pR=mkP(K.ridge_ramal,BLUE,'Ridge',80,'','end'), pF=mkP(D6.rata_pohon,AMB,'Random Forest',80,'','start'), pA=mkP(K.aktual,'#f1f2f6','kenyataan 24 jam kemudian',90,'6 5');
 const noteH=tx(S[6],'Satu contoh, bukan ukuran akurasi. Keduanya meleset pada jam puncak (lihat Tahap 7).',[46,430],14,'#c4c7d4',{'font-family':SANS,opacity:0});
 
-function animA(){ anim(SCN[7]*.58,ms0=>{ const ms=ms0/.58;
-  const win=i=>seg(ms,SCN[i],SCN[i]+400)*(i<6?1-seg(ms,SCN[i+1]-400,SCN[i+1]):1);
-  S.forEach((g,i)=>g.setAttribute('opacity',win(i)));
-  let cur=0; for(let i=0;i<7;i++) if(ms>=SCN[i]) cur=i; stg.forEach((t,i)=>t.setAttribute('fill',i===cur?AMB:GREY));
+function animA(){ anim(SCN[6],ms=>{
+  const win=i=>seg(ms,SCN[i],SCN[i]+400)*(i<5?1-seg(ms,SCN[i+1]-400,SCN[i+1]):1);
+  SS.forEach((gr,i)=>gr.setAttribute('opacity',win(i)));
+  let cur=0; for(let i=0;i<6;i++) if(ms>=SCN[i]) cur=i; stg.forEach((t,i)=>t.setAttribute('fill',i===cur?AMB:GREY));
   let t=ms-SCN[0];
-  chipsK.forEach((g,i)=>g.setAttribute('opacity',seg(t,800+i*300,1100+i*300))); noteK.setAttribute('opacity',seg(t,3600,4100));
+  chipsK.forEach((c,i)=>c.setAttribute('opacity',seg(t,200+i*90,450+i*90))); noteK.setAttribute('opacity',seg(t,1200,1500));
   t=ms-SCN[1];
-  dotsG.forEach((d,i)=>d.setAttribute('opacity',seg(t,300+i*90,500+i*90)));
-  const pull=seg(t,2000,4000); const m0=GL.titik.reduce((s,p)=>s+p[1],0)/GL.titik.length;
-  lnG.setAttribute('opacity',seg(t,1800,2100)); lineAt(lnG,m0+(GL.a[0]-m0)*pull,GL.b[0]*pull);
-  fG.setAttribute('opacity',seg(t,2600,3000)); fG2.setAttribute('opacity',seg(t,3000,3400)); fG3.setAttribute('opacity',seg(t,3400,3800)); fG4.setAttribute('opacity',seg(t,3400,3800));
-  t=ms-SCN[2];
-  dotsP.forEach(d=>d.setAttribute('opacity',1)); lnO.setAttribute('opacity',seg(t,300,600)); lnP.setAttribute('opacity',seg(t,300,600));
-  const r=ridgeAt(ez(lin01(t,900,4300))*(GL.alpha.length-1)); lineAt(lnP,r.a,r.b); alP.textContent=String(r.al); kemP.textContent='kemiringan '+fd(r.b,2);
-  t=ms-SCN[3]; setBars(0,seg(t,300,1000)); if(t>1000) setBars(ez(lin01(t,1400,4800))*(KA.length-1),1);
+  dotsG.forEach((d,i)=>d.setAttribute('opacity',seg(t,100+i*35,250+i*35)));
+  const pull=seg(t,800,1800); const m0=GL.titik.reduce((s,p)=>s+p[1],0)/GL.titik.length;
+  lnG.setAttribute('opacity',seg(t,700,900)); lineAt(lnG,m0+(GL.a[0]-m0)*pull,GL.b[0]*pull);
+  fG.setAttribute('opacity',seg(t,1200,1500)); fG2.setAttribute('opacity',seg(t,1500,1800)); fG3.setAttribute('opacity',seg(t,1800,2100)); fG4.setAttribute('opacity',seg(t,1800,2100));
+  t=ms-SCN[2]; setBars(0,seg(t,200,600)); if(t>600) setBars(ez(lin01(t,700,2700))*(KA.length-1),1);
+  t=ms-SCN[3];
+  barW.forEach((c,i)=>c.setAttribute('opacity',seg(t,200+i*250,400+i*250))); noteW.setAttribute('opacity',seg(t,2300,2600));
   t=ms-SCN[4];
-  barW.forEach((g,i)=>g.setAttribute('opacity',seg(t,400+i*620,650+i*620))); noteW.setAttribute('opacity',seg(t,5000,5500));
+  treeK.forEach((it,i)=>it.forEach((c,k)=>c.setAttribute('opacity',seg(t,250+i*200+k*300,450+i*200+k*300))));
+  funK.setAttribute('opacity',seg(t,2200,2600)); resK.setAttribute('opacity',seg(t,2400,2700)); resKN.textContent=fd(D6.rata_pohon*seg(t,2500,3200),0);
   t=ms-SCN[5];
-  treeK.forEach((it,i)=>it.forEach((g,k)=>g.setAttribute('opacity',seg(t,500+i*350+k*650,800+i*350+k*650))));
-  funK.setAttribute('opacity',seg(t,5200,5800)); resK.setAttribute('opacity',seg(t,5600,6000)); resKN.textContent=fd(D6.rata_pohon*seg(t,5800,6800),0);
-  t=ms-SCN[6];
-  pR.setAttribute('opacity',seg(t,600,1000)); pF.setAttribute('opacity',seg(t,1800,2200)); pA.setAttribute('opacity',seg(t,3200,3600)); noteH.setAttribute('opacity',seg(t,4400,4900));
+  pR.setAttribute('opacity',seg(t,300,600)); pF.setAttribute('opacity',seg(t,800,1100)); pA.setAttribute('opacity',seg(t,1400,1700)); noteH.setAttribute('opacity',seg(t,1900,2300));
 }); }
 
 /* ═════════ Gambar 19: linear lawan nonlinear pada satu fitur ═════════ */
