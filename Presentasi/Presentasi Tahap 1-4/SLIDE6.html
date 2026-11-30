@@ -182,12 +182,12 @@ svg .fade{transition:opacity .45s ease}
   <div class="kicker"><h1><em>Model lanjutan</em></h1></div>
 
   <div class="copy">
-    <div class="blk" id="b1"><span class="lbl">01 · Ridge</span>
+    <div class="blk" id="b1"><span class="lbl">01 · Model Lanjutan</span>
+      <p><b>Ridge regression</b> dan <b><em>random forest</em></b> dipilih untuk menguji dua kemungkinan bentuk hubungan antara fitur dan PM2.5. <b>Ridge</b> stabil saat fitur riwayat polusi (<em>lag</em>) saling berkorelasi erat, sedangkan <b><em>random forest</em></b> dapat menangkap ambang dan interaksi cuaca yang nonlinear. Keduanya memakai fitur yang sama dan dibandingkan pada <em>fold</em> yang sama dengan <em>baseline</em> untuk menguji apakah hubungan nonlinear memberi perbaikan di atas model linear.</p></div>
+    <div class="blk" id="b2"><span class="lbl">02 · Ridge</span>
       <p><b>Ridge</b> adalah model linear yang <b>mengecilkan semua bobot</b> fitur, tetapi tidak ada yang jadi nol.</p></div>
-    <div class="blk" id="b2"><span class="lbl">02 · <em>Random Forest</em></span>
+    <div class="blk" id="b3"><span class="lbl">03 · <em>Random Forest</em></span>
       <p><b><em>Random forest</em></b> adalah kumpulan <b>100 pohon keputusan</b>. Tiap pohon dilatih pada sampel dan subset fitur yang diacak, lalu prediksinya <b>dirata-ratakan</b>.</p></div>
-    <div class="blk" id="b3"><span class="lbl">03 · Mengapa Dua Model</span>
-      <p><b>Ridge</b>: fitur <em>lag</em> saling berkorelasi kuat dan hubungannya ke jam t+24 diduga dekat linear. <b><em>Random forest</em></b>: proses fisik PM2.5 tidak linear (ada ambang angin dan interaksi). Keduanya <b>dugaan yang diuji</b>, bukan hasil terbukti.</p></div>
     <div class="blk" id="b4"><span class="lbl">04 · Apa Itu <em>Tuning</em></span>
       <p><b><em>Tuning</em></b> adalah mencoba beberapa nilai pengaturan (<b>hiperparameter</b>) model, lalu memilih yang RMSE-nya paling rendah.</p>
       <p style="margin-top:12px">Ridge punya satu pengaturan: <em>alpha</em>. <em>Random forest</em> punya dua: <em>min_samples_leaf</em> dan <em>max_features</em>.</p></div>
@@ -557,15 +557,15 @@ tx(gN,'Selisih dan persen dihitung dari angka yang tampil. Kuning pada angka = p
 tx(gN,'Ridge dan random forest tidak terbedakan: selisih RMSE berpasangan rata-rata 0,08 (sd 1,15).',[24,508],13,AMB,{});
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 18 · Ridge','Gambar 19 · Random forest','Gambar 20 · Mengapa dua model','Gambar 21 · Apa itu tuning','Gambar 22 · Nilai yang dicoba','Gambar 23 · Aturan uji sama dengan naive','Gambar 24 · Hasil tuning Ridge','Gambar 25 · Hasil tuning random forest','Gambar 26 · RMSE tiap fold dan rata-rata','Gambar 27 · Total RMSE, MAE, dan selisih'];
-const VIEWS=['v-model','v-rf','v-alasan','v-konsep','v-grid','v-aturan','v-tuning','v-tunrf','v-hasil','v-total'];
-const GRP=[G0,GR,GA,G8,G2,G1,G3,GT,G4,G5];
-const GAPS=[150,230,300,170,300,170,160,200,90,260];
+const FIG=['Gambar 18 · Model lanjutan','Gambar 19 · Ridge','Gambar 20 · Random forest','Gambar 21 · Apa itu tuning','Gambar 22 · Nilai yang dicoba','Gambar 23 · Aturan uji sama dengan naive','Gambar 24 · Hasil tuning Ridge','Gambar 25 · Hasil tuning random forest','Gambar 26 · RMSE tiap fold dan rata-rata','Gambar 27 · Total RMSE, MAE, dan selisih'];
+const VIEWS=['v-alasan','v-model','v-rf','v-konsep','v-grid','v-aturan','v-tuning','v-tunrf','v-hasil','v-total'];
+const GRP=[GA,G0,GR,G8,G2,G1,G3,GT,G4,G5];
+const GAPS=[300,150,230,170,300,170,160,200,90,260];
 function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff(); play(GRP[i], GAPS[i]); }
 const STEPS=[
-  ()=>{ blocks(0); setView(0); startAnim(); readoutNow('Model pertama','Ridge'); caption('Saat &ldquo;rem&rdquo; makin kuat, <b>Ridge</b> mengecilkan semua bobot, tetapi tidak ada yang menjadi nol.'); },
-  ()=>{ blocks(1); setView(1); readoutNow('Model kedua','100 <span class="u">pohon</span>'); caption('<b><em>Random forest</em></b> merata-ratakan prediksi banyak pohon. Gambar ini ilustrasi cara kerja, angka tiap pohon bukan hasil model.'); },
-  ()=>{ blocks(2); setView(2); readoutNow('Dibandingkan','linear <span class="u">vs</span> nonlinear'); caption('Alasan memilih keduanya adalah <b>dugaan yang diuji</b> oleh perbandingan berikutnya. <em>Random forest</em> tidak harus lebih baik.'); },
+  ()=>{ blocks(0); setView(0); readoutNow('Dibandingkan','linear <span class="u">vs</span> nonlinear'); caption('Dua model, dua kemungkinan bentuk hubungan. Ini <b>dugaan yang diuji</b>, dan <em>random forest</em> tidak harus lebih baik.'); },
+  ()=>{ blocks(1); setView(1); startAnim(); readoutNow('Model pertama','Ridge'); caption('Saat &ldquo;rem&rdquo; makin kuat, <b>Ridge</b> mengecilkan semua bobot, tetapi tidak ada yang menjadi nol.'); },
+  ()=>{ blocks(2); setView(2); readoutNow('Model kedua','100 <span class="u">pohon</span>'); caption('<b><em>Random forest</em></b> merata-ratakan prediksi banyak pohon. Gambar ini ilustrasi cara kerja, angka tiap pohon bukan hasil model.'); },
   ()=>{ blocks(3); setView(3); startTune(); readoutNow('Tuning','coba lalu <span class="u">pilih</span>'); caption('<b>Tuning</b>: tiap nilai diuji di 5 <em>fold</em>, lalu dipilih yang RMSE-nya paling rendah. Animasi memakai angka RMSE Ridge yang asli.'); },
   ()=>{ blocks(4); setView(4); readoutNow('Pengaturan','11 <span class="u">konfigurasi</span>'); caption('Nilai yang dicoba ditetapkan <b>sebelum</b> dijalankan. Kuning = yang akhirnya terpilih karena RMSE rata-rata 5 <em>fold</em>-nya paling rendah.'); },
   ()=>{ blocks(5); setView(5); readoutNow('Aturan uji','sama <span class="u">dgn naive</span>'); caption('Syarat perbandingan yang adil. Satu perbedaan perlu diakui: setelan dipilih di <em>fold</em> yang sama dengan yang dilaporkan.'); },
