@@ -159,29 +159,21 @@ svg.vz{display:block;width:100%;height:526px}
 .sw button.on{background:rgba(125,180,255,.16);color:var(--accent-bright)}
 
 .kicker{top:152px}
-.dgrid{position:absolute;left:44px;right:62px;top:70px}
-.stats{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:center}
-.stats .op{font-family:var(--mono);font-size:26px;color:var(--mute);text-align:center}
-.sbox{border:1px solid var(--line);background:#07080b;padding:14px 18px 16px;border-radius:4px;opacity:0;transform:translateY(14px);transition:opacity .6s ease var(--d,0ms),transform .6s ease var(--d,0ms)}
-.sbox small{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.sbox strong{display:block;font-family:var(--mono);font-weight:500;font-size:40px;color:var(--text);margin-top:6px;font-variant-numeric:tabular-nums}
-.sbox.hl{border-color:rgba(125,180,255,.55);background:linear-gradient(180deg,rgba(125,180,255,.12),rgba(125,180,255,.02))}
-.sbox.hl strong{color:var(--accent-bright)}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
-.col{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.005));border-radius:4px;padding:14px 16px 16px;opacity:0;transform:translateY(14px);transition:opacity .6s ease var(--d,0ms),transform .6s ease var(--d,0ms)}
-.col h4{font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:400;margin-bottom:12px}
-.col h4 span{color:var(--mute);margin-left:8px}
-.col .cl{display:flex;flex-wrap:wrap;gap:8px}
-.cc{font-family:var(--mono);font-size:15px;color:var(--body);border:1px solid var(--line);background:#07080b;padding:5px 11px;border-radius:3px}
-.cc.tg{color:#1c1305;background:var(--amber);border-color:var(--amber);font-weight:500}
-.note{margin-top:14px;font-size:17px;color:var(--mute);line-height:1.4;opacity:0;transition:opacity .6s ease .6s}
-.on .sbox,.on .col,.on .note{opacity:1;transform:none}
-.eda{position:absolute;left:0;right:0;top:56px;bottom:0}
-.lk{opacity:0;transition:opacity .5s ease}
-.lk.on{opacity:1}
-svg .bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .8s cubic-bezier(.3,.7,.2,1) var(--d,0ms)}
-svg.go .bar{transform:scaleY(1)}
-.bar-h{cursor:default}
+svg.vz .rz{opacity:0;transform:translateY(12px);transition:opacity .6s ease var(--d,0ms),transform .6s ease var(--d,0ms)}
+svg.vz.go .rz{opacity:1;transform:none}
+svg.vz .gx{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.3,.7,.2,1) var(--d,0ms)}
+svg.vz.go .gx{transform:none}
+@keyframes flow{to{stroke-dashoffset:-22}}
+svg .flow{animation:flow 1s linear infinite}
+@keyframes xa{0%,42%{opacity:1}52%,92%{opacity:0}100%{opacity:1}}
+@keyframes xb{0%,42%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
+svg .xa{animation:xa 5s ease-in-out infinite}
+svg .xb{animation:xb 5s ease-in-out infinite}
+svg .cd{opacity:.5;transition:opacity .5s ease}
+svg .cd.on{opacity:1}
+svg .cbar{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(.001);transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+svg .cd.on .cbar{transform:none}
+
 
 </style>
 <link rel="stylesheet" href="ASET/tema.css">
@@ -218,23 +210,9 @@ svg.go .bar{transform:scaleY(1)}
       <div class="readout" id="readout"><small id="ro-l"></small><strong id="ro-v"></strong></div>
     </div>
     <div class="vwrap">
-      <div class="view" id="v-data"><div class="dgrid" id="dgrid">
-        <div class="stats">
-          <div class="sbox" style="--d:0ms"><small>Stasiun</small><strong>12</strong></div><div class="op">×</div>
-          <div class="sbox" style="--d:140ms"><small>Jam per stasiun</small><strong>35.064</strong></div><div class="op">=</div>
-          <div class="sbox hl" style="--d:280ms"><small>Baris data</small><strong>420.768</strong></div>
-        </div>
-        <div class="cols">
-          <div class="col" style="--d:420ms"><h4>Waktu dan tempat<span>6</span></h4><div class="cl"><span class="cc">No</span><span class="cc">year</span><span class="cc">month</span><span class="cc">day</span><span class="cc">hour</span><span class="cc">station</span></div></div>
-          <div class="col" style="--d:560ms"><h4>Polutan<span>6</span></h4><div class="cl"><span class="cc tg">PM2.5</span><span class="cc">PM10</span><span class="cc">SO2</span><span class="cc">NO2</span><span class="cc">CO</span><span class="cc">O3</span></div></div>
-          <div class="col" style="--d:700ms"><h4>Cuaca<span>6</span></h4><div class="cl"><span class="cc">TEMP</span><span class="cc">PRES</span><span class="cc">DEWP</span><span class="cc">RAIN</span><span class="cc">WSPM</span><span class="cc">wd</span></div></div>
-        </div>
-        <div class="note">Kuning: kolom yang diprediksi (<code>PM2.5</code>). Nilai kosong tertulis <code>NA</code>. Arah angin <code>wd</code> berupa 16 kategori teks.</div>
-      </div></div>
-      <div class="view" id="v-row">
-        <svg class="vz" id="svg-row" viewBox="0 0 942 526"></svg>
-        <div class="sw" id="lk" style="position:absolute;left:74px;top:456px;opacity:0;pointer-events:none;transition:opacity .4s ease"><button data-m="aman" class="on">Aman: hanya jam t ke kiri</button><button data-m="bocor">Bocor: pakai jam t+1</button></div>
-      </div>
+      <div class="view" id="v-data"><svg class="vz" id="svg-data" viewBox="0 0 942 526"></svg></div>
+      <div class="view" id="v-row"><svg class="vz" id="svg-row" viewBox="0 0 942 526"></svg></div>
+      <div class="view" id="v-leak"><svg class="vz" id="svg-leak" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-gap"><svg class="vz" id="svg-gap" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-flow"><svg class="vz" id="svg-flow" viewBox="0 0 942 526"></svg></div>
     </div>
@@ -280,200 +258,201 @@ function blocks(active){
 function svgPt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
 
 
-/* ═════════ Deret waktu nyata: 14 hari (336 jam) PM2.5 Tiantan, 11 sampai 24 Nov 2013, data latih ═════════ */
+/* ═════════ Data nyata: 14 hari PM2.5 Tiantan (data latih), dipakai untuk ilustrasi kebocoran ═════════ */
 const EX=[24, 12, 15, 11, 16, 5, 12, 16, 16, 13, 10, 12, 22, 24, 34, 34, 34, 46, 56, 68, 83, 79, 79, 75, 87, 98, 97, 101, 107, 104, 94, 92, 72, 65, 50, 36, 18, 11, 27, 24, 24, 23, 22, 22, 33, 69, 88, 81, 89, 99, 93, 91, 97, 108, 113, 109, 114, 122, 122, 157, 86, 215, 228, 230, 220, 226, 221, 225, 232, 248, 239, 241, 222, 203, 169, 69, 52, 30, 17, 13, 16, 16, 21, 18, 22, 22, 20, 21, 53, 69, 55, 56, 70, 91, 85, 83, 73, 85, 81, 97, 115, 133, 141, 146, 136, 132, 157, 91, 63, 63, 99, 118, 88, 87, 73, 80, 81, 97, 113, 112, 129, 139, 138, 137, 135, 87, 46, 42, 32, 24, 15, 12, 5, 5, 12, 9, 6, 3, 6, 7, 11, 5, 10, 10, 8, 16, 15, 14, 4, 7, 27, 26, 7, 6, 7, 5, 3, 3, 9, 11, 4, 4, 7, 7, 11, 9, 6, 13, 18, 19, 6, 14, 6, 8, 3, 3, 9, 10, 13, 10, 7, 9, 8, 7, 6, 6, 9, 14, 11, 9, 6, 9, 6, 8, 8, 6, 8, 9, 7, 6, 13, 15, 18, 13, 19, 18, 25, 26, 48, 74, 62, 71, 73, 79, 73, 81, 91, 92, 107, 127, 119, 80, 65, 42, 48, 72, 52, 21, 28, 25, 18, 14, 17, 55, 25, 70, 81, 90, 102, 104, 108, 105, 109, 130, 148, 123, 80, 62, 67, 78, 56, 54, 43, 54, 54, 34, 51, 90, 137, 132, 150, 191, 214, 219, 213, 213, 194, 157, 156, 126, 98, 68, 46, 48, 47, 55, 65, 64, 100, 197, 159, 177, 168, 177, 267, 303, 316, 321, 331, 338, 347, 331, 277, 285, 277, 225, 183, 146, 140, 120, 121, 132, 177, 188, 206, 229, 229, 233, 233, 234, 256, 239, 226, 228, 222, 217, 149, 99, 46, 31, 31, 32, 35, 39, 44, 50, 47, 55, 59, 53, 52, 47, 45, 25, 23, 17];
-const EX_START=new Date(2013,10,11,0,0);
-const CX0=74, CX1=872, CY0=64, CY1=372, YMAX=360;
-const DXH=(CX1-CX0)/(EX.length-1);
-const xs=i=>CX0+i*DXH, ys=v=>CY1-v/YMAX*(CY1-CY0);
-const T_MIN=48, T_MAX=EX.length-25;           // jam t harus punya jam t+24
-const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const jamStr=i=>{const d=new Date(EX_START.getTime()+i*3600e3);return d.getDate()+' '+MON[d.getMonth()]+', '+String(d.getHours()).padStart(2,'0')+'.00';};
-function drawAxes(g){
-  for(const v of [0,100,200,300]){
-    mk('line',{x1:CX0,x2:CX1,y1:ys(v),y2:ys(v),stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)','stroke-width':1},g);
-    const t=mk('text',{x:CX0-12,y:ys(v)+1,'text-anchor':'end','dominant-baseline':'central',fill:'#80849a','font-size':14,'font-family':'JetBrains Mono,Consolas,monospace'},g);t.textContent=v;
-  }
-  const u=mk('text',{x:CX0-12,y:CY0-26,'text-anchor':'start',fill:'#80849a','font-size':13,'font-family':'JetBrains Mono,Consolas,monospace',},g);u.textContent='µg/m³';
-  for(let i=0;i<EX.length;i+=48){
-    const d=new Date(EX_START.getTime()+i*3600e3);
-    const t=mk('text',{x:xs(i),y:CY1+22,'text-anchor':'middle',fill:'#80849a','font-size':13,'font-family':'JetBrains Mono,Consolas,monospace'},g);t.textContent=d.getDate()+' '+MON[d.getMonth()];
-    mk('line',{x1:xs(i),x2:xs(i),y1:CY1,y2:CY1+6,stroke:'rgba(255,255,255,.28)'},g);
-  }
-}
-const linePath=(a,b)=>{let d='';for(let i=a;i<=b;i++)d+=(i===a?'M':'L')+xs(i).toFixed(1)+' '+ys(EX[i]).toFixed(1);return d;};
-const areaPath=(a,b)=>linePath(a,b)+'L'+xs(b).toFixed(1)+' '+CY1+'L'+xs(a).toFixed(1)+' '+CY1+'Z';
-
 const MONO='JetBrains Mono,Consolas,monospace', SANS='Space Grotesk,Segoe UI,sans-serif';
-const tx=(g,t,a,s=14,fill='#80849a',ex={})=>{const e=mk('text',Object.assign({x:a[0],y:a[1],fill,'font-size':s,'font-family':MONO},ex),g);e.textContent=t;return e;};
-const tt=$('#tt');
-function tip(html,ev){ const r=$('.panel').getBoundingClientRect(); const sc=r.width/944; tt.innerHTML=html; tt.classList.add('on');
-  tt.style.left=((ev.clientX-r.left)/sc+14)+'px'; tt.style.top=((ev.clientY-r.top)/sc-12)+'px'; }
-const tipOff=()=>tt.classList.remove('on');
-let tIdx=106, leak=false;
-
-/* ═════════ View baris latihan: fitur di kiri jam t, target di jam t+24 ═════════ */
-const sv=$('#svg-row'); const defs=mk('defs',{},sv);
-const gr=mk('linearGradient',{id:'gA',x1:0,y1:0,x2:0,y2:1},defs); mk('stop',{offset:'0%','stop-color':'#7db4ff','stop-opacity':.22},gr); mk('stop',{offset:'100%','stop-color':'#7db4ff','stop-opacity':0},gr);
-const pat=mk('pattern',{id:'hatch',width:12,height:12,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs); mk('line',{x1:0,y1:0,x2:0,y2:12,stroke:'rgba(255,194,102,.4)','stroke-width':2},pat);
-const past=mk('rect',{y:CY0-6,height:CY1-CY0+6,fill:'rgba(125,180,255,.06)'},sv);
-const fz=mk('rect',{y:CY0-6,height:CY1-CY0+6,fill:'url(#hatch)'},sv); fz.style.transition='opacity .5s ease';
-drawAxes(mk('g',{},sv));
-mk('path',{d:areaPath(0,EX.length-1),fill:'url(#gA)'},sv);
-mk('path',{d:linePath(0,EX.length-1),fill:'none',stroke:'#c4dcff','stroke-width':2,'stroke-linejoin':'round'},sv);
-const labPast=tx(sv,'FITUR: SUDAH TERUKUR',[CX0+10,CY0+8],13,'#7db4ff',{'letter-spacing':'.12em'});
-const labFut=tx(sv,'',[0,CY0+8],13,'#ffc266',{'letter-spacing':'.12em','text-anchor':'end'});
-const gHi=mk('g',{},sv); gHi.style.pointerEvents='none';
-const hiCyc=mk('rect',{y:CY0-6,height:CY1-CY0+6,fill:'#c4dcff','fill-opacity':.13},gHi);
-const hiDays=mk('g',{},gHi);
-const hiCycLab=tx(gHi,'POLA BERULANG: TIAP 24 JAM',[CX0+10,CY0+30],12,'#c4dcff',{'letter-spacing':'.1em','stroke':'#0a0b0f','stroke-width':4,'paint-order':'stroke'});
-const ROLLS=[72,24,6];
-const hiRoll=ROLLS.map(()=>mk('rect',{y:CY0-6,height:CY1-CY0+6,fill:'#7db4ff','fill-opacity':.12,stroke:'#7db4ff','stroke-width':1,'stroke-dasharray':'4 4'},gHi));
-const hiRollLab=ROLLS.map(w=>tx(gHi,w+' JAM',[0,0],12,'#7db4ff',{'letter-spacing':'.08em','text-anchor':'end','stroke':'#0a0b0f','stroke-width':4,'paint-order':'stroke'}));
-const hiLagLn=[1,2,3,6,12,24,48].map(()=>mk('line',{stroke:'#7db4ff','stroke-width':1.5,'stroke-dasharray':'3 4'},gHi));
-const hiHalo=mk('circle',{r:17,fill:'rgba(241,242,246,.22)'},gHi);
-gHi.style.transition='opacity .25s ease';
-const gLag=mk('g',{},sv); const LAGS=[1,2,3,6,12,24,48]; const lagDots=LAGS.map(()=>mk('circle',{r:5,fill:'#0f1c31',stroke:'#7db4ff','stroke-width':2.2},gLag));
-const tLine=mk('line',{y1:CY0-6,y2:CY1,stroke:'#f1f2f6','stroke-width':1.5,'stroke-dasharray':'5 6'},sv);
-const tDot=mk('circle',{r:7.5,fill:'#0a0b10',stroke:'#f1f2f6','stroke-width':2.5},sv);
-const tLab=tx(sv,'JAM T',[0,CY0-20],14,'#f1f2f6',{'text-anchor':'middle','letter-spacing':'.12em'});
-
-const fRing=mk('circle',{r:10,fill:'rgba(255,194,102,.14)',stroke:'#ffc266','stroke-width':2.5},sv);
-const fLab=tx(sv,'TARGET',[0,0],14,'#ffc266',{'text-anchor':'middle','letter-spacing':'.12em','stroke':'#0a0b0f','stroke-width':5,'paint-order':'stroke'});
-const leakDot=mk('circle',{r:8,fill:'rgba(255,194,102,.25)',stroke:'#ffc266','stroke-width':2.5},sv);
-const leakLab=tx(sv,'JAM T+1',[0,0],13,'#ffc266',{'text-anchor':'middle','letter-spacing':'.1em','stroke':'#0a0b0f','stroke-width':5,'paint-order':'stroke'});
-const leakMsg=tx(sv,'',[CX0,CY1+60],15,'#ffc266');
-// batang komposisi 29 fitur
-const COMP=[[11,['kondisi jam t']],[7,['lag PM2.5']],[3,['rolling','mean']],[2,['arah','angin']],[6,['kalender']]];
-const gC=mk('g',{},sv); const BX=CX0, BW=CX1-CX0, BY=428; let acc=0; const compEls=[];
-const OP=[.85,.68,.52,.4,.3];
-COMP.forEach(([n,name],i)=>{ const w=BW*n/29, x=BX+BW*acc/29; acc+=n;
-  const r=mk('rect',{x:x+1,y:BY,width:Math.max(0,w-2),height:34,fill:'#7db4ff','fill-opacity':OP[i]},gC); compEls.push(r);
-  tx(gC,n,[x+w/2,BY+23],19,'#06121f',{'text-anchor':'middle','font-weight':500});
-  name.forEach((ln,j)=>tx(gC,ln,[x+w/2,BY+56+j*15],12,'#c4c7d4',{'text-anchor':'middle'})); });
-tx(gC,'29 FITUR',[BX,BY-12],13,'#80849a',{'letter-spacing':'.14em'});
-tx(gC,'ARAHKAN KURSOR KE TIAP KELOMPOK',[CX1,BY-12],13,'#7db4ff',{'letter-spacing':'.1em','text-anchor':'end'});
-const KEYS=['now','lag','roll','wind','cal'];
-const HTIP={
-  now:'<small>11 fitur · kondisi jam t</small>6 polutan (PM2.5, PM10, SO2, NO2, CO, O3)<br>dan 5 cuaca (suhu, tekanan, titik embun,<br>hujan, kecepatan angin) pada jam t<br><span class="hs"><b>Peran:</b> gambaran langsung situasi<br>atmosfer saat prediksi dibuat</span>',
-  lag:'<small>7 fitur · <em>lag</em> PM2.5</small>Nilai PM2.5 dari 1, 2, 3, 6, 12, 24, dan 48 jam<br>sebelum jam t, dijadikan kolom baru<br><span class="hs"><b>Peran:</b> memberi tahu arah gerak,<br>polusi sedang menanjak atau melandai</span>',
-  roll:'<small>3 fitur · <em>rolling mean</em></small>Rata-rata PM2.5 selama 6, 24, dan 72 jam<br>terakhir (berhenti di jam t)<br><span class="hs"><b>Peran:</b> meredam fluktuasi sesaat dan<br>menangkap tren beberapa hari terakhir</span>',
-  wind:'<small>2 fitur · arah angin</small>Kolom teks <em>wd</em> (16 arah, N, NE, SW, dst.)<br>diubah jadi sudut 0° sampai 360°,<br>lalu dipecah menjadi sinus dan kosinus<br><span class="hs"><b>Peran:</b> agar 359° dekat dengan 1°,<br>bukan berjauhan seperti angka 359 dan 1</span>',
-  cal:'<small>6 fitur · kalender</small>Jam, hari dalam pekan, dan bulan,<br>masing-masing menjadi sinus dan kosinus<br><span class="hs"><b>Peran:</b> agar pukul 23.00 bersebelahan dengan<br>00.00 dan pola musim bulanan tertangkap</span>'
-};
-let hov=null;
-const compHit=[];
-COMP.forEach(([n,name],i)=>{ const w=BW*COMP.slice(0,i+1).reduce((a,b)=>a+b[0],0)/29-BW*COMP.slice(0,i).reduce((a,b)=>a+b[0],0)/29;
-  const x=BX+BW*COMP.slice(0,i).reduce((a,b)=>a+b[0],0)/29;
-  const h=mk('rect',{x:x,y:BY-4,width:w,height:80,fill:'transparent',style:'cursor:pointer'},gC);
-  h.addEventListener('mousemove',ev=>{ hov=KEYS[i]; applyHi(); tipRow(HTIP[hov],ev); });
-  h.addEventListener('mouseleave',()=>{ hov=null; applyHi(); tipOff(); }); });
-gC.style.transition='opacity .5s ease';
-const hit=mk('rect',{x:CX0,y:CY0-30,width:CX1-CX0,height:CY1-CY0+60,fill:'transparent',style:'cursor:ew-resize'},sv);
-let mode=1;   // 1 = baris latihan, 2 = aturan
-function tipRow(html,ev){ const r=$('.panel').getBoundingClientRect(); const sc=r.width/944; tt.innerHTML=html; tt.classList.add('on');
-  const w=tt.offsetWidth, h=tt.offsetHeight; let l=(ev.clientX-r.left)/sc+14; l=Math.min(l,944-w-8);
-  tt.style.left=l+'px'; tt.style.top=((ev.clientY-r.top)/sc-h-16)+'px'; }
-function applyHi(){
-  const t=tIdx, x=xs(t), y=ys(EX[t]); const on=k=>mode===1&&hov===k;
-  // 11 kondisi jam t
-  tDot.setAttribute('r',on('now')?11:7.5); tDot.setAttribute('fill',on('now')?'#f1f2f6':'#0a0b10');
-  hiHalo.setAttribute('cx',x); hiHalo.setAttribute('cy',y); hiHalo.style.opacity=on('now')?1:0;
-  // 7 lag
-  LAGS.forEach((k,i)=>{ const L=hiLagLn[i]; L.setAttribute('x1',xs(t-k)); L.setAttribute('y1',ys(EX[t-k])); L.setAttribute('x2',x); L.setAttribute('y2',y); L.style.opacity=on('lag')?.9:0;
-    lagDots[i].setAttribute('r',on('lag')?7.5:5); lagDots[i].setAttribute('fill',on('lag')?'#7db4ff':'#0f1c31'); });
-  // 3 rolling mean
-  ROLLS.forEach((w,i)=>{ const x0=Math.max(CX0,xs(t-w)); hiRoll[i].setAttribute('x',x0); hiRoll[i].setAttribute('width',Math.max(0,x-x0)); hiRoll[i].style.opacity=on('roll')?1:0;
-    const lab=hiRollLab[i], edge=xs(t-w)<CX0+56; lab.setAttribute('x',edge?x0+6:x0-5); lab.setAttribute('text-anchor',edge?'start':'end'); lab.setAttribute('y',CY1-12-i*18); lab.style.opacity=on('roll')?1:0; });
-  // 2 arah angin atau 6 kalender: sorotan siklik
-  const cyc=on('wind')||on('cal');
-  hiCyc.setAttribute('x',CX0); hiCyc.setAttribute('width',Math.max(0,x-CX0)); hiCyc.style.opacity=cyc?1:0; hiCycLab.style.opacity=cyc?1:0;
-  hiDays.innerHTML=''; if(cyc){ for(let k=1;t-24*k>=0;k++){ mk('line',{x1:xs(t-24*k),x2:xs(t-24*k),y1:CY0-6,y2:CY1,stroke:'#c4dcff','stroke-width':1.2,'stroke-dasharray':'2 5',opacity:.7},hiDays); } }
-  compEls.forEach((r,i)=>r.setAttribute('fill-opacity',hov===KEYS[i]&&mode===1?1:OP[i]));
+const C={blue:'#7db4ff',bright:'#c4dcff',amber:'#ffc266',coral:'#ff8a80',mute:'#80849a',body:'#c4c7d4',text:'#f1f2f6'};
+const LN='rgba(255,255,255,.13)', LN2='rgba(255,255,255,.07)';
+const tx=(g,t,a,s=14,fill=C.mute,ex={})=>{const e=mk('text',Object.assign({x:a[0],y:a[1],fill,'font-size':s,'font-family':MONO},ex),g);e.textContent=t;return e;};
+const sx=(g,t,a,s=16,fill=C.body,ex={})=>tx(g,t,a,s,fill,Object.assign({'font-family':SANS},ex));
+const rz=(p,d=0)=>{const g=mk('g',{class:'rz'},p);g.style.setProperty('--d',d+'ms');return g;};
+const gx=(p,d=0)=>{const g=mk('g',{class:'gx'},p);g.style.setProperty('--d',d+'ms');return g;};
+const cw=(t,s=14)=>Math.round(t.length*s*0.6+14);
+function chip(p,x,y,w,h,t,o={}){
+  mk('rect',{x,y,width:w,height:h,rx:3,fill:o.fill||'rgba(255,255,255,.04)',stroke:o.stroke||LN},p);
+  tx(p,t,[x+w/2,y+h/2+1],o.s||14,o.c||C.body,{'text-anchor':'middle','dominant-baseline':'central','font-weight':o.w||400});
 }
-function placeT(){
-  const x=xs(tIdx), y=ys(EX[tIdx]), x2=xs(tIdx+24), y2=ys(EX[tIdx+24]);
-  tLine.setAttribute('x1',x); tLine.setAttribute('x2',x); tDot.setAttribute('cx',x); tDot.setAttribute('cy',y);
-  tLab.setAttribute('x',x); tLab.textContent='JAM T · '+jamStr(tIdx).toUpperCase();
-  past.setAttribute('x',CX0); past.setAttribute('width',x-CX0);
-  fz.setAttribute('x',x); fz.setAttribute('width',CX1-x); fz.style.opacity=mode===2?1:0;
-  labFut.setAttribute('x',CX1-10); labFut.textContent=mode===2?'MASA DEPAN (TERLARANG UNTUK FITUR)':'';
-  LAGS.forEach((k,i)=>{lagDots[i].setAttribute('cx',xs(tIdx-k)); lagDots[i].setAttribute('cy',ys(EX[tIdx-k]));});
-  fRing.setAttribute('cx',x2); fRing.setAttribute('cy',y2); fLab.setAttribute('x',x2); fLab.setAttribute('y',y2-22);
-  const lk=mode===2&&leak;
-  leakDot.setAttribute('cx',xs(tIdx+1)); leakDot.setAttribute('cy',ys(EX[tIdx+1])); leakDot.style.opacity=lk?1:0;
-  leakLab.setAttribute('x',xs(tIdx+1)); leakLab.setAttribute('y',ys(EX[tIdx+1])+(EX[tIdx+1]>EX[tIdx]?-16:30)); leakLab.style.opacity=lk?1:0;
-  if(mode===2){ leakMsg.textContent=lk?'BOCOR: jam t+1 belum ada saat prediksi dibuat. Skor terlalu optimistis.':'AMAN: semua fitur berasal dari jam t ke kiri.'; leakMsg.setAttribute('fill',lk?'#ffc266':'#7db4ff'); }
-  else leakMsg.textContent='';
-  [leakDot,leakLab].forEach(e=>e.style.transition='opacity .3s ease');
-  applyHi();
+function card(p,x,y,w,h,col,o={}){
+  mk('rect',{x,y,width:w,height:h,fill:o.fill||'rgba(255,255,255,.025)',stroke:o.stroke||LN,'stroke-dasharray':o.dash||'0'},p);
+  mk('rect',{x,y,width:w,height:3,fill:col},p);
 }
-let drag=false;
-const setFromEv=ev=>{const p=svgPt(sv,ev);tIdx=Math.max(T_MIN,Math.min(T_MAX,Math.round((p.x-CX0)/DXH)));placeT();};
-hit.addEventListener('pointerdown',e=>{drag=true;hit.setPointerCapture(e.pointerId);setFromEv(e);});
-hit.addEventListener('pointermove',e=>{if(drag)setFromEv(e);});
-hit.addEventListener('pointerup',()=>{drag=false;}); hit.addEventListener('pointercancel',()=>{drag=false;});
-$$('#lk button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();leak=b.dataset.m==='bocor';$$('#lk button').forEach(x=>x.classList.toggle('on',x===b));placeT();}));
+const hatchDef=(svg,id)=>{const d=mk('defs',{},svg);const p=mk('pattern',{id,width:10,height:10,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},d);mk('line',{x1:0,y1:0,x2:0,y2:10,stroke:'rgba(255,255,255,.16)','stroke-width':3},p);return d;};
+const STN=['Aotizhongxin','Changping','Dingling','Dongsi','Guanyuan','Gucheng','Huairou','Nongzhanguan','Shunyi','Tiantan','Wanliu','Wanshouxigong'];
 
-/* ═════════ View nilai hilang ═════════ */
-const sg=$('#svg-gap'); const GAPS=[['1 jam',996],['2 sampai 3 jam',505],['4 sampai 6 jam',127],['7 sampai 24 jam',80],['lebih dari 24 jam',22]];
-(function(){ const g=mk('g',{},sg), GX0=74, GX1=872, GY1=380, GY0=84, bw=(GX1-GX0)/5, max=1200;
-  [0,300,600,900,1200].forEach(v=>{ const y=GY1-v/max*(GY1-GY0); mk('line',{x1:GX0,x2:GX1,y1:y,y2:y,stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)'},g); tx(g,fmt(v),[GX0-12,y+1],14,'#80849a',{'text-anchor':'end','dominant-baseline':'central'}); });
-  tx(g,'JUMLAH KEJADIAN KOSONG',[GX1,GY0-48],13,'#80849a',{'letter-spacing':'.1em','text-anchor':'end'});
-  GAPS.forEach(([nm,c],i)=>{ const h=c/max*(GY1-GY0), x=GX0+i*bw, short=i<2;
-    const r=mk('rect',{class:'bar',x:x+16,y:GY1-h,width:bw-32,height:h,fill:short?'#7db4ff':'#ffc266','fill-opacity':short?.7:.9},g); r.style.setProperty('--d',(i*110)+'ms');
-    tx(g,fmt(c),[x+bw/2,GY1-h-10],19,'#f1f2f6',{'text-anchor':'middle','font-weight':500});
-    tx(g,nm,[x+bw/2,GY1+26],14,'#c4c7d4',{'text-anchor':'middle'}); });
-  // kurung 87%
-  const bx0=GX0+16, bx1=GX0+2*bw-16, by=GY0-8; 
-  mk('path',{d:'M'+bx0+' '+(by+10)+'V'+by+'H'+bx1+'V'+(by+10),fill:'none',stroke:'#c4dcff','stroke-width':2},g);
-  tx(g,'87% KEJADIAN',[(bx0+bx1)/2,by-10],15,'#c4dcff',{'text-anchor':'middle','letter-spacing':'.12em'});
-  tx(g,'TERPANJANG: 343 JAM',[GX1-6,GY1-62],14,'#ffc266',{'text-anchor':'end','letter-spacing':'.1em'});
-  tx(g,'Total 1.730 kejadian · median 1 jam · PM2.5, 9 stasiun latih',[GX0,GY1+64],14,'#80849a');
-  tx(g,'Biru: nilai hilang 1 sampai 3 jam berturut-turut. Kuning: lebih lama.',[GX0,GY1+90],14,'#80849a');
-  GAPS.forEach(([nm,c],i)=>{ const x=GX0+i*bw; const hit=mk('rect',{x:x,y:GY0,width:bw,height:GY1-GY0,fill:'transparent'},g);
-    hit.addEventListener('mousemove',ev=>tip('<small>'+nm+'</small>'+fmt(c)+' kejadian ('+fd(c/1730*100)+'%)',ev)); hit.addEventListener('mouseleave',tipOff); });
-  g.setAttribute('class','gapg'); })();
+/* ═════════ Gambar 6: struktur dataset ═════════ */
+(function(){
+  const s=$('#svg-data'), g=mk('g',{},s);
+  tx(g,'12 STASIUN',[44,30],13,C.blue,{'letter-spacing':'.14em'});
+  STN.forEach((n,i)=>{ const y=50+i*27;
+    tx(g,n,[44,y+8],14,C.body,{'dominant-baseline':'central'});
+    mk('rect',{x:182,y,width:318,height:16,fill:'rgba(255,255,255,.05)'},g);
+    const b=gx(g,i*70); mk('rect',{x:182,y,width:318,height:16,fill:C.blue,'fill-opacity':.55},b); });
+  const by=50+12*27+8;
+  mk('path',{d:'M182 '+(by-6)+'V'+by+'H500V'+(by-6),fill:'none',stroke:C.bright,'stroke-width':1.5},g);
+  const l1=rz(g,900); sx(l1,'35.064 jam per stasiun',[341,by+26],18,C.text,{'text-anchor':'middle','font-weight':600}); tx(l1,'Mar 2013 sampai Feb 2017',[341,by+46],13,C.mute,{'text-anchor':'middle'});
+  const rb=rz(g,1150); mk('rect',{x:44,y:448,width:456,height:52,fill:'rgba(125,180,255,.1)',stroke:'rgba(125,180,255,.55)'},rb);
+  tx(rb,'TOTAL',[62,474],13,C.mute,{'letter-spacing':'.14em','dominant-baseline':'central'});
+  tx(rb,'420.768',[150,475],30,C.bright,{'font-weight':500,'dominant-baseline':'central'}); sx(rb,'baris (12 × 35.064)',[300,475],17,C.body,{'dominant-baseline':'central'});
+  /* kolom */
+  tx(g,'18 VARIABEL',[548,30],13,C.blue,{'letter-spacing':'.14em'});
+  const GR=[['WAKTU DAN TEMPAT',['No','year','month','day','hour','station'],C.mute],['POLUTAN',['PM2.5','PM10','SO2','NO2','CO','O3'],C.blue],['CUACA',['TEMP','PRES','DEWP','RAIN','WSPM','wd'],C.bright]];
+  GR.forEach(([t,cs,col],k)=>{ const y=50+k*154, r=rz(g,300+k*220);
+    card(r,548,y,350,142,col); tx(r,t,[566,y+30],13,col,{'letter-spacing':'.14em'}); tx(r,'6',[880,y+30],13,C.mute,{'text-anchor':'end'});
+    cs.forEach((c,j)=>{ const cx=566+(j%3)*108, cy=y+48+Math.floor(j/3)*44, tg=(c==='PM2.5');
+      chip(r,cx,cy,100,36,c,{s:16,fill:tg?C.amber:'rgba(255,255,255,.04)',stroke:tg?C.amber:LN,c:tg?'#1c1305':C.body,w:tg?600:400}); }); });
+})();
 
-/* ═════════ View alur praproses ═════════ */
-const sf=$('#svg-flow'); const gf=mk('g',{},sf);
-const BOX=[['01 · DATA MENTAH',['12 stasiun','420.768 baris']],['02 · SISIHKAN UJI',['cutoff 12 Mei 2016','pukul 19.00','disisihkan sebelum EDA']],['03 · FITUR DAN TARGET',['29 fitur','sampai jam t','target: jam t+24']],['04 · BERSIHKAN',['buang baris','target kosong','24 jam terakhir']]];
-const FB=[];
-BOX.forEach((b,i)=>{ const x=44+i*214, g=mk('g',{transform:'translate('+x+',34)'},gf), ig=mk('g',{},g); ig.style.opacity=0; ig.style.transform='translateY(14px)'; ig.style.transition='opacity .6s ease '+(i*180)+'ms,transform .6s ease '+(i*180)+'ms'; FB.push(ig);
-  mk('rect',{width:180,height:138,fill:'rgba(255,255,255,.025)',stroke:i===1?'rgba(255,255,255,.28)':'rgba(255,255,255,.13)'},ig); mk('rect',{width:180,height:3,fill:i===1?'#80849a':'#7db4ff'},ig);
-  tx(ig,b[0],[14,30],11.5,'#7db4ff',{'letter-spacing':'.08em'});
-  if(i===0){ tx(ig,b[1][0],[14,76],24,'#f1f2f6',{'font-family':SANS,'font-weight':600}); tx(ig,b[1][1],[14,112],24,'#c4dcff',{'font-family':SANS,'font-weight':600}); }
-  else b[1].forEach((ln,j)=>tx(ig,ln,[14,66+j*27],j===0?16:15,j===0?'#f1f2f6':'#c4c7d4',{'font-family':SANS,'font-weight':j===0?600:400}));
-  if(i<3){ const a=mk('path',{d:'M'+(x+184)+' 103h24m-7 -6 7 6 -7 6',fill:'none',stroke:'#80849a','stroke-width':2},gf); a.style.opacity=0; a.style.transition='opacity .5s ease '+(i*180+300)+'ms'; FB.push(a); } });
-tx(gf,'Fitur kosong diisi median dari data latih, di dalam pipeline per fold.',[44,218],15,'#80849a');
-const OUT=[['LATIH','246.798','baris, 29 fitur, 9 stasiun','dipakai di Tahap 3 sampai 5',false],['UJI · DISISIHKAN','82.151','baris disisihkan (tidak disentuh)','61.686 stasiun latih + 20.465 stasiun uji',true]];
-OUT.forEach((o,i)=>{ const x=44+i*434, g=mk('g',{transform:'translate('+x+',260)'},gf), ig=mk('g',{},g); ig.style.opacity=0; ig.style.transform='translateY(14px)'; ig.style.transition='opacity .6s ease '+(900+i*200)+'ms,transform .6s ease '+(900+i*200)+'ms'; FB.push(ig);
-  mk('rect',{width:396,height:190,fill:o[4]?'rgba(255,255,255,.02)':'rgba(125,180,255,.07)',stroke:o[4]?'rgba(255,255,255,.28)':'rgba(125,180,255,.55)','stroke-dasharray':o[4]?'6 5':'0'},ig); mk('rect',{width:396,height:4,fill:o[4]?'#80849a':'#7db4ff'},ig);
-  tx(ig,o[0],[22,40],14,o[4]?'#80849a':'#7db4ff',{'letter-spacing':'.14em'}); tx(ig,o[1],[22,102],58,o[4]?'#c4c7d4':'#c4dcff',{'font-weight':500}); tx(ig,o[2],[22,134],18,'#c4c7d4',{'font-family':SANS}); tx(ig,o[3],[22,164],15,'#80849a',{'font-family':SANS}); });
-[[134,'M134 172V230H242V256'],[560,'M560 172V230H242V256']].forEach(()=>{});
-const conn=mk('path',{d:'M776 172V232H242V256M776 232H676V256',fill:'none',stroke:'#80849a','stroke-width':2,'stroke-dasharray':'5 5'},gf); conn.style.opacity=0; conn.style.transition='opacity .5s ease .8s'; FB.push(conn);
+/* ═════════ Gambar 7: satu baris latihan = 29 fitur + 1 target ═════════ */
+(function(){
+  const s=$('#svg-row'), g=mk('g',{},s);
+  tx(g,'29 FITUR · DATA SAMPAI JAM t',[44,30],13,C.blue,{'letter-spacing':'.14em'});
+  const GRP=[[11,'Kondisi saat ini (jam t)',['PM2.5','PM10','SO2','NO2','CO','O3','TEMP','PRES','DEWP','RAIN','WSPM'],104],
+    [7,'Lag PM2.5 (jam sebelumnya)',['t−1','t−2','t−3','t−6','t−12','t−24','t−48'],66],
+    [3,'Rolling mean PM2.5',['6 jam','24 jam','72 jam'],66],
+    [2,'Arah angin',['sin','cos'],66],
+    [6,'Siklus waktu',['jam sin','jam cos','hari sin','hari cos','bulan sin','bulan cos'],66]];
+  let y=46; const mids=[];
+  GRP.forEach(([n,t,cs,h],k)=>{ const r=rz(g,k*170);
+    mk('rect',{x:44,y,width:596,height:h,fill:'rgba(125,180,255,.05)',stroke:'rgba(125,180,255,.28)'},r);
+    mk('rect',{x:44,y,width:3,height:h,fill:C.blue},r);
+    tx(r,String(n),[84,y+h/2+1],32,C.bright,{'text-anchor':'middle','dominant-baseline':'central','font-weight':500});
+    mk('line',{x1:124,x2:124,y1:y+10,y2:y+h-10,stroke:LN},r);
+    sx(r,t,[140,y+22],15,C.text,{'font-weight':600});
+    let cx=138, cy=y+34;
+    cs.forEach(c=>{ const w=cw(c,13); if(cx+w>634){cx=138;cy+=32;} chip(r,cx,cy,w,26,c,{s:13,fill:'rgba(125,180,255,.1)',stroke:'rgba(125,180,255,.35)',c:C.bright}); cx+=w+6; });
+    mids.push(y+h/2); y+=h+9; });
+  const eq=rz(g,900); tx(eq,'29',[44,486],26,C.bright,{'font-weight':500,'dominant-baseline':'central'});
+  tx(eq,'=  11 + 7 + 3 + 2 + 6',[90,487],22,C.body,{'dominant-baseline':'central'});
+  /* sambungan dan target */
+  const my=(mids[0]+mids[4])/2;
+  const cn=rz(g,800);
+  mids.forEach(m=>mk('path',{d:'M640 '+m+'H662',fill:'none',stroke:C.mute,'stroke-width':1.5},cn));
+  mk('path',{d:'M662 '+mids[0]+'V'+mids[4],fill:'none',stroke:C.mute,'stroke-width':1.5},cn);
+  mk('path',{d:'M662 '+my+'H700',fill:'none',stroke:C.blue,'stroke-width':2.5,'stroke-dasharray':'6 5',class:'flow'},cn);
+  mk('path',{d:'M698 '+(my-7)+'L710 '+my+'L698 '+(my+7),fill:'none',stroke:C.blue,'stroke-width':2.5},cn);
+  tx(g,'1 TARGET',[722,30],13,C.amber,{'letter-spacing':'.14em'});
+  const t=rz(g,950), ty=my-112;
+  mk('rect',{x:722,y:ty,width:176,height:224,fill:'rgba(255,194,102,.08)',stroke:'rgba(255,194,102,.55)'},t); mk('rect',{x:722,y:ty,width:176,height:3,fill:C.amber},t);
+  tx(t,'PM2.5',[810,ty+62],34,C.amber,{'text-anchor':'middle','font-weight':500}); sx(t,'pada jam t+24',[810,ty+92],19,C.text,{'text-anchor':'middle','font-weight':600});
+  sx(t,'jawaban yang',[810,ty+124],15,C.body,{'text-anchor':'middle'}); sx(t,'harus ditebak model',[810,ty+144],15,C.body,{'text-anchor':'middle'});
+  const tl=ty+190; mk('line',{x1:744,x2:876,y1:tl,y2:tl,stroke:C.mute,'stroke-width':1.5},t);
+  mk('circle',{cx:744,cy:tl,r:6,fill:'#0a0b10',stroke:C.text,'stroke-width':2.2},t); mk('circle',{cx:876,cy:tl,r:7,fill:'rgba(255,194,102,.2)',stroke:C.amber,'stroke-width':2.5},t);
+  tx(t,'t',[744,tl+24],13,C.text,{'text-anchor':'middle'}); tx(t,'t+24',[876,tl+24],13,C.amber,{'text-anchor':'middle'}); tx(t,'24 jam',[810,tl-10],13,C.mute,{'text-anchor':'middle'});
+})();
+
+/* ═════════ Gambar 8: pencegahan kebocoran ═════════ */
+let setLeak=()=>{}; 
+(function(){
+  const s=$('#svg-leak'); hatchDef(s,'hatch3'); const g=mk('g',{},s);
+  const T0=106, A=T0-48, B=T0+30, PX0=76, PX1=898, PY0=84, PY1=262, dx=(PX1-PX0)/(B-A);
+  const X=i=>PX0+(i-A)*dx; let vm=0; for(let i=A;i<=B;i++)vm=Math.max(vm,EX[i]); vm=Math.ceil((vm+10)/50)*50;
+  const Y=v=>PY1-v/vm*(PY1-PY0);
+  const path=(a,b)=>{let d='';for(let i=a;i<=b;i++)d+=(i===a?'M':'L')+X(i).toFixed(1)+' '+Y(EX[i]).toFixed(1);return d;};
+  const ch=rz(g,0);
+  mk('rect',{x:PX0,y:PY0-12,width:X(T0)-PX0,height:PY1-PY0+12,fill:'rgba(125,180,255,.07)'},ch);
+  mk('rect',{x:X(T0),y:PY0-12,width:PX1-X(T0),height:PY1-PY0+12,fill:'rgba(255,255,255,.02)'},ch);
+  mk('rect',{x:X(T0),y:PY0-12,width:PX1-X(T0),height:PY1-PY0+12,fill:'url(#hatch3)'},ch);
+  for(let v=0;v<=vm;v+=100){ mk('line',{x1:PX0,x2:PX1,y1:Y(v),y2:Y(v),stroke:v===0?'rgba(255,255,255,.28)':LN2},ch); tx(ch,String(v),[PX0-10,Y(v)+1],13,C.mute,{'text-anchor':'end','dominant-baseline':'central'}); }
+  tx(ch,'µg/m³',[PX0-10,PY0-30],12,C.mute,{'text-anchor':'end'});
+  [[-48,'t−48'],[-24,'t−24'],[0,'t'],[24,'t+24']].forEach(([o,l])=>{ mk('line',{x1:X(T0+o),x2:X(T0+o),y1:PY1,y2:PY1+6,stroke:'rgba(255,255,255,.28)'},ch); tx(ch,l,[X(T0+o),PY1+24],13,o===24?C.amber:C.mute,{'text-anchor':'middle'}); });
+  mk('path',{d:path(A,T0)+'L'+X(T0)+' '+PY1+'L'+X(A)+' '+PY1+'Z',fill:C.blue,'fill-opacity':.12},ch);
+  mk('path',{d:path(A,T0),fill:'none',stroke:C.blue,'stroke-width':2.8,'stroke-linejoin':'round'},ch);
+  mk('path',{d:path(T0,B),fill:'none',stroke:C.mute,'stroke-width':2,'stroke-dasharray':'4 5','stroke-opacity':.7},ch);
+  const lk=mk('path',{d:path(T0,B),fill:'none',stroke:C.coral,'stroke-width':3.2,'stroke-linejoin':'round'},ch); lk.style.transition='opacity .5s'; lk.style.opacity=0;
+  mk('line',{x1:X(T0),x2:X(T0),y1:PY0-12,y2:PY1,stroke:C.text,'stroke-width':1.5,'stroke-dasharray':'5 6'},ch);
+  mk('circle',{cx:X(T0),cy:Y(EX[T0]),r:7.5,fill:'#0a0b10',stroke:C.text,'stroke-width':2.5},ch);
+  tx(ch,'JAM t',[X(T0)-10,PY1-8],14,C.text,{'text-anchor':'end','letter-spacing':'.12em','stroke':'#0a0b0f','stroke-width':4,'paint-order':'stroke'});
+  const tg=X(T0+24), tgy=Y(EX[T0+24]);
+  mk('circle',{cx:tg,cy:tgy,r:10,fill:'rgba(255,194,102,.16)',stroke:C.amber,'stroke-width':2.5},ch);
+  tx(ch,'TARGET',[tg,tgy-20],13,C.amber,{'text-anchor':'middle','letter-spacing':'.12em','stroke':'#0a0b0f','stroke-width':4,'paint-order':'stroke'});
+  const zl=tx(ch,'SUDAH TERUKUR · BOLEH DIPAKAI',[PX0+10,PY0-24],13,C.blue,{'letter-spacing':'.1em'});
+  const f1=tx(ch,'BELUM ADA SAAT PREDIKSI',[PX1-10,PY0-24],13,C.mute,{'text-anchor':'end','letter-spacing':'.1em'});
+  const f2=tx(ch,'DATA MASA DEPAN IKUT MASUK',[PX1-10,PY0-24],13,C.coral,{'text-anchor':'end','letter-spacing':'.1em'}); f1.style.transition=f2.style.transition='opacity .4s'; f2.style.opacity=0;
+  /* kartu aman / bocor */
+  const CARDS=[['AMAN','Fitur hanya sampai jam t',['Skor uji mencerminkan','kinerja saat dipakai nyata.'],C.blue,[150,150]],
+               ['BOCOR · DATA LEAKAGE','Fitur memakai jam sesudah t',['Skor tampak bagus, tetapi','model gagal saat diterapkan.'],C.coral,[56,150]]];
+  const cds=CARDS.map(([lab,ti,ls,col,bw],k)=>{ const x=44+k*434, y=316, r=rz(g,350+k*160), cd=mk('g',{class:'cd'},r);
+    card(cd,x,y,420,184,col,{fill:k?'rgba(255,138,128,.05)':'rgba(125,180,255,.05)',stroke:k?'rgba(255,138,128,.4)':'rgba(125,180,255,.4)'});
+    tx(cd,lab,[x+20,y+32],13,col,{'letter-spacing':'.14em'}); sx(cd,ti,[x+20,y+62],21,C.text,{'font-weight':600});
+    [['RMSE saat uji',bw[0]],['RMSE saat dipakai',bw[1]]].forEach(([l,w],j)=>{ const by=y+82+j*26; tx(cd,l,[x+20,by+8],12,C.mute,{'dominant-baseline':'central'});
+      mk('rect',{x:x+168,y:by,width:232,height:16,fill:'rgba(255,255,255,.05)'},cd); const b=mk('rect',{class:'cbar',x:x+168,y:by,width:w*1.5,height:16,fill:col,'fill-opacity':.8},cd); });
+    sx(cd,ls[0],[x+20,y+148],16,C.body); sx(cd,ls[1],[x+20,y+168],16,C.body);
+    tx(cd,'ilustrasi',[x+400,y+32],12,C.mute,{'text-anchor':'end'});
+    const hit=mk('rect',{x,y,width:420,height:184,fill:'transparent',style:'cursor:pointer'},cd); hit.addEventListener('click',()=>{clearRuns();setLeak(k===1);}); return cd; });
+  setLeak=on=>{ lk.style.opacity=on?1:0; f1.style.opacity=on?0:1; f2.style.opacity=on?1:0; cds[0].classList.toggle('on',!on); cds[1].classList.toggle('on',on); };
+  setLeak(false);
+})();
+function leakLoop(rid){ setLeak(false); later(()=>{ if(rid!==runId)return; setLeak(true); later(()=>{ if(rid!==runId)return; leakLoop(rid); },4200); },3000); }
+
+/* ═════════ Gambar 9: nilai hilang ═════════ */
+(function(){
+  const s=$('#svg-gap'), g=mk('g',{},s);
+  tx(g,'NILAI KOSONG PER KOLOM · % BARIS DATA LATIH',[44,30],13,C.blue,{'letter-spacing':'.14em'});
+  const MS=[['CO',5.22],['O3',2.88],['NO2',2.80],['PM2.5',2.16],['SO2',2.12],['PM10',1.58],['wd (angin)',0.16],['5 kolom cuaca',0.04]];
+  const X0=176, PXW=64, y0=60, pit=50, bh=26;
+  [0,2,4,6].forEach(v=>{ const x=X0+v*PXW; mk('line',{x1:x,x2:x,y1:y0-6,y2:y0+7*pit+bh+6,stroke:v===0?'rgba(255,255,255,.28)':LN2},g); tx(g,v+'%',[x,y0+7*pit+bh+28],13,C.mute,{'text-anchor':'middle'}); });
+  MS.forEach(([n,v],i)=>{ const y=y0+i*pit, am=(n==='PM2.5'), w=Math.max(v*PXW,3);
+    tx(g,n,[44,y+bh/2+1],14,am?C.amber:C.body,{'dominant-baseline':'central'});
+    const b=gx(g,i*90); mk('rect',{x:X0,y,width:w,height:bh,fill:am?C.amber:C.blue,'fill-opacity':am?.9:.7},b);
+    const lb=rz(g,i*90+500); tx(lb,fd(v,2)+'%',[X0+w+10,y+bh/2+1],16,am?C.amber:C.text,{'dominant-baseline':'central','font-weight':500}); });
+  /* penanganan */
+  const cell=(p,x,y,w,t,o={})=>{ mk('rect',{x,y,width:w,height:38,rx:3,fill:o.fill||'rgba(255,255,255,.04)',stroke:o.stroke||LN,'stroke-dasharray':o.dash||'0'},p); tx(p,t,[x+w/2,y+20],o.s||15,o.c||C.body,{'text-anchor':'middle','dominant-baseline':'central','font-weight':o.w||400}); };
+  const c1=rz(g,500); card(c1,596,50,302,214,C.blue);
+  tx(c1,'FITUR KOSONG',[614,80],13,C.blue,{'letter-spacing':'.14em'}); sx(c1,'Diisi median data latih',[614,110],21,C.text,{'font-weight':600});
+  const a1=mk('g',{class:'xa'},c1), b1=mk('g',{class:'xb'},c1);
+  [a1,b1].forEach((q,k)=>{ cell(q,614,128,78,'x₁'); cell(q,698,128,78,k?'median':'NA',k?{fill:'rgba(125,180,255,.22)',stroke:C.blue,c:C.bright,w:600,s:14}:{dash:'4 3',c:C.mute,stroke:C.mute}); cell(q,782,128,78,'x₃'); });
+  sx(c1,'Median dihitung dari data latih',[614,198],15,C.body); sx(c1,'saja, di dalam pipeline (diulang',[614,218],15,C.body); sx(c1,'pada tiap fold).',[614,238],15,C.body);
+  const c2=rz(g,800); card(c2,596,278,302,214,C.amber);
+  tx(c2,'TARGET KOSONG',[614,308],13,C.amber,{'letter-spacing':'.14em'}); sx(c2,'Baris langsung dibuang',[614,338],21,C.text,{'font-weight':600});
+  const a2=mk('g',{class:'xa'},c2), b2=mk('g',{class:'xb'},c2);
+  [a2,b2].forEach((q,k)=>{ const gg=mk('g',{},q); if(k)gg.style.opacity=.38;
+    cell(gg,614,356,52,'x₁'); cell(gg,670,356,52,'x₂'); cell(gg,726,356,52,'x₃'); cell(gg,790,356,70,'NA',{dash:'4 3',stroke:C.amber,c:C.amber,fill:'rgba(255,194,102,.08)',w:600});
+    if(k){ mk('line',{x1:608,x2:868,y1:375,y2:375,stroke:C.coral,'stroke-width':3,'stroke-linecap':'round'},q); } });
+  sx(c2,'PM2.5 sesudah 24 jam tidak tercatat,',[614,426],15,C.body); sx(c2,'sehingga baris tidak punya jawaban',[614,446],15,C.body); sx(c2,'untuk dipelajari.',[614,466],15,C.body);
+})();
+
+/* ═════════ Gambar 10: hasil praproses ═════════ */
+(function(){
+  const s=$('#svg-flow'); hatchDef(s,'hatch5'); const g=mk('g',{},s);
+  const SX0=176, SW=722, CUT=SX0+SW*0.8;
+  const TR=['Aotizhongxin','Changping','Dongsi','Guanyuan','Gucheng','Huairou','Nongzhanguan','Tiantan','Wanshouxigong'], TE=['Dingling','Shunyi','Wanliu'];
+  tx(g,'LATIH · 80% AWAL',[SX0,34],13,C.blue,{'letter-spacing':'.12em'}); tx(g,'UJI · 20% AKHIR',[CUT+10,34],13,C.mute,{'letter-spacing':'.12em'});
+  const rowY=i=>58+i*22+(i>=9?12:0);
+  const row=(n,i,test)=>{ const y=rowY(i); tx(g,n,[44,y+7],13,test?C.bright:C.body,{'dominant-baseline':'central'}); if(test)tx(g,'uji',[166,y+7],12,C.mute,{'text-anchor':'end','dominant-baseline':'central'});
+    const a=gx(g,i*60);
+    if(!test) mk('rect',{x:SX0,y,width:CUT-SX0,height:14,fill:C.blue,'fill-opacity':.6},a);
+    else { mk('rect',{x:SX0,y,width:CUT-SX0,height:14,fill:'rgba(255,255,255,.03)',stroke:LN2},a); mk('rect',{x:SX0,y,width:CUT-SX0,height:14,fill:'url(#hatch5)'},a); }
+    mk('rect',{x:CUT,y,width:SX0+SW-CUT,height:14,fill:'rgba(255,255,255,.2)',stroke:'rgba(255,255,255,.5)','stroke-dasharray':'3 3'},a); };
+  TR.forEach((n,i)=>row(n,i,false)); TE.forEach((n,i)=>row(n,9+i,true));
+  const mid=rz(g,700); const mt=tx(mid,'TIDAK DIPAKAI: stasiun uji belum boleh terlihat model',[(SX0+CUT)/2,rowY(10)+7],13,C.body,{'text-anchor':'middle','dominant-baseline':'central','letter-spacing':'.04em','stroke':'#0a0b0f','stroke-width':5,'paint-order':'stroke'});
+  const cl=rz(g,900); const yb=rowY(11)+22;
+  mk('line',{x1:CUT,x2:CUT,y1:46,y2:yb,stroke:C.text,'stroke-width':1.5,'stroke-dasharray':'5 5',class:'flow'},cl);
+  tx(cl,'12 Mei 2016, 19.00',[CUT,yb+20],13,C.text,{'text-anchor':'middle'});
+  const OUT=[['LATIH','246.798','baris · 9 stasiun · 29 fitur',['dipakai di Tahap 3 sampai 5'],C.blue,false],['UJI · TIDAK DISENTUH','82.151','baris disisihkan',['61.686 stasiun latih','+ 20.465 stasiun uji'],C.mute,true]];
+  OUT.forEach(([l,v,d1,d2,col,uji],i)=>{ const x=44+i*434, y=388, r=rz(g,1100+i*200);
+    card(r,x,y,420,112,col,{fill:uji?'rgba(255,255,255,.03)':'rgba(125,180,255,.08)',stroke:uji?'rgba(255,255,255,.3)':'rgba(125,180,255,.55)',dash:uji?'6 5':'0'});
+    tx(r,l,[x+20,y+30],13,col,{'letter-spacing':'.14em'}); tx(r,v,[x+20,y+74],40,uji?C.body:C.bright,{'font-weight':500}); sx(r,d1,[x+196,y+52],16,C.text); d2.forEach((t,j)=>sx(r,t,[x+196,y+76+j*20],14,C.mute));
+    if(i===0){} });
+})();
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 6 · Dataset','Gambar 7 · Satu baris latihan','Gambar 8 · Aturan fitur','Gambar 9 · Nilai hilang','Gambar 10 · Alur praproses'];
-const VIEWS=['v-data','v-row','v-row','v-gap','v-flow'];
+const FIG=['Gambar 6 · Struktur dataset','Gambar 7 · Fitur dan target','Gambar 8 · Pencegahan kebocoran','Gambar 9 · Nilai hilang','Gambar 10 · Hasil praproses'];
+const VIEWS=['v-data','v-row','v-leak','v-gap','v-flow'];
+const SV=['svg-data','svg-row','svg-leak','svg-gap','svg-flow'];
 function setView(i){
   $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i]));
   $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>');
-  $('#v-data').classList.toggle('on',i===0); $('#dgrid').classList.toggle('on',i===0);
-  const lk=$('#lk'); lk.style.opacity=i===2?1:0; lk.style.pointerEvents=i===2?'auto':'none';
-  gC.style.opacity=i===1?1:0; gC.style.pointerEvents=i===1?'auto':'none'; hov=null;
-  sg.classList.toggle('go',i===3);
-  FB.forEach(e=>{ const on=i===4; if(e.tagName==='path'){e.style.opacity=on?1:0;} else {e.style.opacity=on?1:0;e.style.transform=on?'none':'translateY(14px)';} });
-  tipOff();
+  SV.forEach((id,k)=>{ const e=$('#'+id); e.classList.remove('go'); if(k===i){ void e.getBoundingClientRect(); later(()=>e.classList.add('go'),60); } });
+  if(i===2){ setLeak(false); leakLoop(runId); }
 }
 const STEPS=[
-  ()=>{ blocks(0); setView(0); readoutNow('Baris data','420.768'); caption('Satu baris = satu jam di satu stasiun. Kolom kuning, <b>PM2.5</b>, merupakan variabel target yang diprediksi.'); },
-  ()=>{ blocks(1); mode=1; leak=false; setView(1); placeT(); readoutNow('Satu baris latihan','29 fitur <span class="u">→</span> 1 target'); caption('<b>Fitur</b> (biru): yang sudah terukur sampai jam t, termasuk riwayat PM2.5 (titik biru). <b>Target</b> (kuning): PM2.5 24 jam kemudian. Seret garis putih, lalu arahkan kursor ke tiap kelompok fitur di bawah.'); },
-  ()=>{ blocks(2); mode=2; setView(2); placeT(); readoutNow('Fitur boleh dari','≤ jam t'); caption('Fitur <b>tidak boleh</b> memakai data sesudah jam t. Seret garis putih, lalu coba tombol <b>Bocor</b> di kiri bawah.'); },
-  ()=>{ blocks(3); setView(3); readoutNow('Rentang nilai hilang PM2.5','1.730'); caption('<b>87%</b> rentang nilai hilang hanya berdurasi 1 sampai 3 jam (terpanjang 343 jam). Strategi yang diambil: tanpa <em>forward fill</em>, menghapus baris dengan target kosong, serta mengisi fitur kosong memakai median di dalam <em>pipeline</em>.'); },
+  ()=>{ blocks(0); setView(0); readoutNow('Baris data','420.768'); caption('Satu baris = satu jam di satu stasiun. Kolom kuning, <b>PM2.5</b>, adalah variabel yang diprediksi.'); },
+  ()=>{ blocks(1); setView(1); readoutNow('Satu baris latihan','29 fitur <span class="u">→</span> 1 target'); caption('<b>Fitur</b> (biru): 29 nilai yang sudah terukur sampai jam t. <b>Target</b> (kuning): PM2.5 pada 24 jam sesudahnya.'); },
+  ()=>{ blocks(2); setView(2); readoutNow('Fitur boleh dari','≤ jam t'); caption('Fitur yang memakai jam sesudah t (merah muda) tidak akan ada saat prediksi nyata. Klik kartu untuk membandingkan <b>aman</b> dan <b>bocor</b>.'); },
+  ()=>{ blocks(3); setView(3); readoutNow('Kolom kosong terbanyak','CO 5,22%'); caption('Fitur kosong diisi <b>median data latih</b>, baris dengan target kosong <b>dibuang</b>. Tanpa <em>forward fill</em>.'); },
   ()=>{ blocks(4); setView(4); readoutNow('Baris latih','246.798'); caption('Hasil Tahap 2: <b>246.798</b> baris latih dengan 29 fitur. <b>82.151</b> baris uji disisihkan, belum pernah disentuh.'); }
 ];
-function RESET_HOOK(){ tIdx=106; leak=false; mode=1; $$('#lk button').forEach((b,i)=>b.classList.toggle('on',i===0)); $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); $('#dgrid').classList.remove('on'); FB.forEach(e=>{e.style.opacity=0;}); sg.classList.remove('go'); }
+function RESET_HOOK(){ $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); SV.forEach(id=>$('#'+id).classList.remove('go')); }
 
 
 /* ═════════ Progres bawah ═════════ */
