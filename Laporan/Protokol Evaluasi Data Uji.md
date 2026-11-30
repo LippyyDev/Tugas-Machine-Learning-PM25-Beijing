@@ -1,6 +1,6 @@
 # Protokol Evaluasi Data Uji
 
-Status: **disetujui penulis (29 Nov 2026).** Direvisi 16 Nov 2026 mengikuti desain 9 stasiun latih dan 3 stasiun uji (lihat `Konteks/Konteks Proyek ML PM25.md` bagian 10.1 butir 4 dan 5). Isi yang bertanda [Panduan] bersumber dari panduan dosen (lihat `Konteks/Konteks Proyek ML PM25.md`, Tahap 6 dan daftar periksa). Selain itu, semua butir adalah usulan Claude yang sudah disetujui penulis pada 29 Nov 2026.
+Status: **disetujui penulis (29 Nov 2026), dengan satu pengecualian untuk Tahap 7 (30 Nov 2026).** Direvisi 16 Nov 2026 mengikuti desain 9 stasiun latih dan 3 stasiun uji (lihat `Konteks/Konteks Proyek ML PM25.md` bagian 10.1 butir 4 dan 5). Isi yang bertanda [Panduan] bersumber dari panduan dosen (lihat `Konteks/Konteks Proyek ML PM25.md`, Tahap 6 dan daftar periksa). Selain itu, semua butir adalah usulan Claude yang sudah disetujui penulis pada 29 Nov 2026.
 
 Tujuan: membuat pembukaan data uji terjadi satu kali dengan aturan yang sudah ditulis sebelum skor uji terlihat, sehingga hasil uji tidak ikut menentukan model.
 
@@ -20,7 +20,7 @@ Tujuan: membuat pembukaan data uji terjadi satu kali dengan aturan yang sudah di
    * Bila selisih rata-rata RMSE dua model lebih kecil dari satu simpangan baku antar *fold* (pada data latih 9 stasiun, simpangan baku RMSE antar *fold* 24,70 untuk *naive* dan sekitar 19,4 untuk Ridge dan *random forest*), keduanya dianggap tidak terbedakan, dan yang lebih sederhana dipilih. Ambang satu simpangan baku adalah usulan, bukan aturan baku.
    * Model final harus lebih baik dari *naive forecast* di validasi. Bila tidak, laporkan apa adanya, jangan ganti metrik.
 3. **Metrik yang dilaporkan.** RMSE sebagai metrik utama dan MAE sebagai pendamping (arah panduan, lihat berkas konteks). Dilaporkan terpisah untuk 9 stasiun latih dan 3 stasiun uji (per stasiun dan rata-rata), beserta *naive forecast* pada periode uji yang sama.
-4. **Satu kali buka lewat `buka_data_uji()`** di *notebook* bagian 03.3. Prediksi uji disimpan ke berkas pada pembukaan pertama. Analisis kesalahan (Tahap 7) memakai prediksi tersimpan itu, bukan membuka berkas uji lagi.
+4. **Satu kali buka lewat `buka_data_uji()`** di *notebook* bagian 03.3. Prediksi uji disimpan ke berkas pada pembukaan pertama. Analisis kesalahan (Tahap 7) memakai prediksi tersimpan itu, bukan membuka berkas uji lagi. **Satu pengecualian ditetapkan penulis 30 Nov 2026** (bagian di bawah).
 5. **Bila skor uji buruk.** Skor pertama dilaporkan. Boleh ditambahkan analisis penyebab (misalnya pergeseran musim atau distribusi), tetapi tanpa melatih ulang untuk memperbaiki skor.
 6. **Pembukaan 3 stasiun uji** memakai model yang sama, tanpa dilatih ulang pada stasiun itu, dan dicatat di log dalam satu pembukaan `fitur_uji.csv` (12 stasiun sekaligus, kolom `kelompok_uji` memisahkan 9 stasiun latih dan 3 stasiun uji; diselaraskan 29 Nov 2026). Stasiun uji tidak boleh dipakai untuk latih, *tuning*, imputasi, *scaling*, atau pemilihan fitur, dan harus ditetapkan sebelum periode uji dibuka.
 7. **Keterbukaan.** Dua hal sudah tercatat di `Laporan/Ringkasan Hasil Per Tahapan.md`: statistik ringkas periode uji pernah terlihat (profil awal 7 Nov dan ringkasan berkas fitur uji 15 Nov), dan tidak dipakai untuk keputusan apa pun.
@@ -32,6 +32,17 @@ Tujuan: membuat pembukaan data uji terjadi satu kali dengan aturan yang sudah di
 3. **Perbaikan *underestimation* di rentang tinggi sudah dicoba** (*notebook* 06.1, data validasi). Tidak ada dari empat kandidat yang memenuhi aturan keputusan, jadi model tetap Ridge `alpha=1000`. Hasil dilaporkan sebagai temuan diagnosis.
 4. ***Grid* tidak diperluas.** Optimum di tepi *grid* (Ridge dan RF) dilaporkan sebagai keterbatasan.
 5. **Fokus laporan pada RMSE dan MAE, model utama tetap Ridge `alpha=1000`.** *Recall* dan alarm palsu di 06.1 hanya catatan diagnosis.
+
+## Pengecualian 30 Nov 2026 (Tahap 7)
+
+Keputusan penulis: kepentingan fitur (*permutation importance*) di Tahap 7 dihitung pada **data uji**, mengikuti kode contoh di panduan (`permutation_importance(final, X_test, y_test, ...)`). Karena itu `fitur_uji.csv` dibaca satu kali lagi, hanya untuk analisis ini. Batasnya:
+
+1. **Hanya untuk kepentingan fitur** model Ridge `alpha=1000`. Analisis kesalahan lain (per jam, musim, stasiun, rentang konsentrasi, residual) tetap memakai `t7_prediksi_uji.csv`.
+2. **Konfigurasi model sama persis** dengan yang dibekukan (*hash* konfigurasi sama dengan baris log pertama). `buka_data_uji()` menolak bila konfigurasi berbeda.
+3. **Model tidak dilatih ulang dan tidak diubah** berdasarkan hasil ini. Hasil kepentingan fitur tidak dipakai untuk memilih atau membuang fitur.
+4. **Tercatat di log.** Pemakaian kedua ditambahkan sebagai satu baris baru di `Hasil/Tabel/log_pembukaan_data_uji.csv` dengan alasan yang menyebut pengecualian ini, sehingga log menunjukkan dua pemakaian, bukan satu.
+5. **Alasan.** Panduan memberi contoh di data uji, dan dokumentasi *scikit-learn* serta buku Molnar menyarankan data yang tidak dipakai melatih. Risiko yang diakui: ini bukan lagi "satu kali buka" mutlak. Dampaknya pada skor uji nol karena tidak ada skor yang dihitung ulang atau dipakai mengubah keputusan.
+6. Aturan membaca hasil ditulis di *notebook* sebelum sel dijalankan.
 
 ## Yang bisa dan tidak bisa dibuktikan oleh penjaga
 

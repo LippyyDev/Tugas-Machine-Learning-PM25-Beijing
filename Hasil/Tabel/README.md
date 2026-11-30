@@ -33,4 +33,5 @@ Dibuat ulang setiap *notebook* tahap 2 dijalankan.
 | `t7_tabel_hasil_uji_kelompok.csv` | RMSE, MAE, dan perbaikan terhadap *naive* data uji per kelompok (9 stasiun latih, 3 stasiun uji, semua) untuk *naive*, Ridge, RF (bagian 07) |
 | `t7_tabel_hasil_uji_stasiun.csv` | RMSE dan MAE data uji per stasiun untuk tiga model |
 | `t7_prediksi_uji.csv` | Prediksi dan nilai sebenarnya tiap baris uji (stasiun, kelompok, aktual, *naive*, Ridge, RF), untuk analisis kesalahan Tahap 7 |
+| `t7_tabel_kepentingan_fitur.csv` | Kenaikan RMSE uji bila kelompok fitur diacak (*permutation importance* per kelompok, Ridge), Tahap 7, notebook 08.1 |
 | `t7_tabel_hasil_uji_sd_stasiun.csv` | Rata-rata dan sd antar stasiun untuk RMSE dan MAE data uji (9 stasiun latih, 3 stasiun uji, semua) |

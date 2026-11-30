@@ -151,4 +151,13 @@ Rincian lengkap: `Laporan/Tabel Hasil Percobaan Tahap 5.md` (tabel 14 konfiguras
 
 **Percobaan tambahan (06.1).** Empat kandidat memperbaiki *underestimation* di rentang tinggi, tidak ada yang lolos aturan keputusan: menaikkan *recall* episode tinggi hanya dengan membayar RMSE (misalnya 72,83 menjadi 77,67) dan alarm palsu. Dilaporkan sebagai keterbatasan.
 
-Tabel dan gambar: `Hasil/Tabel/t6_*` dan `t7_*`, `Hasil/Gambar/t6_02_learning_curve.png` dan `t7_01_rmse_uji_per_stasiun.png`. Berkas uji tidak dibuka lagi.
+Tabel dan gambar: `Hasil/Tabel/t6_*` dan `t7_*`, `Hasil/Gambar/t6_02_learning_curve.png` dan `t7_01_rmse_uji_per_stasiun.png`. Berkas uji dibuka satu kali di Tahap 6. Pemakaian kedua (30 Nov 2026) hanya untuk kepentingan fitur Tahap 7, sebagai pengecualian protokol yang disetujui penulis (lihat bagian berikut).
+
+## Tahap 7. Analisis kesalahan dan etika (sedang dikerjakan, 30 Nov 2026)
+
+**Kepentingan fitur (*permutation importance*, data uji, Ridge tidak dilatih ulang).** Pengecualian protokol disetujui penulis 30 Nov 2026 dan tercatat sebagai baris kedua di log pembukaan data uji (konfigurasi sama, RMSE dasar 72,27 cocok dengan Tahap 6). Fitur diacak per kelompok karena fitur *lag* berkorelasi. Kenaikan RMSE bila kelompok diacak: polutan dan cuaca jam t (11 fitur) 13,33; kalender (6) 1,34; rata-rata bergulir PM2.5 (3) 0,41; *lag* PM2.5 (7) 0,37; arah angin (2) 0,30 (sd antar pengulangan 0,01 sampai 0,08).
+* Dugaan yang ditulis sebelum dijalankan hanya sebagian benar: kelompok yang memuat PM2.5 jam t memang paling penting, tetapi kalender lebih penting daripada *lag* dan rata-rata bergulir, bukan paling kecil.
+* Kemungkinan sebabnya (belum diuji): *lag* dan rata-rata bergulir sebagian digantikan PM2.5 jam t yang masih utuh saat kelompok itu diacak sendirian, sehingga nilainya tampak kecil. Jadi kecilnya *lag* tidak berarti PM2.5 masa lalu tidak berguna.
+* Kriteria "lebih dari 2 sd antar pengulangan" lolos untuk semua kelompok, jadi tidak membedakan. Yang dibaca adalah besar kenaikannya. Hasil tidak dipakai memilih atau membuang fitur.
+* Nama stasiun bukan fitur model (29 fitur tidak memuat kolom `stasiun`), relevan untuk pertanyaan etis 3.
+Tabel: `Hasil/Tabel/t7_tabel_kepentingan_fitur.csv`. Bagian lain Tahap 7 (galat per kelompok, residual, empat pertanyaan etis) belum dikerjakan.

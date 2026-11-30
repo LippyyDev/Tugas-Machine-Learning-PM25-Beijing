@@ -1,0 +1,6 @@
+kelompok,jumlah fitur,kenaikan RMSE rata-rata,sd antar pengulangan,lebih dari 2 sd
+Polutan dan cuaca jam t (11),11,13.328,0.076,True
+Kalender (6),6,1.343,0.034,True
+Rata-rata bergulir PM2.5 (3),3,0.413,0.021,True
+Lag PM2.5 (7),7,0.368,0.009,True
+Arah angin (2),2,0.296,0.024,True
