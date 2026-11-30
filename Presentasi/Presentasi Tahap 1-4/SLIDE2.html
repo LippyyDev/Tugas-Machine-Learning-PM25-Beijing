@@ -157,7 +157,6 @@ svg.vz{display:block;width:100%;height:526px}
 .copy .blk p{font-size:28px;line-height:1.42}
 .copy .blk.seen p{font-size:21px}
 .copy .blk{flex-shrink:0}
-.copy #b5.active p{font-size:25px;line-height:1.4}
 .sent{position:absolute;left:44px;right:70px;top:44px;font-size:27px;line-height:2.6;color:var(--body)}
 .sent .t{position:relative;display:inline;padding:2px 8px 3px;border-radius:3px;color:var(--text);font-weight:500;border-bottom:2px solid var(--accent);background:rgba(125,180,255,.1);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .sent .t i{position:absolute;left:0;top:-23px;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
@@ -183,20 +182,18 @@ svg.vz{display:block;width:100%;height:526px}
   <div class="kicker"><h1>Rumusan Masalah dan Metrik</h1></div>
 
   <div class="copy">
-    <div class="blk" id="b1"><span class="lbl">01 · PM2.5 dan deret waktu</span>
-      <p><b>PM2.5</b> adalah partikel debu mikro (≤ 2,5 µm) yang berbahaya karena bisa menembus paru-paru. Karena sensor mencatatnya <b>tiap jam</b>, data yang kita olah berbentuk <em>deret waktu</em>.</p></div>
-    <div class="blk" id="b2"><span class="lbl">02 · Studi kasus</span>
-      <p>Misalkan pukul 10.00 pagi ini, seseorang ingin memastikan apakah <b>besok di jam yang sama</b> udara cukup aman untuk lari pagi. Aplikasi hanya menampilkan kondisi saat ini, jadi ia butuh <b>prediksi</b>.</p></div>
-    <div class="blk" id="b3"><span class="lbl">03 · Yang diprediksi</span>
-      <p>Target kita adalah memprediksi kadar <b>PM2.5 pada jam t+24</b> berdasarkan riwayat data hingga jam t. Pendekatan ini masuk kategori <em>regresi deret waktu</em>, yaitu memproyeksikan nilai numerik dari pola historis.</p></div>
-    <div class="blk" id="b4"><span class="lbl">04 · Satu kalimat</span>
-      <p>Skenario tadi dirumuskan dalam <b>satu kalimat</b> yang memuat enam bagian: pengguna, keputusan, target, fitur, kesalahan yang paling merugikan, dan metrik evaluasi.</p></div>
-    <div class="blk" id="b5"><span class="lbl">05 · RMSE</span>
-      <p><b>Galat</b> mengukur selisih antara prediksi dan kenyataan. <b>RMSE</b> mengkuadratkan galatnya terlebih dahulu, merata-ratakannya, lalu menarik akarnya, sehingga satu prediksi yang meleset jauh mendapat penalti jauh lebih berat. <b>Semakin rendah nilainya, semakin akurat model.</b></p></div>
-    <div class="blk" id="b6"><span class="lbl">06 · Pada data nyata</span>
-      <p>Saat diuji dengan <em>naive forecast</em> pada data latih, <b>5% galat paling ekstrem</b> menyumbang hampir separuh total galat kuadrat, yaitu dasar RMSE. Karena itu <b>RMSE</b> dipilih sebagai metrik: galat besar saat polusi tinggi paling merugikan, dan RMSE paling peka terhadap galat besar.</p></div>
-    <div class="blk" id="b7"><span class="lbl">07 · Tiga tantangan wajib</span>
-      <p>Ada tiga kendala utama yang harus diselesaikan: menangani <b>data sensor yang kosong</b>, menjaga <b>validasi tetap berurutan waktu</b>, serta menguji generalisasi model pada <b>stasiun uji</b> (<em>distribution shift</em>).</p></div>
+    <div class="blk" id="b1"><span class="lbl">01 · Tugas utama</span>
+      <p>Memprediksi kadar <b>PM2.5</b> untuk <b>24 jam ke depan</b> dengan studi kasus di <b>Beijing</b>.</p></div>
+    <div class="blk" id="b2"><span class="lbl">02 · Desain pengujian</span>
+      <p>Model dilatih pada <b>9 stasiun</b> pemantau dan diuji pada <b>3 stasiun berbeda</b> untuk menguji apakah model bisa bekerja dengan baik di tempat lain.</p></div>
+    <div class="blk" id="b3"><span class="lbl">03 · Target pengguna</span>
+      <p><b>Warga</b> dan <b>otoritas kesehatan lingkungan</b>.</p></div>
+    <div class="blk" id="b4"><span class="lbl">04 · Pemanfaatan hasil prediksi</span>
+      <p>Sebagai dasar untuk <b>membatasi paparan polusi udara</b>, seperti mengatur jadwal aktivitas di luar ruangan dan imbauan pemakaian masker.</p></div>
+    <div class="blk" id="b5"><span class="lbl">05 · Risiko utama</span>
+      <p><b>Galat besar</b>, terutama saat model memprediksi polusi <b>rendah</b> padahal kondisi sebenarnya sedang <b>tinggi</b>.</p></div>
+    <div class="blk" id="b6"><span class="lbl">06 · Metrik evaluasi</span>
+      <p><b>RMSE</b> (<em>Root Mean Square Error</em>).</p></div>
   </div>
 
   <div class="panel">
@@ -210,9 +207,9 @@ svg.vz{display:block;width:100%;height:526px}
       <div class="view" id="v-met"><svg class="vz" id="svg-met" viewBox="0 0 942 526"></svg>
         <div class="sw" id="mpre" style="position:absolute;left:70px;top:480px"><button data-p="awal" class="on">Awal</button><button data-p="stabil">Stabil: 25 ×4</button><button data-p="ekstrem">Meleset ekstrem: 0, 0, 0, 100</button></div>
       </div>
-      <div class="view" id="v-err"><svg class="vz" id="svg-err" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-tan"><svg class="vz" id="svg-tan" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-sent"><div class="sent" id="sent"></div></div>
+      <div class="view" id="v-sta"><svg class="vz" id="svg-sta" viewBox="0 0 942 526"></svg></div>
+      <div class="view" id="v-guna"><svg class="vz" id="svg-guna" viewBox="0 0 942 526"></svg></div>
+      <div class="view" id="v-risk"><svg class="vz" id="svg-risk" viewBox="0 0 942 526"></svg></div>
     </div>
     <div class="pfoot"><div class="pf" id="pf-cap"><div class="cap" id="cap"></div></div></div>
   </div>
@@ -279,9 +276,8 @@ function drawAxes(g){
 const linePath=(a,b)=>{let d='';for(let i=a;i<=b;i++)d+=(i===a?'M':'L')+xs(i).toFixed(1)+' '+ys(EX[i]).toFixed(1);return d;};
 const areaPath=(a,b)=>linePath(a,b)+'L'+xs(b).toFixed(1)+' '+CY1+'L'+xs(a).toFixed(1)+' '+CY1+'Z';
 
-const PG = {"n_pasang": 242768, "top5_porsi_kuadrat": 48.7, "rmse": 88.1};
 let tIdx = 82;                         // 14 Nov, 10.00: PM2.5 21, besoknya 157
-let futureOn = false;
+let futureOn = true;
 let markOn = true;                     // false: kurva utuh tanpa penanda (langkah pertama)
 
 /* ═════════ View 1: deret waktu, jam t dan jam t+24 ═════════ */
@@ -350,35 +346,67 @@ hit.addEventListener('pointermove',e=>{if(drag)setFromEv(e);});
 hit.addEventListener('pointerup',()=>{drag=false;});
 hit.addEventListener('pointercancel',()=>{drag=false;});
 
-/* ═════════ View 2: galat besar mendominasi RMSE (hitungan nyata, data latih) ═════════ */
-const se = $('#svg-err');
+/* ═════════ Pembantu teks SVG ═════════ */
+const se = $('#svg-risk');
 const MONO='JetBrains Mono,Consolas,monospace';
+const SANS='Space Grotesk,Segoe UI,sans-serif';
 const tx=(g,t,a,s=14,fill='#80849a',ex={})=>{const e=mk('text',Object.assign({x:a[0],y:a[1],fill,'font-size':s,'font-family':MONO},ex),g);e.textContent=t;return e;};
-const BARX=70, BARW=770;
-const eg = mk('g',{},se);
-tx(eg,'PREDIKSI NAIVE: PM2.5 JAM T+24 = PM2.5 JAM T',[BARX,52],14,'#80849a',{'letter-spacing':'.12em'});
-function errBar(y,title,sub,share){
-  tx(eg,title,[BARX,y-14],17,'#f1f2f6',{'font-family':'Space Grotesk,Segoe UI,sans-serif','font-weight':600});
-  tx(eg,sub,[BARX+BARW,y-14],13,'#80849a',{'text-anchor':'end','letter-spacing':'.08em'});
-  mk('rect',{x:BARX,y:y,width:BARW,height:54,fill:'rgba(255,255,255,.03)',stroke:'rgba(255,255,255,.13)'},eg);
-  const rest=mk('rect',{x:BARX,y:y,width:0,height:54,fill:'#7db4ff','fill-opacity':.55},eg); rest.style.transition='width 1s cubic-bezier(.3,.7,.2,1)';
-  const top=mk('rect',{x:BARX+BARW,y:y,width:0,height:54,fill:'#ffc266'},eg); top.style.transition='x 1s cubic-bezier(.3,.7,.2,1),width 1s cubic-bezier(.3,.7,.2,1)';
-  const v1=tx(eg,'',[BARX+14,y+34],22,'#f1f2f6',{'font-weight':500,opacity:0}); v1.style.transition='opacity .5s ease .7s';
-  const v2=tx(eg,'',[BARX+BARW-14,y+34],22,'#1c1305',{'text-anchor':'end','font-weight':500,opacity:0}); v2.style.transition='opacity .5s ease .7s';
-  return {rest,top,v1,v2,share};
-}
-const BAR2=errBar(190,'Jumlah galat kuadrat','dasar RMSE',PG.top5_porsi_kuadrat);
-function fillBar(b,on){
-  const s=on?b.share/100:0, wTop=BARW*s;
-  b.rest.style.width=(on?BARW-wTop:0)+'px'; b.top.setAttribute('x',on?BARX+BARW-wTop:BARX+BARW); b.top.style.width=wTop+'px';
-  b.v1.textContent=on?fd(100-b.share)+'%':''; b.v2.textContent=on?fd(b.share)+'%':'';
-  b.v1.style.opacity=on?1:0; b.v2.style.opacity=on?1:0;
-}
-mk('rect',{x:BARX+230,y:306,width:16,height:16,fill:'#ffc266'},eg); tx(eg,'5% galat terbesar',[BARX+256,319],17,'#c4c7d4',{'font-family':'Space Grotesk,Segoe UI,sans-serif'});
-mk('rect',{x:BARX,y:306,width:16,height:16,fill:'#7db4ff','fill-opacity':.55},eg); tx(eg,'95% galat lainnya',[BARX+26,319],17,'#c4c7d4',{'font-family':'Space Grotesk,Segoe UI,sans-serif'});
-tx(eg,fmt(PG.n_pasang)+' pasangan jam (t, t+24), 9 stasiun latih, seluruh data latih. Bukan hasil per fold.',[BARX,370],14,'#80849a');
-tx(eg,'Porsi = jumlah galat kelompok itu dibagi jumlah seluruh galat kuadrat.',[BARX,394],14,'#80849a');
 
+/* ═════════ View: 9 stasiun latih dan 3 stasiun uji ═════════ */
+const ss = $('#svg-sta'); const sg = mk('g',{},ss);
+const TRAIN=['Aotizhongxin','Changping','Dongsi','Guanyuan','Gucheng','Huairou','Nongzhanguan','Tiantan','Wanshouxigong'];
+const TEST=['Dingling','Wanliu','Shunyi'];
+tx(sg,'9 STASIUN LATIH',[60,60],15,'#7db4ff',{'letter-spacing':'.14em'});
+tx(sg,'3 STASIUN UJI',[640,60],15,'#ffc266',{'letter-spacing':'.14em'});
+TRAIN.forEach((n,i)=>{
+  const cx=110+(i%3)*160, cy=140+Math.floor(i/3)*115;
+  mk('circle',{cx,cy,r:28,fill:'#0f1c31',stroke:'#7db4ff','stroke-width':2.5},sg);
+  tx(sg,String(i+1),[cx,cy+1],18,'#c4dcff',{'text-anchor':'middle','dominant-baseline':'central'});
+  tx(sg,n,[cx,cy+52],14,'#c4c7d4',{'text-anchor':'middle'});
+});
+mk('path',{d:'M545 262H600M590 252l10 10-10 10',fill:'none',stroke:'#c4dcff','stroke-width':3},sg);
+tx(sg,'uji di tempat lain',[572,300],13,'#80849a',{'text-anchor':'middle','letter-spacing':'.08em'});
+TEST.forEach((n,i)=>{
+  const cx=740, cy=140+i*115;
+  mk('circle',{cx,cy,r:28,fill:'none',stroke:'#ffc266','stroke-width':2.5,'stroke-dasharray':'5 5'},sg);
+  tx(sg,String(i+1),[cx,cy+1],18,'#ffc266',{'text-anchor':'middle','dominant-baseline':'central'});
+  tx(sg,n,[cx,cy+52],14,'#c4c7d4',{'text-anchor':'middle'});
+});
+
+/* ═════════ View: pengguna dan keputusan ═════════ */
+const sgn = $('#svg-guna'); const gu = mk('g',{},sgn);
+function card(g,x,y,w,h,title,col){
+  mk('rect',{x,y,width:w,height:h,rx:4,class:'tcard'},g); mk('rect',{x,y,width:4,height:h,fill:col},g);
+  const ls=title.split('|'); ls.forEach((l,k)=>tx(g,l,[x+26,y+h/2+8-(ls.length-1)*14+k*28],22,'#f1f2f6',{'font-family':SANS,'font-weight':600}));
+}
+const gUs=mk('g',{},gu), gAr=mk('g',{},gu), gDk=mk('g',{},gu);
+tx(gUs,'PENGGUNA',[50,70],15,'#7db4ff',{'letter-spacing':'.14em'});
+card(gUs,50,100,330,110,'Warga','#7db4ff');
+card(gUs,50,250,330,110,'Otoritas kesehatan|lingkungan','#7db4ff');
+mk('path',{d:'M400 230H535M525 218l12 12-12 12',fill:'none',stroke:'#c4dcff','stroke-width':3},gAr);
+tx(gAr,'PM2.5 JAM T+24',[468,206],13,'#80849a',{'text-anchor':'middle','letter-spacing':'.06em'});
+tx(gDk,'KEPUTUSAN',[560,70],15,'#ffc266',{'letter-spacing':'.14em'});
+card(gDk,560,100,340,110,'Atur jadwal aktivitas|di luar ruangan','#ffc266');
+card(gDk,560,250,340,110,'Imbauan pemakaian|masker','#ffc266');
+[gUs,gAr,gDk].forEach(g=>g.style.transition='opacity .5s ease');
+function setGuna(k){ gUs.style.opacity=1; gAr.style.opacity=k>=1?1:0; gDk.style.opacity=k>=1?1:0; }
+
+/* ═════════ View: risiko prediksi terlalu rendah (data nyata Tiantan) ═════════ */
+const rg = mk('g',{},se);
+const RISK_T=82, R_PRED=EX[RISK_T], R_REAL=EX[RISK_T+24];
+const RB={y0:90,y1:420,vmax:180}; const ryv=v=>RB.y1-v/RB.vmax*(RB.y1-RB.y0);
+tx(rg,'CONTOH DATA TIANTAN: '+jamStr(RISK_T).toUpperCase()+' (JAM T)',[70,52],14,'#80849a',{'letter-spacing':'.12em'});
+mk('line',{x1:70,x2:560,y1:RB.y1,y2:RB.y1,stroke:'rgba(255,255,255,.28)'},rg);
+[[130,R_PRED,'Prediksi','#7db4ff'],[330,R_REAL,'Kenyataan t+24','#ffc266']].forEach(([x,v,lb,c])=>{
+  mk('rect',{x,y:ryv(v),width:110,height:RB.y1-ryv(v),fill:c,'fill-opacity':.7},rg);
+  tx(rg,String(v),[x+55,ryv(v)-12],26,'#f1f2f6',{'text-anchor':'middle','font-weight':500});
+  tx(rg,lb,[x+55,RB.y1+30],16,'#c4c7d4',{'text-anchor':'middle','font-family':SANS});
+});
+mk('path',{d:'M470 '+ryv(R_PRED)+'H490V'+ryv(R_REAL)+'H470',fill:'none',stroke:'#ffc266','stroke-width':2},rg);
+tx(rg,'galat '+(R_REAL-R_PRED),[504,(ryv(R_PRED)+ryv(R_REAL))/2+6],24,'#ffc266',{'font-weight':500});
+tx(rg,'µg/m³',[70,RB.y0-14],13,'#80849a');
+tx(rg,'Prediksi di sini memakai nilai jam t sebagai tebakan untuk jam t+24.',[70,478],14,'#80849a');
+tx(rg,'Udara tampak bersih, tetapi esoknya tinggi: warga tidak diperingatkan.',[70,502],14,'#80849a');
 
 /* ═════════ View: RMSE pada contoh hipotetis (bukan data) ═════════ */
 const sm = $('#svg-met'); const mg = mk('g',{},sm);
@@ -464,65 +492,22 @@ mHit.addEventListener('pointerup',()=>{mDrag=false;}); mHit.addEventListener('po
 $$('#mpre button').forEach(b=>b.addEventListener('click',()=>{PRESET[b.dataset.p].forEach((v,i)=>{GAL[i]=v;});updMet();}));
 updMet();
 
-/* ═════════ View 3: tiga tantangan ═════════ */
-const st3 = $('#svg-tan'); const tg = mk('g',{},st3);
-const CARDS=[
-  {n:'01',t:'Nilai hilang',d:'Data sensor sering terputus di jam tertentu. Proses pengisian (imputasi) tidak boleh mengambil informasi dari jam masa depan.',ic:g=>{
-    mk('path',{d:'M16 78 L40 50 L62 66 L86 30',fill:'none',stroke:'#c4dcff','stroke-width':3,'stroke-linejoin':'round'},g);
-    mk('path',{d:'M96 28 L120 54 L140 40 L164 70',fill:'none',stroke:'#c4dcff','stroke-width':3,'stroke-linejoin':'round'},g);
-    mk('line',{x1:86,y1:30,x2:96,y2:28,stroke:'#ffc266','stroke-width':3,'stroke-dasharray':'3 5'},g);
-    tx(g,'NA',[90,17],13,'#ffc266',{'text-anchor':'middle','font-weight':500});}},
-  {n:'02',t:'Validasi berurutan',d:'Data tidak boleh diacak. Model harus dilatih menggunakan masa lalu untuk menguji kemampuannya di masa depan.',ic:g=>{
-    mk('rect',{x:14,y:44,width:100,height:30,fill:'#7db4ff','fill-opacity':.55},g);
-    mk('rect',{x:114,y:44,width:50,height:30,fill:'none',stroke:'#c4dcff','stroke-width':2,'stroke-dasharray':'4 4'},g);
-    mk('path',{d:'M14 92H164M156 86l8 6-8 6',fill:'none',stroke:'#80849a','stroke-width':2},g);
-    tx(g,'WAKTU',[14,26],12,'#80849a',{'letter-spacing':'.12em'});}},
-  {n:'03',t:'Uji di stasiun lain',d:'Model dievaluasi pada stasiun uji, yaitu stasiun yang tidak dipakai untuk melatih, untuk melihat seberapa jauh performanya turun.',ic:g=>{
-    mk('circle',{cx:44,cy:56,r:16,fill:'#0f1c31',stroke:'#7db4ff','stroke-width':2.5},g);
-    mk('circle',{cx:134,cy:56,r:16,fill:'none',stroke:'#ffc266','stroke-width':2.5,'stroke-dasharray':'4 4'},g);
-    mk('path',{d:'M66 56H110M102 50l8 6-8 6',fill:'none',stroke:'#c4dcff','stroke-width':2.5},g);
-    tx(g,'LATIH',[44,92],12,'#80849a',{'text-anchor':'middle'}); tx(g,'UJI',[134,92],12,'#ffc266',{'text-anchor':'middle'});}}
-];
-CARDS.forEach((c,i)=>{
-  const x=24+i*288, og=mk('g',{transform:'translate('+x+',30)'},tg), g=mk('g',{class:'tc'},og); g.style.opacity=0; g.style.transform='translateY(18px)';
-  g.style.transition='opacity .6s ease '+(i*180)+'ms,transform .6s ease '+(i*180)+'ms';
-  mk('rect',{class:'tcard',width:266,height:440,rx:4},g); mk('rect',{width:266,height:4,fill:i===2?'#ffc266':'#7db4ff'},g);
-  tx(g,c.n,[22,46],14,'#7db4ff',{'letter-spacing':'.14em'});
-  const ig=mk('g',{transform:'translate(36,70)'},g); c.ic(ig);
-  const t=tx(g,c.t,[22,222],25,'#f1f2f6',{'font-family':'Space Grotesk,Segoe UI,sans-serif','font-weight':600});
-  // keterangan: bungkus manual per kata
-  const words=c.d.split(' '); let line='',ly=258; const lines=[];
-  words.forEach(w=>{ if((line+" "+w).trim().length>25){lines.push(line.trim());line=w;} else line+=' '+w; }); lines.push(line.trim());
-  lines.forEach((l,k)=>tx(g,l,[22,ly+k*28],18,'#c4c7d4',{'font-family':'Space Grotesk,Segoe UI,sans-serif'}));
-});
-
-/* ═════════ View 4: rumusan satu kalimat ═════════ */
-$('#sent').innerHTML =
- 'Model ini membantu <span class="t"><i>pengguna</i>warga dan otoritas kesehatan lingkungan</span> untuk <span class="t br"><i>keputusan</i>membatasi paparan</span>, '
- +'dengan memprediksi <span class="t am"><i>target</i>PM2.5 pada jam t+24</span> dari <span class="t"><i>fitur</i>riwayat PM2.5, polutan lain, dan cuaca sampai jam t</span>. '
- +'Kesalahan yang paling merugikan adalah <span class="t am"><i>jenis kesalahan</i>galat besar, terutama terlalu rendah saat polusi tinggi</span>, sehingga metrik utama adalah <span class="t br"><i>metrik</i>RMSE</span>.';
-$$('#sent .t').forEach((e,i)=>{e.classList.add('w');e.style.setProperty('--d',(i*420)+'ms');});
-
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 1 · PM2.5 sebagai deret waktu','Gambar 1 · Studi kasus: dari jam t ke jam t+24','Gambar 1 · Studi kasus: dari jam t ke jam t+24','Gambar 2 · Rumusan satu kalimat','Gambar 3 · RMSE, contoh sederhana','Gambar 4 · Siapa yang menentukan RMSE','Gambar 5 · Tiga tantangan wajib'];
-const VIEWS=['v-time','v-time','v-time','v-sent','v-met','v-err','v-tan'];
+const FIG=['Gambar 1 · Dari jam t ke jam t+24','Gambar 2 · 9 stasiun latih dan 3 stasiun uji','Gambar 3 · Pengguna dan keputusan','Gambar 3 · Pengguna dan keputusan','Gambar 4 · Risiko prediksi terlalu rendah','Gambar 5 · RMSE, contoh sederhana'];
+const VIEWS=['v-time','v-sta','v-guna','v-guna','v-risk','v-met'];
 function setView(i){
   $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i]));
   $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>');
-  $('#sent').classList.toggle('go',i===3);
-  $$('#svg-tan .tc').forEach(g=>{const on=i===6;g.style.opacity=on?1:0;g.style.transform=on?'none':'translateY(18px)';});
-  fillBar(BAR2,i===5);
 }
 const STEPS=[
-  ()=>{ blocks(0); setView(0); markOn=false; futureOn=false; placeT(); readoutNow('Contoh nyata: Tiantan','336<span class="u">jam</span>'); caption('Tiap titik satu jam: <b>14 hari</b> PM2.5 di stasiun Tiantan (11 sampai 24 Nov 2013, data latih). Kurvanya naik turun mengikuti waktu, dan nilai sekarang cenderung mirip dengan beberapa jam sebelumnya.'); },
-  ()=>{ blocks(1); setView(1); markOn=true; futureOn=false; placeT(); caption('Geser garis putih untuk menentukan jam <b>t</b>. Data yang tersedia hanya di sisi kiri; kondisi di sisi kanan <b>belum terjadi</b> dan menjadi fokus prediksi.'); },
-  ()=>{ blocks(2); setView(2); markOn=true; futureOn=true; placeT(); caption('Cincin kuning menandai <b>target</b> (24 jam ke depan). Pada titik awal, udara terpantau bersih (21 µg/m³), namun melonjak ke 157 keesokan harinya. Silakan geser garis untuk melihat pola jam lainnya.'); },
-  ()=>{ blocks(3); setView(3); readoutNow('Metrik','RMSE'); caption('Tiap bagian kasus punya tempat di kalimat: <b>warga</b> memutuskan <b>membatasi paparan</b>, target <b>PM2.5 jam t+24</b>. Metrik dipilih dari <b>biaya kesalahan</b>, bukan dari kebiasaan.'); },
-  ()=>{ blocks(4); setView(4); readoutNow('Contoh hipotetis','RMSE'); caption('Seret batang kuning atau pilih skenario, rumus di kanan ikut berubah. Luas persegi adalah galat dikuadratkan, sehingga <b>satu galat besar membuat RMSE naik jauh</b>. Contoh hipotetis, bukan data.'); },
-  ()=>{ blocks(5); setView(5); readoutNow('Porsi 5% galat terbesar', fd(PG.top5_porsi_kuadrat)+'%<span class="u">dari galat kuadrat</span>'); caption('Hanya <b>5%</b> galat terbesar menyumbang <b>'+fd(PG.top5_porsi_kuadrat)+'%</b> dari galat kuadrat, dasar RMSE. RMSE peka terhadap prediksi yang meleset jauh.'); },
-  ()=>{ blocks(6); setView(6); readoutNow('Tantangan wajib','3'); caption('Tiga tantangan wajib dari dosen. Ketiganya menentukan rancangan di Tahap 2 dan Tahap 3.'); }
+  ()=>{ blocks(0); setView(0); markOn=true; futureOn=true; placeT(); caption('Geser garis putih untuk memilih jam <b>t</b>. Cincin kuning adalah PM2.5 pada <b>t+24</b>, yaitu yang diprediksi. Contoh: Tiantan, 11 sampai 24 Nov 2013.'); },
+  ()=>{ blocks(1); setView(1); readoutNow('Stasiun','9 + 3'); caption('Stasiun uji tidak dipakai untuk melatih, jadi hasilnya menunjukkan kemampuan model di tempat baru.'); },
+  ()=>{ blocks(2); setView(2); setGuna(0); readoutNow('Target pengguna','2'); caption('Pengguna prediksi ini ada dua kelompok.'); },
+  ()=>{ blocks(3); setView(3); setGuna(1); readoutNow('Pemanfaatan','2'); caption('Prediksi dipakai untuk dua keputusan: jadwal aktivitas di luar ruangan dan imbauan masker.'); },
+  ()=>{ blocks(4); setView(4); readoutNow('Galat terlalu rendah', (R_REAL-R_PRED)+'<span class="u">µg/m³</span>'); caption('Prediksi <b>'+R_PRED+'</b> padahal kenyataannya <b>'+R_REAL+'</b>. Kesalahan jenis ini paling merugikan karena warga tidak diingatkan saat udara buruk.'); },
+  ()=>{ blocks(5); setView(5); readoutNow('Contoh hipotetis','RMSE'); caption('Seret batang kuning: <b>satu galat besar membuat RMSE naik jauh</b>. Contoh hipotetis, bukan data.'); }
 ];
-function RESET_HOOK(){ tIdx=82; futureOn=false; markOn=true; $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); fillBar(BAR2,false); $('#sent').classList.remove('go'); $$('#svg-tan .tc').forEach(g=>{g.style.opacity=0;}); }
+function RESET_HOOK(){ tIdx=82; futureOn=true; markOn=true; $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); }
 
 
 /* ═════════ Progres bawah ═════════ */

@@ -20,7 +20,7 @@ Maju di langkah terakhir pindah ke slide berikutnya, mundur di langkah pertama k
 | No | Slide | Waktu | Langkah | Isi utama | Sumber di Penjelasan Proyek |
 |---|---|---|---|---|---|
 | 1 | Judul | 0,5 mnt | 1 | Judul "Peramalan PM2.5 Beijing 24 Jam ke Depan", satu baris teks kecil lima tahap (rumusan masalah, eksplorasi dan praproses, skema validasi, *baseline*, model lanjutan) tanpa kotak, penyaji, NIM, gambar garis SVG gerbang Tiananmen (ikon Beijing) lengkap dengan awan, pepohonan, tembok samping, tugu *huabiao*, dan perbukitan, memudar di bagian dasar, samar di belakang animasi *time series*, tiga gambar meme (kakek di depan, emoji jempol dan *social credit* di belakangnya, tidak sejajar) dengan balon ucapan kecil | |
-| 2 | Tahap 1: rumusan masalah dan metrik | 1,5 | 7 | Mengalir dari PM2.5 dan deret waktu, studi kasus warga, yang diprediksi (jam t+24), rumusan satu kalimat, RMSE (contoh sederhana lalu data nyata), tiga tantangan | Tahap 1 |
+| 2 | Tahap 1: rumusan masalah dan metrik | 1,5 | 6 | Enam butir rumusan: tugas utama (jam t ke t+24, Beijing), 9 stasiun latih dan 3 stasiun uji, target pengguna, pemanfaatan hasil, risiko utama (contoh data Tiantan), metrik RMSE (contoh sederhana) | Tahap 1 |
 | 3 | Tahap 2: eksplorasi dan praproses | 2,5 | 6 | 12 × 35.064 = 420.768 baris, satu baris latihan dengan 29 fitur, aturan fitur (aman atau bocor), EDA, nilai hilang, alur praproses | Tahap 2 |
 | 4 | Tahap 3: skema validasi | 2,5 | 6 | Berurutan lawan acak, lima *fold*, *gap* 24 jam, praproses di dalam *pipeline*, 9 stasiun latih dan 3 stasiun uji, yang dicegah dan yang diakui | Tahap 3 |
 | 5 | Tahap 4: *baseline* | 1,5 | 4 | *Naive forecast*, RMSE 86,82 ± 24,70 per *fold*, porsi galat besar pada RMSE, cara membaca hasil model nanti | Tahap 4 |
