@@ -336,10 +336,7 @@ RF.forEach((v,i)=>{ const x=BX0+i*SLOT+(SLOT-BW)/2, h=BY1-by(v), col=WIN[i]?AMB:
   const hr=mk('rect',{x:BX0+i*SLOT,y:BY0-10,width:SLOT,height:BY1-BY0+10,fill:'transparent',class:'hov'},sf);
   const n=TRAIN[i];
   hr.addEventListener('mousemove',ev=>tip('<small>Fold '+(i+1)+' · validasi '+dstr(n+GAPH)+' sampai '+dstr(n+GAPH+VAL-1)+'</small>RMSE '+fd1(v),ev)); hr.addEventListener('mouseleave',tipOff); });
-mk('rect',{x:74,y:452,width:14,height:14,fill:AMB,'fill-opacity':.8},sf); tx(sf,'validasi mencakup musim dingin',[96,464],13,'#c4c7d4');
-mk('rect',{x:394,y:452,width:14,height:14,fill:BLUE,'fill-opacity':.8},sf); tx(sf,'validasi musim hangat',[416,464],13,'#c4c7d4');
-mk('line',{x1:620,x2:644,y1:459,y2:459,stroke:'#f1f2f6','stroke-width':1.8,'stroke-dasharray':'5 4'},sf); tx(sf,'rata-rata 86,82, pita = ± 24,70',[654,464],13,'#c4c7d4');
-tx(sf,'Musim diturunkan dari tanggal validasi. Dugaan sebab sd besar: beda musim.',[74,494],13,GREY);
+mk('line',{x1:BX0,x2:BX0+26,y1:462,y2:462,stroke:'#f1f2f6','stroke-width':1.8,'stroke-dasharray':'5 4'},sf); tx(sf,'rata-rata 86,82 (pita = ± 24,70)',[BX0+36,467],14,'#c4c7d4');
 
 /* ═════════ V2: RMSE dan MAE ═════════ */
 const sm=$('#svg-mae'); const MX0=214, MX1=840, MSC=(MX1-MX0)/130, mxv=v=>MX0+v*MSC;
@@ -409,7 +406,7 @@ function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS
   if(i===1) setTimeout(()=>sf.classList.add('go'),80); if(i===2) setTimeout(()=>sm.classList.add('go'),80); }
 const STEPS=[
   ()=>{ blocks(0); setView(0); placeT(); caption('Prediksi <em>naive</em> = nilai sekarang (biru). Kenyataan 24 jam kemudian di lingkaran kuning. Seret garis putih. Korelasi jam t dan t+24 hanya <b>0,40</b>.'); },
-  ()=>{ blocks(1); setView(1); readoutNow('RMSE rata-rata','86,82 <span class="u">±</span> 24,70'); caption('RMSE <em>naive</em> per <em>fold</em>, data latih 9 stasiun. Validasi musim dingin sekitar <b>100</b>, musim hangat sekitar <b>60</b>. Arahkan kursor ke batang.'); },
+  ()=>{ blocks(1); setView(1); readoutNow('RMSE rata-rata','86,82 <span class="u">±</span> 24,70'); caption('RMSE <em>naive</em> per <em>fold</em> pada data latih 9 stasiun. Arahkan kursor ke batang untuk melihat periode validasi.'); },
   ()=>{ blocks(2); setView(2); readoutNow('MAE rata-rata','59,39 <span class="u">±</span> 16,53'); caption('MAE jauh di bawah RMSE. Hanya <b>5%</b> galat terbesar menyumbang <b>48,7%</b> jumlah kuadrat galat, tetapi <b>22,1%</b> galat mutlak.'); },
   ()=>{ blocks(3); setView(3); setM(70); caption('Syarat model lanjutan: <b>menang di setiap <em>fold</em></b>, bukan hanya rata-rata di bawah 86,82. Seret garis biru untuk mencoba.'); }
 ];
