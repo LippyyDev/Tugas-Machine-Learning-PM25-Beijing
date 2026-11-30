@@ -2,7 +2,7 @@
 
 Ringkasan versi mudah dibaca. Angka diambil dari hasil eksekusi *notebook* pada data latih. Data uji belum pernah dibuka.
 
-Proyek ini memprediksi konsentrasi PM2.5 di Beijing 24 jam ke depan (regresi deret waktu) dengan dataset Beijing Multi-Site Air Quality dari UCI (12 stasiun, data per jam, Maret 2013 sampai Februari 2017). Model dilatih pada 9 stasiun dan diuji pada 20% periode terakhir, termasuk 3 stasiun yang tidak pernah dilihat saat pelatihan (Dingling, Wanliu, Shunyi). Metrik utama RMSE, dengan MAE sebagai pendamping. Tiga tantangan dari dosen: nilai hilang pada sensor, validasi berurutan waktu, dan uji di stasiun lain (pergeseran distribusi). Yang dinilai bukan skor tertinggi, melainkan evaluasi yang benar dan bebas kebocoran data. Alurnya tujuh tahap, dijelaskan di bawah.
+Proyek ini memprediksi konsentrasi PM2.5 di Beijing 24 jam ke depan (regresi deret waktu) dengan dataset Beijing Multi-Site Air Quality dari UCI (12 stasiun, data per jam, Maret 2013 sampai Februari 2017). Model dilatih pada 9 stasiun dan diuji pada 20% periode terakhir, termasuk 3 stasiun yang tidak pernah dilihat saat pelatihan (Dingling, Wanliu, Shunyi). Metrik yang dipakai hanya RMSE. Tiga tantangan dari dosen: nilai hilang pada sensor, validasi berurutan waktu, dan uji di stasiun lain (pergeseran distribusi). Yang dinilai bukan skor tertinggi, melainkan evaluasi yang benar dan bebas kebocoran data. Alurnya tujuh tahap, dijelaskan di bawah.
 
 ## Tahap 1. Rumusan masalah dan metrik
 
@@ -14,7 +14,7 @@ Tahap 1 dikerjakan sebelum membuka data. Panduan meminta tiga pertanyaan dijawab
 | Untuk siapa? | Warga dan otoritas kesehatan lingkungan |
 | Keputusan apa yang diambil dari prediksi? | Membatasi paparan, misalnya aktivitas di luar ruangan dan pemakaian masker |
 | Kesalahan mana yang paling merugikan? | Galat besar, terutama prediksi yang terlalu rendah saat polusi tinggi |
-| Bagaimana mengukurnya? | **RMSE** sebagai metrik utama, karena menghukum galat besar lebih berat. MAE sebagai pendamping |
+| Bagaimana mengukurnya? | **RMSE**, satu-satunya metrik, karena menghukum galat besar lebih berat |
 
 ## Tahap 2. Eksplorasi dan praproses
 
@@ -124,17 +124,17 @@ Pengaturan RF lain dikunci: 100 pohon, kedalaman tidak dibatasi, tiap pohon mema
 
 **Hasil.**
 
-| Model | RMSE (rata-rata ± sd antar *fold*) | MAE | Perbaikan RMSE vs *naive* | *Fold* lebih baik dari *naive* |
+| Model | RMSE (rata-rata ± sd antar *fold*) | Perbaikan RMSE vs *naive* | *Fold* lebih baik dari *naive* |
 |---|---|---|---|---|
-| *Naive forecast* | 86,82 ± 24,70 | 59,39 ± 16,53 | n/a | n/a |
-| Ridge, `alpha=1000` | 72,83 ± 19,38 | 54,51 ± 13,00 | 16,1% | 5 dari 5 |
-| *Random forest* (`min_samples_leaf=200`, `max_features=0,33`) | 72,91 ± 19,40 | 54,38 ± 13,32 | 16,0% | 5 dari 5 |
+| *Naive forecast* | 86,82 ± 24,70 | n/a | n/a |
+| Ridge, `alpha=1000` | 72,83 ± 19,38 | 16,1% | 5 dari 5 |
+| *Random forest* (`min_samples_leaf=200`, `max_features=0,33`) | 72,91 ± 19,40 | 16,0% | 5 dari 5 |
 
 ![RMSE tiap fold untuk naive dan Ridge: Ridge lebih rendah dari naive di kelima fold](../Hasil/Gambar/t5_01_ridge_per_fold.png)
 
 ![RMSE tiap fold untuk naive, Ridge, dan random forest](../Hasil/Gambar/t5_05_ridge_vs_rf_per_fold.png)
 
-*Cara membaca:* di setiap *fold*, Ridge dan RF sama-sama lebih rendah dari *naive*. RMSE turun sekitar 14 (sekitar 16%) dan MAE turun sekitar 5 (sekitar 8%). **Ridge dan RF tidak terbedakan:** selisih RMSE berpasangan (RF dikurangi Ridge) rata-rata 0,08 dengan simpangan baku 1,15, dan RF lebih baik di 3 dari 5 *fold*, jadi tidak ada klaim bahwa salah satunya lebih baik. Angka ini nilai validasi, bukan kinerja akhir, dan skornya optimistis karena dipilih dari beberapa konfigurasi pada *fold* yang sama (eksperimen lama 22 Nov yang memuat RF juga pernah dilihat). Model dibekukan dulu, lalu data uji dibuka satu kali di Tahap 6. Rincian: `Laporan/Tabel Hasil Percobaan Tahap 5.md`.
+*Cara membaca:* di setiap *fold*, Ridge dan RF sama-sama lebih rendah dari *naive*. RMSE turun sekitar 14 (sekitar 16%). **Ridge dan RF tidak terbedakan:** selisih RMSE berpasangan (RF dikurangi Ridge) rata-rata 0,08 dengan simpangan baku 1,15, dan RF lebih baik di 3 dari 5 *fold*, jadi tidak ada klaim bahwa salah satunya lebih baik. Angka ini nilai validasi, bukan kinerja akhir, dan skornya optimistis karena dipilih dari beberapa konfigurasi pada *fold* yang sama (eksperimen lama 22 Nov yang memuat RF juga pernah dilihat). Model dibekukan dulu, lalu data uji dibuka satu kali di Tahap 6. Rincian: `Laporan/Tabel Hasil Percobaan Tahap 5.md`.
 
 ## Tahap 6. Evaluasi dan diagnosis
 
@@ -143,7 +143,7 @@ Memeriksa apakah model terlalu sederhana (*underfitting*) atau terlalu menghafal
 
 ![Learning curve RMSE latih dan validasi untuk Ridge dan random forest: kurva datar sejak 50 persen data dan celah kecil](../Hasil/Gambar/t6_02_learning_curve.png)
 
-**Hasil (29 Nov 2026).** *Learning curve* datar dan celah latih dengan validasi kecil, jadi cenderung *underfitting* atau keterbatasan informasi fitur pada horizon 24 jam, bukan *overfitting*. Konfigurasi dibekukan (*commit* `f3b811f`), lalu data uji dibuka satu kali. Ridge (model final) RMSE 72,27 dan MAE 50,46, *naive* 88,16 dan 57,59, *random forest* (pembanding) 71,72 dan 49,11, pada 12 stasiun. Ridge mengalahkan *naive* di semua stasiun dan skornya dekat dengan CV (72,83 ± 19,38), meski periode uji hanya sekitar 9,5 bulan. Tidak terlihat biaya pergeseran stasiun (perbaikan terhadap *naive* 18,7% di stasiun uji, 17,8% di stasiun latih). Rincian: `Laporan/Ringkasan Hasil Per Tahapan.md`.
+**Hasil (29 Nov 2026).** *Learning curve* datar dan celah latih dengan validasi kecil, jadi cenderung *underfitting* atau keterbatasan informasi fitur pada horizon 24 jam, bukan *overfitting*. Konfigurasi dibekukan (*commit* `f3b811f`), lalu data uji dibuka satu kali. Ridge (model final) RMSE 72,27, *naive* 88,16, *random forest* (pembanding) 71,72, pada 12 stasiun. Ridge mengalahkan *naive* di semua stasiun dan skornya dekat dengan CV (72,83 ± 19,38), meski periode uji hanya sekitar 9,5 bulan. Tidak terlihat biaya pergeseran stasiun (perbaikan terhadap *naive* 18,7% di stasiun uji, 17,8% di stasiun latih). Rincian: `Laporan/Ringkasan Hasil Per Tahapan.md`.
 
 ![RMSE data uji per stasiun untuk naive, Ridge, dan random forest: Ridge lebih rendah dari naive di semua 12 stasiun](../Hasil/Gambar/t7_01_rmse_uji_per_stasiun.png)
 

@@ -1,6 +1,6 @@
-Model,RMSE rata-rata,RMSE sd,MAE rata-rata,Selisih RMSE vs K0,sd selisih,Fold lebih baik dari K0,RMSE >250 (gabungan),Bias >250,Recall >150,Alarm palsu (proporsi)
-K0 Ridge (acuan),72.834,19.382,54.515,0.0,0.0,0 dari 5,216.672,-199.97,0.129,0.494
-K1 Ridge berbobot,77.667,18.241,60.068,4.834,2.719,0 dari 5,176.084,-153.29,0.446,0.565
-K2 Ridge log-target,77.291,18.497,57.146,4.458,2.491,0 dari 5,234.266,-216.012,0.112,0.618
-K3 HGB galat kuadrat,75.285,20.649,54.981,2.452,3.533,1 dari 5,216.847,-192.485,0.225,0.533
-"K4 HGB kuantil 0,75",81.04,17.158,62.572,8.206,3.377,0 dari 5,180.577,-150.358,0.496,0.6
+Model,RMSE rata-rata,RMSE sd,Selisih RMSE vs K0,sd selisih,Fold lebih baik dari K0,RMSE >250 (gabungan),Bias >250,Recall >150,Alarm palsu (proporsi)
+K0 Ridge (acuan),72.834,19.382,0.0,0.0,0 dari 5,216.672,-199.97,0.129,0.494
+K1 Ridge berbobot,77.667,18.241,4.834,2.719,0 dari 5,176.084,-153.29,0.446,0.565
+K2 Ridge log-target,77.291,18.497,4.458,2.491,0 dari 5,234.266,-216.012,0.112,0.618
+K3 HGB galat kuadrat,75.285,20.649,2.452,3.533,1 dari 5,216.847,-192.485,0.225,0.533
+"K4 HGB kuantil 0,75",81.04,17.158,8.206,3.377,0 dari 5,180.577,-150.358,0.496,0.6

@@ -1,10 +1,10 @@
-kelompok,model,baris,RMSE,MAE,Perbaikan RMSE vs naive (%)
-stasiun_latih,Naive forecast,60630,89.656,58.507,0.0
-stasiun_latih,Ridge (model final),60630,73.665,51.23,17.837
-stasiun_latih,Random forest (pembanding),60630,73.116,49.842,18.448
-stasiun_uji,Naive forecast,20074,83.477,54.825,0.0
-stasiun_uji,Ridge (model final),20074,67.879,48.131,18.685
-stasiun_uji,Random forest (pembanding),20074,67.313,46.912,19.363
-semua,Naive forecast,80704,88.16,57.591,0.0
-semua,Ridge (model final),80704,72.269,50.459,18.025
-semua,Random forest (pembanding),80704,71.717,49.113,18.652
+kelompok,model,baris,RMSE,Perbaikan RMSE vs naive (%)
+stasiun_latih,Naive forecast,60630,89.656,0.0
+stasiun_latih,Ridge (model final),60630,73.665,17.837
+stasiun_latih,Random forest (pembanding),60630,73.116,18.448
+stasiun_uji,Naive forecast,20074,83.477,0.0
+stasiun_uji,Ridge (model final),20074,67.879,18.685
+stasiun_uji,Random forest (pembanding),20074,67.313,19.363
+semua,Naive forecast,80704,88.16,0.0
+semua,Ridge (model final),80704,72.269,18.025
+semua,Random forest (pembanding),80704,71.717,18.652

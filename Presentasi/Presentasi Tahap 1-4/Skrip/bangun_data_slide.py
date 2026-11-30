@@ -84,9 +84,7 @@ k = int(np.ceil(0.05 * urut.size))
 porsi = {
     "n_pasang": int(galat.size),
     "top5_porsi_kuadrat": round(float((urut[:k] ** 2).sum() / (urut ** 2).sum()) * 100, 1),
-    "top5_porsi_mutlak": round(float(urut[:k].sum() / urut.sum()) * 100, 1),
     "rmse": round(float(np.sqrt((galat ** 2).mean())), 1),
-    "mae": round(float(mutlak.mean()), 1),
 }
 
 # 6. Rata-rata harian Tiantan sepanjang data latih (latar slide judul)
