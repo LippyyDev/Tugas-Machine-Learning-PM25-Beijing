@@ -186,21 +186,17 @@ svg .fade{transition:opacity .45s ease}
       <p>Dua model dipilih berdasarkan kecocokannya dengan karakteristik data. <b>Ridge Regression</b>: penalti L2-nya menjaga stabilitas koefisien dan mencegah <em>overfitting</em> pada fitur yang saling berkorelasi. <b><em>Random Forest</em></b>: mampu menangkap pola kompleks dan tahan terhadap nilai ekstrem (<em>outlier</em>).</p></div>
     <div class="blk" id="b2"><span class="lbl">02 · Mengapa Dua Model Dibandingkan</span>
       <p>Kedua model dievaluasi pada <em>fold</em> yang sama dengan <em>baseline</em>, <b>bukan untuk mencari model terbaik secara mutlak</b>, melainkan menguji pola hubungan data: apakah PM2.5 jam t+24 lebih akurat diprediksi lewat pendekatan linear (Ridge) atau interaksi cuaca nonlinear (<em>Random Forest</em>).</p></div>
-    <div class="blk" id="b3"><span class="lbl">03 · Ridge</span>
-      <p><b>Ridge</b> adalah model linear yang <b>mengecilkan semua bobot</b> fitur, tetapi tidak ada yang jadi nol.</p></div>
-    <div class="blk" id="b4"><span class="lbl">04 · <em>Random Forest</em></span>
-      <p><b><em>Random forest</em></b> adalah kumpulan <b>100 pohon keputusan</b>. Tiap pohon dilatih pada sampel dan subset fitur yang diacak, lalu prediksinya <b>dirata-ratakan</b>.</p></div>
-    <div class="blk" id="b5"><span class="lbl">05 · Pengaturan Hiperparameter</span>
+    <div class="blk" id="b3"><span class="lbl">03 · Pengaturan Hiperparameter</span>
       <p>Sebelum <em>tuning</em> dijalankan, ditetapkan <b>5 nilai <em>alpha</em></b> untuk Ridge dan <b>6 kombinasi pengaturan</b> untuk <em>Random Forest</em>. Tiap konfigurasi diuji pada 5 <em>fold</em> validasi, lalu dipilih yang rata-rata RMSE-nya terendah.</p></div>
-    <div class="blk" id="b6"><span class="lbl">06 · Diuji Sama Seperti <em>Naive</em></span>
+    <div class="blk" id="b4"><span class="lbl">04 · Diuji Sama Seperti <em>Naive</em></span>
       <p>Fitur, lima <em>fold</em>, baris yang dinilai, dan praproses sama dengan <em>naive forecast</em> dan sama untuk kedua model, jadi angkanya bisa dibandingkan langsung. <b>Data uji tidak dibuka.</b> Bedanya, model dilatih dan setelannya dipilih di <em>fold</em> yang sama, sehingga skornya sedikit optimistis.</p></div>
-    <div class="blk" id="b7"><span class="lbl">07 · Hasil <em>Tuning</em> Ridge</span>
+    <div class="blk" id="b5"><span class="lbl">05 · Hasil <em>Tuning</em> Ridge</span>
       <p>Kurvanya <b>hampir datar</b>: RMSE hanya bergeser 72,94 sampai 72,83 untuk <em>alpha</em> 0,1 sampai 1000, jadi hasil tidak bergantung pada angka <em>alpha</em>. Terpilih <em>alpha</em> 1000, yang berada di tepi daftar (keterbatasan).</p></div>
-    <div class="blk" id="b8"><span class="lbl">08 · Hasil <em>Tuning Random Forest</em></span>
+    <div class="blk" id="b6"><span class="lbl">06 · Hasil <em>Tuning Random Forest</em></span>
       <p>RMSE berkisar <b>72,91 sampai 75,79</b>. Turun saat <em>min_samples_leaf</em> membesar dan <em>max_features</em> mengecil. Terpilih <em>min_samples_leaf</em> 200 dan <em>max_features</em> 0,33, keduanya di tepi daftar (keterbatasan).</p></div>
-    <div class="blk" id="b9"><span class="lbl">09 · RMSE di Lima <em>Fold</em></span>
+    <div class="blk" id="b7"><span class="lbl">07 · RMSE di Lima <em>Fold</em></span>
       <p>Di <b>setiap <em>fold</em></b>, kedua model lebih rendah dari <em>naive</em>. Rata-rata lima <em>fold</em>: <em>naive</em> <b>86,82</b>, Ridge <b>72,83</b>, <em>random forest</em> <b>72,91</b>. <em>Random forest</em> lebih baik di 3 dari 5 <em>fold</em>.</p></div>
-    <div class="blk" id="b10"><span class="lbl">10 · Total RMSE, MAE, dan Selisihnya</span>
+    <div class="blk" id="b8"><span class="lbl">08 · Total RMSE, MAE, dan Selisihnya</span>
       <p>Dibanding <em>naive</em>, RMSE turun sekitar <b>16%</b> dan MAE sekitar <b>8%</b> pada kedua model. Ridge dan <em>random forest</em> <b>tidak terbedakan</b>: selisih RMSE berpasangan rata-rata 0,08 (sd 1,15). Ini nilai validasi: model dibekukan dulu, lalu <b>data uji dibuka satu kali di Tahap 6</b>.</p></div>
   </div>
 
@@ -212,8 +208,6 @@ svg .fade{transition:opacity .45s ease}
     </div>
     <div class="vwrap">
       <div class="view" id="v-banding"><svg class="vz" id="svg-banding" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-model"><svg class="vz" id="svg-model" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-rf"><svg class="vz" id="svg-rf" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-alasan"><svg class="vz" id="svg-alasan" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-grid"><svg class="vz" id="svg-grid" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-aturan"><svg class="vz" id="svg-aturan" viewBox="0 0 942 526"></svg></div>
@@ -280,79 +274,6 @@ const RF_F=[85.52,55.31,82.21,49.08,92.44], RF_M=72.91;
 const play=(items,gap=150)=>{ items.forEach((g,k)=>{ g.style.opacity=0; }); items.forEach((g,k)=>later(()=>{g.style.opacity=1;},120+k*gap)); };
 const fade=(parent)=>mk('g',{class:'fade'},parent);
 
-
-/* ═════════ V0: apa itu Ridge (animasi otomatis) ═════════ */
-const s0=$('#svg-model'); const G0=[];
-const gF=fade(s0); G0.push(gF);
-mk('rect',{x:24,y:16,width:894,height:52,fill:'#07080b',stroke:'rgba(255,255,255,.14)'},gF);
-tx(gF,'ramalan = (bobot × fitur 1) + (bobot × fitur 2) + … + (bobot × fitur 29)',[471,49],20,'#f1f2f6',{'text-anchor':'middle','font-family':SANS,'font-weight':500});
-const W0=[34,-22,48,12,-40,28,-8,20,-30,16];
-const ridgeW=(w,a)=>w/(1+3.5*a);
-const SC0=1.7, BASE0=250, BW0=44, BSTEP=80, BX0=24+(894-(9*BSTEP+BW0))/2;
-const gC=fade(s0); G0.push(gC);
-mk('rect',{x:24,y:84,width:894,height:340,fill:'#07080b',stroke:'rgba(125,180,255,.55)','stroke-width':2},gC);
-tx(gC,'MODEL LINEAR',[46,112],13,BLUE,{'letter-spacing':'.14em'});
-tx(gC,'Ridge',[46,150],30,'#f1f2f6',{'font-family':SANS,'font-weight':600});
-mk('line',{x1:46,x2:896,y1:BASE0,y2:BASE0,stroke:'rgba(255,255,255,.3)'},gC);
-const rBars=[];
-W0.forEach((w0,k)=>{ const x=BX0+k*BSTEP, h0=w0*SC0;
-  mk('rect',{x:x,y:h0>=0?BASE0-h0:BASE0,width:BW0,height:Math.abs(h0),fill:'none',stroke:'rgba(255,255,255,.26)','stroke-dasharray':'3 3'},gC);
-  rBars.push(mk('rect',{x:x,y:BASE0,width:BW0,height:0,fill:BLUE,'fill-opacity':.88},gC)); });
-tx(gC,'UKURAN BOBOT DIBANDING TANPA REM',[46,380],12,GREY,{'letter-spacing':'.12em'});
-const rPct=tx(gC,'100%',[46,412],26,'#f1f2f6',{'font-weight':500});
-tx(gC,'semua bobot mengecil, tidak ada yang menjadi nol',[896,412],16,BLUE,{'text-anchor':'end','font-family':SANS});
-const gM=fade(s0); G0.push(gM);
-tx(gM,'KEKUATAN "REM" (ALPHA), BERGERAK SENDIRI',[24,452],13,GREY,{'letter-spacing':'.12em'});
-const MX0=24, MX1=918, MY=480;
-mk('line',{x1:MX0,x2:MX1,y1:MY,y2:MY,stroke:'rgba(255,255,255,.22)','stroke-width':3,'stroke-linecap':'round'},gM);
-const mFill=mk('line',{x1:MX0,x2:MX0,y1:MY,y2:MY,stroke:AMB,'stroke-width':3,'stroke-linecap':'round'},gM);
-const mKnob=mk('circle',{cx:MX0,cy:MY,r:9,fill:'#0a0b10',stroke:AMB,'stroke-width':3},gM);
-tx(gM,'lemah',[MX0,506],14,'#c4c7d4',{'font-family':SANS}); tx(gM,'kuat',[MX1,506],14,'#c4c7d4',{'text-anchor':'end','font-family':SANS});
-tx(gM,'garis putus = bobot tanpa rem · batang = setelah dikecilkan',[MX1,452],12,GREY,{'text-anchor':'end'});
-tx(gM,'ilustrasi cara kerja, bukan bobot sebenarnya',[471,506],13,AMB,{'text-anchor':'middle'});
-const alphaAt=ms=>{ const u=(Math.max(0,ms)/1000)%9, sm=x=>x*x*(3-2*x);
-  if(u<1) return 0; if(u<4.5) return sm((u-1)/3.5); if(u<5.5) return 1; return 1-sm((u-5.5)/3.5); };
-function drawAnim(a){
-  let tot=0, tot0=0;
-  W0.forEach((w0,k)=>{ const w=ridgeW(w0,a), h=Math.abs(w*SC0); tot+=Math.abs(w); tot0+=Math.abs(w0);
-    rBars[k].setAttribute('height',h); rBars[k].setAttribute('y',w>=0?BASE0-h:BASE0); });
-  rPct.textContent=Math.round(100*tot/tot0)+'%';
-  const x=MX0+a*(MX1-MX0); mKnob.setAttribute('cx',x); mFill.setAttribute('x2',x);
-}
-function startAnim(){ const my=runId, t0=performance.now();
-  const loop=now=>{ if(my!==runId) return; drawAnim(alphaAt(now-t0)); requestAnimationFrame(loop); };
-  drawAnim(0); requestAnimationFrame(loop); }
-
-/* ═════════ V-rf: apa itu random forest (ilustrasi) ═════════ */
-const sr=$('#svg-rf'); const GR=[];
-const gr0=fade(sr); GR.push(gr0);
-mk('rect',{x:24,y:16,width:894,height:52,fill:'#07080b',stroke:'rgba(255,255,255,.14)'},gr0);
-tx(gr0,'ramalan = rata-rata prediksi dari 100 pohon',[471,49],20,'#f1f2f6',{'text-anchor':'middle','font-family':SANS,'font-weight':500});
-const gr1=fade(sr); GR.push(gr1);
-mk('rect',{x:24,y:84,width:894,height:326,fill:'#07080b',stroke:'rgba(125,180,255,.55)','stroke-width':2},gr1);
-tx(gr1,'KUMPULAN POHON KEPUTUSAN',[46,112],13,BLUE,{'letter-spacing':'.14em'});
-tx(gr1,'Random forest',[46,150],30,'#f1f2f6',{'font-family':SANS,'font-weight':600});
-tx(gr1,'tiap pohon: sampel acak + subset fitur acak',[896,112],14,GREY,{'text-anchor':'end'});
-const TREEV=[61,84,70,92,68];
-TREEV.forEach((v,i)=>{ const g=fade(sr); GR.push(g); const cx=110+i*118, y0=196;
-  const nd=(x,y,r=9)=>mk('circle',{cx:x,cy:y,r:r,fill:'#0a0b10',stroke:BLUE,'stroke-width':2},g);
-  [[cx-28,y0+44],[cx+28,y0+44]].forEach(c=>mk('line',{x1:cx,y1:y0,x2:c[0],y2:c[1],stroke:'rgba(125,180,255,.6)','stroke-width':2},g));
-  [[cx-44,y0+88],[cx-12,y0+88],[cx+12,y0+88],[cx+44,y0+88]].forEach((c,k)=>mk('line',{x1:k<2?cx-28:cx+28,y1:y0+44,x2:c[0],y2:c[1],stroke:'rgba(125,180,255,.6)','stroke-width':2},g));
-  nd(cx,y0); nd(cx-28,y0+44); nd(cx+28,y0+44);
-  [cx-44,cx-12,cx+12,cx+44].forEach(x=>mk('rect',{x:x-7,y:y0+88,width:14,height:14,fill:BLUE,'fill-opacity':.8},g));
-  tx(g,'pohon '+(i+1),[cx,y0+128],13,GREY,{'text-anchor':'middle'});
-  tx(g,String(v),[cx,y0+162],28,'#f1f2f6',{'text-anchor':'middle','font-weight':500}); });
-const gr2=fade(sr); GR.push(gr2);
-tx(gr2,'…',[686,356],30,GREY,{'text-anchor':'middle'});
-tx(gr2,'×100',[686,380],13,GREY,{'text-anchor':'middle'});
-mk('rect',{x:728,y:230,width:166,height:130,fill:'rgba(255,194,102,.08)',stroke:AMB,'stroke-width':2},gr2);
-tx(gr2,'RATA-RATA',[811,262],13,AMB,{'text-anchor':'middle','letter-spacing':'.14em'});
-tx(gr2,'75',[811,320],52,'#f1f2f6',{'text-anchor':'middle','font-weight':500});
-tx(gr2,'jadi ramalan akhir',[811,346],14,'#c4c7d4',{'text-anchor':'middle','font-family':SANS});
-const gr3=fade(sr); GR.push(gr3);
-tx(gr3,'Pohon menangkap ambang dan interaksi tanpa direkayasa lebih dulu.',[24,444],19,'#c4c7d4',{'font-family':SANS});
-tx(gr3,'Prediksinya tidak bisa melampaui rentang nilai target di data latih.',[24,474],19,'#c4c7d4',{'font-family':SANS});
-tx(gr3,'ilustrasi cara kerja, angka pohon bukan hasil model',[471,508],13,AMB,{'text-anchor':'middle'});
 
 /* ═════════ V-alasan: mengapa dua model ═════════ */
 const sa=$('#svg-alasan'); const GA=[];
@@ -527,22 +448,20 @@ tx(gN,'Selisih dan persen dihitung dari angka yang tampil. Kuning pada angka = p
 tx(gN,'Ridge dan random forest tidak terbedakan: selisih RMSE berpasangan rata-rata 0,08 (sd 1,15).',[24,508],13,AMB,{});
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 18 · Pemilihan model lanjutan','Gambar 19 · Mengapa dua model dibandingkan','Gambar 20 · Ridge','Gambar 21 · Random forest','Gambar 22 · Nilai yang dicoba','Gambar 23 · Aturan uji sama dengan naive','Gambar 24 · Hasil tuning Ridge','Gambar 25 · Hasil tuning random forest','Gambar 26 · RMSE tiap fold dan rata-rata','Gambar 27 · Total RMSE, MAE, dan selisih'];
-const VIEWS=['v-alasan','v-banding','v-model','v-rf','v-grid','v-aturan','v-tuning','v-tunrf','v-hasil','v-total'];
-const GRP=[GA,GB,G0,GR,G2,G1,G3,GT,G4,G5];
-const GAPS=[300,260,150,230,300,170,160,200,90,260];
+const FIG=['Gambar 18 · Pemilihan model lanjutan','Gambar 19 · Mengapa dua model dibandingkan','Gambar 20 · Nilai yang dicoba','Gambar 21 · Aturan uji sama dengan naive','Gambar 22 · Hasil tuning Ridge','Gambar 23 · Hasil tuning random forest','Gambar 24 · RMSE tiap fold dan rata-rata','Gambar 25 · Total RMSE, MAE, dan selisih'];
+const VIEWS=['v-alasan','v-banding','v-grid','v-aturan','v-tuning','v-tunrf','v-hasil','v-total'];
+const GRP=[GA,GB,G2,G1,G3,GT,G4,G5];
+const GAPS=[300,260,300,170,160,200,90,260];
 function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff(); play(GRP[i], GAPS[i]); }
 const STEPS=[
   ()=>{ blocks(0); setView(0); readoutNow('Dipilih','Ridge <span class="u">dan</span> RF'); caption('Alasan memilih tiap model, berdasarkan karakteristik data.'); },
   ()=>{ blocks(1); setView(1); readoutNow('Dibandingkan','linear <span class="u">vs</span> nonlinear'); caption('Dua model dibandingkan untuk menguji pola hubungan data, <b>bukan mencari model terbaik secara mutlak</b>.'); },
-  ()=>{ blocks(2); setView(2); startAnim(); readoutNow('Model pertama','Ridge'); caption('Saat &ldquo;rem&rdquo; makin kuat, <b>Ridge</b> mengecilkan semua bobot, tetapi tidak ada yang menjadi nol.'); },
-  ()=>{ blocks(3); setView(3); readoutNow('Model kedua','100 <span class="u">pohon</span>'); caption('<b><em>Random forest</em></b> merata-ratakan prediksi banyak pohon. Gambar ini ilustrasi cara kerja, angka tiap pohon bukan hasil model.'); },
-  ()=>{ blocks(4); setView(4); readoutNow('Pengaturan','11 <span class="u">konfigurasi</span>'); caption('Nilai yang dicoba ditetapkan <b>sebelum</b> dijalankan. Kuning = yang akhirnya terpilih karena RMSE rata-rata 5 <em>fold</em>-nya paling rendah.'); },
-  ()=>{ blocks(5); setView(5); readoutNow('Aturan uji','sama <span class="u">dgn naive</span>'); caption('Syarat perbandingan yang adil. Satu perbedaan perlu diakui: setelan dipilih di <em>fold</em> yang sama dengan yang dilaporkan.'); },
-  ()=>{ blocks(6); setView(6); readoutNow('Ridge, RMSE terbaik','72,83 <span class="u">µg/m³</span>'); caption('Semua titik jauh di bawah garis <em>naive</em> dan hampir datar, jadi hasil tidak bergantung pada angka <em>alpha</em>.'); },
-  ()=>{ blocks(7); setView(7); readoutNow('RF, RMSE terbaik','72,91 <span class="u">µg/m³</span>'); caption('Kurva turun ke arah daun besar dan fitur sedikit, dan terpilih di tepi daftar. Garis kuning = Ridge terbaik, hampir sama dengan RF terbaik.'); },
-  ()=>{ blocks(8); setView(8); readoutNow('Rata-rata 5 fold','86,82 · 72,83 · 72,91'); caption('Di <b>setiap</b> <em>fold</em>, kedua model lebih rendah dari <em>naive</em>. <em>Random forest</em> lebih rendah dari Ridge di fold 3, 4, dan 5.'); },
-  ()=>{ blocks(9); setView(9); readoutNow('RMSE turun','13,99 · 13,91 <span class="u">µg/m³</span>'); caption('Angka kuning = turun dari <em>naive</em>: RMSE sekitar <b>16%</b>, MAE sekitar <b>8%</b>. Ridge dan RF <b>tidak terbedakan</b>.'); }
+  ()=>{ blocks(2); setView(2); readoutNow('Pengaturan','11 <span class="u">konfigurasi</span>'); caption('Nilai yang dicoba ditetapkan <b>sebelum</b> dijalankan. Kuning = yang akhirnya terpilih karena RMSE rata-rata 5 <em>fold</em>-nya paling rendah.'); },
+  ()=>{ blocks(3); setView(3); readoutNow('Aturan uji','sama <span class="u">dgn naive</span>'); caption('Syarat perbandingan yang adil. Satu perbedaan perlu diakui: setelan dipilih di <em>fold</em> yang sama dengan yang dilaporkan.'); },
+  ()=>{ blocks(4); setView(4); readoutNow('Ridge, RMSE terbaik','72,83 <span class="u">µg/m³</span>'); caption('Semua titik jauh di bawah garis <em>naive</em> dan hampir datar, jadi hasil tidak bergantung pada angka <em>alpha</em>.'); },
+  ()=>{ blocks(5); setView(5); readoutNow('RF, RMSE terbaik','72,91 <span class="u">µg/m³</span>'); caption('Kurva turun ke arah daun besar dan fitur sedikit, dan terpilih di tepi daftar. Garis kuning = Ridge terbaik, hampir sama dengan RF terbaik.'); },
+  ()=>{ blocks(6); setView(6); readoutNow('Rata-rata 5 fold','86,82 · 72,83 · 72,91'); caption('Di <b>setiap</b> <em>fold</em>, kedua model lebih rendah dari <em>naive</em>. <em>Random forest</em> lebih rendah dari Ridge di fold 3, 4, dan 5.'); },
+  ()=>{ blocks(7); setView(7); readoutNow('RMSE turun','13,99 · 13,91 <span class="u">µg/m³</span>'); caption('Angka kuning = turun dari <em>naive</em>: RMSE sekitar <b>16%</b>, MAE sekitar <b>8%</b>. Ridge dan RF <b>tidak terbedakan</b>.'); }
 ];
 function RESET_HOOK(){ $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); }
 
