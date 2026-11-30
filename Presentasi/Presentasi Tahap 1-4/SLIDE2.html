@@ -50,16 +50,14 @@ html,body{width:100%;height:100%;background:#050507;overflow:hidden;font-family:
 /* ───────── Kolom teks ───────── */
 .copy{position:absolute;left:96px;top:322px;width:740px;height:620px;display:flex;flex-direction:column;justify-content:flex-start;gap:18px}
 .blk{opacity:0;transform:translateY(14px);max-height:0;overflow:hidden;margin-top:0;transition:opacity .6s ease,transform .6s ease,max-height .7s ease,margin-top .7s ease;position:relative}
-.blk.show{opacity:1;transform:none;max-height:460px;margin-top:26px}
-.blk.show:first-child{margin-top:0}
+.blk.show{opacity:1;transform:none;max-height:460px;margin-top:0}
 .blk .lbl{font-family:var(--mono);font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;display:block;transition:color .4s}
 .blk p{font-size:30px;line-height:1.45;color:var(--body);font-weight:400;transition:font-size .5s ease,color .5s ease}
 .blk b{color:var(--text);font-weight:600}
 .blk em{font-style:italic;color:var(--text)}
 .blk.active .lbl{color:var(--accent)}
 .blk.active p{color:#e4e6ee}
-.blk.seen{opacity:.5}
-.blk.seen p{font-size:23px}
+.blk.seen{opacity:.4}
 .blk .more{display:inline;opacity:0;transition:opacity .7s ease .15s}
 .blk .more.show{opacity:1}
 
@@ -153,9 +151,8 @@ svg.vz{display:block;width:100%;height:526px}
 .sw button.on{background:rgba(125,180,255,.16);color:var(--accent-bright)}
 
 .kicker{top:152px}
-.copy{top:262px;height:690px}
-.copy .blk p{font-size:28px;line-height:1.42}
-.copy .blk.seen p{font-size:21px}
+.copy{top:236px;height:716px;justify-content:space-between;gap:0}
+.copy .blk p{font-size:24px;line-height:1.38}
 .copy .blk{flex-shrink:0}
 .sent{position:absolute;left:44px;right:70px;top:44px;font-size:27px;line-height:2.6;color:var(--body)}
 .sent .t{position:relative;display:inline;padding:2px 8px 3px;border-radius:3px;color:var(--text);font-weight:500;border-bottom:2px solid var(--accent);background:rgba(125,180,255,.1);box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -215,7 +212,7 @@ svg.vz{display:block;width:100%;height:526px}
     <div class="vwrap">
       <div class="view" id="v-time"><svg class="vz" id="svg-time" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-met"><svg class="vz" id="svg-met" viewBox="0 0 942 526"></svg>
-        <div class="sw" id="mpre" style="position:absolute;left:70px;top:480px"><button data-p="awal" class="on">Awal</button><button data-p="stabil">Stabil: 25 ×4</button><button data-p="ekstrem">Meleset ekstrem: 0, 0, 0, 100</button></div>
+        <div class="sw" id="mpre" style="position:absolute;left:70px;top:466px"><button data-p="awal" class="on">Awal</button><button data-p="stabil">Stabil: 25 ×4</button><button data-p="ekstrem">Meleset ekstrem: 0, 0, 0, 100</button></div>
       </div>
       <div class="view" id="v-sta"><svg class="vz" id="svg-sta" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-guna"><svg class="vz" id="svg-guna" viewBox="0 0 942 526"></svg></div>
@@ -252,10 +249,10 @@ function showFoot(id){ $$('.pf').forEach(p=>p.classList.toggle('show',p.id==='pf
 /* blok teks bertahap: yang aktif terang, dua sebelumnya redup, yang lebih lama disembunyikan */
 function blocks(active){
   $$('.copy .blk').forEach((el,i)=>{
-    el.classList.toggle('show',i<=active && i>=active-2);
+    el.classList.add('show');
     el.classList.toggle('active',i===active);
-    el.classList.toggle('seen',i<active && i>=active-2);
-    el.classList.toggle('old',i<active-2);
+    el.classList.toggle('seen',i!==active);
+    el.classList.remove('old');
   });
 }
 /* titik layar ke koordinat SVG */
@@ -396,27 +393,38 @@ function glow(g,id,col){
 }
 const pulse=(g,path,col,dur,begin=0)=>{ const c=mk('circle',{r:5,fill:col},g); const a=mk('animateMotion',{dur:dur+'s',repeatCount:'indefinite',path,begin:begin+'s'},c); return c; };
 
-/* ═════════ View: 9 stasiun latih dan 3 stasiun uji (lingkaran datar, gelombang pemancar berulang) ═════════ */
+/* ═════════ View: 9 stasiun latih dan 3 stasiun uji (3D, berulang) ═════════ */
 const ss = $('#svg-sta'); const sg = mk('g',{},ss);
 const TRAIN=['Aotizhongxin','Changping','Dongsi','Guanyuan','Gucheng','Huairou','Nongzhanguan','Tiantan','Wanshouxigong'];
 const TEST=['Dingling','Wanliu','Shunyi'];
-tx(sg,'9 STASIUN LATIH',[60,60],15,'#7db4ff',{'letter-spacing':'.14em'});
-tx(sg,'3 STASIUN UJI',[640,60],15,'#ffc266',{'letter-spacing':'.14em'});
-function stasiun(n,cx,cy,i,test,delay){
-  const g=mk('g',{},sg), col=test?'#ffc266':'#7db4ff';
-  [0,1].forEach(k=>{ const w=mk('circle',{cx,cy,r:28,fill:'none',stroke:col,'stroke-width':2,class:'wave'},g); w.style.animationDelay=(delay+k*1.2)+'s'; });
-  mk('circle',{cx,cy,r:28,fill:test?'#1a1408':'#0f1c31',stroke:col,'stroke-width':2.5,'stroke-dasharray':test?'5 5':'none'},g);
-  tx(g,String(i+1),[cx,cy+1],18,test?'#ffc266':'#c4dcff',{'text-anchor':'middle','dominant-baseline':'central'});
-  tx(g,n,[cx,cy+52],14,'#c4c7d4',{'text-anchor':'middle'});
+const SY=270, SP=64, SW=30;                       // sumbu tengah, jarak antar menara, sisi menara
+const gTr=mk('g',{transform:'translate(225,'+SY+')'},sg), gTe=mk('g',{transform:'translate(717,'+SY+')'},sg);
+box(gTr,-100,-100,200,200,'slab',10); box(gTe,-100,-100,200,200,'slab',10);
+const towers=[];
+for(let i=0;i<9;i++){ const cx=(i%3-1)*SP, cy=(Math.floor(i/3)-1)*SP; towers.push({b:box(gTr,cx-SW/2,cy-SW/2,SW,SW,'blue',0),h:50,i}); }
+for(let i=0;i<9;i++){
+  const cx=(i%3-1)*SP, cy=(Math.floor(i/3)-1)*SP;
+  if(Math.floor(i/3)===1) towers.push({b:box(gTe,cx-SW/2,cy-SW/2,SW,SW,'amber',0,.95),h:50,i:i+9});
+  else { const q=[[cx-SW/2,cy-SW/2],[cx+SW/2,cy-SW/2],[cx+SW/2,cy+SW/2],[cx-SW/2,cy+SW/2]].map(p=>isoP(p[0],p[1],10).join(',')).join(' '); mk('polygon',{points:q,fill:'none',stroke:'rgba(255,194,102,.25)','stroke-width':1.5,'stroke-dasharray':'4 4'},gTe); }
 }
-TRAIN.forEach((n,i)=>stasiun(n,110+(i%3)*160,140+Math.floor(i/3)*115,i,false,(i%3+Math.floor(i/3))*.25));
-TEST.forEach((n,i)=>stasiun(n,740,140+i*115,i,true,1.4+i*.25));
-const arcP='M545 255H600';
-mk('path',{d:arcP,fill:'none',stroke:'#c4dcff','stroke-width':3,'stroke-dasharray':'4 8'},sg);
-mk('path',{d:'M592 245l10 10-10 10',fill:'none',stroke:'#c4dcff','stroke-width':3},sg);
-[0,.6,1.2].forEach(b=>pulse(sg,arcP,'#ffc266',1.8,b));
-tx(sg,'uji di tempat lain',[572,296],13,'#80849a',{'text-anchor':'middle','letter-spacing':'.08em'});
-function playSta(){}
+tx(sg,'9 STASIUN LATIH',[225,92],15,'#7db4ff',{'text-anchor':'middle','letter-spacing':'.14em'});
+tx(sg,'3 STASIUN UJI',[717,92],15,'#ffc266',{'text-anchor':'middle','letter-spacing':'.14em'});
+const arcP='M415 '+SY+'H525';
+mk('path',{d:arcP,fill:'none',stroke:'#c4dcff','stroke-width':2.5,'stroke-dasharray':'4 8',opacity:.8},sg);
+mk('path',{d:'M515 '+(SY-10)+'l12 10-12 10',fill:'none',stroke:'#c4dcff','stroke-width':2.5,'stroke-linecap':'round'},sg);
+[0,.8,1.6].forEach(b=>pulse(sg,arcP,'#ffc266',2.4,b));
+tx(sg,'uji di tempat lain',[471,SY-22],13,'#80849a',{'text-anchor':'middle','letter-spacing':'.06em'});
+[0,1,2].forEach(r=>tx(sg,TRAIN.slice(r*3,r*3+3).join('  ·  '),[225,436+r*20],13,'#9fb9e0',{'text-anchor':'middle'}));
+tx(sg,TEST.join('  ·  '),[717,436],13,'#e0b56a',{'text-anchor':'middle'});
+function playSta(){
+  const id=runId, t0=performance.now();
+  (function f(now){
+    if(id!==runId)return; const t=(now-t0)/1000;
+    towers.forEach(w=>{ const p=Math.min(1,Math.max(0,(t*1000-w.i%9*70)/650)), e=1-Math.pow(1-p,3);
+      const wave=p>=1?6*Math.sin(t*2.2-(w.i%3+Math.floor((w.i%9)/3))*.9):0; w.b.set(Math.max(0,w.h*e+wave)); });
+    requestAnimationFrame(f);
+  })(performance.now());
+}
 
 /* ═════════ View: pengguna dan keputusan (3D, berulang) ═════════ */
 const sgn = $('#svg-guna'); const gu = mk('g',{},sgn);
@@ -458,30 +466,30 @@ function setGuna(k){ gUs.style.opacity=1; gAr.style.opacity=k>=1?1:0; gDk.style.
 const rg = mk('g',{},se);
 const RISK_T=82, R_PRED=EX[RISK_T], R_REAL=EX[RISK_T+24];
 const RB={y0:90,y1:420,vmax:180}; const ryv=v=>RB.y1-v/RB.vmax*(RB.y1-RB.y0);
-tx(rg,'CONTOH DATA TIANTAN: '+jamStr(RISK_T).toUpperCase()+' (JAM T)',[70,52],14,'#80849a',{'letter-spacing':'.12em'});
-tx(rg,'µg/m³',[70,RB.y0-14],13,'#80849a');
-mk('line',{x1:70,x2:560,y1:RB.y1,y2:RB.y1,stroke:'rgba(255,255,255,.28)'},rg);
-const RBAR=[[130,R_PRED,'Prediksi','#7db4ff'],[330,R_REAL,'Kenyataan t+24','#ffc266']].map(([x,v,lb,c])=>{
-  const rect=mk('rect',{x,width:110,fill:c,'fill-opacity':.7},rg);
-  const val=tx(rg,'',[x+55,0],26,'#f1f2f6',{'text-anchor':'middle','font-weight':500});
-  tx(rg,lb,[x+55,RB.y1+30],16,'#c4c7d4',{'text-anchor':'middle','font-family':SANS});
+tx(rg,'CONTOH DATA TIANTAN: '+jamStr(RISK_T).toUpperCase()+' (JAM T)',[120,52],14,'#80849a',{'letter-spacing':'.12em'});
+tx(rg,'µg/m³',[120,RB.y0-14],13,'#80849a');
+mk('line',{x1:120,x2:820,y1:RB.y1,y2:RB.y1,stroke:'rgba(255,255,255,.28)'},rg);
+const RBAR=[[190,R_PRED,'Prediksi','#7db4ff'],[440,R_REAL,'Kenyataan t+24','#ffc266']].map(([x,v,lb,c])=>{
+  const rect=mk('rect',{x,width:150,fill:c,'fill-opacity':.7},rg);
+  const val=tx(rg,'',[x+75,0],28,'#f1f2f6',{'text-anchor':'middle','font-weight':500});
+  tx(rg,lb,[x+75,RB.y1+32],18,'#c4c7d4',{'text-anchor':'middle','font-family':SANS});
   return {rect,val,v};
 });
 const brk=mk('g',{opacity:0},rg);
-mk('path',{d:'M470 '+ryv(R_PRED)+'H490V'+ryv(R_REAL)+'H470',fill:'none',stroke:'#ffc266','stroke-width':2},brk);
-tx(brk,'galat '+(R_REAL-R_PRED),[504,(ryv(R_PRED)+ryv(R_REAL))/2+8],24,'#ffc266',{'font-weight':500});
-tx(rg,'Prediksi di sini memakai nilai jam t sebagai tebakan untuk jam t+24.',[70,482],14,'#80849a');
-tx(rg,'Udara tampak bersih, tetapi esoknya tinggi: warga tidak diperingatkan.',[70,506],14,'#80849a');
+mk('path',{d:'M610 '+ryv(R_PRED)+'H632V'+ryv(R_REAL)+'H610',fill:'none',stroke:'#ffc266','stroke-width':2},brk);
+tx(brk,'galat '+(R_REAL-R_PRED),[648,(ryv(R_PRED)+ryv(R_REAL))/2+8],26,'#ffc266',{'font-weight':500});
+tx(rg,'Prediksi di sini memakai nilai jam t sebagai tebakan untuk jam t+24.',[471,482],14,'#80849a',{'text-anchor':'middle'});
+tx(rg,'Udara tampak bersih, tetapi esoknya tinggi: warga tidak diperingatkan.',[471,506],14,'#80849a',{'text-anchor':'middle'});
 function playRisk(){
   brk.setAttribute('opacity',0);
-  RBAR.forEach((b,i)=>anim(900,i*500,p=>{ const v=b.v*p, y=ryv(v); b.rect.setAttribute('y',y); b.rect.setAttribute('height',RB.y1-y); b.val.setAttribute('x',+b.rect.getAttribute('x')+55); b.val.setAttribute('y',y-12); b.val.textContent=Math.round(v); }));
+  RBAR.forEach((b,i)=>anim(900,i*500,p=>{ const v=b.v*p, y=ryv(v); b.rect.setAttribute('y',y); b.rect.setAttribute('height',RB.y1-y); b.val.setAttribute('x',+b.rect.getAttribute('x')+75); b.val.setAttribute('y',y-12); b.val.textContent=Math.round(v); }));
   later(()=>brk.setAttribute('opacity',1),1500);
   later(playRisk,5500);
 }
 
 /* ═════════ View: RMSE pada contoh hipotetis (bukan data) ═════════ */
 const sm = $('#svg-met'); const mg = mk('g',{},sm);
-const MB={x0:70,x1:300,y0:84,y1:414,vmax:160};
+const MB={x0:70,x1:300,y0:84,y1:396,vmax:160};
 const myv=v=>MB.y1-v/MB.vmax*(MB.y1-MB.y0);
 const GAL=[10,10,10,100];
 const PRESET={awal:[10,10,10,100],stabil:[25,25,25,25],ekstrem:[0,0,0,100]};
@@ -507,12 +515,12 @@ GAL.forEach((v,i)=>{
   mSqV.push(tx(mg,'',[sqc(i),MB.y1+26],14,i===3?'#ffc266':'#80849a',{'text-anchor':'middle'}));
 });
 const mHandle=mk('circle',{r:11,fill:'#0a0b10',stroke:'#ffc266','stroke-width':3,style:'cursor:ns-resize'},mg);
-tx(mg,'SERET UJUNG BATANG KUNING KE ATAS ATAU BAWAH',[MB.x0,466],13,'#ffc266',{'letter-spacing':'.1em'});
+tx(mg,'SERET UJUNG BATANG KUNING KE ATAS ATAU BAWAH',[MB.x0,452],13,'#ffc266',{'letter-spacing':'.1em'});
 const mLnR=mk('line',{x1:MB.x0,x2:MB.x1,stroke:'#ffc266','stroke-width':2,'stroke-dasharray':'7 6'},mg);
 const mTR=tx(mg,'RMSE',[MB.x1+8,0],15,'#ffc266',{'font-weight':500,'dominant-baseline':'auto'});
 // kartu rumus (diperbarui langsung saat batang diseret)
 const FS=16, CW=FS*0.6, CX=606, CWD=294, IX=CX+24;
-const mRy=66;
+const mRy=84;
 function mCard(y,h,name,rules,col){
   mk('rect',{x:CX,y:y,width:CWD,height:h,rx:4,class:'tcard'},mg); mk('rect',{x:CX,y:y,width:4,height:h,fill:col},mg);
   tx(mg,name,[IX,y+34],16,col,{'letter-spacing':'.16em','font-weight':500});
@@ -531,11 +539,11 @@ function mFrac(col){
     return w;
   }};
 }
-mCard(mRy,226,'RMSE',['akar dari rata-rata','galat kuadrat'],'#ffc266');
+mCard(mRy,312,'RMSE',['akar dari rata-rata','galat kuadrat'],'#ffc266');
 const fracR=mFrac('#ffc266');
 const mRad=mk('path',{fill:'none',stroke:'#ffc266','stroke-width':1.8,'stroke-linejoin':'round'},mg);
-const mSub=tx(mg,'',[IX,mRy+170],16,'#c4c7d4');
-const mvR=tx(mg,'',[IX,mRy+212],40,'#f1f2f6',{'font-weight':500});
+const mSub=tx(mg,'',[IX,mRy+214],16,'#c4c7d4');
+const mvR=tx(mg,'',[IX,mRy+272],44,'#f1f2f6',{'font-weight':500});
 function updMet(){
   GAL.forEach((v,i)=>{
     const x=bx(i), y=myv(v);
@@ -549,7 +557,7 @@ function updMet(){
   const rmse=Math.sqrt(GAL.reduce((a,b)=>a+b*b,0)/GAL.length);
   mLnR.setAttribute('y1',myv(rmse)); mLnR.setAttribute('y2',myv(rmse)); mTR.setAttribute('y',myv(rmse)-5);
   const nr=GAL.map(v=>v+'²').join('+'), sq=GAL.reduce((a,b)=>a+b*b,0)/GAL.length;
-  const yt=mRy+96, w=fracR.set(IX+20,yt,nr,String(GAL.length));
+  const yt=mRy+116, w=fracR.set(IX+20,yt,nr,String(GAL.length));
   mRad.setAttribute('d','M'+IX+' '+(yt+24)+' L'+(IX+4)+' '+(yt+21)+' L'+(IX+10)+' '+(yt+46)+' L'+(IX+18)+' '+(yt-6)+' L'+(IX+20+w+4)+' '+(yt-6));
   mSub.textContent='= √'+(Number.isInteger(sq)?fmt(sq):fd(sq,2)); mvR.textContent='= '+fd(rmse);
   $$('#mpre button').forEach(b=>b.classList.toggle('on',PRESET[b.dataset.p].every((v,i)=>v===GAL[i])));
@@ -578,7 +586,7 @@ const STEPS=[
   ()=>{ blocks(4); setView(4); playRisk(); readoutNow('Galat terlalu rendah', (R_REAL-R_PRED)+'<span class="u">µg/m³</span>'); caption('Prediksi <b>'+R_PRED+'</b> padahal kenyataannya <b>'+R_REAL+'</b>. Kesalahan jenis ini paling merugikan karena warga tidak diingatkan saat udara buruk.'); },
   ()=>{ blocks(5); setView(5); readoutNow('Contoh hipotetis','RMSE'); caption('Seret batang kuning: <b>satu galat besar membuat RMSE naik jauh</b>. Contoh hipotetis, bukan data.'); }
 ];
-function RESET_HOOK(){ tIdx=82; futureOn=true; markOn=true; $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); }
+function RESET_HOOK(){ tIdx=82; futureOn=true; markOn=true; $$('.copy .blk').forEach(b=>b.classList.remove('active','seen')); $$('.view').forEach(v=>v.classList.remove('on')); }
 
 
 /* ═════════ Progres bawah ═════════ */
