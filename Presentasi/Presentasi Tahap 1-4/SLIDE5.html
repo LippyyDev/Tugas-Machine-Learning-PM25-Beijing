@@ -372,7 +372,7 @@ RF.forEach((v,i)=>{ const cx=KX0+i*KSLOT+KSLOT/2, xn=cx-KW-3, xm=cx+3;
 const kLine=mk('line',{x1:KX0,x2:KX1,stroke:BLUE,'stroke-width':2.2,'stroke-dasharray':'8 6'},sp);
 const kTri=mk('path',{d:'M0 0l17 -11v22z',fill:BLUE},sp);
 const kHit=mk('rect',{x:KX0,y:KY0-20,width:KX1-KX0+40,height:KY1-KY0+30,fill:'transparent',style:'cursor:ns-resize'},sp);
-[['RMSE naive',GREY,.6],['Model lanjutan (contoh hipotetis)',BLUE,.85]].forEach(([t,c,o],n)=>{
+[['RMSE naive',GREY,.6],['Model lanjutan',BLUE,.85]].forEach(([t,c,o],n)=>{
   const x0=KX0+n*250+(n?40:0), cy=KY1+72;
   mk('rect',{x:x0,y:cy-9,width:18,height:18,fill:c,'fill-opacity':o},sp);
   tx(sp,t,[x0+30,cy],17,'#c4c7d4',{'dominant-baseline':'central'}); });
