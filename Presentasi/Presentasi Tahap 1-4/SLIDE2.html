@@ -166,6 +166,8 @@ svg.vz{display:block;width:100%;height:526px}
 .sent.go .w{opacity:1}
 .bob{animation:bob 3.2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(-8px)}50%{transform:translateY(-16px)}}
+.wave{transform-box:fill-box;transform-origin:center;animation:wave 2.4s ease-out infinite;opacity:0}
+@keyframes wave{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
 .ringp{animation:ringp 2.4s ease-in-out infinite}
 @keyframes ringp{0%,100%{opacity:.35}50%{opacity:1}}
 .hubring{transform-box:fill-box;transform-origin:center;animation:hub 2.4s ease-out infinite}
@@ -394,38 +396,27 @@ function glow(g,id,col){
 }
 const pulse=(g,path,col,dur,begin=0)=>{ const c=mk('circle',{r:5,fill:col},g); const a=mk('animateMotion',{dur:dur+'s',repeatCount:'indefinite',path,begin:begin+'s'},c); return c; };
 
-/* ═════════ View: 9 stasiun latih dan 3 stasiun uji (3D, berulang) ═════════ */
+/* ═════════ View: 9 stasiun latih dan 3 stasiun uji (lingkaran datar, gelombang pemancar berulang) ═════════ */
 const ss = $('#svg-sta'); const sg = mk('g',{},ss);
 const TRAIN=['Aotizhongxin','Changping','Dongsi','Guanyuan','Gucheng','Huairou','Nongzhanguan','Tiantan','Wanshouxigong'];
 const TEST=['Dingling','Wanliu','Shunyi'];
-const SY=270, SP=64, SW=30;                       // sumbu tengah, jarak antar menara, sisi menara
-const gTr=mk('g',{transform:'translate(225,'+SY+')'},sg), gTe=mk('g',{transform:'translate(717,'+SY+')'},sg);
-box(gTr,-100,-100,200,200,'slab',10); box(gTe,-100,-100,200,200,'slab',10);
-const towers=[];
-for(let i=0;i<9;i++){ const cx=(i%3-1)*SP, cy=(Math.floor(i/3)-1)*SP; towers.push({b:box(gTr,cx-SW/2,cy-SW/2,SW,SW,'blue',0),h:50,i}); }
-for(let i=0;i<9;i++){
-  const cx=(i%3-1)*SP, cy=(Math.floor(i/3)-1)*SP;
-  if(Math.floor(i/3)===1) towers.push({b:box(gTe,cx-SW/2,cy-SW/2,SW,SW,'amber',0,.95),h:50,i:i+9});
-  else { const q=[[cx-SW/2,cy-SW/2],[cx+SW/2,cy-SW/2],[cx+SW/2,cy+SW/2],[cx-SW/2,cy+SW/2]].map(p=>isoP(p[0],p[1],10).join(',')).join(' '); mk('polygon',{points:q,fill:'none',stroke:'rgba(255,194,102,.25)','stroke-width':1.5,'stroke-dasharray':'4 4'},gTe); }
+tx(sg,'9 STASIUN LATIH',[60,60],15,'#7db4ff',{'letter-spacing':'.14em'});
+tx(sg,'3 STASIUN UJI',[640,60],15,'#ffc266',{'letter-spacing':'.14em'});
+function stasiun(n,cx,cy,i,test,delay){
+  const g=mk('g',{},sg), col=test?'#ffc266':'#7db4ff';
+  [0,1].forEach(k=>{ const w=mk('circle',{cx,cy,r:28,fill:'none',stroke:col,'stroke-width':2,class:'wave'},g); w.style.animationDelay=(delay+k*1.2)+'s'; });
+  mk('circle',{cx,cy,r:28,fill:test?'#1a1408':'#0f1c31',stroke:col,'stroke-width':2.5,'stroke-dasharray':test?'5 5':'none'},g);
+  tx(g,String(i+1),[cx,cy+1],18,test?'#ffc266':'#c4dcff',{'text-anchor':'middle','dominant-baseline':'central'});
+  tx(g,n,[cx,cy+52],14,'#c4c7d4',{'text-anchor':'middle'});
 }
-tx(sg,'9 STASIUN LATIH',[225,92],15,'#7db4ff',{'text-anchor':'middle','letter-spacing':'.14em'});
-tx(sg,'3 STASIUN UJI',[717,92],15,'#ffc266',{'text-anchor':'middle','letter-spacing':'.14em'});
-const arcP='M415 '+SY+'H525';
-mk('path',{d:arcP,fill:'none',stroke:'#c4dcff','stroke-width':2.5,'stroke-dasharray':'4 8',opacity:.8},sg);
-mk('path',{d:'M515 '+(SY-10)+'l12 10-12 10',fill:'none',stroke:'#c4dcff','stroke-width':2.5,'stroke-linecap':'round'},sg);
-[0,.8,1.6].forEach(b=>pulse(sg,arcP,'#ffc266',2.4,b));
-tx(sg,'uji di tempat lain',[471,SY-22],13,'#80849a',{'text-anchor':'middle','letter-spacing':'.06em'});
-[0,1,2].forEach(r=>tx(sg,TRAIN.slice(r*3,r*3+3).join('  ·  '),[225,436+r*20],13,'#9fb9e0',{'text-anchor':'middle'}));
-tx(sg,TEST.join('  ·  '),[717,436],13,'#e0b56a',{'text-anchor':'middle'});
-function playSta(){
-  const id=runId, t0=performance.now();
-  (function f(now){
-    if(id!==runId)return; const t=(now-t0)/1000;
-    towers.forEach(w=>{ const p=Math.min(1,Math.max(0,(t*1000-w.i%9*70)/650)), e=1-Math.pow(1-p,3);
-      const wave=p>=1?6*Math.sin(t*2.2-(w.i%3+Math.floor((w.i%9)/3))*.9):0; w.b.set(Math.max(0,w.h*e+wave)); });
-    requestAnimationFrame(f);
-  })(performance.now());
-}
+TRAIN.forEach((n,i)=>stasiun(n,110+(i%3)*160,140+Math.floor(i/3)*115,i,false,(i%3+Math.floor(i/3))*.25));
+TEST.forEach((n,i)=>stasiun(n,740,140+i*115,i,true,1.4+i*.25));
+const arcP='M545 255H600';
+mk('path',{d:arcP,fill:'none',stroke:'#c4dcff','stroke-width':3,'stroke-dasharray':'4 8'},sg);
+mk('path',{d:'M592 245l10 10-10 10',fill:'none',stroke:'#c4dcff','stroke-width':3},sg);
+[0,.6,1.2].forEach(b=>pulse(sg,arcP,'#ffc266',1.8,b));
+tx(sg,'uji di tempat lain',[572,296],13,'#80849a',{'text-anchor':'middle','letter-spacing':'.08em'});
+function playSta(){}
 
 /* ═════════ View: pengguna dan keputusan (3D, berulang) ═════════ */
 const sgn = $('#svg-guna'); const gu = mk('g',{},sgn);
