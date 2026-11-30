@@ -332,11 +332,12 @@ RF.forEach((v,i)=>{ const x=BX0+i*SLOT+(SLOT-BW)/2, h=BY1-by(v), col=WIN[i]?AMB:
   const r=mk('rect',{class:'bar',x:x,y:by(v),width:BW,height:h,fill:col,'fill-opacity':.78},sf); r.style.setProperty('--d',(i*110)+'ms');
   tx(sf,fd1(v),[x+BW/2,by(v)-10],20,'#f1f2f6',{'text-anchor':'middle','font-weight':500});
   tx(sf,'Fold '+(i+1),[x+BW/2,BY1+26],14,'#c4c7d4',{'text-anchor':'middle'});
-  tx(sf,WIN[i]?'dingin':'hangat',[x+BW/2,BY1+46],13,col,{'text-anchor':'middle'});
   const hr=mk('rect',{x:BX0+i*SLOT,y:BY0-10,width:SLOT,height:BY1-BY0+10,fill:'transparent',class:'hov'},sf);
   const n=TRAIN[i];
   hr.addEventListener('mousemove',ev=>tip('<small>Fold '+(i+1)+' · validasi '+dstr(n+GAPH)+' sampai '+dstr(n+GAPH+VAL-1)+'</small>RMSE '+fd1(v),ev)); hr.addEventListener('mouseleave',tipOff); });
-mk('line',{x1:BX0,x2:BX0+26,y1:462,y2:462,stroke:'#f1f2f6','stroke-width':1.8,'stroke-dasharray':'5 4'},sf); tx(sf,'rata-rata 86,82 (pita = ± 24,70)',[BX0+36,467],14,'#c4c7d4');
+mk('rect',{x:BX0,y:455,width:14,height:14,fill:AMB,'fill-opacity':.8},sf); tx(sf,'Musim dingin',[BX0+24,467],14,'#c4c7d4');
+mk('rect',{x:BX0+200,y:455,width:14,height:14,fill:BLUE,'fill-opacity':.8},sf); tx(sf,'Musim hangat',[BX0+224,467],14,'#c4c7d4');
+mk('line',{x1:BX0+400,x2:BX0+426,y1:462,y2:462,stroke:'#f1f2f6','stroke-width':1.8,'stroke-dasharray':'5 4'},sf); tx(sf,'Rata-rata',[BX0+436,467],14,'#c4c7d4');
 
 /* ═════════ V2: RMSE dan MAE ═════════ */
 const sm=$('#svg-mae'); const MX0=214, MX1=840, MSC=(MX1-MX0)/130, mxv=v=>MX0+v*MSC;
