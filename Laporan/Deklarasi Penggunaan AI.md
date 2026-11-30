@@ -168,3 +168,4 @@ Dokumen ini diperbarui pada setiap perubahan yang dibantu AI dan menjadi bahan l
 | 2026-11-30 | Claude | `Presentasi/Presentasi Tahap 1-4/SLIDE3.html` | Atas permintaan penulis, kalimat butir 03 dipersingkat sedikit. |
 | 2026-11-30 | Claude | `Presentasi/Presentasi Tahap 1-4/SLIDE3.html` | Atas permintaan penulis, butir 04 (Penanganan Data Hilang) dipersingkat menjadi persentase data kosong dan metode pengisiannya (median data latih). |
 | 2026-11-30 | Claude | `Presentasi/Presentasi Tahap 1-4/SLIDE3.html` | Atas permintaan penulis, butir 04 (Penanganan Data Hilang) diganti dengan kalimat penulis: persentase kosong per kolom, pengisian fitur dengan median data latih, dan pembuangan baris bertarget kosong. Angka persentase dicocokkan dengan `Hasil/Tabel/t2_tabel_nilai_hilang.csv`. |
+| 2026-11-30 | Claude | `Presentasi/Presentasi Tahap 1-4/SLIDE3.html` | Atas permintaan penulis, keterangan "(PM2.5 jam t+24)" dihapus dari butir 04. |

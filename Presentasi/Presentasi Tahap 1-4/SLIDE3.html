@@ -206,7 +206,7 @@ svg.go .bar{transform:scaleY(1)}
     <div class="blk" id="b3"><span class="lbl">03 · Pencegahan Kebocoran Data</span>
       <p>Fitur hanya boleh memakai data sampai jam t, karena data sesudahnya belum ada saat prediksi. Jika dipakai, terjadi <em>data leakage</em>: skor tampak bagus, tetapi model gagal saat diterapkan.</p></div>
     <div class="blk" id="b4"><span class="lbl">04 · Penanganan Data Hilang</span>
-      <p>Terdapat nilai kosong di tiap kolom sensor, mulai dari <b>0,04%</b> (cuaca), <b>2,16%</b> (PM2.5), hingga <b>5,22%</b> (CO). Untuk menanganinya, fitur yang kosong diisi menggunakan <b>median data latih</b>, sedangkan baris dengan target kosong (PM2.5 jam t+24) langsung dibuang.</p></div>
+      <p>Terdapat nilai kosong di tiap kolom sensor, mulai dari <b>0,04%</b> (cuaca), <b>2,16%</b> (PM2.5), hingga <b>5,22%</b> (CO). Untuk menanganinya, fitur yang kosong diisi menggunakan <b>median data latih</b>, sedangkan baris dengan target kosong langsung dibuang.</p></div>
     <div class="blk" id="b5"><span class="lbl">05 · Hasil Praproses</span>
       <p>Tahap ini menghasilkan <b>246.798</b> baris data latih (dari 9 stasiun, 29 fitur), sementara <b>82.151</b> baris data uji disisihkan dan tidak disentuh dalam proses eksplorasi.</p></div>
   </div>
