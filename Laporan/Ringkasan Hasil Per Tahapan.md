@@ -76,7 +76,9 @@ Validasi 5 *fold* pada data latih 9 stasiun, tanpa menyentuh data uji. Baris val
 |---|---|---|
 | *Naive forecast* (PM2.5 jam *t+24* = PM2.5 jam *t*) | 86,82 ± 24,70 | 59,39 ± 16,53 |
 
-- RMSE per *fold* (101,7 / 62,2 / 103,6 / 57,7 / 108,8) naik turun mengikuti periode (*fold* 1, 3, dan 5 lebih tinggi), jadi simpangan baku yang besar kemungkinan berasal dari beda periode antar *fold* (belum diuji penyebabnya).
+- RMSE per *fold* (101,7 / 62,2 / 103,6 / 57,7 / 108,8) naik turun mengikuti periode: sekitar 100 pada musim dingin (*fold* 1, 3, dan 5) dan sekitar 60 pada musim hangat (*fold* 2 dan 4). Simpangan baku yang besar kemungkinan berasal dari beda periode antar *fold* (belum diuji penyebabnya).
+- MAE 59,39 yang jauh lebih rendah daripada RMSE 86,82 mengindikasikan sejumlah galat ekstrem yang mendorong RMSE naik. Pada seluruh data latih, 5% galat terbesar menyumbang 48,7% jumlah kuadrat galat tetapi hanya 22,1% galat mutlak.
+- **Kriteria keberhasilan model lanjutan [Usulan]:** RMSE lebih rendah daripada *baseline* pada setiap *fold* validasi, bukan sekadar mengungguli rata-rata 86,82.
 - Ini hasil validasi data latih, bukan data uji. Skor uji dibuka satu kali di akhir.
 
 ## Tahap 5. Model lanjutan, pembanding, dan *tuning* (22 sampai 24 Nov 2026)

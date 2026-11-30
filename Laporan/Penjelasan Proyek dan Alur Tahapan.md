@@ -89,17 +89,17 @@ Menetapkan cara menguji model supaya skornya tidak terlalu optimistis.
 
 ## Tahap 4. *Baseline*
 
-Hasil *baseline*. Model lanjutan baru dianggap berguna jika RMSE-nya lebih kecil dari angka ini.
+*Naive forecast* memprediksi PM2.5 pada jam t+24 sama dengan kondisi jam t (saat ini). Metode ini dijadikan acuan dasar sebelum menggunakan model yang lebih lanjut. Model lanjutan harus menghasilkan RMSE lebih rendah daripada *baseline* pada setiap *fold* validasi, bukan sekadar mengungguli rata-rata 86,82.
 
-| Model | RMSE (rata-rata ± sd antar *fold*) |
-|---|---|
-| *Naive forecast* (tebak PM2.5 besok sama dengan sekarang) | 86,82 ± 24,70 |
+| Model | RMSE (rata-rata ± sd antar *fold*) | MAE (rata-rata ± sd antar *fold*) |
+|---|---|---|
+| *Naive forecast* (tebak PM2.5 besok sama dengan sekarang) | 86,82 ± 24,70 | 59,39 ± 16,53 |
 
 Angka ini hasil pada data latih (9 stasiun), bukan data uji.
 
 ![RMSE naive forecast di tiap fold validasi: 102, 62, 104, 58, 109](../Hasil/Gambar/t4_01_baseline_rmse_per_fold.png)
 
-*Cara membaca:* makin pendek batang, makin kecil galatnya. *Fold* 1, 3, dan 5 (validasi mencakup musim dingin) galatnya sekitar 100, sedangkan *fold* 2 dan 4 (musim hangat) sekitar 60. Simpangan baku yang besar kemungkinan terutama mencerminkan beda musim, bukan model yang tidak stabil.
+*Cara membaca:* makin pendek batang, makin kecil galatnya. *Fold* 1, 3, dan 5 (validasi mencakup musim dingin) galatnya sekitar 100, sedangkan *fold* 2 dan 4 (musim hangat) sekitar 60. Simpangan baku yang besar kemungkinan terutama mencerminkan beda musim, bukan model yang tidak stabil. MAE yang jauh lebih rendah daripada RMSE mengindikasikan adanya sejumlah galat ekstrem yang memengaruhi peningkatan skor RMSE secara signifikan.
 
 ## Tahap 5. Model lanjutan, pembanding, dan *tuning*
 
