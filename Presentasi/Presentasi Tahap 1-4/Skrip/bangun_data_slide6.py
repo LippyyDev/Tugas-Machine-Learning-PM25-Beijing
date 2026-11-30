@@ -116,6 +116,20 @@ e = pd.cut(x["DEWP"], [-100, -15, -5, 5, 15, 100], labels=["<-15", "-15..-5", "-
 P = x.pivot_table(index=w, columns=e, values="target", aggfunc="mean", observed=True)
 N = x.pivot_table(index=w, columns=e, values="target", aggfunc="count", observed=True)
 
+
+# Gambar 19 (baru): efek angin dan titik embun hanya dijumlahkan (cara Ridge) lawan boleh berinteraksi (rata-rata per sel).
+# Semua pada data latih, dalam sampel, ilustrasi dua fitur saja.
+from sklearn.linear_model import LinearRegression as _LR
+_wi = w.cat.codes.values; _ei = e.cat.codes.values
+_Xd = np.hstack([np.eye(4)[_wi][:, 1:], np.eye(5)[_ei][:, 1:]])
+_ad = _LR().fit(_Xd, x["target"].values)
+_Pa = np.array([[_ad.predict(np.hstack([np.eye(4)[i][1:], np.eye(5)[j][1:]])[None, :])[0] for j in range(5)] for i in range(4)])
+_Pc = P.values
+_yt = x["target"].values
+_rm = lambda a: float(np.sqrt(np.mean((_yt - a) ** 2)))
+adit = {"peta_aditif": _Pa.round(1).tolist(), "selisih": (_Pc - _Pa).round(1).tolist(),
+        "rmse_aditif": round(_rm(_ad.predict(_Xd)), 2), "rmse_sel": round(_rm(_Pc[_wi, _ei]), 2)}
+
 # Gambar 19: rata-rata target per kelompok titik embun, garis linear, pohon kecil (semuanya pada fitur DEWP saja)
 bins = list(range(-35, 31, 5))
 x2 = x.assign(b=pd.cut(x["DEWP"], bins, right=False))
@@ -142,7 +156,7 @@ out = {
     "koef_fitur": ["lag 1", "lag 2", "lag 3", "lag 6", "rata 6j"], "koef": koef, "korelasi_5_min": float(r5.min().round(2)), "korelasi_5_maks": float(r5.max().round(2)),
     "pohon": tebak[:5].round(0).tolist(), "rata_pohon": float(tebak.mean().round(1)), "n_pohon": int(len(tebak)), "pohon_min": float(tebak.min().round(0)), "pohon_maks": float(tebak.max().round(0)),
     "kasus": kasus, "garis15": gar,
-    "n_baris_latih": int(len(d)),
+    "n_baris_latih": int(len(d)), "adit": adit,
     "angin": list(P.index.astype(str)), "embun": list(P.columns.astype(str)),
     "peta": P.round(1).values.tolist(), "peta_n": N.values.tolist(),
     "embun_x": [float(i.left + 2.5) for i in g.index], "embun_rata": g["mean"].round(1).tolist(), "embun_n": g["count"].tolist(),
@@ -156,7 +170,7 @@ print(json.dumps(out['kasus'],ensure_ascii=False))
 print(out['koef'], out['korelasi_5_min'], out['korelasi_5_maks'], out['pohon'], out['rata_pohon'])
 print('r lag1 lag2', out['r_lag12'], out['garis_lag'])
 print("korelasi maks/rata:", out["korelasi_maks_luar_diagonal"], out["korelasi_rata_luar_diagonal"])
-print("RMSE dalam sampel linear/pohon/sd:", out["rmse_linear"], out["rmse_pohon"], out["sd_target"])
+print("ADIT:", adit); print("RMSE dalam sampel linear/pohon/sd:", out["rmse_linear"], out["rmse_pohon"], out["sd_target"])
 print(pd.DataFrame(out["peta"], index=out["angin"], columns=out["embun"]).to_string())
 print(pd.DataFrame(out["peta_n"], index=out["angin"], columns=out["embun"]).to_string())
 print(list(zip(out["embun_x"], out["embun_rata"], out["embun_n"])))
