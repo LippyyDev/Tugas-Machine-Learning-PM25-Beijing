@@ -156,7 +156,7 @@ out = {
     "koef_fitur": ["lag 1", "lag 2", "lag 3", "lag 6", "rata 6j"], "koef": koef, "korelasi_5_min": float(r5.min().round(2)), "korelasi_5_maks": float(r5.max().round(2)),
     "pohon": tebak[:5].round(0).tolist(), "rata_pohon": float(tebak.mean().round(1)), "n_pohon": int(len(tebak)), "pohon_min": float(tebak.min().round(0)), "pohon_maks": float(tebak.max().round(0)),
     "kasus": kasus, "garis15": gar,
-    "n_baris_latih": int(len(d)), "adit": adit,
+    "n_baris_latih": int(len(d)), "adit": adit, "embun_sampel": x.sample(700, random_state=7)[["DEWP", "target"]].round(1).values.tolist(),
     "angin": list(P.index.astype(str)), "embun": list(P.columns.astype(str)),
     "peta": P.round(1).values.tolist(), "peta_n": N.values.tolist(),
     "embun_x": [float(i.left + 2.5) for i in g.index], "embun_rata": g["mean"].round(1).tolist(), "embun_n": g["count"].tolist(),
