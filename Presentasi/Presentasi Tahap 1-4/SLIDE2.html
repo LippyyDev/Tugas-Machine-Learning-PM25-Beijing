@@ -404,10 +404,8 @@ const ss = $('#svg-sta'); const sg = mk('g',{},ss);
 const TRAIN=['Aotizhongxin','Changping','Dongsi','Guanyuan','Gucheng','Huairou','Nongzhanguan','Tiantan','Wanshouxigong'];
 const TEST=['Dingling','Wanliu','Shunyi'];
 const SY=290, SP=64, SW=30;
-// latar: pegunungan dan awan
-mk('path',{d:'M0 392L90 330L170 372L260 300L350 366L430 318L520 380L610 322L700 370L790 296L880 358L942 326V430H0Z',fill:'rgba(125,180,255,.07)'},sg);
-mk('path',{d:'M0 410L120 362L220 398L330 346L440 404L560 352L680 402L800 350L942 396V440H0Z',fill:'rgba(125,180,255,.05)'},sg);
-[[90,118,1],[375,112,.85],[585,112,.9],[870,120,1]].forEach(([x,y,k],i)=>{
+// latar: awan
+[[100,195,.9],[350,185,.8],[545,200,.85],[842,185,.8]].forEach(([x,y,k],i)=>{
   const c=mk('g',{class:'cloud',transform:'translate('+x+','+y+') scale('+k+')'},sg); c.style.animationDelay=(-i*4)+'s';
   mk('path',{d:'M-34 8 Q-44 8 -44 -2 Q-44 -12 -32 -12 Q-30 -26 -14 -26 Q-4 -38 12 -30 Q24 -36 32 -24 Q46 -22 46 -8 Q46 8 34 8Z',fill:'rgba(255,255,255,.22)'},c);
   mk('path',{d:'M-24 -2 Q-12 -10 -2 -2M10 -6 Q20 -12 28 -4',fill:'none',stroke:'rgba(255,255,255,.12)','stroke-width':2,'stroke-linecap':'round'},c);
