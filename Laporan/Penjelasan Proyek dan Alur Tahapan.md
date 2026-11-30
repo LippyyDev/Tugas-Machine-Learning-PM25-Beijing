@@ -10,11 +10,11 @@ Tahap 1 dikerjakan sebelum membuka data. Panduan meminta tiga pertanyaan dijawab
 
 | Pertanyaan | Jawaban di proyek ini |
 |---|---|
-| Apa yang diprediksi? | PM2.5 pada 24 jam ke depan (jam t+24) di stasiun pemantau Beijing. Model dilatih dari 9 stasiun dan dicoba di 3 stasiun uji untuk melihat apakah berlaku di tempat lain |
+| Apa yang diprediksi? | Kadar PM2.5 untuk 24 jam ke depan (jam t+24) dengan studi kasus di Beijing. Model dilatih pada 9 stasiun pemantau dan diuji pada 3 stasiun berbeda untuk menguji apakah model bisa bekerja dengan baik di tempat lain |
 | Untuk siapa? | Warga dan otoritas kesehatan lingkungan |
-| Keputusan apa yang diambil dari prediksi? | Membatasi paparan, misalnya aktivitas di luar ruangan dan pemakaian masker |
-| Kesalahan mana yang paling merugikan? | Galat besar, terutama prediksi yang terlalu rendah saat polusi tinggi |
-| Bagaimana mengukurnya? | **RMSE**, satu-satunya metrik, karena menghukum galat besar lebih berat |
+| Keputusan apa yang diambil dari prediksi? | Sebagai dasar untuk membatasi paparan polusi udara, seperti mengatur jadwal aktivitas di luar ruangan dan imbauan pemakaian masker |
+| Kesalahan mana yang paling merugikan? | Galat besar, terutama saat model memprediksi polusi rendah padahal kondisi sebenarnya sedang tinggi |
+| Bagaimana mengukurnya? | **RMSE** (*Root Mean Square Error*), satu-satunya metrik: akar dari rata-rata kuadrat selisih antara prediksi dan kenyataan. Semakin kecil, semakin akurat, dan galat besar dihukum lebih berat |
 
 ## Tahap 2. Eksplorasi dan praproses
 

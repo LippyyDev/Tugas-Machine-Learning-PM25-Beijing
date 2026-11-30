@@ -30,8 +30,8 @@ Keputusan penulis 16 Nov 2026 menggantikan skema "latih di Tiantan, uji di Dingl
 ## Tahap 1. Proposal
 
 - **Topik dan *dataset*:** peramalan PM2.5 per jam, regresi deret waktu, Beijing Multi-Site Air Quality (UCI, 12 stasiun, 1 Maret 2013 sampai 28 Februari 2017).
-- **Rumusan masalah:** memprediksi PM2.5 pada 24 jam ke depan dari riwayat PM2.5, polutan lain, dan cuaca sampai jam prediksi, sebagai dasar keputusan warga membatasi paparan.
-- **Metrik utama:** RMSE, karena galat besar paling merugikan, terutama prediksi terlalu rendah saat konsentrasi tinggi. Hanya RMSE yang dilaporkan.
+- **Rumusan masalah:** memprediksi kadar PM2.5 untuk 24 jam ke depan di Beijing dari riwayat PM2.5, polutan lain, dan cuaca sampai jam prediksi, sebagai dasar bagi warga dan otoritas kesehatan lingkungan untuk membatasi paparan polusi udara.
+- **Metrik utama:** RMSE (*Root Mean Square Error*), karena galat besar dihukum lebih berat dan paling merugikan, terutama saat model memprediksi polusi rendah padahal kondisi sebenarnya sedang tinggi. Hanya RMSE yang dilaporkan.
 - **Validasi:** data diurutkan menurut waktu, 20% terakhir sebagai data uji (dibuka satu kali), `TimeSeriesSplit` pada 80% awal.
 - ***Baseline*:** *naive forecast*. Model lanjutan: Ridge. Pembanding: *random forest* (23 Nov 2026).
 - **Tiga tantangan:** nilai hilang (imputasi kausal di dalam *pipeline*), validasi berurutan waktu (tanpa kebocoran), pergeseran distribusi (rencana awal: latih dan validasi di satu stasiun utama, uji di stasiun lain. Diganti 16 Nov 2026 menjadi 9 stasiun latih dan 3 stasiun uji, lihat bagian Revisi desain evaluasi).
