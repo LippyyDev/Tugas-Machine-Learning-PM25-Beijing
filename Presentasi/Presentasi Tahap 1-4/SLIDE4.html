@@ -186,8 +186,6 @@ svg .hov{cursor:pointer}
       <p>Imputasi nilai hilang dan penskalaan fitur dijalankan di dalam <em>pipeline</em>, sehingga parameter statistiknya hanya dihitung dari <b>data latih</b> pada masing-masing <em>fold</em>.</p></div>
     <div class="blk" id="b4"><span class="lbl">04 · Evaluasi di Stasiun Uji</span>
       <p>Model dilatih pada <b>9 stasiun</b>, lalu diuji generalisasinya pada <b>3 stasiun uji</b> (Dingling, Wanliu, Shunyi) yang tidak dipakai untuk melatih, sebagai skema tambahan untuk menguji <em>spatial shift</em>.</p></div>
-    <div class="blk" id="b5"><span class="lbl">05 · Mitigasi Kebocoran &amp; Batasan</span>
-      <p>Lima potensi <em>data leakage</em> sudah dicegah. Tiga keterbatasan metodologis dicatat dan dijadikan bahan umpan balik.</p></div>
   </div>
 
   <div class="panel">
@@ -207,7 +205,6 @@ svg .hov{cursor:pointer}
         <svg class="vz" id="svg-pipe" viewBox="0 0 942 526"></svg>
       </div>
       <div class="view" id="v-sta"><svg class="vz" id="svg-sta" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-cek"><svg class="vz" id="svg-cek" viewBox="0 0 942 526"></svg></div>
     </div>
     <div class="tt" id="tt"></div>
     <div class="pfoot"><div class="pf" id="pf-cap"><div class="cap" id="cap"></div></div></div>
@@ -383,46 +380,18 @@ LG.forEach(([r,x])=>{ const g=mk('g',{class:'hov'},ss); mk('rect',{x:x,y:LGY,wid
 function hlRole(r){ SC.forEach(c=>{ c.el.style.opacity=(r===null||c.r===r)?1:.2; }); 
   if(r){ readoutNow(ROLE[r][0].split(' · ')[0],ROLE[r][0].split(' · ')[1]); caption('<b>'+ROLE[r][0]+'.</b> '+ROLE[r][1]+'.'); } else { readoutNow('Stasiun','9 <span class="u">+</span> 3'); caption('Waktu dibagi sama untuk semua stasiun. <b>9 stasiun</b> melatih model, <b>3 stasiun uji</b> sengaja tidak dilihat sebelum diuji. Arahkan kursor ke kotak mana pun.'); } }
 
-/* ═════════ V5: dicegah dan diakui ═════════ */
-const sc=$('#svg-cek');
-const OK=[['Fitur dari masa depan','semua fitur dari jam t ke kiri','Semua fitur dihitung dari jam t ke kiri. <em>Rolling mean</em> memakai jam t dan sebelumnya, bukan sesudahnya.'],
- ['Praproses memakai data uji','di dalam pipeline, per fold','Pengisian dan penskalaan ada di dalam <em>pipeline</em>, jadi dihitung ulang dari data latih pada setiap <em>fold</em>.'],
- ['Target jatuh di validasi','gap 24 jam','Ada <em>gap</em> 24 jam di antara latih dan validasi pada setiap <em>fold</em>.'],
- ['Data uji dilihat berulang','disisihkan, dibuka satu kali','20% akhir disisihkan dan dibuka satu kali di akhir. Bila skornya buruk, model tidak disetel ulang.'],
- ['Stasiun uji ikut belajar','3 stasiun tidak ikut dilatih','Tiga stasiun uji tidak ikut dilatih, bahkan 80% awalnya dibuang.']];
-const NG=[['Hanya 5 fold',['Simpangan baku antar fold','besar (86,82 ± 24,70 pada baseline).'],'Hanya 5 <em>fold</em> membuat angka validasi kurang stabil. Karena itu rata-rata dan simpangan baku selalu dilaporkan.'],
- ['Statistik ringkas uji pernah terlihat',['7 dan 15 Nov 2026. Tidak dipakai untuk','memilih fitur, model, atau pengaturan.'],'Dicatat terbuka di laporan: profil awal pada 7 Nov 2026 dan ringkasan berkas fitur uji pada 15 Nov 2026. Statistik ringkas periode uji tidak dipakai untuk keputusan apa pun.'],
- ['Aturan gap sama dengan horizon',['Belum ada sumber peer review yang','terbaca. Alasannya logis, belum terkutip.'],'Dicatat sebagai bahan umpan balik di Pertemuan 13.']];
-const CAPD='Arahkan kursor ke tiap butir. Biru: sudah ditutup. Kuning: batasan yang diakui.';
-const rows=[];
-tx(sc,'DICEGAH (5)',[74,60],13,BLUE,{'letter-spacing':'.14em'}); tx(sc,'BATASAN (3)',[496,60],13,AMB,{'letter-spacing':'.14em'});
-const itm=(x,y,w,h,col,ic,title,subs,capt)=>{ const g=mk('g',{class:'fade hov'},sc), ig=mk('g',{},g); ig.style.opacity=0; ig.style.transform='translateY(10px)'; ig.style.transition='opacity .5s ease,transform .5s ease';
-  mk('rect',{x:x,y:y,width:w,height:h,fill:col,'fill-opacity':.07,stroke:col,'stroke-opacity':.45},ig); mk('rect',{x:x,y:y,width:3,height:h,fill:col},ig);
-  const ic2=mk('g',{},ig); mk('circle',{cx:x+26,cy:y+h/2,r:12,fill:'none',stroke:col,'stroke-width':2},ic2);
-  if(ic==='ok') mk('path',{d:'M'+(x+20)+' '+(y+h/2)+'l4 5 8 -9',fill:'none',stroke:col,'stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round'},ic2); else { tx(ic2,'!',[x+26,y+h/2+6],17,col,{'text-anchor':'middle','font-weight':500}); }
-  tx(ig,title,[x+52,y+(subs.length>1?27:26)],16,'#f1f2f6',{'font-family':SANS,'font-weight':600});
-  subs.forEach((s,i)=>tx(ig,s,[x+52,y+49+i*19],14,'#c4c7d4',{'font-family':SANS}));
-  mk('rect',{x:x,y:y,width:w,height:h,fill:'transparent'},ig);
-  g.addEventListener('mouseenter',()=>{caption(capt);rows.forEach(r=>{r.style.opacity=(r===g)?1:.4;});}); g.addEventListener('mouseleave',()=>{caption(CAPD);rows.forEach(r=>{r.style.opacity=1;});});
-  rows.push(g); return ig; };
-const IG=[];
-OK.forEach((o,i)=>IG.push(itm(74,80+i*80,396,68,BLUE,'ok',o[0],[o[1]],o[2])));
-NG.forEach((o,i)=>IG.push(itm(496,80+i*122,376,108,AMB,'warn',o[0],o[1],o[2])));
-
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 11 · Urut waktu atau acak','Gambar 12 · Lima fold','Gambar 13 · Praproses dalam pipeline','Gambar 14 · Stasiun latih dan stasiun uji','Gambar 15 · Dicegah dan batasan'];
-const VIEWS=['v-urut','v-fold','v-pipe','v-sta','v-cek'];
+const FIG=['Gambar 11 · Urut waktu atau acak','Gambar 12 · Lima fold','Gambar 13 · Praproses dalam pipeline','Gambar 14 · Stasiun latih dan stasiun uji'];
+const VIEWS=['v-urut','v-fold','v-pipe','v-sta'];
 function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff();
-  FR.forEach((r,k)=>{ r.ig.style.transitionDelay=(i===1?(k*140):0)+'ms'; r.ig.style.transform=i===1?'scaleX(1)':'scaleX(0)'; });
-  IG.forEach((g,k)=>{ g.style.transitionDelay=(i===4?k*110:0)+'ms'; g.style.opacity=i===4?1:0; g.style.transform=i===4?'none':'translateY(10px)'; }); }
+  FR.forEach((r,k)=>{ r.ig.style.transitionDelay=(i===1?(k*140):0)+'ms'; r.ig.style.transform=i===1?'scaleX(1)':'scaleX(0)'; }); }
 const STEPS=[
   ()=>{ blocks(0); setView(0); setUrut('seq'); },
   ()=>{ blocks(1); setView(1); fsel=-1; selFold(-1); },
   ()=>{ blocks(2); setView(2); setPipe('salah'); later(()=>setPipe('benar'),2600); },
   ()=>{ blocks(3); setView(3); hlRole(null); },
-  ()=>{ blocks(4); setView(4); readoutNow('Dicegah · batasan','5 <span class="u">·</span> 3'); caption(CAPD); }
 ];
-function RESET_HOOK(){ fsel=-1; $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); FR.forEach(r=>{r.ig.style.transform='scaleX(0)';r.g.style.opacity=1;}); IG.forEach(g=>{g.style.opacity=0;}); }
+function RESET_HOOK(){ fsel=-1; $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); FR.forEach(r=>{r.ig.style.transform='scaleX(0)';r.g.style.opacity=1;}); }
 
 
 /* ═════════ Progres bawah ═════════ */

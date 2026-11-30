@@ -393,7 +393,7 @@ let dm=false; const sm2=ev=>{const p=svgPt(sp,ev);setM((p.x-PX0)/PSC);};
 mhit.addEventListener('pointerdown',e=>{dm=true;mhit.setPointerCapture(e.pointerId);sm2(e);}); mhit.addEventListener('pointermove',e=>{if(dm)sm2(e);}); mhit.addEventListener('pointerup',()=>{dm=false;}); mhit.addEventListener('pointercancel',()=>{dm=false;});
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 16 · Naive forecast','Gambar 17 · RMSE tiap fold','Gambar 18 · RMSE dan porsi galat besar','Gambar 19 · Membaca hasil model nanti'];
+const FIG=['Gambar 15 · Naive forecast','Gambar 16 · RMSE tiap fold','Gambar 17 · RMSE dan porsi galat besar','Gambar 18 · Membaca hasil model nanti'];
 const VIEWS=['v-naive','v-fold','v-mae','v-pakai'];
 function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff();
   sf.classList.remove('go'); sm.classList.remove('go'); void sf.getBoundingClientRect();
