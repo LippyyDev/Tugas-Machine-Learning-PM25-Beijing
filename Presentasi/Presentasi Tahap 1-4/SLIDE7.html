@@ -211,6 +211,7 @@ svg .fade{transition:opacity .45s ease}
     </div>
     <div class="vwrap">
       <div class="view" id="v-lc"><svg class="vz" id="svg-lc" viewBox="0 0 942 526"></svg>
+        <div class="sw sw-pos" id="sw-ref" style="left:300px;display:none"><button data-r="under">Underfit</button><button data-r="pas">Seimbang</button><button data-r="over">Overfit</button><button data-r="">Tanpa</button></div>
         <div class="sw sw-pos" id="sw-lc"><button data-m="ridge" class="on">Ridge</button><button data-m="rf"><em>Random forest</em></button></div></div>
       <div class="view" id="v-prot"><svg class="vz" id="svg-prot" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-uji"><svg class="vz" id="svg-uji" viewBox="0 0 942 526"></svg>
@@ -277,20 +278,28 @@ const clear=g=>{while(g.firstChild)g.removeChild(g.firstChild);};
 const lbl={ridge:'Ridge',rf:'Random forest'};
 
 /* ═════════ Gambar 32: kurva belajar (dua langkah: kurva, lalu diagnosis) ═════════ */
-const sl=$('#svg-lc'); let lcM='ridge', annOn=false, gLeg=null, gAnn=null;
-const LX0=110, LX1=730, LY0=64, LY1=384, LMIN=40, LMAX=120;
+const sl=$('#svg-lc'); let lcM='ridge', annOn=false, gLeg=null, gAnn=null, gRef=null, refM=null;
+const LX0=110, LX1=730, LY0=64, LY1=384, LMIN=0, LMAX=120;
 const lx=f=>LX0+(f-0.1)/0.9*(LX1-LX0), ly=v=>LY1-(v-LMIN)/(LMAX-LMIN)*(LY1-LY0);
 function setAnn(on){ annOn=on; if(gLeg)gLeg.style.opacity=on?0:1; if(gAnn)gAnn.style.opacity=on?1:0; }
 function drawLC(){
   clear(sl); const m=D.lc[lcM], ck=D.lc_cek[lcM], F=m.frak, n=F.length;
-  [40,60,80,100,120].forEach(v=>{ mk('line',{x1:LX0-24,x2:LX1+30,y1:ly(v),y2:ly(v),stroke:v===40?AX0:AXL},sl); tx(sl,v,[LX0-34,ly(v)+1],14,GREY,{'text-anchor':'end','dominant-baseline':'central'}); });
-  tx(sl,'RMSE (µg/m³), sumbu mulai dari 40',[LX1+30,LY0-30],13,GREY,{'text-anchor':'end','letter-spacing':'.06em'});
+  [0,20,40,60,80,100,120].forEach(v=>{ mk('line',{x1:LX0-24,x2:LX1+30,y1:ly(v),y2:ly(v),stroke:v===0?AX0:AXL},sl); tx(sl,v,[LX0-34,ly(v)+1],14,GREY,{'text-anchor':'end','dominant-baseline':'central'}); });
+  tx(sl,'RMSE (µg/m³)',[880,LY0-30],13,GREY,{'text-anchor':'end','letter-spacing':'.06em'});
   F.forEach(f=>{ mk('line',{x1:lx(f),x2:lx(f),y1:LY1,y2:LY1+6,stroke:AX0},sl); tx(sl,Math.round(f*100)+'%',[lx(f),LY1+24],14,BODY,{'text-anchor':'middle'}); });
   tx(sl,'porsi data latih yang dipakai (jam terbaru)',[(LX0+LX1)/2,LY1+46],13,GREY,{'text-anchor':'middle','letter-spacing':'.08em'});
   /* sd antar fold pada galat validasi */
   F.forEach((f,i)=>{ const a=ly(m.val[i]+m.val_sd[i]), b=ly(m.val[i]-m.val_sd[i]);
     mk('line',{x1:lx(f),x2:lx(f),y1:a,y2:b,stroke:AMB,'stroke-opacity':.38,'stroke-width':2},sl);
     [a,b].forEach(y=>mk('line',{x1:lx(f)-6,x2:lx(f)+6,y1:y,y2:y,stroke:AMB,'stroke-opacity':.38,'stroke-width':2},sl)); });
+  const REF={under:{t:'underfitting',d:'kedua galat tinggi dan berdekatan',tr:[60,66,70,72,72],va:[90,80,76,74,73]},
+    pas:{t:'seimbang',d:'kedua galat rendah dan berdekatan',tr:[35,38,40,41,42],va:[75,60,50,46,44]},
+    over:{t:'overfitting',d:'galat latih rendah, galat validasi tinggi, selisih lebar',tr:[10,14,16,18,19],va:[105,95,90,87,86]}};
+  gRef=mk('g',{class:'fade'},sl);
+  if(refM&&REF[refM]&&F.length===5){ const r=REF[refM], pa=a=>a.map((v,i)=>(i?'L':'M')+lx(F[i]).toFixed(1)+' '+ly(v).toFixed(1)).join('');
+    [[r.tr,BLUE],[r.va,AMB]].forEach(([a,c])=>mk('path',{d:pa(a),fill:'none',stroke:c,'stroke-width':2.6,'stroke-opacity':.6,'stroke-dasharray':'9 7'},gRef));
+    tx(gRef,'CONTOH HIPOTETIS, BUKAN HASIL MODEL (garis putus)',[LX0+8,LY0+22],12,TXT,{'letter-spacing':'.06em','stroke':'#0a0b0f','stroke-width':4,'paint-order':'stroke'});
+    tx(gRef,r.t+': '+r.d,[LX0+8,LY0+42],13,TXT,{'font-weight':500,'stroke':'#0a0b0f','stroke-width':4,'paint-order':'stroke'}); }
   const path=a=>a.map((v,i)=>(i?'L':'M')+lx(F[i]).toFixed(1)+' '+ly(v).toFixed(1)).join('');
   mk('path',{d:path(m.latih),fill:'none',stroke:BLUE,'stroke-width':3.2,'stroke-linejoin':'round'},sl);
   mk('path',{d:path(m.val),fill:'none',stroke:AMB,'stroke-width':3.2,'stroke-linejoin':'round'},sl);
@@ -321,6 +330,8 @@ function drawLC(){
 function lcReadout(){ const m=D.lc[lcM], e=m.val.length-1; readoutNow('RMSE validasi, 100% data, '+lbl[lcM],fd2(m.val[e])+' <span class="u">µg/m³</span>'); }
 $$('#sw-lc button').forEach(b=>b.addEventListener('click',()=>{ lcM=b.dataset.m; $$('#sw-lc button').forEach(x=>x.classList.toggle('on',x===b)); drawLC(); if(curStep<=1) lcReadout(); }));
 
+function setRef(r){ refM=r||null; $$('#sw-ref button').forEach(b=>b.classList.toggle('on',(b.dataset.r||null)===refM)); drawLC(); }
+$$('#sw-ref button').forEach(b=>b.addEventListener('click',()=>setRef(b.dataset.r)));
 /* ═════════ Gambar 33: urutan evaluasi final ═════════ */
 const sp=$('#svg-prot'); const protG=[];
 (function(){
@@ -440,14 +451,14 @@ function setView(i){ curStep=i; $$('.view').forEach(v=>v.classList.toggle('on',v
   if(i===3) drawUji(); if(i===4) setTimeout(()=>ss.classList.add('go'),80); if(i===5) setTimeout(()=>sb.classList.add('go'),80); }
 const ST=D.uji.stasiun_uji, SL=D.uji.stasiun_latih;
 const STEPS=[
-  ()=>{ blocks(0); setView(0); drawLC(); setAnn(false); lcReadout(); caption('<span class="cb">Biru</span> galat latih, <span class="ca">kuning</span> galat validasi. Ganti model dengan tombol, arahkan kursor ke kolom untuk angka dan sd.'); },
-  ()=>{ blocks(1); setView(1); drawLC(); setAnn(true); readoutNow('Selisih latih dan validasi, '+lbl[lcM],fd2(D.lc_cek[lcM].selisih_latih_val)+' <span class="u">µg/m³</span>'); caption('Penurunan 50% ke 100% data (Ridge '+fd2(D.lc_cek.ridge.turun_50_ke_100)+') lebih kecil dari sd selisih antar <em>fold</em> ('+fd2(D.lc_cek.ridge.sd_selisih_berpasangan)+'). Data tambahan tidak menolong.'); },
+  ()=>{ blocks(0); setView(0); refM=null; $('#sw-ref').style.display='none'; drawLC(); setAnn(false); lcReadout(); caption('<span class="cb">Biru</span> galat latih, <span class="ca">kuning</span> galat validasi. Ganti model dengan tombol, arahkan kursor ke kolom untuk angka dan sd.'); },
+  ()=>{ blocks(1); setView(1); $('#sw-ref').style.display=''; setRef('under'); setAnn(true); readoutNow('Selisih latih dan validasi, '+lbl[lcM],fd2(D.lc_cek[lcM].selisih_latih_val)+' <span class="u">µg/m³</span>'); caption('Penurunan 50% ke 100% data (Ridge '+fd2(D.lc_cek.ridge.turun_50_ke_100)+') lebih kecil dari sd selisih antar <em>fold</em> ('+fd2(D.lc_cek.ridge.sd_selisih_berpasangan)+'). Garis putus = pola contoh, ganti dengan tombol.'); },
   ()=>{ blocks(2); setView(2); revealProt(); readoutNow('Pembukaan data uji','1 <span class="u">kali</span>'); caption('Urutan dikunci: <b>bekukan, buka sekali, laporkan</b>. Arahkan kursor ke kartu untuk penjelasan.'); },
   ()=>{ blocks(3); setView(3); ujiReadout(); caption('Ridge lebih baik dari <em>naive</em> di tiga kelompok. <em>Random forest</em> unggul tipis, tetapi tidak dipakai mengganti model. Pakai tombol untuk RMSE atau MAE.'); },
   ()=>{ blocks(4); setView(4); readoutNow('Ridge mengalahkan naive di',D.stasiun_menang+' <span class="u">dari 12 stasiun</span>'); caption('Stasiun uji (kuning) <b>'+fd1(ST.gain_ridge)+'%</b> lebih baik, stasiun latih <b>'+fd1(SL.gain_ridge)+'%</b>. Hanya 3 stasiun dan satu periode, jadi bukan bukti pergeseran distribusi teratasi.'); },
   ()=>{ blocks(5); setView(5); readoutNow('Prediksi > 250',D.tinggi.n_ridge_250+' <span class="u">dari '+fmt(D.tinggi.n_aktual_250)+'</span>'); caption('Keterbatasan diakui, bukan ditutupi: puncak polusi tidak terbaca, dan simpangan antar stasiun (±'+fd1(D.sd_stasiun.ridge_rmse)+') bukan ketidakpastian antar periode.'); }
 ];
-function RESET_HOOK(){ lcM='ridge'; ujiM=0; annOn=false; $$('#sw-lc button').forEach((b,i)=>b.classList.toggle('on',i===0)); $$('#sw-uji button').forEach((b,i)=>b.classList.toggle('on',i===0));
+function RESET_HOOK(){ refM=null; $('#sw-ref').style.display='none'; lcM='ridge'; ujiM=0; annOn=false; $$('#sw-lc button').forEach((b,i)=>b.classList.toggle('on',i===0)); $$('#sw-uji button').forEach((b,i)=>b.classList.toggle('on',i===0));
   $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); ss.classList.remove('go'); sb.classList.remove('go'); su.classList.remove('go'); protG.forEach(g=>g.style.opacity=0); }
 
 /* ═════════ Progres bawah ═════════ */
