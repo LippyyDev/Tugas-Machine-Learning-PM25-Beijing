@@ -633,7 +633,7 @@ function playRisk(){
 
 /* ═════════ View: RMSE pada contoh hipotetis (bukan data) ═════════ */
 const sm = $('#svg-met'); const mg = mk('g',{},sm);
-const MB={x0:70,x1:300,y0:84,y1:396,vmax:160};
+const MB={x0:70,x1:300,y0:84,y1:450,vmax:160};
 const myv=v=>MB.y1-v/MB.vmax*(MB.y1-MB.y0);
 const GAL=[10,10,10,100];
 const PRESET={awal:[10,10,10,100],stabil:[25,25,25,25],ekstrem:[0,0,0,100]};
@@ -682,11 +682,11 @@ function mFrac(col){
     return w;
   }};
 }
-mCard(mRy,312,'RMSE',['akar dari rata-rata','galat kuadrat'],'#ffc266');
+mCard(mRy,366,'RMSE',['akar dari rata-rata','galat kuadrat'],'#ffc266');
 const fracR=mFrac('#ffc266');
 const mRad=mk('path',{fill:'none',stroke:'#ffc266','stroke-width':1.8,'stroke-linejoin':'round'},mg);
-const mSub=tx(mg,'',[IX,mRy+214],16,'#c4c7d4');
-const mvR=tx(mg,'',[IX,mRy+272],44,'#f1f2f6',{'font-weight':500});
+const mSub=tx(mg,'',[IX,mRy+250],16,'#c4c7d4');
+const mvR=tx(mg,'',[IX,mRy+318],44,'#f1f2f6',{'font-weight':500});
 function updMet(){
   GAL.forEach((v,i)=>{
     const x=bx(i), y=myv(v);
@@ -700,7 +700,7 @@ function updMet(){
   const rmse=Math.sqrt(GAL.reduce((a,b)=>a+b*b,0)/GAL.length);
   mLnR.setAttribute('y1',myv(rmse)); mLnR.setAttribute('y2',myv(rmse)); mTR.setAttribute('y',myv(rmse)-5);
   const nr=GAL.map(v=>v+'²').join('+'), sq=GAL.reduce((a,b)=>a+b*b,0)/GAL.length;
-  const yt=mRy+116, w=fracR.set(IX+20,yt,nr,String(GAL.length));
+  const yt=mRy+132, w=fracR.set(IX+20,yt,nr,String(GAL.length));
   mRad.setAttribute('d','M'+IX+' '+(yt+24)+' L'+(IX+4)+' '+(yt+21)+' L'+(IX+10)+' '+(yt+46)+' L'+(IX+18)+' '+(yt-6)+' L'+(IX+20+w+4)+' '+(yt-6));
   mSub.textContent='= √'+(Number.isInteger(sq)?fmt(sq):fd(sq,2)); mvR.textContent='= '+fd(rmse);
   $$('#mpre button').forEach(b=>b.classList.toggle('on',PRESET[b.dataset.p].every((v,i)=>v===GAL[i])));
