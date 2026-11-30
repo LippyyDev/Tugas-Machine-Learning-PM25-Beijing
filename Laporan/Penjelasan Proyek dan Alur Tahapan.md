@@ -141,7 +141,11 @@ Pengaturan RF lain dikunci: 100 pohon, kedalaman tidak dibatasi, tiap pohon mema
 Memeriksa apakah model terlalu sederhana (*underfitting*) atau terlalu menghafal (*overfitting*) dengan *learning curve*. Setelah model final dipilih, **data uji dibuka satu kali**, untuk 9 stasiun latih dan 3 stasiun uji. Jika skornya jauh lebih buruk dari validasi, model tidak disetel ulang. Selisihnya dilaporkan dan dianalisis.
 
 
+![Learning curve RMSE latih dan validasi untuk Ridge dan random forest: kurva datar sejak 50 persen data dan celah kecil](../Hasil/Gambar/t6_02_learning_curve.png)
+
 **Hasil (29 Nov 2026).** *Learning curve* datar dan celah latih dengan validasi kecil, jadi cenderung *underfitting* atau keterbatasan informasi fitur pada horizon 24 jam, bukan *overfitting*. Konfigurasi dibekukan (*commit* `f3b811f`), lalu data uji dibuka satu kali. Ridge (model final) RMSE 72,27 dan MAE 50,46, *naive* 88,16 dan 57,59, *random forest* (pembanding) 71,72 dan 49,11, pada 12 stasiun. Ridge mengalahkan *naive* di semua stasiun dan skornya dekat dengan CV (72,83 ± 19,38), meski periode uji hanya sekitar 9,5 bulan. Tidak terlihat biaya pergeseran stasiun (perbaikan terhadap *naive* 18,7% di stasiun uji, 17,8% di stasiun latih). Rincian: `Laporan/Ringkasan Hasil Per Tahapan.md`.
+
+![RMSE data uji per stasiun untuk naive, Ridge, dan random forest: Ridge lebih rendah dari naive di semua 12 stasiun](../Hasil/Gambar/t7_01_rmse_uji_per_stasiun.png)
 
 ## Tahap 7. Analisis kesalahan dan etika
 

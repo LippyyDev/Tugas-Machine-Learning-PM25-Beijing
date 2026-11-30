@@ -139,9 +139,13 @@ Rincian lengkap: `Laporan/Tabel Hasil Percobaan Tahap 5.md` (tabel 14 konfiguras
 | **Ridge (final)** | **72,27** | **50,46** | 71,97 ± 7,16 |
 | RF (pembanding) | 71,72 | 49,11 | 71,41 ± 7,21 |
 
+![RMSE data uji per stasiun untuk naive, Ridge, dan random forest: Ridge lebih rendah dari naive di semua 12 stasiun](../Hasil/Gambar/t7_01_rmse_uji_per_stasiun.png)
+
 * Ridge mengalahkan *naive* di semua 12 stasiun (perbaikan RMSE 18,0%). Skor dekat dengan CV (72,83 ± 19,38), tetapi RMSE antar *fold* CV berkisar 50 sampai 93 dan periode uji hanya sekitar 9,5 bulan, jadi ini bukan bukti stabilitas lintas musim. Sd antar stasiun bukan ketidakpastian antar periode.
 * Tidak terlihat biaya pergeseran stasiun: perbaikan terhadap *naive* di 3 stasiun uji 18,7%, di 9 stasiun latih 17,8% (tiga stasiun, satu periode). Per kelompok: 9 stasiun latih RMSE 73,66 dan MAE 51,23, 3 stasiun uji RMSE 67,88 dan MAE 48,13.
 * RF sedikit lebih rendah (selisih RMSE 0,55), jauh di bawah sd antar *fold* dan stasiun saling berkorelasi. Model final tetap Ridge dan tidak diubah oleh skor uji.
+
+![Learning curve RMSE latih dan validasi untuk Ridge dan random forest: kurva datar sejak 50 persen data dan celah kecil](../Hasil/Gambar/t6_02_learning_curve.png)
 
 **Diagnosis (*learning curve*, 5 *fold* validasi).** Kurva datar sejak 50 persen data (Ridge 74,22 menjadi 72,83, penurunan 1,39 dengan sd selisih 1,60) dan celah latih dengan validasi kecil (0,08). RMSE latih Ridge sendiri 66,97 dan validasi hanya sekitar 10 persen di bawah tebakan rata-rata latih (81,12). Kesimpulan: cenderung *underfitting* atau keterbatasan informasi fitur pada horizon 24 jam, bukan *overfitting* (keyakinan sedang, keduanya tidak bisa dipisahkan dari kurva).
 
