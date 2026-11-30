@@ -18,7 +18,10 @@ import pathlib
 
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeRegressor
 
 AKAR = pathlib.Path(__file__).resolve().parents[3]
@@ -39,7 +42,29 @@ sm = d.dropna(subset=["PM2.5_lag1", "PM2.5_lag2"])
 slope, icpt = np.polyfit(sm["PM2.5_lag1"], sm["PM2.5_lag2"], 1)
 samp = sm[(sm["PM2.5_lag1"] <= 300) & (sm["PM2.5_lag2"] <= 300)].sample(350, random_state=7)
 
-# Gambar 18 kanan: rata-rata target menurut kelompok kecepatan angin x titik embun
+# Gambar 18 kiri (versi akhir): koefisien Ridge pada 5 fitur riwayat yang berkorelasi erat, semua data latih,
+# fitur dibakukan seperti di notebook (median lalu StandardScaler). Dilatih ulang untuk tiap alpha di grid tuning.
+dd = d.dropna(subset=["target"])
+KOL = [c for c in dd.columns if c not in ("waktu", "stasiun", "target")]
+Xs = StandardScaler().fit_transform(SimpleImputer(strategy="median").fit_transform(dd[KOL]))
+ys = dd["target"].values
+FIT5 = ["PM2.5_lag1", "PM2.5_lag2", "PM2.5_lag3", "PM2.5_lag6", "PM2.5_rata6j"]
+ix = [KOL.index(c) for c in FIT5]
+koef = {"0": LinearRegression().fit(Xs, ys).coef_[ix].round(2).tolist()}
+for a in [0.1, 1, 10, 100, 1000]:
+    koef[str(a)] = Ridge(alpha=a).fit(Xs, ys).coef_[ix].round(2).tolist()
+r5 = dd[FIT5].corr().values[np.triu_indices(5, 1)]
+
+# Gambar 18 kanan (versi akhir): tebakan pohon-pohon Random Forest (konfigurasi terpilih) untuk SATU baris data latih.
+# Baris ini ada di data latih model, jadi hanya untuk menunjukkan cara kerja, bukan akurasi.
+rf = RandomForestRegressor(n_estimators=100, max_depth=None, max_samples=0.5, bootstrap=True, min_samples_leaf=200,
+                           max_features=0.33, random_state=42, n_jobs=2).fit(Xs, ys)
+baris = 234830
+tebak = np.array([e.predict(Xs[baris:baris + 1])[0] for e in rf.estimators_])
+
+# Gambar 18 kiri (versi lama, tidak dipakai lagi di slide): sebaran
+sm = d.dropna(subset=["PM2.5_lag1", "PM2.5_lag2"])
+# Gambar 18 kanan (versi lama): rata-rata target menurut kelompok kecepatan angin x titik embun
 x = d.dropna(subset=["target", "WSPM", "DEWP"])
 w = pd.cut(x["WSPM"], [0, 1, 2, 4, 100], labels=["0-1", "1-2", "2-4", ">4"])
 e = pd.cut(x["DEWP"], [-100, -15, -5, 5, 15, 100], labels=["<-15", "-15..-5", "-5..5", "5..15", ">15"])
@@ -69,6 +94,8 @@ out = {
     "korelasi_rata_luar_diagonal": float(off.mean().round(3)),
     "sebar": samp[["PM2.5_lag1", "PM2.5_lag2"]].round(0).values.tolist(), "garis_lag": [round(float(slope), 4), round(float(icpt), 2)],
     "r_lag12": round(float(sm["PM2.5_lag1"].corr(sm["PM2.5_lag2"])), 3),
+    "koef_fitur": ["lag 1", "lag 2", "lag 3", "lag 6", "rata 6j"], "koef": koef, "korelasi_5_min": float(r5.min().round(2)), "korelasi_5_maks": float(r5.max().round(2)),
+    "pohon": tebak[:5].round(0).tolist(), "rata_pohon": float(tebak.mean().round(1)), "n_pohon": int(len(tebak)), "pohon_min": float(tebak.min().round(0)), "pohon_maks": float(tebak.max().round(0)),
     "n_baris_latih": int(len(d)),
     "angin": list(P.index.astype(str)), "embun": list(P.columns.astype(str)),
     "peta": P.round(1).values.tolist(), "peta_n": N.values.tolist(),
@@ -79,6 +106,7 @@ out = {
     "rf": [{"leaf": int(a), "mf": float(b), "rmse": float(r)} for a, b, r in zip(trf["min_samples_leaf"], trf["max_features"], trf["RMSE rata-rata"])],
 }
 KELUAR.write_text(json.dumps(out, ensure_ascii=False))
+print(out['koef'], out['korelasi_5_min'], out['korelasi_5_maks'], out['pohon'], out['rata_pohon'])
 print('r lag1 lag2', out['r_lag12'], out['garis_lag'])
 print("korelasi maks/rata:", out["korelasi_maks_luar_diagonal"], out["korelasi_rata_luar_diagonal"])
 print("RMSE dalam sampel linear/pohon/sd:", out["rmse_linear"], out["rmse_pohon"], out["sd_target"])
