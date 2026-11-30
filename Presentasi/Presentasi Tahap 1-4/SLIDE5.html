@@ -342,27 +342,23 @@ RF.forEach((v,i)=>{ const x=BX0+i*SLOT+(SLOT-BW)/2, h=BY1-by(v), col=WIN[i]?AMB:
   tx(sf,t,[x0+iw,cy],17,'#c4c7d4',{'dominant-baseline':'central'}); });
 
 /* ═════════ V2: RMSE dan MAE ═════════ */
-const sm=$('#svg-mae'); const MX0=214, MX1=840, MSC=(MX1-MX0)/130, mxv=v=>MX0+v*MSC;
-[0,30,60,90,120].forEach(v=>{ mk('line',{x1:mxv(v),x2:mxv(v),y1:92,y2:222,stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)'},sm); tx(sm,v,[mxv(v),246],13,GREY,{'text-anchor':'middle'}); });
-tx(sm,'µg/m³',[MX1+16,246],13,GREY,{'text-anchor':'end'});
-[['RMSE',MEAN,SDV,BLUE,104],['MAE',MAEV,MAESD,'#c4dcff',164]].forEach(([nm,m,s,c,y],i)=>{
-  tx(sm,nm,[MX0-18,y+30],20,'#f1f2f6',{'text-anchor':'end','font-weight':500});
-  const r=mk('rect',{class:'hbar',x:mxv(0),y:y,width:mxv(m)-mxv(0),height:44,fill:c,'fill-opacity':.7},sm); r.style.setProperty('--d',(i*160)+'ms');
-  const w=mk('g',{class:'fade'},sm); mk('line',{x1:mxv(m-s),x2:mxv(m+s),y1:y+22,y2:y+22,stroke:'#fff','stroke-width':2},w); [m-s,m+s].forEach(q=>mk('line',{x1:mxv(q),x2:mxv(q),y1:y+10,y2:y+34,stroke:'#fff','stroke-width':2},w));
-  tx(sm,fd2(m)+' ± '+fd2(s),[mxv(m+s)+14,y+30],18,'#f1f2f6',{'font-weight':500});
-  tx(sm,fd2(m-s)+' hingga '+fd2(m+s),[mxv(m+s)+14,y+50],13,GREY);
-  const hr=mk('rect',{x:mxv(0),y:y-6,width:mxv(130)-mxv(0),height:56,fill:'transparent',class:'hov'},sm);
-  hr.addEventListener('mousemove',ev=>tip('<small>'+nm+' naive, 5 fold</small>'+fd2(m)+' ± '+fd2(s)+' µg/m³<br><span class="hs">Garis = rentang ± 1 simpangan baku<br>antar fold: '+fd2(m-s)+' hingga '+fd2(m+s)+' µg/m³</span>',ev)); hr.addEventListener('mouseleave',tipOff); });
-tx(sm,'RATA-RATA ± SIMPANGAN BAKU ANTAR FOLD',[MX0,84],12,GREY,{'letter-spacing':'.1em'});
-tx(sm,'MENGAPA RMSE LEBIH BESAR',[74,292],13,'#c4dcff',{'letter-spacing':'.12em'});
-tx(sm,'5% galat terbesar menyumbang…',[74,322],18,'#c4c7d4',{'font-family':SANS});
-const SB0=74, SBW=798;
-[['…jumlah kuadrat galat (basis RMSE)',PG.top5_porsi_kuadrat,AMB,350],['…jumlah galat mutlak (basis MAE)',PG.top5_porsi_mutlak,BLUE,412]].forEach(([nm,p,c,y],i)=>{
-  tx(sm,nm,[SB0,y-8],13,'#c4c7d4');
-  mk('rect',{x:SB0,y:y,width:SBW,height:30,fill:'rgba(255,255,255,.05)',stroke:'rgba(255,255,255,.13)'},sm);
-  const r=mk('rect',{class:'hbar',x:SB0,y:y,width:SBW*p/100,height:30,fill:c,'fill-opacity':.85},sm); r.style.setProperty('--d',(500+i*160)+'ms');
-  tx(sm,fd(p,1)+'%',[SB0+SBW*p/100+12,y+22],20,'#f1f2f6',{'font-weight':500}); });
-tx(sm,'Seluruh data latih, 9 stasiun, '+fmt(PG.n_pasang)+' pasangan (bukan per fold).',[74,484],13,GREY);
+const sm=$('#svg-mae'); const MX0=150, MX1=840, MSC=(MX1-MX0)/120, mxv=v=>MX0+v*MSC;
+[0,30,60,90,120].forEach(v=>{ mk('line',{x1:mxv(v),x2:mxv(v),y1:70,y2:236,stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)'},sm); tx(sm,v,[mxv(v),262],14,GREY,{'text-anchor':'middle'}); });
+tx(sm,'µg/m³',[MX1,288],13,GREY,{'text-anchor':'end'});
+[['RMSE',MEAN,SDV,BLUE,84],['MAE',MAEV,MAESD,'#c4dcff',160]].forEach(([nm,m,s,c,y],i)=>{
+  tx(sm,nm,[MX0-22,y+36],24,'#f1f2f6',{'text-anchor':'end','font-weight':500,'font-family':SANS});
+  const r=mk('rect',{class:'hbar',x:mxv(0),y:y,width:mxv(m)-mxv(0),height:56,fill:c,'fill-opacity':.75},sm); r.style.setProperty('--d',(i*160)+'ms');
+  tx(sm,fd2(m),[mxv(m)-16,y+38],26,'#0a0b10',{'text-anchor':'end','font-weight':600});
+  const hr=mk('rect',{x:mxv(0),y:y-6,width:mxv(120)-mxv(0),height:68,fill:'transparent',class:'hov'},sm);
+  hr.addEventListener('mousemove',ev=>tip('<small>'+nm+' naive, 5 fold</small>'+fd2(m)+' ± '+fd2(s)+' µg/m³<br><span class="hs">± 1 simpangan baku antar fold:<br>'+fd2(m-s)+' hingga '+fd2(m+s)+' µg/m³</span>',ev));
+  hr.addEventListener('mouseleave',tipOff); });
+tx(sm,'5% GALAT TERBESAR MENYUMBANG',[74,336],14,'#c4dcff',{'letter-spacing':'.12em'});
+const SB0=150, SBW=722;
+[['RMSE',PG.top5_porsi_kuadrat,AMB,358],['MAE',PG.top5_porsi_mutlak,BLUE,418]].forEach(([nm,p,c,y],i)=>{
+  tx(sm,nm,[SB0-22,y+24],20,'#f1f2f6',{'text-anchor':'end','font-weight':500,'font-family':SANS});
+  mk('rect',{x:SB0,y:y,width:SBW,height:34,fill:'rgba(255,255,255,.05)',stroke:'rgba(255,255,255,.13)'},sm);
+  const r=mk('rect',{class:'hbar',x:SB0,y:y,width:SBW*p/100,height:34,fill:c,'fill-opacity':.85},sm); r.style.setProperty('--d',(500+i*160)+'ms');
+  tx(sm,fd(p,1)+'%',[SB0+SBW*p/100+14,y+25],22,'#f1f2f6',{'font-weight':500}); });
 
 /* ═════════ V3: kriteria keberhasilan: menang di setiap fold ═════════ */
 const sp=$('#svg-pakai'); const KX0=74, KX1=872, KY0=64, KY1=292, KYM=120, ky=v=>KY1-v/KYM*(KY1-KY0), KSLOT=(KX1-KX0)/5, KW=58;
@@ -410,7 +406,7 @@ function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS
 const STEPS=[
   ()=>{ blocks(0); setView(0); placeT(); caption('Prediksi <em>naive</em> = nilai sekarang (biru). Kenyataan 24 jam kemudian di lingkaran kuning. Seret garis putih. Korelasi jam t dan t+24 hanya <b>0,40</b>.'); },
   ()=>{ blocks(1); setView(1); readoutNow('RMSE rata-rata','86,82 <span class="u">±</span> 24,70'); caption('RMSE <em>naive</em> per <em>fold</em> pada data latih 9 stasiun. Arahkan kursor ke batang untuk melihat periode validasi.'); },
-  ()=>{ blocks(2); setView(2); readoutNow('MAE rata-rata','59,39 <span class="u">±</span> 16,53'); caption('MAE jauh di bawah RMSE. Hanya <b>5%</b> galat terbesar menyumbang <b>48,7%</b> jumlah kuadrat galat, tetapi <b>22,1%</b> galat mutlak.'); },
+  ()=>{ blocks(2); setView(2); readoutNow('MAE rata-rata','59,39 <span class="u">±</span> 16,53'); caption('MAE jauh di bawah RMSE. Pada seluruh data latih, <b>5%</b> galat terbesar menyumbang <b>48,7%</b> jumlah kuadrat galat, tetapi <b>22,1%</b> galat mutlak.'); },
   ()=>{ blocks(3); setView(3); setM(70); caption('Syarat model lanjutan: <b>menang di setiap <em>fold</em></b>, bukan hanya rata-rata di bawah 86,82. Seret garis biru untuk mencoba.'); }
 ];
 function RESET_HOOK(){ tIdx=106; mv=70; $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); sf.classList.remove('go'); sm.classList.remove('go'); }
