@@ -360,39 +360,31 @@ const SB0=150, SBW=722;
   const r=mk('rect',{class:'hbar',x:SB0,y:y,width:SBW*p/100,height:34,fill:c,'fill-opacity':.85},sm); r.style.setProperty('--d',(500+i*160)+'ms');
   tx(sm,fd(p,1)+'%',[SB0+SBW*p/100+14,y+25],22,'#f1f2f6',{'font-weight':500}); });
 
-/* ═════════ V3: kriteria keberhasilan: menang di setiap fold ═════════ */
-const sp=$('#svg-pakai'); const KX0=74, KX1=872, KY0=64, KY1=292, KYM=120, ky=v=>KY1-v/KYM*(KY1-KY0), KSLOT=(KX1-KX0)/5, KW=58;
+/* ═════════ V3: kriteria keberhasilan: lebih rendah di setiap fold ═════════ */
+const sp=$('#svg-pakai'); const KX0=74, KX1=872, KY0=70, KY1=336, KYM=120, ky=v=>KY1-v/KYM*(KY1-KY0), KSLOT=(KX1-KX0)/5, KW=62;
 [0,40,80,120].forEach(v=>{ mk('line',{x1:KX0,x2:KX1,y1:ky(v),y2:ky(v),stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)'},sp); tx(sp,v,[KX0-12,ky(v)+1],14,GREY,{'text-anchor':'end','dominant-baseline':'central'}); });
 tx(sp,'RMSE (µg/m³)',[KX1,KY0-34],13,GREY,{'text-anchor':'end','letter-spacing':'.1em'});
-mk('line',{x1:KX0,x2:KX1,y1:ky(MEAN),y2:ky(MEAN),stroke:'#f1f2f6','stroke-width':1.4,'stroke-dasharray':'6 5','stroke-opacity':.7},sp);
-const CORAL='#ff8a80', kModel=[], kChip=[], kDot=[];
+const CORAL='#ff8a80', kModel=[];
 RF.forEach((v,i)=>{ const cx=KX0+i*KSLOT+KSLOT/2, xn=cx-KW-3, xm=cx+3;
   mk('rect',{x:xn,y:ky(v),width:KW,height:KY1-ky(v),fill:GREY,'fill-opacity':.5},sp);
-  tx(sp,fd1(v),[xn+KW/2,ky(v)-9],16,'#c4c7d4',{'text-anchor':'middle','paint-order':'stroke',stroke:'#0a0b0f','stroke-width':4});
   kModel.push(mk('rect',{x:xm,width:KW,fill:BLUE,'fill-opacity':.85},sp));
-  tx(sp,'Fold '+(i+1),[cx,KY1+26],14,'#c4c7d4',{'text-anchor':'middle'});
-  kDot.push(mk('circle',{cx:cx-34,cy:KY1+56,r:6,fill:BLUE},sp));
-  kChip.push(tx(sp,'',[cx-22,KY1+61],15,BLUE,{'font-weight':500})); });
+  tx(sp,'Fold '+(i+1),[cx,KY1+28],15,'#c4c7d4',{'text-anchor':'middle'}); });
 const kLine=mk('line',{x1:KX0,x2:KX1,stroke:BLUE,'stroke-width':2.2,'stroke-dasharray':'8 6'},sp);
 const kTri=mk('path',{d:'M0 0l17 -11v22z',fill:BLUE},sp);
-const kLab=tx(sp,'',[KX1+0,0],15,BLUE,{'text-anchor':'end','font-weight':500,'paint-order':'stroke',stroke:'#0a0b0f','stroke-width':4});
 const kHit=mk('rect',{x:KX0,y:KY0-20,width:KX1-KX0+40,height:KY1-KY0+30,fill:'transparent',style:'cursor:ns-resize'},sp);
-mk('rect',{x:KX0,y:KY1+84,width:14,height:14,fill:GREY,'fill-opacity':.6},sp); tx(sp,'RMSE naive tiap fold',[KX0+22,KY1+96],13,'#c4c7d4');
-mk('rect',{x:KX0+250,y:KY1+84,width:14,height:14,fill:BLUE,'fill-opacity':.85},sp); tx(sp,'model contoh (satu nilai di semua fold)',[KX0+272,KY1+96],13,'#c4c7d4');
-mk('line',{x1:KX0+640,x2:KX0+664,y1:KY1+91,y2:KY1+91,stroke:'#f1f2f6','stroke-width':1.6,'stroke-dasharray':'5 4'},sp); tx(sp,'naive 86,82',[KX0+672,KY1+96],13,'#c4c7d4');
-tx(sp,'CONTOH HIPOTETIS: seret ke atas atau bawah. Ini bukan hasil model.',[KX0,KY1+128],13,AMB,{'letter-spacing':'.06em'});
-const kR1=tx(sp,'',[KX0,KY1+164],22,'#f1f2f6',{'font-family':SANS,'font-weight':500}), kR2=tx(sp,'',[KX0,KY1+196],18,'#c4c7d4',{'font-family':SANS});
+[['RMSE naive',GREY,.6],['Model lanjutan (contoh hipotetis)',BLUE,.85]].forEach(([t,c,o],n)=>{
+  const x0=KX0+n*250+(n?40:0), cy=KY1+72;
+  mk('rect',{x:x0,y:cy-9,width:18,height:18,fill:c,'fill-opacity':o},sp);
+  tx(sp,t,[x0+30,cy],17,'#c4c7d4',{'dominant-baseline':'central'}); });
+const kR1=tx(sp,'',[KX0,KY1+132],28,'#f1f2f6',{'font-family':SANS,'font-weight':500});
 let mv=70;
 function setM(v){ mv=Math.max(30,Math.min(125,v)); const y=ky(mv);
   let k=0;
-  RF.forEach((r,i)=>{ const win=mv<r; if(win)k++; const c=win?BLUE:CORAL;
-    kModel[i].setAttribute('y',y); kModel[i].setAttribute('height',Math.max(0,KY1-y)); kModel[i].setAttribute('fill',c);
-    kDot[i].setAttribute('fill',c); kChip[i].setAttribute('fill',c); kChip[i].textContent=win?'lebih baik':'kalah'; });
+  RF.forEach((r,i)=>{ const win=mv<r; if(win)k++;
+    kModel[i].setAttribute('y',y); kModel[i].setAttribute('height',Math.max(0,KY1-y)); kModel[i].setAttribute('fill',win?BLUE:CORAL); });
   kLine.setAttribute('y1',y); kLine.setAttribute('y2',y); kTri.setAttribute('transform','translate('+(KX1+6)+','+y+')');
-  kLab.setAttribute('y',y-9); kLab.textContent='model '+fd(mv,0);
   const ok=k===5;
-  kR1.setAttribute('fill',ok?BLUE:CORAL); kR1.textContent=ok?'Menang di 5 dari 5 fold: syarat terpenuhi.':'Menang di '+k+' dari 5 fold: syarat belum terpenuhi.';
-  kR2.textContent=mv<MEAN?'Rata-rata model '+fd(mv,0)+' memang di bawah 86,82'+(ok?', dan setiap fold ikut menang.':', tetapi itu belum cukup.'):'Rata-rata model '+fd(mv,0)+' juga belum di bawah 86,82.';
+  kR1.setAttribute('fill',ok?BLUE:CORAL); kR1.textContent=ok?'Lebih rendah di 5 dari 5 fold: syarat terpenuhi':'Lebih rendah di '+k+' dari 5 fold: syarat belum terpenuhi';
   readoutNow('RMSE contoh',fd(mv,0)+' <span class="u">µg/m³</span>'); }
 let dm=false; const sm2=ev=>{const p=svgPt(sp,ev);setM((KY1-p.y)/(KY1-KY0)*KYM);};
 kHit.addEventListener('pointerdown',e=>{dm=true;kHit.setPointerCapture(e.pointerId);sm2(e);}); kHit.addEventListener('pointermove',e=>{if(dm)sm2(e);}); kHit.addEventListener('pointerup',()=>{dm=false;}); kHit.addEventListener('pointercancel',()=>{dm=false;});
@@ -407,7 +399,7 @@ const STEPS=[
   ()=>{ blocks(0); setView(0); placeT(); caption('Prediksi <em>naive</em> = nilai sekarang (biru). Kenyataan 24 jam kemudian di lingkaran kuning. Seret garis putih. Korelasi jam t dan t+24 hanya <b>0,40</b>.'); },
   ()=>{ blocks(1); setView(1); readoutNow('RMSE rata-rata','86,82 <span class="u">±</span> 24,70'); caption('RMSE <em>naive</em> per <em>fold</em> pada data latih 9 stasiun. Arahkan kursor ke batang untuk melihat periode validasi.'); },
   ()=>{ blocks(2); setView(2); readoutNow('MAE rata-rata','59,39 <span class="u">±</span> 16,53'); caption('MAE jauh di bawah RMSE. Pada seluruh data latih, <b>5%</b> galat terbesar menyumbang <b>48,7%</b> jumlah kuadrat galat, tetapi <b>22,1%</b> galat mutlak.'); },
-  ()=>{ blocks(3); setView(3); setM(70); caption('Syarat model lanjutan: <b>menang di setiap <em>fold</em></b>, bukan hanya rata-rata di bawah 86,82. Seret garis biru untuk mencoba.'); }
+  ()=>{ blocks(3); setView(3); setM(70); caption('Model lanjutan harus <b>lebih rendah di setiap <em>fold</em></b>. Seret garis biru untuk mencoba.'); }
 ];
 function RESET_HOOK(){ tIdx=106; mv=70; $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); sf.classList.remove('go'); sm.classList.remove('go'); }
 
