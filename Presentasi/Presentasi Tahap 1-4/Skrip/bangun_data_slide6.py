@@ -34,6 +34,11 @@ LAG = ["PM2.5", "PM2.5_lag1", "PM2.5_lag2", "PM2.5_lag3", "PM2.5_lag6", "PM2.5_l
 C = d[LAG].corr()
 off = C.values[np.triu_indices(len(LAG), 1)]
 
+# Gambar 18 kiri (animasi): sampel acak 350 baris, PM2.5 1 jam lalu dan 2 jam lalu (sampel tetap, seed 7)
+sm = d.dropna(subset=["PM2.5_lag1", "PM2.5_lag2"])
+slope, icpt = np.polyfit(sm["PM2.5_lag1"], sm["PM2.5_lag2"], 1)
+samp = sm[(sm["PM2.5_lag1"] <= 300) & (sm["PM2.5_lag2"] <= 300)].sample(350, random_state=7)
+
 # Gambar 18 kanan: rata-rata target menurut kelompok kecepatan angin x titik embun
 x = d.dropna(subset=["target", "WSPM", "DEWP"])
 w = pd.cut(x["WSPM"], [0, 1, 2, 4, 100], labels=["0-1", "1-2", "2-4", ">4"])
@@ -62,6 +67,8 @@ out = {
     "korelasi": C.round(3).values.tolist(),
     "korelasi_maks_luar_diagonal": float(off.max().round(3)),
     "korelasi_rata_luar_diagonal": float(off.mean().round(3)),
+    "sebar": samp[["PM2.5_lag1", "PM2.5_lag2"]].round(0).values.tolist(), "garis_lag": [round(float(slope), 4), round(float(icpt), 2)],
+    "r_lag12": round(float(sm["PM2.5_lag1"].corr(sm["PM2.5_lag2"])), 3),
     "n_baris_latih": int(len(d)),
     "angin": list(P.index.astype(str)), "embun": list(P.columns.astype(str)),
     "peta": P.round(1).values.tolist(), "peta_n": N.values.tolist(),
@@ -72,6 +79,7 @@ out = {
     "rf": [{"leaf": int(a), "mf": float(b), "rmse": float(r)} for a, b, r in zip(trf["min_samples_leaf"], trf["max_features"], trf["RMSE rata-rata"])],
 }
 KELUAR.write_text(json.dumps(out, ensure_ascii=False))
+print('r lag1 lag2', out['r_lag12'], out['garis_lag'])
 print("korelasi maks/rata:", out["korelasi_maks_luar_diagonal"], out["korelasi_rata_luar_diagonal"])
 print("RMSE dalam sampel linear/pohon/sd:", out["rmse_linear"], out["rmse_pohon"], out["sd_target"])
 print(pd.DataFrame(out["peta"], index=out["angin"], columns=out["embun"]).to_string())
