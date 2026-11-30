@@ -182,9 +182,7 @@ svg .hov{cursor:pointer}
       <p>Data dibagi secara berurutan tanpa diacak terlebih dahulu untuk mempertahankan urutan waktu dan mencegah kebocoran informasi masa depan. Sebanyak <b>20% data terakhir</b> (mulai 12 Mei 2016 pukul 19.00) disisihkan sebagai <em>test set</em>.</p></div>
     <div class="blk" id="b2"><span class="lbl">02 · Validasi Silang 5 <em>Fold</em></span>
       <p>Pada <b>80% data awal</b>, pemilihan model menggunakan <code>TimeSeriesSplit</code> (<b>5 <em>fold</em></b>) dengan skema <em>expanding window</em>: jendela latih terus melebar sementara blok validasi selalu berada di periode berikutnya.</p></div>
-    <div class="blk" id="b3"><span class="lbl">03 · Praproses di dalam <em>Pipeline</em></span>
-      <p>Imputasi nilai hilang dan penskalaan fitur dijalankan di dalam <em>pipeline</em>, sehingga parameter statistiknya hanya dihitung dari <b>data latih</b> pada masing-masing <em>fold</em>.</p></div>
-    <div class="blk" id="b4"><span class="lbl">04 · Evaluasi di Stasiun Uji</span>
+    <div class="blk" id="b3"><span class="lbl">03 · Evaluasi di Stasiun Uji</span>
       <p>Model dilatih pada <b>9 stasiun</b>, lalu diuji generalisasinya pada <b>3 stasiun uji</b> (Dingling, Wanliu, Shunyi) yang tidak dipakai untuk melatih, sebagai skema tambahan untuk menguji <em>spatial shift</em>.</p></div>
   </div>
 
@@ -200,10 +198,6 @@ svg .hov{cursor:pointer}
         <svg class="vz" id="svg-urut" viewBox="0 0 942 526"></svg>
       </div>
       <div class="view" id="v-fold"><svg class="vz" id="svg-fold" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-pipe">
-        <div class="sw pos" id="sw-pipe"><button data-m="salah">Salah</button><button data-m="benar" class="on">Benar</button></div>
-        <svg class="vz" id="svg-pipe" viewBox="0 0 942 526"></svg>
-      </div>
       <div class="view" id="v-sta"><svg class="vz" id="svg-sta" viewBox="0 0 942 526"></svg></div>
     </div>
     <div class="tt" id="tt"></div>
@@ -328,37 +322,6 @@ function selFold(k){ fsel=(k===fsel)?-1:k;
     readoutNow('Fold '+(fsel+1),fmt(n)+' <span class="u">jam latih</span>');
     caption('Fold '+(fsel+1)+': latih sampai <b>'+dstr(n-1)+'</b>, <em>gap</em> 24 jam, validasi <b>'+dstr(n+GAPH)+'</b> sampai <b>'+dstr(n+GAPH+VAL-1)+'</b>. Klik lagi untuk melepas.'); } }
 
-/* ═════════ V3: praproses di dalam pipeline ═════════ */
-const sp=$('#svg-pipe'); const gS=mk('g',{class:'fade'},sp), gB=mk('g',{class:'fade'},sp);
-const blk=(y,col,name,sub,dim)=>{ const g=mk('g',{},sp); mk('rect',{x:74,y:y,width:210,height:64,fill:col,'fill-opacity':.12,stroke:col,'stroke-opacity':.7},g); mk('rect',{x:74,y:y,width:4,height:64,fill:col},g); tx(g,name,[94,y+28],16,'#f1f2f6',{'font-family':SANS,'font-weight':600}); tx(g,sub,[94,y+50],13,'#c4c7d4'); return g; };
-blk(120,BLUE,'LATIH','data belajar'); const bV=blk(230,AMB,'VALIDASI','satu fold'); const bU=blk(340,GREY,'UJI','disisihkan');
-const mid=mk('g',{},sp); mk('rect',{x:410,y:196,width:250,height:128,fill:'rgba(125,180,255,.07)',stroke:BLUE,'stroke-opacity':.7},mid); mk('rect',{x:410,y:196,width:250,height:4,fill:BLUE},mid);
-tx(mid,'IMPUTER + SCALER',[428,226],13,BLUE,{'letter-spacing':'.1em'});
-const mt1=tx(mid,'',[428,262],19,'#f1f2f6',{'font-family':SANS,'font-weight':600}), mt2=tx(mid,'',[428,288],15,'#c4c7d4',{'font-family':SANS}), mt3=tx(mid,'',[428,310],15,'#c4c7d4',{'font-family':SANS});
-const mdl=mk('g',{},sp); mk('rect',{x:760,y:226,width:112,height:68,fill:'rgba(255,255,255,.03)',stroke:'rgba(255,255,255,.28)'},mdl); tx(mdl,'MODEL',[816,266],16,'#f1f2f6',{'text-anchor':'middle','font-weight':500,'letter-spacing':'.1em'});
-const arr=(g,d,col,dash)=>mk('path',{d:d,fill:'none',stroke:col,'stroke-width':2.4,'stroke-dasharray':dash||'0'},g);
-const head=(g,x,y,col,dir)=>mk('path',{d:dir>0?'M'+x+' '+y+'l-9 -6v12z':'M'+x+' '+y+'l9 -6v12z',fill:col},g);
-// LATIH selalu masuk (tetap di kedua mode)
-arr(sp,'M284 152H350V240H404',BLUE); head(sp,408,240,BLUE,1);
-// Salah: validasi dan uji ikut masuk
-arr(gS,'M284 262H404',AMB); head(gS,408,262,AMB,1);
-arr(gS,'M284 372H350V284H404',AMB); head(gS,408,284,AMB,1);
-tx(gS,'BOCOR: validasi dan uji ikut dihitung',[428,356],15,AMB,{'font-weight':500});
-// Benar: validasi hanya menerima hasilnya
-arr(gB,'M404 276H294',AMB,'6 5'); head(gB,288,276,AMB,-1);
-tx(gB,'terapkan saja',[296,300],13,AMB);
-tx(gB,'DIHITUNG ULANG TIAP FOLD',[428,356],14,BLUE,{'letter-spacing':'.08em'});
-arr(sp,'M660 260H752',GREY); head(sp,756,260,GREY,1);
-const lockT=tx(sp,'tidak disentuh',[179,418],14,GREY,{'text-anchor':'middle'});
-let pm='benar';
-function setPipe(m){ pm=m; gS.style.opacity=m==='salah'?1:0; gB.style.opacity=m==='benar'?1:0; bU.style.opacity=m==='salah'?1:.45; lockT.style.opacity=m==='benar'?1:0;
-  if(m==='salah'){ mt1.textContent='median dan skala'; mt2.textContent='dari SEMUA baris'; mt3.textContent='latih + validasi + uji'; }
-  else { mt1.textContent='median dan skala'; mt2.textContent='dari LATIH saja'; mt3.textContent='fold itu saja'; }
-  $$('#sw-pipe button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
-  readoutNow('Dihitung dari',m==='salah'?'<span style="color:#ffc266">semua baris</span>':'latih saja');
-  caption(m==='salah'?'<b>Salah:</b> median dan skala dihitung dari semua baris, jadi data validasi dan uji ikut dilihat. Skor tampak lebih bagus dari kenyataannya.':'<b>Benar:</b> di dalam <em>pipeline</em>, median dan skala dihitung dari data latih setiap <em>fold</em>, lalu hanya diterapkan ke validasi. Data uji tidak disentuh.'); }
-$$('#sw-pipe button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();clearRuns();setPipe(b.dataset.m);}));
-
 /* ═════════ V4: 9 stasiun latih dan 3 stasiun uji ═════════ */
 const ss=$('#svg-sta'); const LAT=["Aotizhongxin", "Changping", "Dongsi", "Guanyuan", "Gucheng", "Huairou", "Nongzhanguan", "Tiantan", "Wanshouxigong"], STU=['Dingling','Wanliu','Shunyi'];
 const SX=190, SW=872-SX, WA=SW*.8-3, WB=SW*.2-3, ROWH=24, ROWP=29, SY0=96;
@@ -381,15 +344,14 @@ function hlRole(r){ SC.forEach(c=>{ c.el.style.opacity=(r===null||c.r===r)?1:.2;
   if(r){ readoutNow(ROLE[r][0].split(' · ')[0],ROLE[r][0].split(' · ')[1]); caption('<b>'+ROLE[r][0]+'.</b> '+ROLE[r][1]+'.'); } else { readoutNow('Stasiun','9 <span class="u">+</span> 3'); caption('Waktu dibagi sama untuk semua stasiun. <b>9 stasiun</b> melatih model, <b>3 stasiun uji</b> sengaja tidak dilihat sebelum diuji. Arahkan kursor ke kotak mana pun.'); } }
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 11 · Urut waktu atau acak','Gambar 12 · Lima fold','Gambar 13 · Praproses dalam pipeline','Gambar 14 · Stasiun latih dan stasiun uji'];
-const VIEWS=['v-urut','v-fold','v-pipe','v-sta'];
+const FIG=['Gambar 11 · Urut waktu atau acak','Gambar 12 · Lima fold','Gambar 13 · Stasiun latih dan stasiun uji'];
+const VIEWS=['v-urut','v-fold','v-sta'];
 function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff();
   FR.forEach((r,k)=>{ r.ig.style.transitionDelay=(i===1?(k*140):0)+'ms'; r.ig.style.transform=i===1?'scaleX(1)':'scaleX(0)'; }); }
 const STEPS=[
   ()=>{ blocks(0); setView(0); setUrut('seq'); },
   ()=>{ blocks(1); setView(1); fsel=-1; selFold(-1); },
-  ()=>{ blocks(2); setView(2); setPipe('salah'); later(()=>setPipe('benar'),2600); },
-  ()=>{ blocks(3); setView(3); hlRole(null); },
+  ()=>{ blocks(2); setView(2); hlRole(null); },
 ];
 function RESET_HOOK(){ fsel=-1; $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); FR.forEach(r=>{r.ig.style.transform='scaleX(0)';r.g.style.opacity=1;}); }
 
