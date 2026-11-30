@@ -252,7 +252,6 @@ html[data-tema="light"] .keep{filter:invert(1) hue-rotate(180deg)}
     <div class="vwrap">
       <div class="view" id="v-time"><svg class="vz" id="svg-time" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-met"><svg class="vz" id="svg-met" viewBox="0 0 942 526"></svg>
-        <div class="sw" id="mpre" style="position:absolute;left:70px;top:466px"><button data-p="awal" class="on">Awal</button><button data-p="stabil">Stabil: 25 ×4</button><button data-p="ekstrem">Meleset ekstrem: 0, 0, 0, 100</button></div>
       </div>
       <div class="view" id="v-sta"><svg class="vz" id="svg-sta" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-guna"><svg class="vz" id="svg-guna" viewBox="0 0 942 526"></svg></div>
@@ -660,7 +659,6 @@ GAL.forEach((v,i)=>{
   mSqV.push(tx(mg,'',[sqc(i),MB.y1+26],14,i===3?'#ffc266':'#80849a',{'text-anchor':'middle'}));
 });
 const mHandle=mk('circle',{r:11,fill:'#0a0b10',stroke:'#ffc266','stroke-width':3,style:'cursor:ns-resize'},mg);
-tx(mg,'SERET UJUNG BATANG KUNING KE ATAS ATAU BAWAH',[MB.x0,452],13,'#ffc266',{'letter-spacing':'.1em'});
 const mLnR=mk('line',{x1:MB.x0,x2:MB.x1,stroke:'#ffc266','stroke-width':2,'stroke-dasharray':'7 6'},mg);
 const mTR=tx(mg,'RMSE',[MB.x1+8,0],15,'#ffc266',{'font-weight':500,'dominant-baseline':'auto'});
 // kartu rumus (diperbarui langsung saat batang diseret)
