@@ -386,7 +386,9 @@ function setM(v){ mv=Math.max(30,Math.min(125,v)); const y=ky(mv);
   const ok=k===5;
   kR1.setAttribute('fill',ok?BLUE:CORAL); kR1.textContent=ok?'Lebih rendah di 5 dari 5 fold: syarat terpenuhi':'Lebih rendah di '+k+' dari 5 fold: syarat belum terpenuhi';
   readoutNow('RMSE contoh',fd(mv,0)+' <span class="u">µg/m³</span>'); }
-let dm=false; const sm2=ev=>{const p=svgPt(sp,ev);setM((KY1-p.y)/(KY1-KY0)*KYM);};
+let dm=false, pauseUntil=0; const sm2=ev=>{pauseUntil=Date.now()+3500;const p=svgPt(sp,ev);setM((KY1-p.y)/(KY1-KY0)*KYM);};
+function autoM(){ const t0=Date.now(), a=mv; /* gerak bolak-balik 45 sampai 115, satu putaran 10 detik */
+  ticker=setInterval(()=>{ if(dm||Date.now()<pauseUntil){return;} const ph=((Date.now()-t0)/10000)%1, tri=ph<.5?ph*2:2-ph*2; setM(45+70*tri); },40); }
 kHit.addEventListener('pointerdown',e=>{dm=true;kHit.setPointerCapture(e.pointerId);sm2(e);}); kHit.addEventListener('pointermove',e=>{if(dm)sm2(e);}); kHit.addEventListener('pointerup',()=>{dm=false;}); kHit.addEventListener('pointercancel',()=>{dm=false;});
 
 /* ═════════ Langkah ═════════ */
@@ -399,7 +401,7 @@ const STEPS=[
   ()=>{ blocks(0); setView(0); placeT(); caption('Prediksi <em>naive</em> = nilai sekarang (biru). Kenyataan 24 jam kemudian di lingkaran kuning. Seret garis putih. Korelasi jam t dan t+24 hanya <b>0,40</b>.'); },
   ()=>{ blocks(1); setView(1); readoutNow('RMSE rata-rata','86,82 <span class="u">±</span> 24,70'); caption('RMSE <em>naive</em> per <em>fold</em> pada data latih 9 stasiun. Arahkan kursor ke batang untuk melihat periode validasi.'); },
   ()=>{ blocks(2); setView(2); readoutNow('MAE rata-rata','59,39 <span class="u">±</span> 16,53'); caption('MAE jauh di bawah RMSE. Pada seluruh data latih, <b>5%</b> galat terbesar menyumbang <b>48,7%</b> jumlah kuadrat galat, tetapi <b>22,1%</b> galat mutlak.'); },
-  ()=>{ blocks(3); setView(3); setM(70); caption('Model lanjutan harus <b>lebih rendah di setiap <em>fold</em></b>. Seret garis biru untuk mencoba.'); }
+  ()=>{ blocks(3); setView(3); setM(70); caption('Model lanjutan harus <b>lebih rendah di setiap <em>fold</em></b>. Garis biru bergerak sendiri, atau seret untuk mencoba.'); autoM(); }
 ];
 function RESET_HOOK(){ tIdx=106; mv=70; $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); sf.classList.remove('go'); sm.classList.remove('go'); }
 
