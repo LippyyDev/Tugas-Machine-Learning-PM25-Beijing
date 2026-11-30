@@ -150,3 +150,7 @@ Memeriksa apakah model terlalu sederhana (*underfitting*) atau terlalu menghafal
 ## Tahap 7. Analisis kesalahan dan etika
 
 Mencari di mana model paling sering salah (jam, musim, stasiun, rentang konsentrasi), fitur mana yang paling berpengaruh, dan siapa yang dirugikan jika prediksi terlalu rendah. Model dipakai sebagai alat bantu peringatan, bukan pengambil keputusan otomatis.
+
+**Hasil (30 Nov 2026).** Kesalahan menumpuk di musim dingin dan episode polusi tinggi (RMSE 106,2 di musim dingin lawan 39,0 di musim panas). Per jam dan per stasiun jauh lebih rata. Prediksi Ridge terkalibrasi per kelompok prediksi, tetapi sebarannya lebar dan jarang memprediksi tinggi. Di atas 250, Ridge hanya mendeteksi 1,2% jam dan *naive* 36,3%. Fitur terpenting: polutan dan cuaca jam t (kenaikan RMSE 13,33 bila diacak). Empat pertanyaan etis dijawab di *notebook* bagian 09 dan `Laporan/Ringkasan Hasil Per Tahapan.md`.
+
+![Aktual dan residual terhadap prediksi Ridge pada data uji](../Hasil/Gambar/t7_02_residual.png)

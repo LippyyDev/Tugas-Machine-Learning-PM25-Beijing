@@ -153,11 +153,31 @@ Rincian lengkap: `Laporan/Tabel Hasil Percobaan Tahap 5.md` (tabel 14 konfiguras
 
 Tabel dan gambar: `Hasil/Tabel/t6_*` dan `t7_*`, `Hasil/Gambar/t6_02_learning_curve.png` dan `t7_01_rmse_uji_per_stasiun.png`. Berkas uji dibuka satu kali di Tahap 6. Pemakaian kedua (30 Nov 2026) hanya untuk kepentingan fitur Tahap 7, sebagai pengecualian protokol yang disetujui penulis (lihat bagian berikut).
 
-## Tahap 7. Analisis kesalahan dan etika (sedang dikerjakan, 30 Nov 2026)
+## Tahap 7. Analisis kesalahan dan etika (30 Nov 2026)
 
 **Kepentingan fitur (*permutation importance*, data uji, Ridge tidak dilatih ulang).** Pengecualian protokol disetujui penulis 30 Nov 2026 dan tercatat sebagai baris kedua di log pembukaan data uji (konfigurasi sama, RMSE dasar 72,27 cocok dengan Tahap 6). Fitur diacak per kelompok karena fitur *lag* berkorelasi. Kenaikan RMSE bila kelompok diacak: polutan dan cuaca jam t (11 fitur) 13,33; kalender (6) 1,34; rata-rata bergulir PM2.5 (3) 0,41; *lag* PM2.5 (7) 0,37; arah angin (2) 0,30 (sd antar pengulangan 0,01 sampai 0,08).
 * Dugaan yang ditulis sebelum dijalankan hanya sebagian benar: kelompok yang memuat PM2.5 jam t memang paling penting, tetapi kalender lebih penting daripada *lag* dan rata-rata bergulir, bukan paling kecil.
 * Kemungkinan sebabnya (belum diuji): *lag* dan rata-rata bergulir sebagian digantikan PM2.5 jam t yang masih utuh saat kelompok itu diacak sendirian, sehingga nilainya tampak kecil. Jadi kecilnya *lag* tidak berarti PM2.5 masa lalu tidak berguna.
 * Kriteria "lebih dari 2 sd antar pengulangan" lolos untuk semua kelompok, jadi tidak membedakan. Yang dibaca adalah besar kenaikannya. Hasil tidak dipakai memilih atau membuang fitur.
 * Nama stasiun bukan fitur model (29 fitur tidak memuat kolom `stasiun`), relevan untuk pertanyaan etis 3.
-Tabel: `Hasil/Tabel/t7_tabel_kepentingan_fitur.csv`. Bagian lain Tahap 7 (galat per kelompok, residual, empat pertanyaan etis) belum dikerjakan.
+Tabel: `Hasil/Tabel/t7_tabel_kepentingan_fitur.csv`.
+
+**Analisis kesalahan** (dari `t7_prediksi_uji.csv`, tanpa membuka berkas uji).
+* **Kesalahan menumpuk di episode polusi tinggi dan musim dingin.** RMSE Ridge 106,2 di musim dingin dan 39,0 di musim panas. 10% galat terbesar menyumbang 63,8% jumlah kuadrat galat, 74% di antaranya di musim dingin (musim dingin hanya 31% data), rata-rata PM2.5 aktualnya 203 (sisanya 65), dan 65% terlalu rendah (sisanya 38%).
+* **Per jam dan per stasiun jauh lebih rata:** RMSE 65,4 (jam 9) sampai 80,9 (jam 2), dan 58,6 sampai 80,5 antar stasiun. Stasiun uji dan stasiun latih sejajar (lihat 07).
+* **Kalibrasi baik, sebaran lebar.** Per kelompok prediksi, rata-rata aktual dekat prediksi (prediksi 101 sampai 150 dengan aktual 122,8). Masalahnya sebaran sangat lebar dan Ridge jarang memprediksi tinggi: hanya 901 jam diprediksi di atas 200, sedangkan 3.660 jam aktualnya di atas 250.
+* **Di puncak, *naive* lebih baik dari Ridge.** Jam aktual di atas 250 terdeteksi 1,2% oleh Ridge dan 36,3% oleh *naive*; di atas 150, 22,8% dan 46,9%. RMSE di rentang di atas 250: Ridge 222,2, *naive* 190,7. Keunggulan Ridge atas *naive* (18,0% secara keseluruhan) berasal dari rentang rendah dan menengah.
+* **Musim semi** (5.134 baris, 12 sampai 31 Mei 2016): *naive* 35,6 sedikit lebih baik dari Ridge 38,5. Terlalu sedikit untuk ditafsirkan.
+* **Fitur penting** (08.1): kelompok polutan dan cuaca jam t jauh paling berpengaruh (kenaikan RMSE 13,33), lalu kalender (1,34). Masuk akal secara domain karena PM2.5 jam t sangat menentukan PM2.5 besok. *Lag* tampak kecil karena sebagian digantikan PM2.5 jam t (dugaan, belum diuji).
+
+![Aktual dan residual terhadap prediksi Ridge pada data uji](../Hasil/Gambar/t7_02_residual.png)
+
+**Etika dan keterbatasan.**
+1. **Kinerja antar kelompok.** Berbeda, paling besar antar musim dan rentang konsentrasi (RMSE musim dingin 106,2 lawan musim panas 39,0), kecil antar jam dan stasiun (58,6 sampai 80,5). Data tidak memuat atribut pribadi, jadi kelompok yang dibandingkan adalah wilayah (stasiun), musim, dan jam. RMSE mutlak ikut naik bersama tingkat polusi, jadi sebagian selisih antar musim memang wajar.
+2. **Siapa yang dirugikan.** Warga yang bergantung pada peringatan untuk memakai masker atau mengatur aktivitas luar ruang, terutama kelompok rentan, bila model menebak terlalu rendah saat polusi tinggi. Besarnya: Ridge hanya mendeteksi 1,2% jam di atas 250 dan 22,8% jam di atas 150, dan rata-rata prediksi di jam itu 147 lawan aktual 349. Kerugian kesehatan tidak diukur di proyek ini.
+3. **Fitur sensitif atau proksi.** Nama stasiun bukan fitur (29 fitur terdiri dari polutan, cuaca, *lag*, kalender). Fitur kalender (jam, hari, bulan) bukan atribut sensitif. Masih ada risiko tidak langsung: model dilatih gabungan, sehingga wilayah dengan pola berbeda bisa terlayani kurang baik. *Recall* di atas 150 per stasiun berkisar 9% sampai 29% (terendah di Dingling, Huairou, dan Changping, dugaan: wilayah pinggiran, belum diperiksa). Perlu diuji lebih jauh sebelum dipakai nyata.
+4. **Cara pemakaian.** Sebagai alat bantu peringatan dini dengan manusia yang tetap memutuskan, bukan keputusan otomatis, dan bukan satu-satunya sumber peringatan. Mitigasi (usulan, belum diuji): untuk deteksi puncak gunakan juga nilai PM2.5 terkini (*naive* mendeteksi lebih banyak), dan tampilkan rentang ketidakpastian, bukan satu angka.
+
+**Keterbatasan.** Satu periode uji (sekitar 9,5 bulan, tanpa Maret sampai awal Mei), 3 stasiun uji, nilai terbaik *tuning* ada di tepi *grid*, diagnosis kurva belajar tidak bisa memisahkan *underfitting* dari batas informasi, upaya memperbaiki puncak (06.1) tidak berhasil, dan kepentingan fitur dihitung di data uji sebagai pengecualian protokol.
+
+Tabel: `Hasil/Tabel/t7_tabel_galat_*.csv`, `t7_tabel_profil_salah_besar.csv`, `t7_tabel_kalibrasi_uji.csv`. Gambar: `Hasil/Gambar/t7_02_residual.png`.
