@@ -381,7 +381,7 @@ const mkP=(v,col,lab,dy,dash,an)=>{ an=an||'middle'; const ox=an==='end'?-12:(an
 const pR=mkP(K.ridge_ramal,BLUE,'Ridge',80,'','end'), pF=mkP(D6.rata_pohon,AMB,'Random Forest',80,'','start'), pA=mkP(K.aktual,'#f1f2f6','kenyataan 24 jam kemudian',90,'6 5');
 const noteH=tx(S[4],'Satu contoh, bukan ukuran akurasi. Keduanya meleset pada jam puncak (lihat Tahap 7).',[46,430],14,'#c4c7d4',{'font-family':SANS,opacity:0});
 
-function animA(){ anim(SCN[5],ms=>{
+function animA(){ anim(SCN[5]*.58,ms0=>{ const ms=ms0/.58;
   const win=i=>seg(ms,SCN[i],SCN[i]+400)*(i<4?1-seg(ms,SCN[i+1]-400,SCN[i+1]):1);
   S.forEach((g,i)=>g.setAttribute('opacity',win(i)));
   const cur=ms<SCN[1]?0:ms<SCN[2]?1:ms<SCN[3]?2:ms<SCN[4]?3:4; stg.forEach((t,i)=>t.setAttribute('fill',i===cur?AMB:GREY));
