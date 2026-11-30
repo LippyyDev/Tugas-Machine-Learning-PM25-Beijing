@@ -190,17 +190,17 @@ svg .fade{transition:opacity .45s ease}
 
   <div class="copy">
     <div class="blk" id="b1"><span class="lbl">01 · Kurva Belajar</span>
-      <p>Model dilatih ulang dengan 10% sampai 100% data latih (jam terbaru) di <em>fold</em> yang sama. Galat latih dibandingkan dengan galat validasi untuk melihat apakah model <em>underfitting</em> atau <em>overfitting</em>.</p></div>
+      <p>Model dilatih ulang dengan 10% sampai 100% data latih. Galat latih dan galat validasi dibandingkan untuk melihat apakah model <em>underfitting</em>, seimbang, atau <em>overfitting</em>.</p></div>
     <div class="blk" id="b2"><span class="lbl">02 · Diagnosis</span>
-      <p>Sejak 50% data, galat validasi nyaris tidak turun lagi dan selisihnya dengan galat latih kecil. Ini <b>bukan <em>overfitting</em></b>. Pola lebih dekat ke <em>underfitting</em> atau batas informasi fitur. Kurva tidak bisa memisahkan keduanya. Keyakinan: sedang.</p></div>
-    <div class="blk" id="b3"><span class="lbl">03 · Bekukan, Lalu Uji Sekali</span>
-      <p>Konfigurasi dibekukan di <em>commit</em> <code>f3b811f</code>, baru data uji dibuka, <b>satu kali</b>, tercatat di log. Ridge menjadi model final, <em>random forest</em> hanya pembanding, <em>naive</em> acuan. Skor uji tidak dipakai menyetel ulang.</p></div>
+      <p>Mulai 50% data, galat validasi nyaris tidak turun lagi dan selisihnya dengan galat latih kecil. Jadi <b>bukan <em>overfitting</em></b>. Polanya mendekati <em>underfitting</em> atau batas informasi pada fitur, dan kurva ini tidak bisa membedakan keduanya. Tingkat keyakinan: sedang.</p></div>
+    <div class="blk" id="b3"><span class="lbl">03 · Alur Pengujian</span>
+      <p>Ridge dipilih dari validasi 5 <em>fold</em> di data latih. Lalu model diuji pada data yang belum pernah dipakai: 12 stasiun pada periode sesudah 12 Mei 2016, termasuk 3 stasiun yang tidak ikut melatih. Hasil uji tidak dipakai mengubah model.</p></div>
     <div class="blk" id="b4"><span class="lbl">04 · Hasil di Data Uji</span>
-      <p>Ridge: RMSE <b>72,27</b> dan MAE <b>50,46</b> µg/m³, RMSE 18,0% lebih baik dari <em>naive</em> (88,16 dan 57,59). <em>Random forest</em> 71,72 dan 49,11 hanya unggul tipis dan bukan bukti bebas, jadi Ridge tetap final.</p></div>
-    <div class="blk" id="b5"><span class="lbl">05 · Stasiun yang Belum Pernah Dilihat</span>
-      <p>Ridge mengalahkan <em>naive</em> di <b>12 dari 12</b> stasiun. Perbaikan di 3 stasiun uji 18,7% dan di 9 stasiun latih 17,8%, jadi tidak tampak biaya pergeseran antarstasiun. Bukti ini masih tipis: hanya 3 stasiun.</p></div>
+      <p>Ridge: RMSE <b>72,27</b> dan MAE <b>50,46</b> µg/m³, RMSE 18,0% lebih baik dari <em>naive</em> (88,16 dan 57,59). <em>Random forest</em> 71,72 dan 49,11 hanya unggul tipis, jadi Ridge tetap dipakai.</p></div>
+    <div class="blk" id="b5"><span class="lbl">05 · Antar Stasiun</span>
+      <p>Ridge mengalahkan <em>naive</em> di <b>12 dari 12</b> stasiun. Perbaikan di 3 stasiun uji 18,7% dan di 9 stasiun latih 17,8%, jadi tidak tampak penurunan di stasiun baru. Buktinya masih tipis karena hanya 3 stasiun.</p></div>
     <div class="blk" id="b6"><span class="lbl">06 · Batasan</span>
-      <p>Puncak polusi di atas 250 hampir tidak terbaca: dari <b>3.660</b> jam, Ridge hanya memprediksi <b>114</b>. Empat upaya perbaikan gagal. Periode uji juga cuma satu (sekitar 9,5 bulan), dan nilai <em>tuning</em> terbaik ada di tepi grid.</p></div>
+      <p>Puncak polusi di atas 250 hampir tidak terbaca: dari <b>3.660</b> jam, Ridge hanya memprediksi <b>114</b>. Empat upaya perbaikan tidak berhasil. Periode uji hanya satu (sekitar 9,5 bulan) dan nilai <em>tuning</em> terbaik ada di tepi grid.</p></div>
   </div>
 
   <div class="panel">
@@ -330,29 +330,27 @@ $$('#sw-lc button').forEach(b=>b.addEventListener('click',()=>{ lcM=b.dataset.m;
 
 function setRef(r){ refM=r||null; $$('#sw-ref button').forEach(b=>b.classList.toggle('on',(b.dataset.r||null)===refM)); drawLC(); }
 $$('#sw-ref button').forEach(b=>b.addEventListener('click',()=>setRef(b.dataset.r)));
-/* ═════════ Gambar 33: urutan evaluasi final ═════════ */
+/* ═════════ Gambar 33: alur pengujian ═════════ */
 const sp=$('#svg-prot'); const protG=[];
 (function(){
-  const w=D.log.waktu, mo=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-  const tgl=+w.slice(8,10)+' '+mo[+w.slice(5,7)-1]+' '+w.slice(0,4)+', '+w.slice(11,13)+'.'+w.slice(14,16);
   const cards=[
-    ['LANGKAH 1','Bekukan',['Ridge, alpha = 1000','29 fitur, praproses di dalam pipeline','commit '+D.log.commit,'sebelum data uji dibuka'],BLUE,'Konfigurasi dikunci di riwayat Git sebelum data uji disentuh.'],
-    ['LANGKAH 2','Buka sekali',[D.log.berkas,'sha256 '+D.log.sha+'…','log: 1 baris, '+tgl],AMB,'Tiap pembukaan data uji dicatat: waktu, hash berkas, hash konfigurasi. Isi log sekarang 1 baris.'],
-    ['LANGKAH 3','Laporkan',['apa adanya','tanpa menyetel ulang','random forest: pembanding'],BLUE,'Ridge tetap model final, apa pun skor uji dan skor random forest.']];
+    ['LANGKAH 1','Pilih model',['Ridge, alpha = 1000','29 fitur','validasi 5 fold di data latih','praproses di dalam pipeline'],BLUE,'Model dipilih hanya dari hasil validasi di data latih.'],
+    ['LANGKAH 2','Uji di data baru',['12 stasiun, 3 di antaranya baru','periode sesudah 12 Mei 2016',fmt(D.uji.semua.baris)+' jam-stasiun'],AMB,'Data uji tidak dipakai untuk melatih, memilih, atau mengubah model.'],
+    ['LANGKAH 3','Bandingkan',['dengan naive forecast','RMSE dan MAE','per kelompok dan per stasiun'],BLUE,'Naive forecast menjadi acuan, random forest pembanding.']];
   cards.forEach(([k,t,ls,c,tp],i)=>{ const x=26+i*308, g=mk('g',{class:'fade',style:'opacity:0'},sp);
-    const r=mk('rect',{x:x,y:34,width:280,height:226,fill:'rgba(255,255,255,.025)',stroke:c,'stroke-opacity':.7,'stroke-width':1.4},g);
-    tx(g,k,[x+22,70],13,c,{'letter-spacing':'.16em'}); tx(g,t,[x+22,112],30,TXT,{'font-family':SANS,'font-weight':700});
-    ls.forEach((l,j)=>tx(g,l,[x+22,150+j*30],l.length>30?14:16,j===0?TXT:BODY,{'font-family':l.indexOf('sha256')===0||l.indexOf('commit')===0||l===D.log.berkas?MONO:SANS}));
+    mk('rect',{x:x,y:34,width:280,height:226,fill:'rgba(255,255,255,.025)',stroke:c,'stroke-opacity':.7,'stroke-width':1.4},g);
+    tx(g,k,[x+22,70],13,c,{'letter-spacing':'.16em'}); tx(g,t,[x+22,112],28,TXT,{'font-family':SANS,'font-weight':700});
+    ls.forEach((l,j)=>tx(g,l,[x+22,154+j*30],16,j===0?TXT:BODY,{'font-family':SANS}));
     if(i<2) tx(g,'›',[x+294,150],44,GREY,{'text-anchor':'middle'});
     const h=mk('rect',{x:x,y:34,width:280,height:226,fill:'transparent',class:'hov'},g);
     h.addEventListener('mousemove',ev=>tip('<small>'+k+'</small>'+tp,ev)); h.addEventListener('mouseleave',tipOff); protG.push(g); });
   tx(sp,'TIGA MODEL DI DATA UJI',[26,310],13,GREY,{'letter-spacing':'.14em'});
-  const rows=[['Naive forecast','acuan, tidak dilatih',GREY],['Ridge (alpha = 1000)','model final',BLUE],['Random forest (leaf = 200, max_features = 0,33)','pembanding saja',BR]];
+  const rows=[['Naive forecast','acuan, tidak dilatih',GREY],['Ridge (alpha = 1000)','model yang dipakai',BLUE],['Random forest (leaf = 200, max_features = 0,33)','pembanding',BR]];
   rows.forEach(([n,r,c],i)=>{ const y=330+i*56, g=mk('g',{class:'fade',style:'opacity:0'},sp);
     mk('rect',{x:26,y:y,width:890,height:44,fill:'rgba(255,255,255,.03)',stroke:'rgba(255,255,255,.13)'},g);
     mk('rect',{x:26,y:y,width:6,height:44,fill:c},g);
     tx(g,n,[50,y+29],19,TXT,{'font-family':SANS,'font-weight':i===1?700:500}); tx(g,r,[890,y+28],15,c,{'text-anchor':'end','letter-spacing':'.06em'}); protG.push(g); });
-  tx(sp,'Penyetelan memakai validasi 5 fold di data latih.',[26,496],12,GREY); tx(sp,'Nilai terbaik Ridge dan random forest ada di tepi grid (tidak diperluas, dicatat sebagai batasan).',[26,514],12,GREY);
+  tx(sp,'Nilai terbaik Ridge dan random forest ada di tepi grid penyetelan. Grid tidak diperluas.',[26,506],12,GREY);
 })();
 function revealProt(){ protG.forEach(g=>g.style.opacity=0); protG.forEach((g,i)=>later(()=>{g.style.opacity=1;},180+i*260)); }
 
@@ -360,7 +358,7 @@ function revealProt(){ protG.forEach(g=>g.style.opacity=0); protG.forEach((g,i)=
 const su=$('#svg-uji'); let ujiM=0;
 const UX0=100, UX1=900, UY0=64, UY1=384, SLOTW=(UX1-UX0)/3, BWU=58;
 const GR=[['semua','12 stasiun (semua)',TXT],['stasiun_latih','9 stasiun latih',TXT],['stasiun_uji','3 stasiun uji',AMB]];
-const MODS=[['naive','Naive forecast',GREY],['ridge','Ridge (final)',BLUE],['rf','Random forest',BR]];
+const MODS=[['naive','Naive forecast',GREY],['ridge','Ridge',BLUE],['rf','Random forest',BR]];
 function drawUji(){
   su.classList.remove('go'); clear(su); const mx=ujiM===0?100:70, uy=v=>UY1-v/mx*(UY1-UY0), nm=['RMSE','MAE'][ujiM];
   (ujiM===0?[0,25,50,75,100]:[0,20,40,60]).forEach(v=>{ mk('line',{x1:UX0-14,x2:UX1,y1:uy(v),y2:uy(v),stroke:v===0?AX0:AXL},su); tx(su,v,[UX0-24,uy(v)+1],14,GREY,{'text-anchor':'end','dominant-baseline':'central'}); });
@@ -421,7 +419,7 @@ const sb=$('#svg-bat');
     const h=mk('circle',{cx:x,cy:y,r:22,fill:'transparent',class:'hov'},sb);
     h.addEventListener('mousemove',ev=>tip('<small>'+p.nama+'</small>RMSE '+fd2(p.rmse)+'<br>recall > 150: '+fd1(p.recall150*100)+'%<br>alarm palsu: '+fd1(p.alarm*100)+'%',ev)); h.addEventListener('mouseleave',tipOff); });
   tx(sb,'K0 = Ridge yang dipakai. K1 sampai K4 = upaya perbaikan.',[26,446],13,BODY);
-  tx(sb,'Tidak ada yang lolos aturan yang ditulis sebelum percobaan.',[26,468],13,BODY);
+  tx(sb,'Tidak ada yang memperbaiki tanpa menaikkan RMSE.',[26,468],13,BODY);
   tx(sb,'K1 dan K4: recall naik, RMSE dan alarm palsu ikut naik.',[26,490],13,GREY);
   /* sisi kanan: data uji */
   const RX=560, BW=270, T=D.tinggi;
@@ -441,7 +439,7 @@ const sb=$('#svg-bat');
 })();
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 32 · Kurva belajar','Gambar 32 · Membaca kurva belajar','Gambar 33 · Urutan evaluasi final','Gambar 34 · RMSE dan MAE di data uji','Gambar 35 · RMSE uji per stasiun','Gambar 36 · Batasan: puncak polusi'];
+const FIG=['Gambar 32 · Kurva belajar','Gambar 32 · Membaca kurva belajar','Gambar 33 · Alur pengujian','Gambar 34 · RMSE dan MAE di data uji','Gambar 35 · RMSE uji per stasiun','Gambar 36 · Batasan: puncak polusi'];
 const VIEWS=['v-lc','v-lc','v-prot','v-uji','v-st','v-bat'];
 let curStep=0;
 function setView(i){ curStep=i; $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff();
@@ -451,10 +449,10 @@ const ST=D.uji.stasiun_uji, SL=D.uji.stasiun_latih;
 const STEPS=[
   ()=>{ blocks(0); setView(0); refM=null; $('#sw-ref').style.display='none'; drawLC(); setAnn(false); lcReadout(); caption('<span class="cb">Biru</span> galat latih, <span class="ca">kuning</span> galat validasi. Ganti model dengan tombol, arahkan kursor ke kolom untuk angka dan sd.'); },
   ()=>{ blocks(1); setView(1); $('#sw-ref').style.display=''; setRef('under'); setAnn(true); readoutNow('Selisih latih dan validasi, '+lbl[lcM],fd2(D.lc_cek[lcM].selisih_latih_val)+' <span class="u">µg/m³</span>'); caption('Penurunan 50% ke 100% data (Ridge '+fd2(D.lc_cek.ridge.turun_50_ke_100)+') lebih kecil dari sd selisih antar <em>fold</em> ('+fd2(D.lc_cek.ridge.sd_selisih_berpasangan)+'). Garis putus = pola contoh hipotetis, bukan hasil model.'); },
-  ()=>{ blocks(2); setView(2); revealProt(); readoutNow('Pembukaan data uji','1 <span class="u">kali</span>'); caption('Urutan dikunci: <b>bekukan, buka sekali, laporkan</b>. Arahkan kursor ke kartu untuk penjelasan.'); },
-  ()=>{ blocks(3); setView(3); ujiReadout(); caption('Ridge lebih baik dari <em>naive</em> di tiga kelompok. <em>Random forest</em> unggul tipis, tetapi tidak dipakai mengganti model. Pakai tombol untuk RMSE atau MAE.'); },
-  ()=>{ blocks(4); setView(4); readoutNow('Ridge mengalahkan naive di',D.stasiun_menang+' <span class="u">dari 12 stasiun</span>'); caption('Stasiun uji (kuning) <b>'+fd1(ST.gain_ridge)+'%</b> lebih baik, stasiun latih <b>'+fd1(SL.gain_ridge)+'%</b>. Hanya 3 stasiun dan satu periode, jadi bukan bukti pergeseran distribusi teratasi.'); },
-  ()=>{ blocks(5); setView(5); readoutNow('Prediksi > 250',D.tinggi.n_ridge_250+' <span class="u">dari '+fmt(D.tinggi.n_aktual_250)+'</span>'); caption('Keterbatasan diakui, bukan ditutupi: puncak polusi tidak terbaca, dan simpangan antar stasiun (±'+fd1(D.sd_stasiun.ridge_rmse)+') bukan ketidakpastian antar periode.'); }
+  ()=>{ blocks(2); setView(2); revealProt(); readoutNow('Stasiun diuji','12'); caption('Alur: <b>pilih model, uji di data baru, bandingkan dengan <em>naive</em></b>. Arahkan kursor ke kartu untuk penjelasan.'); },
+  ()=>{ blocks(3); setView(3); ujiReadout(); caption('Ridge lebih baik dari <em>naive</em> di ketiga kelompok. <em>Random forest</em> unggul tipis, tetapi Ridge tetap dipakai. Pilih RMSE atau MAE dengan tombol.'); },
+  ()=>{ blocks(4); setView(4); readoutNow('Ridge mengalahkan naive di',D.stasiun_menang+' <span class="u">dari 12 stasiun</span>'); caption('Stasiun uji (kuning) <b>'+fd1(ST.gain_ridge)+'%</b> lebih baik, stasiun latih <b>'+fd1(SL.gain_ridge)+'%</b>. Baru 3 stasiun dan satu periode, jadi belum cukup membuktikan model tahan terhadap pergeseran distribusi.'); },
+  ()=>{ blocks(5); setView(5); readoutNow('Prediksi > 250',D.tinggi.n_ridge_250+' <span class="u">dari '+fmt(D.tinggi.n_aktual_250)+'</span>'); caption('Puncak polusi tidak terbaca. Simpangan antar stasiun (±'+fd1(D.sd_stasiun.ridge_rmse)+') bukan ketidakpastian antar periode.'); }
 ];
 function RESET_HOOK(){ refM=null; $('#sw-ref').style.display='none'; lcM='ridge'; ujiM=0; annOn=false; $$('#sw-lc button').forEach((b,i)=>b.classList.toggle('on',i===0)); $$('#sw-uji button').forEach((b,i)=>b.classList.toggle('on',i===0));
   $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); ss.classList.remove('go'); sb.classList.remove('go'); su.classList.remove('go'); protG.forEach(g=>g.style.opacity=0); }
