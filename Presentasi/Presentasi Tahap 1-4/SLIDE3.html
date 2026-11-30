@@ -204,7 +204,7 @@ svg.go .bar{transform:scaleY(1)}
     <div class="blk" id="b2"><span class="lbl">02 · Pembentukan Fitur &amp; Target</span>
       <p>Setiap baris sampel latih berisi <b>29 fitur</b> (kondisi polutan dan cuaca saat ini, <em>lag</em> PM2.5, <em>rolling mean</em>, dan siklus waktu) hingga jam t sebagai input untuk memprediksi satu <b>target</b> PM2.5 pada jam t+24.</p></div>
     <div class="blk" id="b3"><span class="lbl">03 · Pencegahan Kebocoran Data</span>
-      <p>Semua fitur hanya boleh memakai data sampai jam t, karena data sesudahnya belum ada saat prediksi dibuat. Jika dipakai, terjadi <em>data leakage</em> yang membuat skor tampak bagus, tetapi model gagal saat diterapkan.</p></div>
+      <p>Fitur hanya boleh memakai data sampai jam t, karena data sesudahnya belum ada saat prediksi. Jika dipakai, terjadi <em>data leakage</em>: skor tampak bagus, tetapi model gagal saat diterapkan.</p></div>
     <div class="blk" id="b4"><span class="lbl">04 · Penanganan Data Hilang</span>
       <p>Terdapat <b>2,16%</b> jam dengan nilai PM2.5 kosong. Karena uji imputasi <em>forward fill</em> (0 sampai 24 jam) tidak memberi peningkatan yang dapat dibedakan dari <em>noise</em>, data dibiarkan <b>tanpa <em>forward fill</em></b>.</p></div>
     <div class="blk" id="b5"><span class="lbl">05 · Hasil Praproses</span>
