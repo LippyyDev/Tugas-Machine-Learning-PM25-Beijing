@@ -70,7 +70,7 @@ Fitur yang sama dibuat untuk tiap stasiun (9 stasiun latih dan 3 stasiun uji, li
 
 *Cara membaca:* tiap batang adalah jumlah kejadian kosong menurut lamanya. Ada 1.730 kejadian, median 1 jam, terpanjang 343 jam. Kebanyakan rentang nilai hilang pendek, tetapi yang panjang dan jarang terjadi tetap perlu diperhatikan.
 6. **Menjustifikasi dua pilihan.**
-   - *Forward fill*: pengisian nilai hilang sampai beberapa batas jam dibandingkan, dan hasilnya tidak berbeda nyata (selisihnya sebanding dengan *noise* antar pengulangan). Maka dipilih cara paling sederhana, yaitu tanpa *forward fill*.
+   - *Forward fill*: pengisian nilai hilang sampai 0, 1, 3, 6, 12, dan 24 jam dibandingkan memakai Ridge pada 5 *fold*. Selisih RMSE paling besar 0,07, jauh di bawah simpangan baku antar *fold* (sekitar 19,7), jadi tidak ada bukti pengisian membantu. Maka dipilih cara paling sederhana, yaitu tanpa *forward fill*.
    - Stasiun uji: pada pilot, Dingling dipilih karena distribusi PM2.5-nya paling berbeda dari Tiantan. Namun uji pada data latih tidak membuktikan Dingling paling sulit diprediksi. Pada desain 9 stasiun latih dan 3 stasiun uji (16 Nov 2026), peran ini diganti tiga stasiun uji, yaitu Dingling, Wanliu, dan Shunyi (ditetapkan penulis, dasarnya aturan di *notebook* 02.2).
 
 **Hasil:** 246.798 baris latih (9 stasiun) dengan 29 fitur, dan 82.151 baris uji yang disimpan tanpa dibuka (61.686 dari stasiun latih dan 20.465 dari stasiun uji).

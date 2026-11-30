@@ -7,7 +7,7 @@ Beberapa tabel dibuat *notebook*: tiga dari EDA dan pemilihan stasiun uji (bagia
 | `t2_tabel_nilai_hilang.csv` | Persen nilai hilang per kolom (9 stasiun latih, data latih) |
 | `t2_tabel_ringkas_stasiun.csv` | Rata-rata, median, dan persen hilang PM2.5 per stasiun (12 stasiun, sebelum batas uji), dengan kolom `kelompok` (latih atau uji) |
 | `t2_tabel_distribusi_stasiun.csv` | Jarak distribusi PM2.5 tiap stasiun terhadap 11 stasiun lain (Wasserstein dan KS, sebelum batas uji), dasar memilih tiga stasiun uji |
-| `t2_tabel_ffill.csv` | RMSE Ridge dan *HistGradientBoosting* untuk batas *forward fill* 0 sampai 24 jam (9 stasiun latih, data latih) |
+| `t2_tabel_ffill.csv` | RMSE Ridge (rata-rata dan simpangan baku antar *fold*) untuk batas *forward fill* 0 sampai 24 jam (9 stasiun latih, data latih) |
 | `t4_tabel_baseline.csv` | RMSE (rata-rata dan sd antar *fold*) *naive forecast* |
 | `t5_tabel_ridge.csv` | RMSE (rata-rata dan sd antar *fold*) *naive* dan Ridge, perbaikan terhadap *naive* (bagian 05.2) |
 | `t5_tabel_ridge_per_fold.csv` | RMSE tiap *fold* untuk *naive* dan Ridge (bagian 05.2) |
@@ -23,7 +23,7 @@ Beberapa tabel dibuat *notebook*: tiga dari EDA dan pemilihan stasiun uji (bagia
 
 Dibuat ulang setiap *notebook* tahap 2 dijalankan.
 
-**Catatan 21 Nov 2026:** lima tabel (`t2_tabel_distribusi_stasiun`, `t2_tabel_ffill`, `t2_tabel_nilai_hilang`, `t2_tabel_ringkas_stasiun`, `t4_tabel_baseline`) dibuat dari jalan penuh *notebook* desain 9/3. `t2_tabel_ffill.csv` bergeser kecil pada HGB bila dijalankan di Colab. `t2_tabel_transfer.csv` (RMSE model Tiantan di stasiun lain) adalah sisa pilot dan tidak dibuat lagi oleh *notebook* 9/3.
+**Catatan 21 Nov 2026:** lima tabel (`t2_tabel_distribusi_stasiun`, `t2_tabel_ffill`, `t2_tabel_nilai_hilang`, `t2_tabel_ringkas_stasiun`, `t4_tabel_baseline`) dibuat dari jalan penuh *notebook* desain 9/3. `t2_tabel_transfer.csv` (RMSE model Tiantan di stasiun lain) adalah sisa pilot dan tidak dibuat lagi oleh *notebook* 9/3.
 | `t6_tabel_percobaan_underestimasi.csv` | Lima model (Ridge acuan dan empat kandidat) pada validasi 5 *fold*: RMSE, selisih terhadap Ridge, RMSE dan bias di atas 250, *recall* dan alarm palsu di atas 150 (bagian 06.1) |
 | `t6_tabel_percobaan_per_fold.csv` | RMSE tiap *fold* untuk kelima model bagian 06.1 |
 | `t6_tabel_kalibrasi.csv` | Rata-rata prediksi dan rata-rata sebenarnya menurut rentang prediksi, untuk kelima model (bagian 06.1) |

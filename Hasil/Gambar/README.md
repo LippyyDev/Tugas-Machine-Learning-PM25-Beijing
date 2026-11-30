@@ -1,6 +1,6 @@
 # Gambar
 
-Dua belas grafik dari *notebook* (`Notebook/Tahap 2 EDA dan Praproses.ipynb`), satu untuk tiap langkah pekerjaan tahap 2 sampai 5. Awalan `t2_`, `t3_`, `t4_`, `t5_` menandai tahap, nomor mengikuti urutan di *notebook*. Gambar dibuat dari eksekusi *notebook* 9/3 pada 16 Nov 2026 dan ditimpa setiap *notebook* dijalankan.
+Tujuh belas grafik dari *notebook* (`Notebook/Tahap 2 EDA dan Praproses.ipynb`). Awalan `t2_` sampai `t7_` menandai tahap, nomor mengikuti urutan di *notebook*. Gambar dibuat dari eksekusi *notebook* 9/3 pada 16 Nov 2026 dan ditimpa setiap *notebook* dijalankan.
 
 **Data uji tidak divisualisasikan nilainya.** Grafik yang menyebut data uji (`t2_01`, `t2_02`, `t3_01`) hanya memakai waktu dan jumlah baris. Nilai PM2.5 data uji dibuka satu kali di akhir proyek.
 
@@ -16,7 +16,6 @@ Dua belas grafik dari *notebook* (`Notebook/Tahap 2 EDA dan Praproses.ipynb`), s
 | `t2_08_contoh_satu_baris.png` | Tahap 2 | Diagram contoh satu baris: fitur pada jam t dan target pada jam t+24 |
 | `t3_01_fold_validasi.png` | Skema validasi | Lima *fold* `TimeSeriesSplit` dan posisi data uji |
 | `t4_01_baseline_rmse_per_fold.png` | *Baseline* | RMSE *naive forecast* di tiap *fold* |
-| `t4_02_pemeriksaan_desain.png` | Uji kebocoran | Ringkasan enam pemeriksaan desain 9/3 |
 | `t5_01_ridge_per_fold.png` | Model lanjutan | RMSE tiap *fold* untuk *naive* dan Ridge |
 | `t5_04_tuning_rf.png` | *Tuning random forest* | Rata-rata RMSE validasi silang RF terhadap `min_samples_leaf` (skala log) untuk dua nilai `max_features`, dengan garis *naive* dan Ridge |
 | `t5_05_ridge_vs_rf_per_fold.png` | Pembanding | RMSE tiap *fold* untuk *naive*, Ridge, dan RF |
