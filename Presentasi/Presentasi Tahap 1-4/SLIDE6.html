@@ -182,26 +182,28 @@ svg .fade{transition:opacity .45s ease}
   <div class="kicker"><h1><em>Model lanjutan</em></h1></div>
 
   <div class="copy">
-    <div class="blk" id="b1"><span class="lbl">01 · Model Lanjutan</span>
-      <p><b>Ridge regression</b> dan <b><em>random forest</em></b> dipilih untuk menguji dua kemungkinan bentuk hubungan antara fitur dan PM2.5. <b>Ridge</b> mewakili hubungan linear, <b><em>random forest</em></b> mewakili hubungan nonlinear. <b>Ridge</b> stabil saat fitur riwayat polusi (<em>lag</em>) saling berkorelasi erat, sedangkan <b><em>random forest</em></b> dapat menangkap ambang dan interaksi cuaca yang nonlinear. Keduanya dibandingkan dengan <em>baseline</em> pada <em>fold</em> yang sama.</p></div>
-    <div class="blk" id="b2"><span class="lbl">02 · Ridge</span>
+    <div class="blk" id="b1"><span class="lbl">01 · Pemilihan Model Lanjutan</span>
+      <p>Dua model dipilih berdasarkan kecocokannya dengan karakteristik data. <b>Ridge Regression</b> digunakan karena penalti L2-nya mampu menjaga stabilitas koefisien dan mencegah <em>overfitting</em> pada fitur-fitur yang saling berkorelasi. <b><em>Random Forest</em></b> dipilih karena mampu menangkap pola kompleks serta tahan terhadap nilai ekstrem (<em>outlier</em>).</p></div>
+    <div class="blk" id="b2"><span class="lbl">02 · Mengapa Dua Model Dibandingkan</span>
+      <p>Kedua model dievaluasi pada <em>fold</em> yang sama dengan <em>baseline</em>, <b>bukan untuk mencari model terbaik secara mutlak</b>, melainkan untuk menguji pola hubungan data: apakah kadar PM2.5 jam t+24 lebih akurat diprediksi melalui pendekatan linear (Ridge) atau interaksi cuaca nonlinear (<em>Random Forest</em>).</p></div>
+    <div class="blk" id="b3"><span class="lbl">03 · Ridge</span>
       <p><b>Ridge</b> adalah model linear yang <b>mengecilkan semua bobot</b> fitur, tetapi tidak ada yang jadi nol.</p></div>
-    <div class="blk" id="b3"><span class="lbl">03 · <em>Random Forest</em></span>
+    <div class="blk" id="b4"><span class="lbl">04 · <em>Random Forest</em></span>
       <p><b><em>Random forest</em></b> adalah kumpulan <b>100 pohon keputusan</b>. Tiap pohon dilatih pada sampel dan subset fitur yang diacak, lalu prediksinya <b>dirata-ratakan</b>.</p></div>
-    <div class="blk" id="b4"><span class="lbl">04 · Apa Itu <em>Tuning</em></span>
+    <div class="blk" id="b5"><span class="lbl">05 · Apa Itu <em>Tuning</em></span>
       <p><b><em>Tuning</em></b> adalah mencoba beberapa nilai pengaturan (<b>hiperparameter</b>) model, lalu memilih yang RMSE-nya paling rendah.</p>
       <p style="margin-top:12px">Ridge punya satu pengaturan: <em>alpha</em>. <em>Random forest</em> punya dua: <em>min_samples_leaf</em> dan <em>max_features</em>.</p></div>
-    <div class="blk" id="b5"><span class="lbl">05 · Nilai yang Dicoba</span>
+    <div class="blk" id="b6"><span class="lbl">06 · Nilai yang Dicoba</span>
       <p>Daftar nilai ditetapkan <b>sebelum</b> dijalankan: Ridge <b>5 nilai</b> <em>alpha</em>, <em>random forest</em> <b>6 kombinasi</b>. Tiap konfigurasi diuji di 5 <em>fold</em>, dan dipilih yang RMSE rata-ratanya paling rendah.</p></div>
-    <div class="blk" id="b6"><span class="lbl">06 · Diuji Sama Seperti <em>Naive</em></span>
+    <div class="blk" id="b7"><span class="lbl">07 · Diuji Sama Seperti <em>Naive</em></span>
       <p>Fitur, lima <em>fold</em>, baris yang dinilai, dan praproses sama dengan <em>naive forecast</em> dan sama untuk kedua model, jadi angkanya bisa dibandingkan langsung. <b>Data uji tidak dibuka.</b> Bedanya, model dilatih dan setelannya dipilih di <em>fold</em> yang sama, sehingga skornya sedikit optimistis.</p></div>
-    <div class="blk" id="b7"><span class="lbl">07 · Hasil <em>Tuning</em> Ridge</span>
+    <div class="blk" id="b8"><span class="lbl">08 · Hasil <em>Tuning</em> Ridge</span>
       <p>Kurvanya <b>hampir datar</b>: RMSE hanya bergeser 72,94 sampai 72,83 untuk <em>alpha</em> 0,1 sampai 1000, jadi hasil tidak bergantung pada angka <em>alpha</em>. Terpilih <em>alpha</em> 1000, yang berada di tepi daftar (keterbatasan).</p></div>
-    <div class="blk" id="b8"><span class="lbl">08 · Hasil <em>Tuning Random Forest</em></span>
+    <div class="blk" id="b9"><span class="lbl">09 · Hasil <em>Tuning Random Forest</em></span>
       <p>RMSE berkisar <b>72,91 sampai 75,79</b>. Turun saat <em>min_samples_leaf</em> membesar dan <em>max_features</em> mengecil. Terpilih <em>min_samples_leaf</em> 200 dan <em>max_features</em> 0,33, keduanya di tepi daftar (keterbatasan).</p></div>
-    <div class="blk" id="b9"><span class="lbl">09 · RMSE di Lima <em>Fold</em></span>
+    <div class="blk" id="b10"><span class="lbl">10 · RMSE di Lima <em>Fold</em></span>
       <p>Di <b>setiap <em>fold</em></b>, kedua model lebih rendah dari <em>naive</em>. Rata-rata lima <em>fold</em>: <em>naive</em> <b>86,82</b>, Ridge <b>72,83</b>, <em>random forest</em> <b>72,91</b>. <em>Random forest</em> lebih baik di 3 dari 5 <em>fold</em>.</p></div>
-    <div class="blk" id="b10"><span class="lbl">10 · Total RMSE, MAE, dan Selisihnya</span>
+    <div class="blk" id="b11"><span class="lbl">11 · Total RMSE, MAE, dan Selisihnya</span>
       <p>Dibanding <em>naive</em>, RMSE turun sekitar <b>16%</b> dan MAE sekitar <b>8%</b> pada kedua model. Ridge dan <em>random forest</em> <b>tidak terbedakan</b>: selisih RMSE berpasangan rata-rata 0,08 (sd 1,15). Ini nilai validasi: model dibekukan dulu, lalu <b>data uji dibuka satu kali di Tahap 6</b>.</p></div>
   </div>
 
@@ -212,6 +214,7 @@ svg .fade{transition:opacity .45s ease}
       <div class="readout" id="readout"><small id="ro-l"></small><strong id="ro-v"></strong></div>
     </div>
     <div class="vwrap">
+      <div class="view" id="v-banding"><svg class="vz" id="svg-banding" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-model"><svg class="vz" id="svg-model" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-rf"><svg class="vz" id="svg-rf" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-alasan"><svg class="vz" id="svg-alasan" viewBox="0 0 942 526"></svg></div>
@@ -391,18 +394,23 @@ tx(gr3,'ilustrasi cara kerja, angka pohon bukan hasil model',[471,508],13,AMB,{'
 
 /* ═════════ V-alasan: mengapa dua model ═════════ */
 const sa=$('#svg-alasan'); const GA=[];
-const card=(g,x,title,col,lines)=>{ mk('rect',{x:x,y:16,width:439,height:352,fill:'#07080b',stroke:col==='b'?'rgba(125,180,255,.55)':'rgba(255,255,255,.2)','stroke-width':2},g);
-  tx(g,title,[x+22,62],30,'#f1f2f6',{'font-family':SANS,'font-weight':600});
-  lines.forEach((l,i)=>tx(g,l,[x+22,106+i*34],17,i===lines.length-1?'#e4e6ee':'#c4c7d4',{'font-family':SANS})); };
+const card=(g,x,y,h,title,col,lines)=>{ mk('rect',{x:x,y:y,width:439,height:h,fill:'#07080b',stroke:col==='b'?'rgba(125,180,255,.55)':'rgba(255,255,255,.2)','stroke-width':2},g);
+  tx(g,title,[x+24,y+52],30,'#f1f2f6',{'font-family':SANS,'font-weight':600});
+  lines.forEach((l,i)=>tx(g,l,[x+24,y+104+i*40],20,'#c4c7d4',{'font-family':SANS})); };
 const ga0=fade(sa); GA.push(ga0);
-card(ga0,24,'Ridge','b',['Fitur lag saling berkorelasi kuat','(lag 1, 2, 3, rata-rata 6 dan 24 jam).','Penalti L2 menstabilkan koefisien','pada kondisi ini.','Hubungan ke t+24 diduga dekat linear.','','Model terlatih yang paling relevan','dengan struktur fitur proyek ini.']);
+card(ga0,24,70,330,'Ridge Regression','b',['Fitur riwayat polusi (lag) saling','berkorelasi erat.','Penalti L2 menjaga stabilitas koefisien','dan mencegah overfitting.']);
 const ga1=fade(sa); GA.push(ga1);
-card(ga1,479,'Random forest','b',['Proses fisik PM2.5 tidak linear:','angin kencang membersihkan polutan','hanya di atas ambang tertentu.','Pohon menangkap ambang dan interaksi','tanpa direkayasa lebih dulu.','Prediksi dibatasi rentang target latih,','relevan untuk pergeseran distribusi.','Bisa berperilaku beda di stasiun uji.']);
-const ga2=fade(sa); GA.push(ga2);
-mk('rect',{x:24,y:388,width:894,height:122,fill:'rgba(255,194,102,.06)',stroke:'rgba(255,194,102,.5)'},ga2);
-tx(ga2,'YANG DIBANDINGKAN',[46,418],13,AMB,{'letter-spacing':'.14em'});
-tx(ga2,'Apakah hubungan nonlinear memberi keuntungan dibanding model linear',[46,452],20,'#f1f2f6',{'font-family':SANS,'font-weight':500});
-tx(ga2,'pada horizon 24 jam. RF tidak harus lebih baik. Alasan di atas dugaan yang diuji.',[46,482],20,'#f1f2f6',{'font-family':SANS,'font-weight':500});
+card(ga1,479,70,330,'Random Forest','b',['Mampu menangkap pola kompleks,','seperti ambang dan interaksi cuaca.','Tahan terhadap nilai ekstrem','(outlier).']);
+/* ═════════ V-banding: mengapa dua model dibandingkan ═════════ */
+const sb=$('#svg-banding'); const GB=[];
+const gb0=fade(sb); GB.push(gb0); card(gb0,24,40,170,'Pendekatan linear','b',['Ridge Regression:','pola linear dari riwayat polusi.']);
+const gb1=fade(sb); GB.push(gb1); card(gb1,479,40,170,'Interaksi nonlinear','b',['Random Forest:','interaksi cuaca yang nonlinear.']);
+const gb2=fade(sb); GB.push(gb2);
+mk('rect',{x:24,y:240,width:894,height:200,fill:'rgba(255,194,102,.06)',stroke:'rgba(255,194,102,.5)'},gb2);
+tx(gb2,'YANG DIUJI',[46,276],13,AMB,{'letter-spacing':'.14em'});
+tx(gb2,'Apakah PM2.5 jam t+24 lebih akurat diprediksi',[46,330],26,'#f1f2f6',{'font-family':SANS,'font-weight':500});
+tx(gb2,'dengan pendekatan linear atau interaksi cuaca nonlinear?',[46,368],26,'#f1f2f6',{'font-family':SANS,'font-weight':500});
+tx(gb2,'Bukan untuk mencari model terbaik secara mutlak.',[46,416],18,'#c4c7d4',{'font-family':SANS});
 
 /* ═════════ V2: nilai yang dicoba ═════════ */
 const sg=$('#svg-grid'); const G2=[];
@@ -557,22 +565,23 @@ tx(gN,'Selisih dan persen dihitung dari angka yang tampil. Kuning pada angka = p
 tx(gN,'Ridge dan random forest tidak terbedakan: selisih RMSE berpasangan rata-rata 0,08 (sd 1,15).',[24,508],13,AMB,{});
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 18 · Model lanjutan','Gambar 19 · Ridge','Gambar 20 · Random forest','Gambar 21 · Apa itu tuning','Gambar 22 · Nilai yang dicoba','Gambar 23 · Aturan uji sama dengan naive','Gambar 24 · Hasil tuning Ridge','Gambar 25 · Hasil tuning random forest','Gambar 26 · RMSE tiap fold dan rata-rata','Gambar 27 · Total RMSE, MAE, dan selisih'];
-const VIEWS=['v-alasan','v-model','v-rf','v-konsep','v-grid','v-aturan','v-tuning','v-tunrf','v-hasil','v-total'];
-const GRP=[GA,G0,GR,G8,G2,G1,G3,GT,G4,G5];
-const GAPS=[300,150,230,170,300,170,160,200,90,260];
+const FIG=['Gambar 18 · Pemilihan model lanjutan','Gambar 19 · Mengapa dua model dibandingkan','Gambar 20 · Ridge','Gambar 21 · Random forest','Gambar 22 · Apa itu tuning','Gambar 23 · Nilai yang dicoba','Gambar 24 · Aturan uji sama dengan naive','Gambar 25 · Hasil tuning Ridge','Gambar 26 · Hasil tuning random forest','Gambar 27 · RMSE tiap fold dan rata-rata','Gambar 28 · Total RMSE, MAE, dan selisih'];
+const VIEWS=['v-alasan','v-banding','v-model','v-rf','v-konsep','v-grid','v-aturan','v-tuning','v-tunrf','v-hasil','v-total'];
+const GRP=[GA,GB,G0,GR,G8,G2,G1,G3,GT,G4,G5];
+const GAPS=[300,260,150,230,170,300,170,160,200,90,260];
 function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff(); play(GRP[i], GAPS[i]); }
 const STEPS=[
-  ()=>{ blocks(0); setView(0); readoutNow('Dibandingkan','linear <span class="u">vs</span> nonlinear'); caption('Dua model, dua kemungkinan bentuk hubungan. Ini <b>dugaan yang diuji</b>, dan <em>random forest</em> tidak harus lebih baik.'); },
-  ()=>{ blocks(1); setView(1); startAnim(); readoutNow('Model pertama','Ridge'); caption('Saat &ldquo;rem&rdquo; makin kuat, <b>Ridge</b> mengecilkan semua bobot, tetapi tidak ada yang menjadi nol.'); },
-  ()=>{ blocks(2); setView(2); readoutNow('Model kedua','100 <span class="u">pohon</span>'); caption('<b><em>Random forest</em></b> merata-ratakan prediksi banyak pohon. Gambar ini ilustrasi cara kerja, angka tiap pohon bukan hasil model.'); },
-  ()=>{ blocks(3); setView(3); startTune(); readoutNow('Tuning','coba lalu <span class="u">pilih</span>'); caption('<b>Tuning</b>: tiap nilai diuji di 5 <em>fold</em>, lalu dipilih yang RMSE-nya paling rendah. Animasi memakai angka RMSE Ridge yang asli.'); },
-  ()=>{ blocks(4); setView(4); readoutNow('Pengaturan','11 <span class="u">konfigurasi</span>'); caption('Nilai yang dicoba ditetapkan <b>sebelum</b> dijalankan. Kuning = yang akhirnya terpilih karena RMSE rata-rata 5 <em>fold</em>-nya paling rendah.'); },
-  ()=>{ blocks(5); setView(5); readoutNow('Aturan uji','sama <span class="u">dgn naive</span>'); caption('Syarat perbandingan yang adil. Satu perbedaan perlu diakui: setelan dipilih di <em>fold</em> yang sama dengan yang dilaporkan.'); },
-  ()=>{ blocks(6); setView(6); readoutNow('Ridge, RMSE terbaik','72,83 <span class="u">µg/m³</span>'); caption('Semua titik jauh di bawah garis <em>naive</em> dan hampir datar, jadi hasil tidak bergantung pada angka <em>alpha</em>.'); },
-  ()=>{ blocks(7); setView(7); readoutNow('RF, RMSE terbaik','72,91 <span class="u">µg/m³</span>'); caption('Kurva turun ke arah daun besar dan fitur sedikit, dan terpilih di tepi daftar. Garis kuning = Ridge terbaik, hampir sama dengan RF terbaik.'); },
-  ()=>{ blocks(8); setView(8); readoutNow('Rata-rata 5 fold','86,82 · 72,83 · 72,91'); caption('Di <b>setiap</b> <em>fold</em>, kedua model lebih rendah dari <em>naive</em>. <em>Random forest</em> lebih rendah dari Ridge di fold 3, 4, dan 5.'); },
-  ()=>{ blocks(9); setView(9); readoutNow('RMSE turun','13,99 · 13,91 <span class="u">µg/m³</span>'); caption('Angka kuning = turun dari <em>naive</em>: RMSE sekitar <b>16%</b>, MAE sekitar <b>8%</b>. Ridge dan RF <b>tidak terbedakan</b>.'); }
+  ()=>{ blocks(0); setView(0); readoutNow('Dipilih','Ridge <span class="u">dan</span> RF'); caption('Alasan memilih tiap model, berdasarkan karakteristik data.'); },
+  ()=>{ blocks(1); setView(1); readoutNow('Dibandingkan','linear <span class="u">vs</span> nonlinear'); caption('Dua model dibandingkan untuk menguji pola hubungan data, <b>bukan mencari model terbaik secara mutlak</b>.'); },
+  ()=>{ blocks(2); setView(2); startAnim(); readoutNow('Model pertama','Ridge'); caption('Saat &ldquo;rem&rdquo; makin kuat, <b>Ridge</b> mengecilkan semua bobot, tetapi tidak ada yang menjadi nol.'); },
+  ()=>{ blocks(3); setView(3); readoutNow('Model kedua','100 <span class="u">pohon</span>'); caption('<b><em>Random forest</em></b> merata-ratakan prediksi banyak pohon. Gambar ini ilustrasi cara kerja, angka tiap pohon bukan hasil model.'); },
+  ()=>{ blocks(4); setView(4); startTune(); readoutNow('Tuning','coba lalu <span class="u">pilih</span>'); caption('<b>Tuning</b>: tiap nilai diuji di 5 <em>fold</em>, lalu dipilih yang RMSE-nya paling rendah. Animasi memakai angka RMSE Ridge yang asli.'); },
+  ()=>{ blocks(5); setView(5); readoutNow('Pengaturan','11 <span class="u">konfigurasi</span>'); caption('Nilai yang dicoba ditetapkan <b>sebelum</b> dijalankan. Kuning = yang akhirnya terpilih karena RMSE rata-rata 5 <em>fold</em>-nya paling rendah.'); },
+  ()=>{ blocks(6); setView(6); readoutNow('Aturan uji','sama <span class="u">dgn naive</span>'); caption('Syarat perbandingan yang adil. Satu perbedaan perlu diakui: setelan dipilih di <em>fold</em> yang sama dengan yang dilaporkan.'); },
+  ()=>{ blocks(7); setView(7); readoutNow('Ridge, RMSE terbaik','72,83 <span class="u">µg/m³</span>'); caption('Semua titik jauh di bawah garis <em>naive</em> dan hampir datar, jadi hasil tidak bergantung pada angka <em>alpha</em>.'); },
+  ()=>{ blocks(8); setView(8); readoutNow('RF, RMSE terbaik','72,91 <span class="u">µg/m³</span>'); caption('Kurva turun ke arah daun besar dan fitur sedikit, dan terpilih di tepi daftar. Garis kuning = Ridge terbaik, hampir sama dengan RF terbaik.'); },
+  ()=>{ blocks(9); setView(9); readoutNow('Rata-rata 5 fold','86,82 · 72,83 · 72,91'); caption('Di <b>setiap</b> <em>fold</em>, kedua model lebih rendah dari <em>naive</em>. <em>Random forest</em> lebih rendah dari Ridge di fold 3, 4, dan 5.'); },
+  ()=>{ blocks(10); setView(10); readoutNow('RMSE turun','13,99 · 13,91 <span class="u">µg/m³</span>'); caption('Angka kuning = turun dari <em>naive</em>: RMSE sekitar <b>16%</b>, MAE sekitar <b>8%</b>. Ridge dan RF <b>tidak terbedakan</b>.'); }
 ];
 function RESET_HOOK(){ $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); }
 
