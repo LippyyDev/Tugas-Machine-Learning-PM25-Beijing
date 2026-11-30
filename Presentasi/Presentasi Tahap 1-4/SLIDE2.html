@@ -166,7 +166,7 @@ svg.vz{display:block;width:100%;height:526px}
 .wave{transform-box:fill-box;transform-origin:center;animation:wave 2.4s ease-out infinite;opacity:0}
 @keyframes wave{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
 .cloud{animation:cloud 16s ease-in-out infinite alternate}
-@keyframes cloud{from{translate:-40px 0}to{translate:40px 0}}
+@keyframes cloud{from{translate:-18px 0}to{translate:18px 0}}
 .win{animation:win 4s ease-in-out infinite}
 @keyframes win{0%,100%{opacity:.25}50%{opacity:1}}
 .blinkl{animation:blinkl 1.4s ease-in-out infinite}
@@ -403,13 +403,14 @@ const pulse=(g,path,col,dur,begin=0)=>{ const c=mk('circle',{r:5,fill:col},g); c
 const ss = $('#svg-sta'); const sg = mk('g',{},ss);
 const TRAIN=['Aotizhongxin','Changping','Dongsi','Guanyuan','Gucheng','Huairou','Nongzhanguan','Tiantan','Wanshouxigong'];
 const TEST=['Dingling','Wanliu','Shunyi'];
-const SY=270, SP=64, SW=30;
+const SY=290, SP=64, SW=30;
 // latar: pegunungan dan awan
 mk('path',{d:'M0 392L90 330L170 372L260 300L350 366L430 318L520 380L610 322L700 370L790 296L880 358L942 326V430H0Z',fill:'rgba(125,180,255,.07)'},sg);
 mk('path',{d:'M0 410L120 362L220 398L330 346L440 404L560 352L680 402L800 350L942 396V440H0Z',fill:'rgba(125,180,255,.05)'},sg);
-[[150,118,1],[560,100,.8],[800,132,1.1]].forEach(([x,y,k],i)=>{
-  const c=mk('g',{class:'cloud',transform:'translate('+x+','+y+') scale('+k+')'},sg); c.style.animationDelay=(-i*5)+'s';
-  [[0,0,34,12],[26,-8,26,12],[-26,-3,22,9]].forEach(([a,b,rx,ry])=>mk('ellipse',{cx:a,cy:b,rx,ry,fill:'rgba(255,255,255,.1)'},c));
+[[90,118,1],[375,112,.85],[585,112,.9],[870,120,1]].forEach(([x,y,k],i)=>{
+  const c=mk('g',{class:'cloud',transform:'translate('+x+','+y+') scale('+k+')'},sg); c.style.animationDelay=(-i*4)+'s';
+  mk('path',{d:'M-34 8 Q-44 8 -44 -2 Q-44 -12 -32 -12 Q-30 -26 -14 -26 Q-4 -38 12 -30 Q24 -36 32 -24 Q46 -22 46 -8 Q46 8 34 8Z',fill:'rgba(255,255,255,.22)'},c);
+  mk('path',{d:'M-24 -2 Q-12 -10 -2 -2M10 -6 Q20 -12 28 -4',fill:'none',stroke:'rgba(255,255,255,.12)','stroke-width':2,'stroke-linecap':'round'},c);
 });
 const gTr=mk('g',{transform:'translate(225,'+SY+')'},sg), gTe=mk('g',{transform:'translate(717,'+SY+')'},sg);
 box(gTr,-100,-100,200,200,'slab',10); box(gTe,-100,-100,200,200,'slab',10);
@@ -441,7 +442,7 @@ function gedung(g,cx,cy,col,h,seed,op){
 }
 const towers=[];
 // pohon sisi belakang
-[gTr,gTe].forEach(g=>{ tree(g,-90,-90); tree(g,0,-92); tree(g,90,-90); });
+[gTr,gTe].forEach(g=>{ tree(g,92,-92); });
 // gedung berurutan dari belakang ke depan
 const order=[...Array(9).keys()].sort((p,q)=>((p%3)+Math.floor(p/3))-((q%3)+Math.floor(q/3)));
 order.forEach(i=>{ const cx=(i%3-1)*SP, cy=(Math.floor(i/3)-1)*SP, h=46+((i*5)%4)*8;
@@ -450,7 +451,7 @@ order.forEach(i=>{ const cx=(i%3-1)*SP, cy=(Math.floor(i/3)-1)*SP, h=46+((i*5)%4
   else { const q=[[cx-SW/2,cy-SW/2],[cx+SW/2,cy-SW/2],[cx+SW/2,cy+SW/2],[cx-SW/2,cy+SW/2]].map(p=>isoP(p[0],p[1],10).join(',')).join(' '); mk('polygon',{points:q,fill:'none',stroke:'rgba(255,194,102,.25)','stroke-width':1.5,'stroke-dasharray':'4 4'},gTe); }
 });
 // pohon sisi depan dan samping
-[gTr,gTe].forEach(g=>{ tree(g,-92,0); tree(g,92,0); tree(g,-90,90); tree(g,0,92); tree(g,90,90); });
+[gTr,gTe].forEach(g=>{ tree(g,-92,92); });
 tx(sg,'9 STASIUN LATIH',[225,92],15,'#7db4ff',{'text-anchor':'middle','letter-spacing':'.14em'});
 tx(sg,'3 STASIUN UJI',[717,92],15,'#ffc266',{'text-anchor':'middle','letter-spacing':'.14em'});
 [0,1,2].forEach(r=>tx(sg,TRAIN.slice(r*3,r*3+3).join('  ·  '),[225,436+r*20],13,'#9fb9e0',{'text-anchor':'middle'}));
