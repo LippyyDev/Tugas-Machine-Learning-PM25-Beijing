@@ -1,13 +1,13 @@
-,,RMSE latih,RMSE latih,RMSE validasi,RMSE validasi
-,,mean,std,mean,std
-Model,fraksi,,,,
-"Random forest (leaf=200, mf=0.33)",0.1,48.37,18.91,80.09,20.01
-"Random forest (leaf=200, mf=0.33)",0.25,53.52,18.01,78.23,20.72
-"Random forest (leaf=200, mf=0.33)",0.5,57.68,8.41,75.54,21.29
-"Random forest (leaf=200, mf=0.33)",0.75,58.32,6.92,73.36,19.73
-"Random forest (leaf=200, mf=0.33)",1.0,58.56,4.51,72.91,19.4
-Ridge (alpha=1000),0.1,55.24,23.42,85.11,17.96
-Ridge (alpha=1000),0.25,60.89,20.65,93.24,25.56
-Ridge (alpha=1000),0.5,66.38,9.77,74.22,19.5
-Ridge (alpha=1000),0.75,67.09,7.72,76.45,22.97
-Ridge (alpha=1000),1.0,66.97,4.78,72.83,19.38
+,,RMSE latih,RMSE latih,RMSE validasi,RMSE validasi,MAE latih,MAE latih,MAE validasi,MAE validasi
+,,mean,std,mean,std,mean,std,mean,std
+Model,fraksi,,,,,,,,
+"Random forest (leaf=200, mf=0.33)",0.1,48.37,18.91,80.09,20.01,36.26,13.43,57.94,10.66
+"Random forest (leaf=200, mf=0.33)",0.25,53.52,18.01,78.23,20.72,40.52,13.21,56.69,11.03
+"Random forest (leaf=200, mf=0.33)",0.5,57.68,8.41,75.54,21.29,42.66,6.54,54.87,13.32
+"Random forest (leaf=200, mf=0.33)",0.75,58.32,6.92,73.36,19.73,43.03,5.03,54.26,13.03
+"Random forest (leaf=200, mf=0.33)",1.0,58.56,4.51,72.91,19.4,43.4,3.28,54.38,13.32
+Ridge (alpha=1000),0.1,55.24,23.42,85.11,17.96,41.45,16.9,62.5,14.67
+Ridge (alpha=1000),0.25,60.89,20.65,93.24,25.56,46.21,15.37,70.23,17.09
+Ridge (alpha=1000),0.5,66.38,9.77,74.22,19.5,49.15,7.54,54.78,12.94
+Ridge (alpha=1000),0.75,67.09,7.72,76.45,22.97,49.53,5.49,56.33,14.61
+Ridge (alpha=1000),1.0,66.97,4.78,72.83,19.38,49.6,3.5,54.51,13.0

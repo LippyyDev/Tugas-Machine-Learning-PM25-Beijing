@@ -1,2 +1,2 @@
-,RMSE rata-rata,RMSE sd
-Naive forecast,86.82,24.7
+,RMSE rata-rata,RMSE sd,MAE rata-rata,MAE sd
+Naive forecast,86.82,24.7,59.39,16.53

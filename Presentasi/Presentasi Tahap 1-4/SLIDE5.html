@@ -186,8 +186,8 @@ svg .fade{transition:opacity .45s ease}
       <p><em>Naive forecast</em> memprediksi kadar PM2.5 pada jam t+24 <b>sama persis dengan kondisi jam t</b>. Pendekatan tanpa pelatihan ini menjadi patokan minimum (<em>floor</em>) sebelum beralih ke model yang lebih kompleks.</p></div>
     <div class="blk" id="b2"><span class="lbl">02 · Performa di Tiap <em>Fold</em> (RMSE)</span>
       <p>Rata-rata RMSE pada 5 <em>fold</em> validasi mencapai <b>86,82 ± 24,70</b> µg/m³. Fluktuasinya cukup lebar: <em>fold</em> 1, 3, dan 5 (validasi mencakup musim dingin) sekitar 100, sedangkan <em>fold</em> 2 dan 4 (musim hangat) sekitar 60.</p></div>
-    <div class="blk" id="b3"><span class="lbl">03 · Galat Besar dan RMSE</span>
-      <p>Pada seluruh data latih, <b>5% galat terbesar</b> <em>naive forecast</em> menyumbang <b>48,7%</b> dari jumlah kuadrat galat. Itulah yang membuat RMSE peka terhadap prediksi yang meleset jauh.</p></div>
+    <div class="blk" id="b3"><span class="lbl">03 · Metrik Pendamping (MAE)</span>
+      <p>Nilai MAE tercatat <b>59,39 ± 16,53</b> µg/m³. MAE yang lebih rendah daripada RMSE menunjukkan ada sejumlah kecil galat besar yang lebih kuat memengaruhi RMSE.</p></div>
     <div class="blk" id="b4"><span class="lbl">04 · Kriteria Keberhasilan Model</span>
       <p>Model <em>machine learning</em> di tahap berikutnya harus memberi RMSE <b>lebih kecil daripada RMSE <em>naive</em> pada <em>fold</em> yang sama</b>, bukan hanya di bawah rata-rata 86,82. Angka ini dari data latih, <b>bukan data uji</b>. Karena <em>baseline</em> ini lemah, mengalahkannya adalah syarat minimum, bukan tujuan akhir.</p></div>
   </div>
@@ -277,7 +277,7 @@ function tip(html,ev){ const r=$('.panel').getBoundingClientRect(), sc=r.width/9
   tt.style.left=((ev.clientX-r.left)/sc+14)+'px'; tt.style.top=((ev.clientY-r.top)/sc-12)+'px'; }
 const tipOff=()=>tt.classList.remove('on');
 const BLUE='#7db4ff', AMB='#ffc266', GREY='#80849a';
-const RF=[101.7, 62.2, 103.6, 57.7, 108.8], MEAN=86.82, SDV=24.70, PG={"n_pasang": 242768, "top5_porsi_kuadrat": 48.7, "rmse": 88.1};
+const RF=[101.7, 62.2, 103.6, 57.7, 108.8], MEAN=86.82, SDV=24.70, MAEV=59.39, MAESD=16.53, PG={"n_pasang": 242768, "top5_porsi_kuadrat": 48.7, "top5_porsi_mutlak": 22.1, "rmse": 88.1, "mae": 59.2};
 const UTC0=Date.UTC(2013,2,1,0,0), MONID=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const dstr=h=>{const d=new Date(UTC0+h*3600e3);return d.getUTCDate()+' '+MONID[d.getUTCMonth()]+' '+d.getUTCFullYear();};
 const TRAIN=[4648,9319,13990,18661,23332], VAL=4671, GAPH=24;
@@ -341,11 +341,11 @@ mk('rect',{x:394,y:452,width:14,height:14,fill:BLUE,'fill-opacity':.8},sf); tx(s
 mk('line',{x1:620,x2:644,y1:459,y2:459,stroke:'#f1f2f6','stroke-width':1.8,'stroke-dasharray':'5 4'},sf); tx(sf,'rata-rata, pita = ± sd',[654,464],13,'#c4c7d4');
 tx(sf,'Musim diturunkan dari tanggal validasi. Dugaan sebab sd besar: beda musim.',[74,494],13,GREY);
 
-/* ═════════ V2: RMSE rata-rata dan porsi galat besar ═════════ */
+/* ═════════ V2: RMSE dan MAE ═════════ */
 const sm=$('#svg-mae'); const MX0=214, MX1=840, MSC=(MX1-MX0)/130, mxv=v=>MX0+v*MSC;
-[0,30,60,90,120].forEach(v=>{ mk('line',{x1:mxv(v),x2:mxv(v),y1:92,y2:170,stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)'},sm); tx(sm,v,[mxv(v),194],13,GREY,{'text-anchor':'middle'}); });
-tx(sm,'µg/m³',[MX1+16,194],13,GREY,{'text-anchor':'end'});
-[['RMSE',MEAN,SDV,BLUE,104]].forEach(([nm,m,s,c,y],i)=>{
+[0,30,60,90,120].forEach(v=>{ mk('line',{x1:mxv(v),x2:mxv(v),y1:92,y2:222,stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)'},sm); tx(sm,v,[mxv(v),246],13,GREY,{'text-anchor':'middle'}); });
+tx(sm,'µg/m³',[MX1+16,246],13,GREY,{'text-anchor':'end'});
+[['RMSE',MEAN,SDV,BLUE,104],['MAE',MAEV,MAESD,'#c4dcff',164]].forEach(([nm,m,s,c,y],i)=>{
   tx(sm,nm,[MX0-18,y+30],20,'#f1f2f6',{'text-anchor':'end','font-weight':500});
   const r=mk('rect',{class:'hbar',x:mxv(0),y:y,width:mxv(m)-mxv(0),height:44,fill:c,'fill-opacity':.7},sm); r.style.setProperty('--d',(i*160)+'ms');
   const w=mk('g',{class:'fade'},sm); mk('line',{x1:mxv(m-s),x2:mxv(m+s),y1:y+22,y2:y+22,stroke:'#fff','stroke-width':2},w); [m-s,m+s].forEach(q=>mk('line',{x1:mxv(q),x2:mxv(q),y1:y+10,y2:y+34,stroke:'#fff','stroke-width':2},w));
@@ -354,15 +354,15 @@ tx(sm,'µg/m³',[MX1+16,194],13,GREY,{'text-anchor':'end'});
   const hr=mk('rect',{x:mxv(0),y:y-6,width:mxv(130)-mxv(0),height:56,fill:'transparent',class:'hov'},sm);
   hr.addEventListener('mousemove',ev=>tip('<small>'+nm+' naive, 5 fold</small>'+fd2(m)+' ± '+fd2(s)+' µg/m³<br><span class="hs">Garis = rentang ± 1 simpangan baku<br>antar fold: '+fd2(m-s)+' hingga '+fd2(m+s)+' µg/m³</span>',ev)); hr.addEventListener('mouseleave',tipOff); });
 tx(sm,'RATA-RATA ± SIMPANGAN BAKU ANTAR FOLD',[MX0,84],12,GREY,{'letter-spacing':'.1em'});
-tx(sm,'MENGAPA RMSE PEKA PADA GALAT BESAR',[74,242],13,'#c4dcff',{'letter-spacing':'.12em'});
-tx(sm,'5% galat terbesar menyumbang…',[74,272],18,'#c4c7d4',{'font-family':SANS});
+tx(sm,'MENGAPA RMSE LEBIH BESAR',[74,292],13,'#c4dcff',{'letter-spacing':'.12em'});
+tx(sm,'5% galat terbesar menyumbang…',[74,322],18,'#c4c7d4',{'font-family':SANS});
 const SB0=74, SBW=798;
-[['…jumlah kuadrat galat (basis RMSE)',PG.top5_porsi_kuadrat,AMB,320]].forEach(([nm,p,c,y],i)=>{
+[['…jumlah kuadrat galat (basis RMSE)',PG.top5_porsi_kuadrat,AMB,350],['…jumlah galat mutlak (basis MAE)',PG.top5_porsi_mutlak,BLUE,412]].forEach(([nm,p,c,y],i)=>{
   tx(sm,nm,[SB0,y-8],13,'#c4c7d4');
   mk('rect',{x:SB0,y:y,width:SBW,height:30,fill:'rgba(255,255,255,.05)',stroke:'rgba(255,255,255,.13)'},sm);
   const r=mk('rect',{class:'hbar',x:SB0,y:y,width:SBW*p/100,height:30,fill:c,'fill-opacity':.85},sm); r.style.setProperty('--d',(500+i*160)+'ms');
   tx(sm,fd(p,1)+'%',[SB0+SBW*p/100+12,y+22],20,'#f1f2f6',{'font-weight':500}); });
-tx(sm,'Seluruh data latih, 9 stasiun, '+fmt(PG.n_pasang)+' pasangan (bukan per fold).',[74,390],13,GREY);
+tx(sm,'Seluruh data latih, 9 stasiun, '+fmt(PG.n_pasang)+' pasangan (bukan per fold).',[74,484],13,GREY);
 
 /* ═════════ V3: cara memakai: bandingkan per fold ═════════ */
 const sp=$('#svg-pakai'); const PX0=74, PX1=872, PSC=(PX1-PX0)/130, pv=v=>PX0+v*PSC, AY=236;
@@ -393,7 +393,7 @@ let dm=false; const sm2=ev=>{const p=svgPt(sp,ev);setM((p.x-PX0)/PSC);};
 mhit.addEventListener('pointerdown',e=>{dm=true;mhit.setPointerCapture(e.pointerId);sm2(e);}); mhit.addEventListener('pointermove',e=>{if(dm)sm2(e);}); mhit.addEventListener('pointerup',()=>{dm=false;}); mhit.addEventListener('pointercancel',()=>{dm=false;});
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 14 · Naive forecast','Gambar 15 · RMSE tiap fold','Gambar 16 · RMSE dan porsi galat besar','Gambar 17 · Membaca hasil model nanti'];
+const FIG=['Gambar 14 · Naive forecast','Gambar 15 · RMSE tiap fold','Gambar 16 · RMSE dan MAE','Gambar 17 · Membaca hasil model nanti'];
 const VIEWS=['v-naive','v-fold','v-mae','v-pakai'];
 function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff();
   sf.classList.remove('go'); sm.classList.remove('go'); void sf.getBoundingClientRect();
@@ -401,7 +401,7 @@ function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS
 const STEPS=[
   ()=>{ blocks(0); setView(0); placeT(); caption('Prediksi <em>naive</em> = nilai sekarang (biru). Kenyataan 24 jam kemudian di lingkaran kuning. Seret garis putih. Korelasi jam t dan t+24 hanya <b>0,40</b>.'); },
   ()=>{ blocks(1); setView(1); readoutNow('RMSE rata-rata','86,82 <span class="u">±</span> 24,70'); caption('RMSE <em>naive</em> per <em>fold</em>, data latih 9 stasiun. Validasi musim dingin sekitar <b>100</b>, musim hangat sekitar <b>60</b>. Arahkan kursor ke batang.'); },
-  ()=>{ blocks(2); setView(2); readoutNow('Porsi 5% galat terbesar',fd(PG.top5_porsi_kuadrat)+'%<span class="u">dari galat kuadrat</span>'); caption('Hanya <b>5%</b> galat terbesar menyumbang hampir separuh galat kuadrat, jadi RMSE peka terhadap prediksi yang meleset jauh. Cocok di sini: meleset jauh saat polusi tinggi paling merugikan.'); },
+  ()=>{ blocks(2); setView(2); readoutNow('MAE rata-rata','59,39 <span class="u">±</span> 16,53'); caption('RMSE memberi bobot besar pada galat besar, jadi lebih tinggi dari MAE. Cocok di sini: meleset jauh saat polusi tinggi paling merugikan.'); },
   ()=>{ blocks(3); setView(3); setM(70); caption('Target model lanjutan: <b>di bawah 86,82</b>. Geser penanda biru: rata-rata bisa tampak lebih baik padahal kalah di <em>fold</em> musim hangat.'); }
 ];
 function RESET_HOOK(){ tIdx=106; mv=70; $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); sf.classList.remove('go'); sm.classList.remove('go'); }

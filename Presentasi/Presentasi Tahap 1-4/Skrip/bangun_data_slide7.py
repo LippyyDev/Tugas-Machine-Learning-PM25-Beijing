@@ -53,9 +53,9 @@ for g in ("semua", "stasiun_latih", "stasiun_uji"):
     s = k[k["kelompok"] == g].set_index("model")
     out["uji"][g] = {
         "baris": int(s["baris"].iloc[0]),
-        "naive": [round(float(s.loc["Naive forecast", c]), 2) for c in ("RMSE",)],
-        "ridge": [round(float(s.loc["Ridge (model final)", c]), 2) for c in ("RMSE",)],
-        "rf": [round(float(s.loc["Random forest (pembanding)", c]), 2) for c in ("RMSE",)],
+        "naive": [round(float(s.loc["Naive forecast", c]), 2) for c in ("RMSE", "MAE")],
+        "ridge": [round(float(s.loc["Ridge (model final)", c]), 2) for c in ("RMSE", "MAE")],
+        "rf": [round(float(s.loc["Random forest (pembanding)", c]), 2) for c in ("RMSE", "MAE")],
         "gain_ridge": round(float(s.loc["Ridge (model final)", "Perbaikan RMSE vs naive (%)"]), 1),
         "gain_rf": round(float(s.loc["Random forest (pembanding)", "Perbaikan RMSE vs naive (%)"]), 1),
     }

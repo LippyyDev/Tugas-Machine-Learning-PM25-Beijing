@@ -19,7 +19,7 @@ Tujuan: membuat pembukaan data uji terjadi satu kali dengan aturan yang sudah di
    * Dasar pemilihan hanya rata-rata RMSE validasi silang 5 *fold* (`TimeSeriesSplit(n_splits=5, gap=24)`) pada data latih 9 stasiun (*fold* dari stempel waktu unik, `gap` 24 jam per jam).
    * Bila selisih rata-rata RMSE dua model lebih kecil dari satu simpangan baku antar *fold* (pada data latih 9 stasiun, simpangan baku RMSE antar *fold* 24,70 untuk *naive* dan sekitar 19,4 untuk Ridge dan *random forest*), keduanya dianggap tidak terbedakan, dan yang lebih sederhana dipilih. Ambang satu simpangan baku adalah usulan, bukan aturan baku.
    * Model final harus lebih baik dari *naive forecast* di validasi. Bila tidak, laporkan apa adanya, jangan ganti metrik.
-3. **Metrik yang dilaporkan.** RMSE sebagai satu-satunya metrik (arah panduan, lihat berkas konteks; MAE dibuang atas keputusan penulis 30 Nov 2026). Dilaporkan terpisah untuk 9 stasiun latih dan 3 stasiun uji (per stasiun dan rata-rata), beserta *naive forecast* pada periode uji yang sama.
+3. **Metrik yang dilaporkan.** RMSE sebagai metrik utama dan MAE sebagai pendamping (arah panduan, lihat berkas konteks). Dilaporkan terpisah untuk 9 stasiun latih dan 3 stasiun uji (per stasiun dan rata-rata), beserta *naive forecast* pada periode uji yang sama.
 4. **Satu kali buka lewat `buka_data_uji()`** di *notebook* bagian 03.3. Prediksi uji disimpan ke berkas pada pembukaan pertama. Analisis kesalahan (Tahap 7) memakai prediksi tersimpan itu, bukan membuka berkas uji lagi. **Satu pengecualian ditetapkan penulis 30 Nov 2026** (bagian di bawah).
 5. **Bila skor uji buruk.** Skor pertama dilaporkan. Boleh ditambahkan analisis penyebab (misalnya pergeseran musim atau distribusi), tetapi tanpa melatih ulang untuk memperbaiki skor.
 6. **Pembukaan 3 stasiun uji** memakai model yang sama, tanpa dilatih ulang pada stasiun itu, dan dicatat di log dalam satu pembukaan `fitur_uji.csv` (12 stasiun sekaligus, kolom `kelompok_uji` memisahkan 9 stasiun latih dan 3 stasiun uji; diselaraskan 29 Nov 2026). Stasiun uji tidak boleh dipakai untuk latih, *tuning*, imputasi, *scaling*, atau pemilihan fitur, dan harus ditetapkan sebelum periode uji dibuka.
@@ -31,7 +31,7 @@ Tujuan: membuat pembukaan data uji terjadi satu kali dengan aturan yang sudah di
 2. **Data uji dibuka satu kali untuk dua model: Ridge dan *random forest*, dengan *naive forecast* tetap sebagai acuan** (tidak dilatih, hanya dihitung pada periode uji yang sama). Syarat yang ditulis di sini sebelum data uji dibuka: pemilihan model final **tetap Ridge** (aturan butir 2, selisih di bawah satu sd dianggap tidak terbedakan, pilih yang lebih sederhana) dan **tidak berubah oleh skor uji**. Skor uji RF dilaporkan sebagai pembanding, bukan dasar memilih. Konfigurasi di `buka_data_uji()` memuat kedua model dalam satu *hash*.
 3. **Perbaikan *underestimation* di rentang tinggi sudah dicoba** (*notebook* 06.1, data validasi). Tidak ada dari empat kandidat yang memenuhi aturan keputusan, jadi model tetap Ridge `alpha=1000`. Hasil dilaporkan sebagai temuan diagnosis.
 4. ***Grid* tidak diperluas.** Optimum di tepi *grid* (Ridge dan RF) dilaporkan sebagai keterbatasan.
-5. **Fokus laporan pada RMSE, model utama tetap Ridge `alpha=1000`.** *Recall* dan alarm palsu di 06.1 hanya catatan diagnosis.
+5. **Fokus laporan pada RMSE dan MAE, model utama tetap Ridge `alpha=1000`.** *Recall* dan alarm palsu di 06.1 hanya catatan diagnosis.
 
 ## Pengecualian 30 Nov 2026 (Tahap 7)
 

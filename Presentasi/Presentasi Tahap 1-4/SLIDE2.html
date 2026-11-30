@@ -240,7 +240,7 @@ html[data-tema="light"] .keep{filter:invert(1) hue-rotate(180deg)}
     <div class="blk" id="b5"><span class="lbl">05 · Risiko utama</span>
       <p><b>Galat besar</b>, terutama saat model memprediksi polusi <b>rendah</b> padahal kondisi sebenarnya sedang <b>tinggi</b>.</p></div>
     <div class="blk" id="b6"><span class="lbl">06 · Metrik evaluasi</span>
-      <p><b>RMSE</b> (<em>Root Mean Square Error</em>): akar dari rata-rata kuadrat selisih antara prediksi dan kenyataan. <b>Semakin kecil, semakin akurat</b>, dan galat besar dihukum lebih berat.</p></div>
+      <p><b>RMSE</b> (<em>Root Mean Square Error</em>) sebagai metrik utama: akar dari rata-rata kuadrat selisih antara prediksi dan kenyataan, sehingga galat besar dihukum lebih berat. <b>MAE</b> (<em>Mean Absolute Error</em>) sebagai pendamping: rata-rata selisih mutlak. <b>Semakin kecil, semakin akurat.</b></p></div>
   </div>
 
   <div class="panel">
@@ -631,7 +631,7 @@ function playRisk(){
   later(playRisk,5500);
 }
 
-/* ═════════ View: RMSE pada contoh hipotetis (bukan data) ═════════ */
+/* ═════════ View: RMSE dan MAE pada contoh hipotetis (bukan data) ═════════ */
 const sm = $('#svg-met'); const mg = mk('g',{},sm);
 const MB={x0:70,x1:300,y0:84,y1:450,vmax:160};
 const myv=v=>MB.y1-v/MB.vmax*(MB.y1-MB.y0);
@@ -649,6 +649,11 @@ for(const v of [0,50,100,150]){
   tx(mg,v,[MB.x0-12,myv(v)+1],14,'#80849a',{'text-anchor':'end','dominant-baseline':'central'});
 }
 mk('line',{x1:SQ0,x2:SQ0+SQW.reduce((a,b)=>a+b,0),y1:MB.y1,y2:MB.y1,stroke:'rgba(255,255,255,.28)'},mg);
+// arsiran selisih RMSE dan MAE
+const mZone=mk('rect',{x:MB.x0,width:MB.x1-MB.x0,fill:'#ffc266','fill-opacity':.2},mg);
+const mZoneT=mk('text',{x:MB.x0+8,fill:'#ffc266','font-size':12,'font-family':MONO,'letter-spacing':'.06em','dominant-baseline':'central'},mg);
+mZoneT.appendChild(document.createTextNode('+ PENALTI '));
+const mZoneI=document.createElementNS('http://www.w3.org/2000/svg','tspan'); mZoneI.setAttribute('font-style','italic'); mZoneI.textContent='OUTLIER'; mZoneT.appendChild(mZoneI);
 const mBar=[], mVal=[], mSq=[], mSqV=[];
 GAL.forEach((v,i)=>{
   const x=bx(i), c=i===3?'#ffc266':'#7db4ff';
@@ -660,10 +665,12 @@ GAL.forEach((v,i)=>{
 });
 const mHandle=mk('circle',{r:11,fill:'#0a0b10',stroke:'#ffc266','stroke-width':3,style:'cursor:ns-resize'},mg);
 const mLnR=mk('line',{x1:MB.x0,x2:MB.x1,stroke:'#ffc266','stroke-width':2,'stroke-dasharray':'7 6'},mg);
+const mLnA=mk('line',{x1:MB.x0,x2:MB.x1,stroke:'#c4dcff','stroke-width':2,'stroke-dasharray':'7 6'},mg);
 const mTR=tx(mg,'RMSE',[MB.x1+8,0],15,'#ffc266',{'font-weight':500,'dominant-baseline':'auto'});
+const mTA=tx(mg,'MAE',[MB.x1+8,0],15,'#c4dcff',{'font-weight':500,'dominant-baseline':'hanging'});
 // kartu rumus (diperbarui langsung saat batang diseret)
 const FS=16, CW=FS*0.6, CX=606, CWD=294, IX=CX+24;
-const mRy=84;
+const mAy=66, mRy=242;
 function mCard(y,h,name,rules,col){
   mk('rect',{x:CX,y:y,width:CWD,height:h,rx:4,class:'tcard'},mg); mk('rect',{x:CX,y:y,width:4,height:h,fill:col},mg);
   tx(mg,name,[IX,y+34],16,col,{'letter-spacing':'.16em','font-weight':500});
@@ -682,8 +689,10 @@ function mFrac(col){
     return w;
   }};
 }
-mCard(mRy,366,'RMSE',['akar dari rata-rata','galat kuadrat'],'#ffc266');
-const fracR=mFrac('#ffc266');
+mCard(mAy,166,'MAE',['rata-rata dari galat'],'#c4dcff');
+mCard(mRy,226,'RMSE',['akar dari rata-rata','galat kuadrat'],'#ffc266');
+const fracA=mFrac('#c4dcff'), fracR=mFrac('#ffc266');
+const mvA=tx(mg,'',[IX,mAy+154],40,'#f1f2f6',{'font-weight':500});
 const mRad=mk('path',{fill:'none',stroke:'#ffc266','stroke-width':1.8,'stroke-linejoin':'round'},mg);
 const mSub=tx(mg,'',[IX,mRy+250],16,'#c4c7d4');
 const mvR=tx(mg,'',[IX,mRy+318],44,'#f1f2f6',{'font-weight':500});
@@ -697,10 +706,15 @@ function updMet(){
     mSq[i].setAttribute('x',sqc(i)-sd/2); mSq[i].setAttribute('y',MB.y1-sd); mSq[i].setAttribute('width',sd); mSq[i].setAttribute('height',sd);
     mSqV[i].textContent=fmt(v*v);
   });
-  const rmse=Math.sqrt(GAL.reduce((a,b)=>a+b*b,0)/GAL.length);
-  mLnR.setAttribute('y1',myv(rmse)); mLnR.setAttribute('y2',myv(rmse)); mTR.setAttribute('y',myv(rmse)-5);
-  const nr=GAL.map(v=>v+'²').join('+'), sq=GAL.reduce((a,b)=>a+b*b,0)/GAL.length;
-  const yt=mRy+132, w=fracR.set(IX+20,yt,nr,String(GAL.length));
+  const mae=GAL.reduce((a,b)=>a+b,0)/GAL.length, rmse=Math.sqrt(GAL.reduce((a,b)=>a+b*b,0)/GAL.length);
+  mLnA.setAttribute('y1',myv(mae)); mLnA.setAttribute('y2',myv(mae)); mLnR.setAttribute('y1',myv(rmse)); mLnR.setAttribute('y2',myv(rmse));
+  mTA.setAttribute('y',myv(mae)+5); mTR.setAttribute('y',myv(rmse)-5);
+  const gap=myv(mae)-myv(rmse);
+  mZone.setAttribute('y',myv(rmse)); mZone.setAttribute('height',Math.max(0,gap));
+  mZoneT.setAttribute('y',myv(rmse)+gap/2); mZoneT.style.opacity=gap>=22?1:0;
+  const nm=GAL.join('+'), nr=GAL.map(v=>v+'²').join('+'), sq=GAL.reduce((a,b)=>a+b*b,0)/GAL.length;
+  fracA.set(IX,mAy+68,nm,String(GAL.length)); mvA.textContent='= '+fd(mae);
+  const yt=mRy+96, w=fracR.set(IX+20,yt,nr,String(GAL.length));
   mRad.setAttribute('d','M'+IX+' '+(yt+24)+' L'+(IX+4)+' '+(yt+21)+' L'+(IX+10)+' '+(yt+46)+' L'+(IX+18)+' '+(yt-6)+' L'+(IX+20+w+4)+' '+(yt-6));
   mSub.textContent='= √'+(Number.isInteger(sq)?fmt(sq):fd(sq,2)); mvR.textContent='= '+fd(rmse);
   $$('#mpre button').forEach(b=>b.classList.toggle('on',PRESET[b.dataset.p].every((v,i)=>v===GAL[i])));
@@ -715,7 +729,7 @@ $$('#mpre button').forEach(b=>b.addEventListener('click',()=>{PRESET[b.dataset.p
 updMet();
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 1 · Dari jam t ke jam t+24','Gambar 2 · 9 stasiun latih dan 3 stasiun uji','Gambar 3 · Pengguna dan keputusan','Gambar 3 · Pengguna dan keputusan','Gambar 4 · Risiko prediksi terlalu rendah','Gambar 5 · RMSE, contoh sederhana'];
+const FIG=['Gambar 1 · Dari jam t ke jam t+24','Gambar 2 · 9 stasiun latih dan 3 stasiun uji','Gambar 3 · Pengguna dan keputusan','Gambar 3 · Pengguna dan keputusan','Gambar 4 · Risiko prediksi terlalu rendah','Gambar 5 · RMSE dan MAE, contoh sederhana'];
 const VIEWS=['v-time','v-sta','v-guna','v-guna','v-risk','v-met'];
 function setView(i){
   $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i]));
@@ -727,7 +741,7 @@ const STEPS=[
   ()=>{ blocks(2); setView(2); setGuna(0); readoutNow('Target pengguna','2'); caption('Pengguna prediksi ini ada dua kelompok.'); },
   ()=>{ blocks(3); setView(3); setGuna(1); readoutNow('Pemanfaatan','2'); caption('Prediksi dipakai untuk dua keputusan: jadwal aktivitas di luar ruangan dan imbauan masker.'); },
   ()=>{ blocks(4); setView(4); playRisk(); readoutNow('Galat terlalu rendah', (R_REAL-R_PRED)+'<span class="u">µg/m³</span>'); caption('Prediksi <b>'+R_PRED+'</b> padahal kenyataannya <b>'+R_REAL+'</b>. Kesalahan jenis ini paling merugikan karena warga tidak diingatkan saat udara buruk.'); },
-  ()=>{ blocks(5); setView(5); readoutNow('Contoh hipotetis','RMSE'); caption('Seret batang kuning: <b>satu galat besar membuat RMSE naik jauh</b>. Contoh hipotetis, bukan data.'); }
+  ()=>{ blocks(5); setView(5); readoutNow('Contoh hipotetis','RMSE<span class="u">lawan MAE</span>'); caption('Seret batang kuning: <b>satu galat besar membuat RMSE naik jauh</b>. Contoh hipotetis, bukan data.'); }
 ];
 function RESET_HOOK(){ tIdx=82; futureOn=true; markOn=true; $$('.copy .blk').forEach(b=>b.classList.remove('active','seen')); $$('.view').forEach(v=>v.classList.remove('on')); }
 

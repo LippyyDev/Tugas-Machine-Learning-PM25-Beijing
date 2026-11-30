@@ -9,7 +9,7 @@ Berisi inti hasil tiap tahap, diperbarui setiap satu tahap selesai. Rincian leng
 | 3. Skema validasi | Desain 9/3 sudah diimplementasikan dan dijalankan 21 Nov 2026 (skema, pengecekan otomatis, alasan, dan keterbatasan ada di *notebook* bagian 03). Penjaga pembukaan data uji ada di bagian 03.3 dan protokol (disetujui penulis 29 Nov 2026) di `Protokol Evaluasi Data Uji.md`. Penjaga hanya mencegah pembukaan ganda yang tidak disengaja, dan baru teruji saat data uji dibuka. Literatur pendukung: lihat `Proposal/Catatan Verifikasi Referensi.md` (aturan `gap` sama dengan horizon belum punya sumber *peer review* yang terbaca) |
 | 4. *Baseline* | Selesai, hasil validasi 9 stasiun latih (dijalankan 21 Nov 2026) |
 | 5. Model lanjutan dan *tuning* | Selesai sebagian: model lanjutan Ridge `alpha=1000` (RMSE 72,83 ± 19,38 lawan *naive* 86,82), fitur F1. Pembanding *random forest* (RMSE 72,91 ± 19,40, tidak terbedakan dari Ridge). Belum: pembekuan konfigurasi. Data uji belum dibuka |
-| 6. Evaluasi dan diagnosis | Sebagian (29 Nov 2026): percobaan memperbaiki *underestimation* (06.1, tidak ada kandidat yang menggantikan Ridge) dan *learning curve* dengan diagnosis bias dan varians (06.2) selesai. Konfigurasi dibekukan (commit `f3b811f`) dan evaluasi final pada data uji dijalankan satu kali (29 Nov 2026): Ridge RMSE 72,27 pada data uji |
+| 6. Evaluasi dan diagnosis | Sebagian (29 Nov 2026): percobaan memperbaiki *underestimation* (06.1, tidak ada kandidat yang menggantikan Ridge) dan *learning curve* dengan diagnosis bias dan varians (06.2) selesai. Konfigurasi dibekukan (commit `f3b811f`) dan evaluasi final pada data uji dijalankan satu kali (29 Nov 2026): Ridge RMSE 72,27 dan MAE 50,46 pada data uji |
 | 7. Analisis kesalahan dan etika | Belum dikerjakan |
 
 ## Revisi desain evaluasi (16 Nov 2026)
@@ -31,7 +31,7 @@ Keputusan penulis 16 Nov 2026 menggantikan skema "latih di Tiantan, uji di Dingl
 
 - **Topik dan *dataset*:** peramalan PM2.5 per jam, regresi deret waktu, Beijing Multi-Site Air Quality (UCI, 12 stasiun, 1 Maret 2013 sampai 28 Februari 2017).
 - **Rumusan masalah:** memprediksi kadar PM2.5 untuk 24 jam ke depan di Beijing dari riwayat PM2.5, polutan lain, dan cuaca sampai jam prediksi, sebagai dasar bagi warga dan otoritas kesehatan lingkungan untuk membatasi paparan polusi udara.
-- **Metrik utama:** RMSE (*Root Mean Square Error*), karena galat besar dihukum lebih berat dan paling merugikan, terutama saat model memprediksi polusi rendah padahal kondisi sebenarnya sedang tinggi. Hanya RMSE yang dilaporkan.
+- **Metrik utama:** RMSE (*Root Mean Square Error*), karena galat besar dihukum lebih berat dan paling merugikan, terutama saat model memprediksi polusi rendah padahal kondisi sebenarnya sedang tinggi. Pendamping: MAE.
 - **Validasi:** data diurutkan menurut waktu, 20% terakhir sebagai data uji (dibuka satu kali), `TimeSeriesSplit` pada 80% awal.
 - ***Baseline*:** *naive forecast*. Model lanjutan: Ridge. Pembanding: *random forest* (23 Nov 2026).
 - **Tiga tantangan:** nilai hilang (imputasi kausal di dalam *pipeline*), validasi berurutan waktu (tanpa kebocoran), pergeseran distribusi (rencana awal: latih dan validasi di satu stasiun utama, uji di stasiun lain. Diganti 16 Nov 2026 menjadi 9 stasiun latih dan 3 stasiun uji, lihat bagian Revisi desain evaluasi).
@@ -72,9 +72,9 @@ Keluaran *notebook*: delapan grafik di `Hasil/Gambar/`, enam tabel di `Hasil/Tab
 
 Validasi 5 *fold* pada data latih 9 stasiun, tanpa menyentuh data uji. Baris validasi yang PM2.5 jam *t*-nya kosong (3.625 dari 205.459) dibuang karena *naive forecast* tidak bisa memprediksi tanpa nilai itu.
 
-| Model | RMSE rata-rata ± sd |
-|---|---|
-| *Naive forecast* (PM2.5 jam *t+24* = PM2.5 jam *t*) | 86,82 ± 24,70 |
+| Model | RMSE rata-rata ± sd | MAE rata-rata ± sd |
+|---|---|---|
+| *Naive forecast* (PM2.5 jam *t+24* = PM2.5 jam *t*) | 86,82 ± 24,70 | 59,39 ± 16,53 |
 
 - RMSE per *fold* (101,7 / 62,2 / 103,6 / 57,7 / 108,8) naik turun mengikuti periode (*fold* 1, 3, dan 5 lebih tinggi), jadi simpangan baku yang besar kemungkinan berasal dari beda periode antar *fold* (belum diuji penyebabnya).
 - Ini hasil validasi data latih, bukan data uji. Skor uji dibuka satu kali di akhir.
@@ -109,13 +109,13 @@ Parameter RF yang dikunci: `n_estimators=100`, `max_depth=None`, `max_samples=0,
 
 ### Hasil
 
-| Model | RMSE rata-rata ± sd | Perbaikan RMSE vs *naive* | *Fold* lebih baik dari *naive* |
+| Model | RMSE rata-rata ± sd | MAE rata-rata ± sd | Perbaikan RMSE vs *naive* | *Fold* lebih baik dari *naive* |
 |---|---|---|---|---|
-| *Naive forecast* | 86,82 ± 24,70 | n/a | n/a |
-| Ridge `alpha=1000` | 72,83 ± 19,38 | 16,1% | 5 dari 5 |
-| *Random forest* (`min_samples_leaf=200`, `max_features=0,33`) | 72,91 ± 19,40 | 16,0% | 5 dari 5 |
+| *Naive forecast* | 86,82 ± 24,70 | 59,39 ± 16,53 | n/a | n/a |
+| Ridge `alpha=1000` | 72,83 ± 19,38 | 54,51 ± 13,00 | 16,1% | 5 dari 5 |
+| *Random forest* (`min_samples_leaf=200`, `max_features=0,33`) | 72,91 ± 19,40 | 54,38 ± 13,32 | 16,0% | 5 dari 5 |
 
-* **Keduanya mengalahkan *naive* di kelima *fold*.** RMSE turun sekitar 14 (sekitar 16%).
+* **Keduanya mengalahkan *naive* di kelima *fold*.** RMSE turun sekitar 14 (sekitar 16%) dan MAE turun sekitar 5 (sekitar 8%).
 * **Ridge dan RF tidak terbedakan.** Selisih RMSE berpasangan (RF dikurangi Ridge) rata-rata 0,08 dengan sd 1,15, dan RF lebih baik di 3 dari 5 *fold*. Rentang RMSE antar *seed* RF (42 sampai 45) hanya 0,09. Tidak ada klaim bahwa salah satunya lebih baik.
 * **Kurva *tuning* datar.** Ridge: RMSE 72,94 pada `alpha` 0,1 sampai 10, 72,93 pada 100, 72,83 pada 1000. RF: 72,91 sampai 75,79 antar konfigurasi, turun saat `min_samples_leaf` membesar dan `max_features` mengecil.
 * **Keterbatasan.** Optimum Ridge (`alpha=1000`) dan RF (`min_samples_leaf=200`, `max_features=0,33`) berada di tepi *grid*, sehingga belum tentu yang terbaik. Konfigurasi dipilih pada lima *fold* yang sama, sehingga skornya optimistis. Eksperimen lama 22 Nov yang memuat RF pernah dilihat, jadi *tuning* RF tidak sepenuhnya buta. Konfigurasi belum dibekukan dan data uji belum dibuka.
@@ -134,16 +134,16 @@ Rincian lengkap: `Laporan/Tabel Hasil Percobaan Tahap 5.md` (tabel 14 konfiguras
 
 **Evaluasi final.** Konfigurasi dibekukan di *commit* `f3b811f`, lalu data uji dibuka satu kali (tercatat di `log_pembukaan_data_uji.csv`). Ridge model final, *random forest* pembanding, *naive* acuan. Skor pertama, tidak disetel ulang.
 
-| Model (12 stasiun, 80.704 baris) | RMSE | RMSE rata-rata antar stasiun ± sd |
-|---|---|---|
-| *Naive* | 88,16 | 87,84 ± 8,26 |
-| **Ridge (final)** | **72,27** | 71,97 ± 7,16 |
-| RF (pembanding) | 71,72 | 71,41 ± 7,21 |
+| Model (12 stasiun, 80.704 baris) | RMSE | MAE | RMSE rata-rata antar stasiun ± sd |
+|---|---|---|---|
+| *Naive* | 88,16 | 57,59 | 87,84 ± 8,26 |
+| **Ridge (final)** | **72,27** | **50,46** | 71,97 ± 7,16 |
+| RF (pembanding) | 71,72 | 49,11 | 71,41 ± 7,21 |
 
 ![RMSE data uji per stasiun untuk naive, Ridge, dan random forest: Ridge lebih rendah dari naive di semua 12 stasiun](../Hasil/Gambar/t7_01_rmse_uji_per_stasiun.png)
 
 * Ridge mengalahkan *naive* di semua 12 stasiun (perbaikan RMSE 18,0%). Skor dekat dengan CV (72,83 ± 19,38), tetapi RMSE antar *fold* CV berkisar 50 sampai 93 dan periode uji hanya sekitar 9,5 bulan, jadi ini bukan bukti stabilitas lintas musim. Sd antar stasiun bukan ketidakpastian antar periode.
-* Tidak terlihat biaya pergeseran stasiun: perbaikan terhadap *naive* di 3 stasiun uji 18,7%, di 9 stasiun latih 17,8% (tiga stasiun, satu periode). Per kelompok: 9 stasiun latih RMSE 73,66, 3 stasiun uji RMSE 67,88.
+* Tidak terlihat biaya pergeseran stasiun: perbaikan terhadap *naive* di 3 stasiun uji 18,7%, di 9 stasiun latih 17,8% (tiga stasiun, satu periode). Per kelompok: 9 stasiun latih RMSE 73,66 dan MAE 51,23, 3 stasiun uji RMSE 67,88 dan MAE 48,13.
 * RF sedikit lebih rendah (selisih RMSE 0,55), jauh di bawah sd antar *fold* dan stasiun saling berkorelasi. Model final tetap Ridge dan tidak diubah oleh skor uji.
 
 ![Learning curve RMSE latih dan validasi untuk Ridge dan random forest: kurva datar sejak 50 persen data dan celah kecil](../Hasil/Gambar/t6_02_learning_curve.png)
