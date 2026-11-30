@@ -189,7 +189,7 @@ svg .fade{transition:opacity .45s ease}
     <div class="blk" id="b3"><span class="lbl">03 · Pengaturan Hiperparameter</span>
       <p>Sebelum <em>tuning</em> dijalankan, ditetapkan <b>5 nilai <em>alpha</em></b> untuk Ridge dan <b>6 kombinasi pengaturan</b> untuk <em>Random Forest</em>. Tiap konfigurasi diuji pada 5 <em>fold</em> validasi, lalu dipilih yang rata-rata RMSE-nya terendah.</p></div>
     <div class="blk" id="b4"><span class="lbl">04 · Hasil <em>Tuning</em></span>
-      <p>Ridge nyaris tidak peka terhadap <em>alpha</em>: RMSE hanya bergeser dari <b>72,94 ke 72,83</b>. <em>Random forest</em> lebih peka: RMSE turun dari <b>75,79 ke 72,91</b>. Konfigurasi terbaik kedua model berada di <b>tepi batas pencarian</b> (<em>alpha</em> 1000, <em>min_samples_leaf</em> 200, <em>max_features</em> 0,33).</p></div>
+      <p>Ridge hampir tidak berubah terhadap <em>alpha</em> (RMSE <b>72,94 ke 72,83</b>), sedangkan <em>random forest</em> turun dari <b>75,79 ke 72,91</b>.</p></div>
     <div class="blk" id="b5"><span class="lbl">05 · RMSE di Lima <em>Fold</em></span>
       <p>Di <b>setiap <em>fold</em></b>, kedua model lebih rendah dari <em>naive</em>. Rata-rata lima <em>fold</em>: <em>naive</em> <b>86,82</b>, Ridge <b>72,83</b>, <em>random forest</em> <b>72,91</b>. <em>Random forest</em> lebih baik di 3 dari 5 <em>fold</em>.</p></div>
     <div class="blk" id="b6"><span class="lbl">06 · Total RMSE, MAE, dan Selisihnya</span>
