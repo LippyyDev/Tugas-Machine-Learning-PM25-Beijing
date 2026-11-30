@@ -297,9 +297,7 @@ function drawLC(){
     over:{t:'overfitting',d:'galat latih rendah, galat validasi tinggi, selisih lebar',tr:[10,14,16,18,19],va:[105,95,90,87,86]}};
   gRef=mk('g',{class:'fade'},sl);
   if(refM&&REF[refM]&&F.length===5){ const r=REF[refM], pa=a=>a.map((v,i)=>(i?'L':'M')+lx(F[i]).toFixed(1)+' '+ly(v).toFixed(1)).join('');
-    [[r.tr,BLUE],[r.va,AMB]].forEach(([a,c])=>mk('path',{d:pa(a),fill:'none',stroke:c,'stroke-width':2.6,'stroke-opacity':.6,'stroke-dasharray':'9 7'},gRef));
-    tx(gRef,'CONTOH HIPOTETIS, BUKAN HASIL MODEL (garis putus)',[LX0+8,LY0+22],12,TXT,{'letter-spacing':'.06em','stroke':'#0a0b0f','stroke-width':4,'paint-order':'stroke'});
-    tx(gRef,r.t+': '+r.d,[LX0+8,LY0+42],13,TXT,{'font-weight':500,'stroke':'#0a0b0f','stroke-width':4,'paint-order':'stroke'}); }
+    [[r.tr,BLUE],[r.va,AMB]].forEach(([a,c])=>mk('path',{d:pa(a),fill:'none',stroke:c,'stroke-width':2.6,'stroke-opacity':.6,'stroke-dasharray':'9 7'},gRef)); }
   const path=a=>a.map((v,i)=>(i?'L':'M')+lx(F[i]).toFixed(1)+' '+ly(v).toFixed(1)).join('');
   mk('path',{d:path(m.latih),fill:'none',stroke:BLUE,'stroke-width':3.2,'stroke-linejoin':'round'},sl);
   mk('path',{d:path(m.val),fill:'none',stroke:AMB,'stroke-width':3.2,'stroke-linejoin':'round'},sl);
@@ -452,7 +450,7 @@ function setView(i){ curStep=i; $$('.view').forEach(v=>v.classList.toggle('on',v
 const ST=D.uji.stasiun_uji, SL=D.uji.stasiun_latih;
 const STEPS=[
   ()=>{ blocks(0); setView(0); refM=null; $('#sw-ref').style.display='none'; drawLC(); setAnn(false); lcReadout(); caption('<span class="cb">Biru</span> galat latih, <span class="ca">kuning</span> galat validasi. Ganti model dengan tombol, arahkan kursor ke kolom untuk angka dan sd.'); },
-  ()=>{ blocks(1); setView(1); $('#sw-ref').style.display=''; setRef('under'); setAnn(true); readoutNow('Selisih latih dan validasi, '+lbl[lcM],fd2(D.lc_cek[lcM].selisih_latih_val)+' <span class="u">µg/m³</span>'); caption('Penurunan 50% ke 100% data (Ridge '+fd2(D.lc_cek.ridge.turun_50_ke_100)+') lebih kecil dari sd selisih antar <em>fold</em> ('+fd2(D.lc_cek.ridge.sd_selisih_berpasangan)+'). Garis putus = pola contoh, ganti dengan tombol.'); },
+  ()=>{ blocks(1); setView(1); $('#sw-ref').style.display=''; setRef('under'); setAnn(true); readoutNow('Selisih latih dan validasi, '+lbl[lcM],fd2(D.lc_cek[lcM].selisih_latih_val)+' <span class="u">µg/m³</span>'); caption('Penurunan 50% ke 100% data (Ridge '+fd2(D.lc_cek.ridge.turun_50_ke_100)+') lebih kecil dari sd selisih antar <em>fold</em> ('+fd2(D.lc_cek.ridge.sd_selisih_berpasangan)+'). Garis putus = pola contoh hipotetis, bukan hasil model.'); },
   ()=>{ blocks(2); setView(2); revealProt(); readoutNow('Pembukaan data uji','1 <span class="u">kali</span>'); caption('Urutan dikunci: <b>bekukan, buka sekali, laporkan</b>. Arahkan kursor ke kartu untuk penjelasan.'); },
   ()=>{ blocks(3); setView(3); ujiReadout(); caption('Ridge lebih baik dari <em>naive</em> di tiga kelompok. <em>Random forest</em> unggul tipis, tetapi tidak dipakai mengganti model. Pakai tombol untuk RMSE atau MAE.'); },
   ()=>{ blocks(4); setView(4); readoutNow('Ridge mengalahkan naive di',D.stasiun_menang+' <span class="u">dari 12 stasiun</span>'); caption('Stasiun uji (kuning) <b>'+fd1(ST.gain_ridge)+'%</b> lebih baik, stasiun latih <b>'+fd1(SL.gain_ridge)+'%</b>. Hanya 3 stasiun dan satu periode, jadi bukan bukti pergeseran distribusi teratasi.'); },
