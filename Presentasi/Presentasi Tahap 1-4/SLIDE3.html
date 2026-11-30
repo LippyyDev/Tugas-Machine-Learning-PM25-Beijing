@@ -374,7 +374,7 @@ let setLeak=()=>{};
   const cds=CARDS.map(([lab,ti,ls,col,bw],k)=>{ const x=44+k*434, y=316, r=rz(g,350+k*160), cd=mk('g',{class:'cd'},r);
     card(cd,x,y,420,184,col,{fill:k?'rgba(255,138,128,.05)':'rgba(125,180,255,.05)',stroke:k?'rgba(255,138,128,.4)':'rgba(125,180,255,.4)'});
     tx(cd,lab,[x+20,y+32],13,col,{'letter-spacing':'.14em'}); sx(cd,ti,[x+20,y+62],21,C.text,{'font-weight':600});
-    [['RMSE saat uji',bw[0]],['RMSE saat dipakai',bw[1]]].forEach(([l,w],j)=>{ const by=y+82+j*26; tx(cd,l,[x+20,by+8],12,C.mute,{'dominant-baseline':'central'});
+    [['RMSE saat uji',bw[0]],['RMSE saat dipakai',bw[1]]].forEach(([l,w],j)=>{ const by=y+82+j*26; tx(cd,l,[x+20,by+9],13,C.mute,{'dominant-baseline':'central'});
       mk('rect',{x:x+168,y:by,width:232,height:16,fill:'rgba(255,255,255,.05)'},cd); const b=mk('rect',{class:'cbar',x:x+168,y:by,width:w*1.5,height:16,fill:col,'fill-opacity':.8},cd); });
     sx(cd,ls[0],[x+20,y+148],16,C.body); sx(cd,ls[1],[x+20,y+168],16,C.body);
     tx(cd,'ilustrasi',[x+400,y+32],12,C.mute,{'text-anchor':'end'});
@@ -424,14 +424,14 @@ function leakLoop(rid){ setLeak(false); later(()=>{ if(rid!==runId)return; setLe
     else { mk('rect',{x:SX0,y,width:CUT-SX0,height:14,fill:'rgba(255,255,255,.03)',stroke:LN2},a); mk('rect',{x:SX0,y,width:CUT-SX0,height:14,fill:'url(#hatch5)'},a); }
     mk('rect',{x:CUT,y,width:SX0+SW-CUT,height:14,fill:'rgba(255,255,255,.2)',stroke:'rgba(255,255,255,.5)','stroke-dasharray':'3 3'},a); };
   TR.forEach((n,i)=>row(n,i,false)); TE.forEach((n,i)=>row(n,9+i,true));
-  const mid=rz(g,700); const mt=tx(mid,'TIDAK DIPAKAI: stasiun uji belum boleh terlihat model',[(SX0+CUT)/2,rowY(10)+7],13,C.body,{'text-anchor':'middle','dominant-baseline':'central','letter-spacing':'.04em','stroke':'#0a0b0f','stroke-width':5,'paint-order':'stroke'});
+  const mid=rz(g,700); const mt=tx(mid,'TIDAK DIPAKAI UNTUK LATIH',[(SX0+CUT)/2,rowY(10)+7],13,C.body,{'text-anchor':'middle','dominant-baseline':'central','letter-spacing':'.04em','stroke':'#0a0b0f','stroke-width':5,'paint-order':'stroke'});
   const cl=rz(g,900); const yb=rowY(11)+22;
   mk('line',{x1:CUT,x2:CUT,y1:46,y2:yb,stroke:C.text,'stroke-width':1.5,'stroke-dasharray':'5 5',class:'flow'},cl);
   tx(cl,'12 Mei 2016, 19.00',[CUT,yb+20],13,C.text,{'text-anchor':'middle'});
-  const OUT=[['LATIH','246.798','baris · 9 stasiun · 29 fitur',['dipakai di Tahap 3 sampai 5'],C.blue,false],['UJI · TIDAK DISENTUH','82.151','baris disisihkan',['61.686 stasiun latih','+ 20.465 stasiun uji'],C.mute,true]];
+  const OUT=[['LATIH','246.798','baris latih',['9 stasiun · 29 fitur','dipakai di Tahap 3 sampai 5'],C.blue,false],['UJI · TIDAK DISENTUH','82.151','baris disisihkan',['61.686 stasiun latih','+ 20.465 stasiun uji'],C.mute,true]];
   OUT.forEach(([l,v,d1,d2,col,uji],i)=>{ const x=44+i*434, y=388, r=rz(g,1100+i*200);
     card(r,x,y,420,112,col,{fill:uji?'rgba(255,255,255,.03)':'rgba(125,180,255,.08)',stroke:uji?'rgba(255,255,255,.3)':'rgba(125,180,255,.55)',dash:uji?'6 5':'0'});
-    tx(r,l,[x+20,y+30],13,col,{'letter-spacing':'.14em'}); tx(r,v,[x+20,y+74],40,uji?C.body:C.bright,{'font-weight':500}); sx(r,d1,[x+196,y+52],16,C.text); d2.forEach((t,j)=>sx(r,t,[x+196,y+76+j*20],14,C.mute));
+    tx(r,l,[x+20,y+30],13,col,{'letter-spacing':'.14em'}); tx(r,v,[x+20,y+80],40,uji?C.body:C.bright,{'font-weight':500}); sx(r,d1,[x+200,y+56],16,C.text,{'font-weight':600}); d2.forEach((t,j)=>sx(r,t,[x+200,y+78+j*20],14,C.mute));
     if(i===0){} });
 })();
 
