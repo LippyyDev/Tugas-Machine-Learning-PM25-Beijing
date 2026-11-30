@@ -1,0 +1,286 @@
+{
+ "lc": {
+  "ridge": {
+   "frak": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "latih": [
+    55.24,
+    60.89,
+    66.38,
+    67.09,
+    66.97
+   ],
+   "latih_sd": [
+    23.42,
+    20.65,
+    9.77,
+    7.72,
+    4.78
+   ],
+   "val": [
+    85.11,
+    93.24,
+    74.22,
+    76.45,
+    72.83
+   ],
+   "val_sd": [
+    17.96,
+    25.56,
+    19.5,
+    22.97,
+    19.38
+   ]
+  },
+  "rf": {
+   "frak": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "latih": [
+    48.37,
+    53.52,
+    57.68,
+    58.32,
+    58.56
+   ],
+   "latih_sd": [
+    18.91,
+    18.01,
+    8.41,
+    6.92,
+    4.51
+   ],
+   "val": [
+    80.09,
+    78.23,
+    75.54,
+    73.36,
+    72.91
+   ],
+   "val_sd": [
+    20.01,
+    20.72,
+    21.29,
+    19.73,
+    19.4
+   ]
+  }
+ },
+ "lc_cek": {
+  "ridge": {
+   "turun_50_ke_100": 1.39,
+   "sd_selisih_berpasangan": 1.6,
+   "selisih_relatif": 0.08,
+   "selisih_latih_val": 5.86
+  },
+  "rf": {
+   "turun_50_ke_100": 2.62,
+   "sd_selisih_berpasangan": 2.68,
+   "selisih_relatif": 0.197,
+   "selisih_latih_val": 14.35
+  }
+ },
+ "uji": {
+  "semua": {
+   "baris": 80704,
+   "naive": [
+    88.16,
+    57.59
+   ],
+   "ridge": [
+    72.27,
+    50.46
+   ],
+   "rf": [
+    71.72,
+    49.11
+   ],
+   "gain_ridge": 18.0,
+   "gain_rf": 18.7
+  },
+  "stasiun_latih": {
+   "baris": 60630,
+   "naive": [
+    89.66,
+    58.51
+   ],
+   "ridge": [
+    73.67,
+    51.23
+   ],
+   "rf": [
+    73.12,
+    49.84
+   ],
+   "gain_ridge": 17.8,
+   "gain_rf": 18.4
+  },
+  "stasiun_uji": {
+   "baris": 20074,
+   "naive": [
+    83.48,
+    54.83
+   ],
+   "ridge": [
+    67.88,
+    48.13
+   ],
+   "rf": [
+    67.31,
+    46.91
+   ],
+   "gain_ridge": 18.7,
+   "gain_rf": 19.4
+  }
+ },
+ "stasiun": [
+  {
+   "n": "Huairou",
+   "uji": false,
+   "naive": 75.31,
+   "ridge": 61.79,
+   "gain": 18.0
+  },
+  {
+   "n": "Changping",
+   "uji": false,
+   "naive": 78.11,
+   "ridge": 63.77,
+   "gain": 18.4
+  },
+  {
+   "n": "Guanyuan",
+   "uji": false,
+   "naive": 89.48,
+   "ridge": 72.96,
+   "gain": 18.5
+  },
+  {
+   "n": "Tiantan",
+   "uji": false,
+   "naive": 88.25,
+   "ridge": 73.16,
+   "gain": 17.1
+  },
+  {
+   "n": "Aotizhongxin",
+   "uji": false,
+   "naive": 90.51,
+   "ridge": 73.34,
+   "gain": 19.0
+  },
+  {
+   "n": "Nongzhanguan",
+   "uji": false,
+   "naive": 93.45,
+   "ridge": 76.31,
+   "gain": 18.3
+  },
+  {
+   "n": "Gucheng",
+   "uji": false,
+   "naive": 94.77,
+   "ridge": 79.12,
+   "gain": 16.5
+  },
+  {
+   "n": "Wanshouxigong",
+   "uji": false,
+   "naive": 96.93,
+   "ridge": 80.05,
+   "gain": 17.4
+  },
+  {
+   "n": "Dongsi",
+   "uji": false,
+   "naive": 97.93,
+   "ridge": 80.54,
+   "gain": 17.8
+  },
+  {
+   "n": "Dingling",
+   "uji": true,
+   "naive": 73.16,
+   "ridge": 58.62,
+   "gain": 19.9
+  },
+  {
+   "n": "Wanliu",
+   "uji": true,
+   "naive": 86.01,
+   "ridge": 71.0,
+   "gain": 17.5
+  },
+  {
+   "n": "Shunyi",
+   "uji": true,
+   "naive": 90.23,
+   "ridge": 73.02,
+   "gain": 19.1
+  }
+ ],
+ "stasiun_menang": 12,
+ "sd_stasiun": {
+  "ridge_rmse": 7.16,
+  "jumlah": 12
+ },
+ "under": [
+  {
+   "k": "K0",
+   "nama": "K0 Ridge (acuan)",
+   "rmse": 72.83,
+   "recall150": 0.129,
+   "alarm": 0.494
+  },
+  {
+   "k": "K1",
+   "nama": "K1 Ridge berbobot",
+   "rmse": 77.67,
+   "recall150": 0.446,
+   "alarm": 0.565
+  },
+  {
+   "k": "K2",
+   "nama": "K2 Ridge log-target",
+   "rmse": 77.29,
+   "recall150": 0.112,
+   "alarm": 0.618
+  },
+  {
+   "k": "K3",
+   "nama": "K3 HGB galat kuadrat",
+   "rmse": 75.28,
+   "recall150": 0.225,
+   "alarm": 0.533
+  },
+  {
+   "k": "K4",
+   "nama": "K4 HGB kuantil 0,75",
+   "rmse": 81.04,
+   "recall150": 0.496,
+   "alarm": 0.6
+  }
+ ],
+ "tinggi": {
+  "n_aktual_250": 3660,
+  "n_ridge_250": 114,
+  "rata_aktual": 349,
+  "rata_ridge": 147,
+  "n_jam": 80704
+ },
+ "log": {
+  "waktu": "2026-11-29T21:24:40",
+  "sha": "6179f60e9024",
+  "commit": "f3b811f",
+  "berkas": "fitur_uji.csv"
+ }
+}

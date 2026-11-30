@@ -1,4 +1,4 @@
-# DESIGN.md: Panduan Gaya dan Asal Angka Presentasi Tahap 1 sampai 5
+# DESIGN.md: Panduan Gaya dan Asal Angka Presentasi Tahap 1 sampai 6
 
 Gaya mengikuti presentasi Tugas Besar Algoritma Komputasi (repo `LippyyDev/Tugas-Besar-Algoritma-Komputasi`, folder `PRESENTASI`): tema gelap bergaya Palantir, garis tipis, label mono kapital, satu warna aksen biru, satu warna pendamping kuning. Bila dokumen ini berbeda dengan kode, kode yang benar.
 
@@ -15,12 +15,14 @@ Gaya mengikuti presentasi Tugas Besar Algoritma Komputasi (repo `LippyyDev/Tugas
 
 | Berkas | Fungsi |
 |---|---|
-| `SLIDE1.html` sampai `SLIDE6.html` | Satu slide satu berkas (HTML, CSS, JS sendiri) |
+| `SLIDE1.html` sampai `SLIDE7.html` | Satu slide satu berkas (HTML, CSS, JS sendiri) |
 | `INDEX.html` | Daftar slide dengan pratinjau; daftar `SLIDES` berisi judul, menit, berkas |
 | `ASET/` | `LOGO-UNHAS.png`, `tema.css`, `tema.js` (tema terang atau gelap dan transisi tirai), `meme-kakek.png` (latar dihapus dengan model segmentasi `isnet-general-use` dari *library* rembg, alfa rendah dibersihkan, dan sisi kiri dan kanan dipudarkan karena bahu terpotong bingkai foto asli), `meme-emoji-jempol.jpg`, `meme-social-credit.jpg` (dua gambar terakhir dipakai apa adanya dari unggahan penulis) |
-| `Skrip/bangun_data_slide.py` | Menghitung data yang ditampilkan, hanya dari data latih |
+| `Skrip/bangun_data_slide.py` | Menghitung data yang ditampilkan di slide 1 sampai 6, hanya dari data latih |
+| `Skrip/bangun_data_slide7.py` | Menyusun data slide 7 dari tabel hasil di `Hasil/Tabel` (tidak membuka `fitur_uji.csv`), menulis `data_slide7.json`, dan mengganti blok `/*D7*/…/*D7END*/` di `SLIDE7.html` |
+| `Skrip/data_slide7.json` | Keluaran skrip di atas |
 | `Skrip/data_slide.json` | Keluaran skrip di atas (kurva contoh, sebaran, per bulan, per jam, porsi galat) |
-| `vercel.json` | Alamat pendek `/slide1` sampai `/slide6` bila di-*deploy* |
+| `vercel.json` | Alamat pendek `/slide1` sampai `/slide7` bila di-*deploy* |
 
 ## 3. Token dan makna warna
 
@@ -49,10 +51,12 @@ Panggung 1920 × 1080. Kolom kiri berisi blok teks bertahap (yang aktif terang, 
 | 4 | 12 urut atau acak; 13 lima *fold* (lama latih dan validasi tertulis di tiap batang); 14 *gap*; 15 *pipeline*; 16 stasiun latih dan stasiun uji; 17 dicegah dan batasan | sakelar, klik *fold*, geser *gap*, sakelar salah atau benar, kursor di matriks stasiun | Tanggal *fold* di-*assert* terhadap notebook; batas uji 2016-05-12 19:00 (jam ke 28.051) |
 | 5 | 18 *naive forecast*; 19 RMSE tiap *fold*; 20 RMSE dan MAE; 21 membaca hasil model nanti | seret jam t, kursor di batang, seret penanda | RMSE *naive* 86,82 ± 24,70 (*fold* 101,7 / 62,2 / 103,6 / 57,7 / 108,8), MAE 59,39 ± 16,53 dari notebook; 5% galat terbesar menyumbang 48,7% jumlah kuadrat galat dan 22,1% galat mutlak, dihitung di `Skrip/bangun_data_slide.py` pada seluruh data latih (bukan per *fold*). Penanda di Gambar 21 adalah contoh hipotetis |
 | 6 | 22 Ridge; 23 *random forest*; 24 mengapa dua model; 25 apa itu *tuning*; 26 nilai yang dicoba; 27 aturan uji sama dengan *naive*; 28 hasil *tuning* Ridge; 29 hasil *tuning random forest*; 30 RMSE tiap *fold* dan rata-rata; 31 total RMSE, MAE, dan selisih | kursor di titik kurva, di *fold*, dan di batang selisih | Semua angka dari eksekusi *notebook* bagian 05: `Hasil/Tabel/t5_tabel_ridge.csv`, `t5_tabel_ridge_per_fold.csv`, `t5_tabel_tuning_ridge.csv`, `t5_tabel_tuning_rf.csv`, `t5_tabel_rf_vs_ridge.csv`, `t5_tabel_rf_vs_ridge_per_fold.csv`. *Naive* 86,82 ± 24,70 dari slide 5. Ridge `alpha=1000` 72,83 ± 19,38 dan *random forest* (`min_samples_leaf=200`, `max_features=0,33`) 72,91 ± 19,40. Penurunan terhadap *naive*: RMSE 13,99 (16,1%) dan MAE 4,88 (8,2%) untuk Ridge; RMSE 13,91 (16,0%) dan MAE 5,01 (8,4%) untuk *random forest* (dua angka *random forest* dihitung dari angka yang tampil, bukan dari CSV). Batang bobot di Gambar 22 dan pohon beserta nilainya di Gambar 23 hanya ilustrasi (diberi label), bukan hasil model. Sumbu Gambar 28 dan 29 dimulai dari 60 dan diberi catatan |
+| 7 | 32 kurva belajar dan 32 membaca kurva (dua langkah, satu gambar); 33 urutan evaluasi final; 34 RMSE dan MAE di data uji; 35 RMSE uji per stasiun; 36 batasan puncak polusi | tombol Ridge atau *random forest* (Gambar 32), kursor di kolom kurva, kursor di kartu (33), tombol RMSE atau MAE (34), kursor di baris stasiun (35), kursor di titik K0 sampai K4 (36) | `Hasil/Tabel/t6_tabel_learning_curve.csv` dan `t6_tabel_learning_curve_per_fold.csv` (kurva; penurunan 50% ke 100% dan sd selisih berpasangan dihitung di skrip dari tabel per *fold*), `t7_tabel_hasil_uji_kelompok.csv` (RMSE dan MAE tiga kelompok; perbaikan RMSE dari kolom tabel, perbaikan MAE pada tombol MAE dihitung di halaman dari dua angka yang tampil), `t7_tabel_hasil_uji_stasiun.csv` (perbaikan per stasiun dihitung di skrip), `t7_tabel_hasil_uji_sd_stasiun.csv` (sd 7,16 antar stasiun), `t6_tabel_percobaan_underestimasi.csv` (K0 sampai K4, validasi), `t7_prediksi_uji.csv` (3.660 jam nyata di atas 250, 114 diprediksi Ridge di atas 250, rata-rata 349 dan 147), `log_pembukaan_data_uji.csv` (satu baris, *commit* `f3b811f`). Sumbu RMSE kurva belajar dimulai dari 40 dan diberi catatan |
 
 ## 6. Batas kejujuran isi
 
-* Data uji tidak dipakai di slide mana pun. Skrip data hanya membaca baris sebelum 2016-05-12 19:00 dan men-*assert* batas itu.
+* Slide 1 sampai 6 tidak memakai data uji. Skrip data hanya membaca baris sebelum 2016-05-12 19:00 dan men-*assert* batas itu.
+* Slide 7 menampilkan hasil data uji yang dibuka satu kali pada 29 Nov 2026 (`log_pembukaan_data_uji.csv`). Skripnya meng-*assert* log berisi satu baris dan hanya membaca tabel hasil, bukan data fitur uji. Hasil uji tidak dipakai menyetel ulang apa pun.
 * Musim tiap *fold* diturunkan dari tanggal validasi. Penjelasan bahwa simpangan baku besar karena beda musim adalah dugaan.
 * Statistik ringkas periode uji pernah terlihat (7 dan 15 Nov 2026) dan tidak dipakai. Hal ini diakui di slide 4 dan 6.
 * Aturan *gap* sama dengan horizon belum punya sumber *peer review* yang terbaca. Slide 4 dan 6 menyebutnya.

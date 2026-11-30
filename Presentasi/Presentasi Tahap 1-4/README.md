@@ -1,6 +1,6 @@
-# Presentasi Tahap 1 sampai 5
+# Presentasi Tahap 1 sampai 6
 
-Slide web 6 halaman untuk progres Tahap 1 sampai 5 Tugas Proyek Individu Pembelajaran Mesin: peramalan PM2.5 Beijing 24 jam ke depan dengan validasi berurutan waktu. Penyaji: Muhammad Alif Qadri. Rencana durasi 11,5 menit. Sumber isi: `Laporan/Penjelasan Proyek dan Alur Tahapan.md`.
+Slide web 7 halaman untuk progres Tahap 1 sampai 6 Tugas Proyek Individu Pembelajaran Mesin: peramalan PM2.5 Beijing 24 jam ke depan dengan validasi berurutan waktu. Penyaji: Muhammad Alif Qadri. Rencana durasi 14 menit (jumlah jatah di `INDEX.html`). Sumber isi: `Laporan/Penjelasan Proyek dan Alur Tahapan.md`.
 
 ## Cara pakai
 
@@ -25,16 +25,20 @@ Maju di langkah terakhir pindah ke slide berikutnya, mundur di langkah pertama k
 | 4 | Tahap 3: skema validasi | 2,5 | 6 | Berurutan lawan acak, lima *fold*, *gap* 24 jam, praproses di dalam *pipeline*, 9 stasiun latih dan 3 stasiun uji, yang dicegah dan yang diakui | Tahap 3 |
 | 5 | Tahap 4: *baseline* | 1,5 | 4 | *Naive forecast*, RMSE 86,82 ± 24,70 per *fold*, RMSE dan MAE, cara membaca hasil model nanti | Tahap 4 |
 | 6 | Tahap 5: model lanjutan | 2,5 | 10 | Definisi Ridge dengan animasi otomatis, definisi *random forest* (ilustrasi 100 pohon dirata-ratakan, angka pohon bukan hasil model), alasan memilih keduanya (dugaan yang diuji), apa itu *tuning*, nilai yang dicoba (Ridge 5 nilai *alpha*, *random forest* 6 kombinasi, total 11 konfigurasi), aturan uji sama dengan *naive* (satu perbedaan diakui), kurva *tuning* Ridge (hampir datar) dan *random forest* (72,91 sampai 75,79), RMSE per *fold* dan rata-rata (86,82 *naive*, 72,83 Ridge, 72,91 *random forest*), total RMSE dan MAE dengan selisih terhadap *naive*, serta pernyataan Ridge dan *random forest* tidak terbedakan | Tahap 5, hasil eksekusi *notebook* bagian 05 |
+| 7 | Tahap 6: evaluasi dan diagnosis | 3 | 6 | Kurva belajar Ridge dan *random forest* (tombol ganti model, kursor di kolom), diagnosis (bukan *overfitting*, kecenderungan *underfitting* atau batas informasi, keyakinan sedang), urutan bekukan, buka data uji sekali, laporkan (log pembukaan), RMSE dan MAE di data uji (tombol RMSE atau MAE; 3 kelompok stasiun), RMSE uji per stasiun (Ridge menang di 12 dari 12), batasan (puncak di atas 250: 114 prediksi dari 3.660 jam, empat upaya perbaikan gagal, satu periode uji) | Tahap 6, hasil eksekusi *notebook* bagian 06 dan 07 |
 
-Total 11,5 menit.
+Total 14 menit.
 
 ## Hal yang perlu dicek sebelum tampil
 
 * Slide 2 kini 7 langkah (sebelumnya 5), jadi mungkin butuh lebih dari 1,5 menit. Sesuaikan jatah waktu atau pangkas langkah saat latihan.
-* Panduan dosen membatasi slide progres Pertemuan 13 hingga 5 slide. Presentasi ini 6 halaman karena memakai satu slide judul. Konfirmasikan apakah slide judul dihitung.
+* Panduan dosen membatasi slide progres Pertemuan 13 hingga 5 slide. Presentasi ini 7 halaman (satu slide judul dan satu slide per tahap, Tahap 1 sampai 6). Konfirmasikan apakah slide judul dihitung dan apakah Tahap 6 boleh ditambahkan, atau ringkas slide lama.
 * Desain 9 stasiun latih dan 3 stasiun uji adalah keputusan penulis (16 Nov 2026) dan sudah dikonfirmasi dosen.
 * Slide ringkasan Tahap 1 sampai 4 sudah diganti slide Tahap 5 atas permintaan penulis (22 Nov 2026). Slide 6 tidak lagi merangkum Tahap 1 sampai 4 dan tidak memuat rencana tahap 6 dan 7. Pengakuan bahwa statistik ringkas periode uji pernah terlihat tetap ada di slide 4.
 * Slide 6 kini berisi 10 langkah (sebelumnya 7, sebelum *random forest* ditambahkan) dalam jatah 2,5 menit, jadi mungkin perlu dipangkas saat latihan. PDF presentasi dihapus dari repositori (25 Nov 2026) dan akan dibuat ulang setelah isi slide final.
-* Slide 6 menyajikan alasan memilih Ridge dan *random forest* sebagai dugaan yang diuji, bukan hasil terbukti, dan menyatakan keduanya tidak terbedakan. Model belum dibekukan dan belum final, dan aturan pemilihan di protokol sudah disetujui penulis (29 Nov 2026).
-* Nama folder `Presentasi Tahap 1-4` tidak diubah supaya tautan lama tetap berlaku, walaupun isinya sampai Tahap 5.
+* Slide 6 menyajikan alasan memilih Ridge dan *random forest* sebagai dugaan yang diuji, bukan hasil terbukti, dan menyatakan keduanya tidak terbedakan. Keputusan akhir (Ridge final, *random forest* pembanding) ada di slide 7 dan protokol yang disetujui penulis (29 Nov 2026).
+* Slide 7 (29 dan 30 Nov 2026) menampilkan hasil data uji. Angkanya hanya dari `Hasil/Tabel` (`t6_*`, `t7_*`, `log_pembukaan_data_uji.csv`) lewat `Skrip/bangun_data_slide7.py`, yang tidak membuka `fitur_uji.csv`. Data uji dibuka satu kali (lihat log). Bila angka tabel berubah, jalankan ulang skrip itu supaya blok data di `SLIDE7.html` ikut berubah.
+* Slide 7 tidak memuat sitasi pustaka. Aturan diagnosis kurva belajar (penurunan 50% ke 100% dibandingkan sd selisih berpasangan, selisih latih dan validasi di atas 20%) adalah usulan penulis yang ditulis sebelum dijalankan, bukan aturan dosen.
+* Durasi 3 menit untuk 6 langkah slide 7 adalah perkiraan, belum dicoba berbicara. Pangkas langkah 2 atau 5 bila kelebihan waktu.
+* Nama folder `Presentasi Tahap 1-4` tidak diubah supaya tautan lama tetap berlaku, walaupun isinya sampai Tahap 6.
 * Nama dosen tidak dicantumkan karena belum tertulis di sumber.

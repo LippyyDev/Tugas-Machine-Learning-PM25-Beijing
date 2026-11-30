@@ -60,6 +60,14 @@
     {
       "source": "/slide6.html",
       "destination": "/SLIDE6.html"
+    },
+    {
+      "source": "/slide7",
+      "destination": "/SLIDE7.html"
+    },
+    {
+      "source": "/slide7.html",
+      "destination": "/SLIDE7.html"
     }
   ]
 }
