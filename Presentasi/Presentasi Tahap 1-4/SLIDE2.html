@@ -171,6 +171,28 @@ svg.vz{display:block;width:100%;height:526px}
 @keyframes win{0%,100%{opacity:.25}50%{opacity:1}}
 .blinkl{animation:blinkl 1.4s ease-in-out infinite}
 @keyframes blinkl{0%,100%{opacity:.3}50%{opacity:1}}
+.pv{transform-box:fill-box;transform-origin:50% 6%}
+.a-wave{animation:aWave .9s ease-in-out infinite alternate}
+@keyframes aWave{from{rotate:-135deg}to{rotate:-170deg}}
+.a-nod{animation:aNod 2s ease-in-out infinite}
+@keyframes aNod{0%,100%{translate:0 0}50%{translate:0 1.6px}}
+.chk{opacity:0;animation:chk 2.4s ease-in-out infinite}
+@keyframes chk{0%,10%{opacity:0}25%,80%{opacity:1}95%,100%{opacity:0}}
+.a-runA{animation:runA 6s linear infinite}.a-runB{animation:runB 6s linear infinite}
+.a-armA{animation:armA 6s linear infinite}.a-armB{animation:armB 6s linear infinite}
+@keyframes runA{0%{rotate:-30deg}6%{rotate:30deg}12%{rotate:-30deg}18%{rotate:30deg}24%{rotate:-30deg}30%{rotate:30deg}36%{rotate:-30deg}42%{rotate:30deg}48%,100%{rotate:0deg}}
+@keyframes runB{0%{rotate:30deg}6%{rotate:-30deg}12%{rotate:30deg}18%{rotate:-30deg}24%{rotate:30deg}30%{rotate:-30deg}36%{rotate:30deg}42%{rotate:-30deg}48%,100%{rotate:0deg}}
+@keyframes armA{0%{rotate:35deg}6%{rotate:-35deg}12%{rotate:35deg}18%{rotate:-35deg}24%{rotate:35deg}30%{rotate:-35deg}36%{rotate:35deg}42%{rotate:-35deg}48%,100%{rotate:0deg}}
+@keyframes armB{0%{rotate:-35deg}6%{rotate:35deg}12%{rotate:-35deg}18%{rotate:35deg}24%{rotate:-35deg}30%{rotate:35deg}36%{rotate:-35deg}42%{rotate:35deg}48%,100%{rotate:0deg}}
+.a-stop{opacity:0;animation:aStop 6s ease-in-out infinite}
+@keyframes aStop{0%,48%{opacity:0;scale:.6}56%,92%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+.a-stop{transform-box:fill-box;transform-origin:center}
+.smog{animation:smog 6s linear infinite}
+@keyframes smog{0%{translate:0 0;opacity:0}20%{opacity:.8}100%{translate:-14px -10px;opacity:0}}
+.a-mask{animation:aMask 4.5s ease-in-out infinite}
+@keyframes aMask{0%,10%{translate:0 30px;opacity:0}35%,85%{translate:0 0;opacity:1}95%,100%{translate:0 0;opacity:0}}
+.a-mask-arm{animation:aMArm 4.5s ease-in-out infinite}
+@keyframes aMArm{0%,8%{rotate:0deg}28%,40%{rotate:-150deg}55%,100%{rotate:0deg}}
 .ringp{animation:ringp 2.4s ease-in-out infinite}
 @keyframes ringp{0%,100%{opacity:.35}50%{opacity:1}}
 .hubring{transform-box:fill-box;transform-origin:center;animation:hub 2.4s ease-out infinite}
@@ -471,25 +493,56 @@ function slab(g,cx,cy,col,label,sub){
   const ring=mk('polygon',{points:[[-55,-55,12],[55,-55,12],[55,55,12],[-55,55,12]].map(q=>isoP(...q).join(',')).join(' '),fill:'none',stroke:col==='blue'?COLB:COLA,'stroke-width':2,class:'ringp'},G);
   tx(G,label,[0,86],20,'#f1f2f6',{'text-anchor':'middle','font-family':SANS,'font-weight':600});
   tx(G,sub||'',[0,110],20,'#f1f2f6',{'text-anchor':'middle','font-family':SANS,'font-weight':600});
-  return mk('g',{class:'bob',transform:'translate(0,-8)'},G);
+  return mk('g',{transform:'translate(0,-2) scale(.95)'},G);
 }
+function person(g,o){
+  const G=mk('g',{},g), pv={class:'pv'};
+  const legL=mk('rect',Object.assign({x:-8,y:-30,width:7,height:30,rx:3.5,fill:o.pants||'#2a3550'},pv),G);
+  const legR=mk('rect',Object.assign({x:1,y:-30,width:7,height:30,rx:3.5,fill:o.pants||'#2a3550'},pv),G);
+  const armL=mk('rect',Object.assign({x:-18,y:-60,width:6,height:26,rx:3,fill:o.arm||o.shirt},pv),G);
+  mk('rect',{x:-13,y:-62,width:26,height:34,rx:9,fill:o.shirt},G);
+  const armR=mk('rect',Object.assign({x:12,y:-60,width:6,height:26,rx:3,fill:o.arm||o.shirt},pv),G);
+  const head=mk('g',{},G);
+  mk('circle',{cx:0,cy:-75,r:11,fill:'#f0c9a0'},head);
+  mk('path',{d:'M-11 -77Q-10 -91 0 -90Q11 -91 11 -77Q5 -83 -11 -77Z',fill:o.hair||'#2b2118'},head);
+  mk('circle',{cx:-4,cy:-74,r:1.4,fill:'#1a1a1a'},head); mk('circle',{cx:4,cy:-74,r:1.4,fill:'#1a1a1a'},head);
+  return {G,legL,legR,armL,armR,head};
+}
+
 let ic=slab(gUs,150,YT,'blue','Warga');
-mk('circle',{cx:0,cy:-52,r:16,fill:COLW},ic); mk('path',{d:'M-28 -6Q-28 -34 0 -34Q28 -34 28 -6Z',fill:COLB},ic);
+{ const w=person(ic,{shirt:'#4a82c8',pants:'#2a3550'}); w.armR.classList.add('a-wave'); w.head.classList.add('a-nod'); }
 ic=slab(gUs,150,YB,'blue','Otoritas kesehatan','lingkungan');
-mk('rect',{x:-24,y:-70,width:48,height:64,fill:'#aab3c8'},ic); mk('rect',{x:-24,y:-70,width:48,height:8,fill:COLB},ic);
-for(let r=0;r<3;r++)for(let c=0;c<2;c++)mk('rect',{x:-15+c*18,y:-54+r*16,width:10,height:10,fill:'#1a2234'},ic);
+{ const o=person(ic,{shirt:'#eef2fa',arm:'#dfe5f2',pants:'#33415f',hair:'#3a2a1c'});
+  o.head.classList.add('a-nod');
+  mk('path',{d:'M-9 -80Q0 -96 9 -80Z',fill:'#eef2fa',stroke:'#7db4ff','stroke-width':1.5},o.head);
+  mk('path',{d:'M0 -90v6M-3 -87h6',stroke:'#ff6b6b','stroke-width':2},o.head);
+  mk('rect',{x:-9,y:-52,width:7,height:7,fill:'none'},o.G);
+  mk('path',{d:'M-8 -50h6M-5 -53v6',stroke:'#ff6b6b','stroke-width':2.2},o.G);
+  const cb=mk('g',{},o.G);
+  mk('rect',{x:10,y:-58,width:20,height:26,rx:2,fill:'#b98a52',stroke:'#7a5a30','stroke-width':1.5},cb);
+  mk('rect',{x:12,y:-56,width:16,height:22,fill:'#fffdf4'},cb);
+  [0,1,2].forEach(k=>{ const c=mk('path',{d:'M14 '+(-51+k*7)+'l2 2 4-4M22 '+(-50+k*7)+'h4',fill:'none',stroke:'#2f7d4f','stroke-width':1.6,'stroke-linecap':'round',class:'chk'},cb); c.style.animationDelay=(k*.7)+'s'; });
+}
 const hub=mk('g',{transform:'translate(471,'+YM+')'},gAr);
 mk('circle',{r:44,fill:'none',stroke:COLB,'stroke-width':2,class:'hubring'},hub);
 mk('circle',{r:44,fill:'#0f1c31',stroke:COLB,'stroke-width':3,filter:'url(#gl)'},hub);
 tx(hub,'PM2.5',[0,-2],17,'#f1f2f6',{'text-anchor':'middle','font-weight':500}); tx(hub,'t+24',[0,20],15,'#ffc266',{'text-anchor':'middle'});
 ic=slab(gDk,792,YT,'amber','Jadwal aktivitas','di luar ruangan');
-mk('circle',{cx:0,cy:-40,r:30,fill:'#eef2fa',stroke:COLA,'stroke-width':5},ic);
-mk('line',{x1:0,y1:-40,x2:0,y2:-58,stroke:'#1a2234','stroke-width':4,'stroke-linecap':'round'},ic);
-const hand=mk('line',{x1:0,y1:-40,x2:16,y2:-40,stroke:'#1a2234','stroke-width':4,'stroke-linecap':'round',class:'spin'},ic); hand.style.transformOrigin='0px -40px';
+{ const j=person(ic,{shirt:'#ff9f4a',pants:'#2a3550'});
+  j.legL.classList.add('a-runA'); j.legR.classList.add('a-runB'); j.armL.classList.add('a-armA'); j.armR.classList.add('a-armB');
+  [[-40,-70],[-48,-48],[-34,-30]].forEach(([x,y],i)=>{ const d=mk('circle',{cx:x,cy:y,r:5,fill:'rgba(170,175,190,.45)',class:'smog'},ic); d.style.animationDelay=(-i*1.3)+'s'; });
+  const sg2=mk('g',{class:'a-stop'},ic);
+  mk('circle',{cx:34,cy:-74,r:19,fill:'rgba(20,10,12,.55)',stroke:'#ff6b6b','stroke-width':5},sg2);
+  mk('line',{x1:21,y1:-87,x2:47,y2:-61,stroke:'#ff6b6b','stroke-width':5},sg2);
+}
 ic=slab(gDk,792,YB,'amber','Imbauan','pemakaian masker');
-mk('path',{d:'M-34 -50Q0 -64 34 -50Q36 -20 0 -14Q-36 -20 -34 -50Z',fill:'#eef2fa',stroke:COLA,'stroke-width':4,'stroke-linejoin':'round'},ic);
-[-4,-12,-20].forEach(y=>mk('line',{x1:-22,y1:y-28,x2:22,y2:y-28,stroke:'#aab3c8','stroke-width':2},ic));
-mk('path',{d:'M-34 -48Q-52 -48 -50 -30M34 -48Q52 -48 50 -30',fill:'none',stroke:COLA,'stroke-width':3},ic);
+{ const m=person(ic,{shirt:'#7db4ff',pants:'#2a3550'});
+  m.armR.classList.add('a-mask-arm');
+  const mk2=mk('g',{class:'a-mask'},m.G);
+  mk('path',{d:'M-10 -76Q0 -72 10 -76Q9 -64 0 -62Q-9 -64 -10 -76Z',fill:'#eef2fa',stroke:'#9db4d8','stroke-width':1.2},mk2);
+  mk('path',{d:'M-10 -75Q-17 -77 -14 -70M10 -75Q17 -77 14 -70',fill:'none',stroke:'#9db4d8','stroke-width':1.2},mk2);
+  [-70,-67].forEach(y=>mk('line',{x1:-6,y1:y,x2:6,y2:y,stroke:'#b7c7e2','stroke-width':1},mk2));
+}
 const FL=[['M215 '+YT+' Q340 '+YT+' 427 '+(YM-14),COLB],['M215 '+YB+' Q340 '+YB+' 427 '+(YM+14),COLB],['M515 '+(YM-14)+' Q600 '+YT+' 727 '+YT,COLA],['M515 '+(YM+14)+' Q600 '+YB+' 727 '+YB,COLA]];
 FL.forEach(([d,c],i)=>{ mk('path',{d,fill:'none',stroke:c,'stroke-width':2.5,'stroke-dasharray':'4 8',opacity:.7},gAr); [0,1.2].forEach(b=>pulse(gAr,d,c===COLB?'#c4dcff':'#ffc266',2.4,b)); });
 [gUs,gAr,gDk].forEach(g=>g.style.transition='opacity .6s ease');
