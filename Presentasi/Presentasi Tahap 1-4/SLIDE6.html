@@ -183,7 +183,7 @@ svg .fade{transition:opacity .45s ease}
 
   <div class="copy">
     <div class="blk" id="b1"><span class="lbl">01 · Model Lanjutan</span>
-      <p><b>Ridge regression</b> dan <b><em>random forest</em></b> dipilih untuk menguji dua kemungkinan bentuk hubungan antara fitur dan PM2.5. <b>Ridge</b> stabil saat fitur riwayat polusi (<em>lag</em>) saling berkorelasi erat, sedangkan <b><em>random forest</em></b> dapat menangkap ambang dan interaksi cuaca yang nonlinear. Keduanya memakai fitur yang sama dan dibandingkan pada <em>fold</em> yang sama dengan <em>baseline</em> untuk menguji apakah hubungan nonlinear memberi perbaikan di atas model linear.</p></div>
+      <p><b>Ridge regression</b> dan <b><em>random forest</em></b> dipilih untuk menguji dua kemungkinan bentuk hubungan antara fitur dan PM2.5. <b>Ridge</b> mewakili hubungan linear, <b><em>random forest</em></b> mewakili hubungan nonlinear. <b>Ridge</b> stabil saat fitur riwayat polusi (<em>lag</em>) saling berkorelasi erat, sedangkan <b><em>random forest</em></b> dapat menangkap ambang dan interaksi cuaca yang nonlinear. Keduanya dibandingkan dengan <em>baseline</em> pada <em>fold</em> yang sama.</p></div>
     <div class="blk" id="b2"><span class="lbl">02 · Ridge</span>
       <p><b>Ridge</b> adalah model linear yang <b>mengecilkan semua bobot</b> fitur, tetapi tidak ada yang jadi nol.</p></div>
     <div class="blk" id="b3"><span class="lbl">03 · <em>Random Forest</em></span>
