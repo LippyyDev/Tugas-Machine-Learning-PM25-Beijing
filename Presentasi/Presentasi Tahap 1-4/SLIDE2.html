@@ -165,7 +165,11 @@ svg.vz{display:block;width:100%;height:526px}
 .sent .w{opacity:0;transition:opacity .6s ease var(--d,0ms)}
 .sent.go .w{opacity:1}
 .bob{animation:bob 3.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(-8px)}50%{transform:translateY(-18px)}}
+@keyframes bob{0%,100%{transform:translateY(-8px)}50%{transform:translateY(-16px)}}
+.ringp{animation:ringp 2.4s ease-in-out infinite}
+@keyframes ringp{0%,100%{opacity:.35}50%{opacity:1}}
+.hubring{transform-box:fill-box;transform-origin:center;animation:hub 2.4s ease-out infinite}
+@keyframes hub{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
 .spin{animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .tcard{fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.13)}
@@ -390,96 +394,98 @@ function glow(g,id,col){
 }
 const pulse=(g,path,col,dur,begin=0)=>{ const c=mk('circle',{r:5,fill:col},g); const a=mk('animateMotion',{dur:dur+'s',repeatCount:'indefinite',path,begin:begin+'s'},c); return c; };
 
-/* ═════════ View: 9 stasiun latih dan 3 stasiun uji (3D) ═════════ */
+/* ═════════ View: 9 stasiun latih dan 3 stasiun uji (3D, berulang) ═════════ */
 const ss = $('#svg-sta'); const sg = mk('g',{},ss);
 const TRAIN=['Aotizhongxin','Changping','Dongsi','Guanyuan','Gucheng','Huairou','Nongzhanguan','Tiantan','Wanshouxigong'];
 const TEST=['Dingling','Wanliu','Shunyi'];
-const gTr=mk('g',{transform:'translate(250,285)'},sg), gTe=mk('g',{transform:'translate(705,285)'},sg);
-box(gTr,-130,-130,260,260,'slab',10); box(gTe,-130,-45,260,90,'slab',10);
-mk('circle',{r:0},sg);
+const SY=270, SP=64, SW=30;                       // sumbu tengah, jarak antar menara, sisi menara
+const gTr=mk('g',{transform:'translate(225,'+SY+')'},sg), gTe=mk('g',{transform:'translate(717,'+SY+')'},sg);
+box(gTr,-100,-100,200,200,'slab',10); box(gTe,-100,-100,200,200,'slab',10);
 const towers=[];
-TRAIN.forEach((n,i)=>{ const cx=-80+(i%3)*80, cy=-80+Math.floor(i/3)*80; const b=box(gTr,cx-17,cy-17,34,34,'blue',0); towers.push({b,h:46,n,g:gTr}); });
-TEST.forEach((n,i)=>{ const cx=-80+i*80; const b=box(gTe,cx-17,-17,34,34,'amber',0,.92); towers.push({b,h:46,n,g:gTe,test:true}); });
-[0,3,6].forEach((k,r)=>tx(sg,TRAIN.slice(k,k+3).join('  ·  '),[250,464+r*20],13,'#9fb9e0',{'text-anchor':'middle'}));
-tx(sg,TEST.join('  ·  '),[705,464],13,'#e0b56a',{'text-anchor':'middle'});
-tx(sg,'9 STASIUN LATIH',[250,74],15,'#7db4ff',{'text-anchor':'middle','letter-spacing':'.14em'});
-tx(sg,'3 STASIUN UJI',[705,74],15,'#ffc266',{'text-anchor':'middle','letter-spacing':'.14em'});
-const arcP='M400 250 Q480 150 560 250';
+for(let i=0;i<9;i++){ const cx=(i%3-1)*SP, cy=(Math.floor(i/3)-1)*SP; towers.push({b:box(gTr,cx-SW/2,cy-SW/2,SW,SW,'blue',0),h:50,i}); }
+for(let i=0;i<9;i++){
+  const cx=(i%3-1)*SP, cy=(Math.floor(i/3)-1)*SP;
+  if(Math.floor(i/3)===1) towers.push({b:box(gTe,cx-SW/2,cy-SW/2,SW,SW,'amber',0,.95),h:50,i:i+9});
+  else { const q=[[cx-SW/2,cy-SW/2],[cx+SW/2,cy-SW/2],[cx+SW/2,cy+SW/2],[cx-SW/2,cy+SW/2]].map(p=>isoP(p[0],p[1],10).join(',')).join(' '); mk('polygon',{points:q,fill:'none',stroke:'rgba(255,194,102,.25)','stroke-width':1.5,'stroke-dasharray':'4 4'},gTe); }
+}
+tx(sg,'9 STASIUN LATIH',[225,92],15,'#7db4ff',{'text-anchor':'middle','letter-spacing':'.14em'});
+tx(sg,'3 STASIUN UJI',[717,92],15,'#ffc266',{'text-anchor':'middle','letter-spacing':'.14em'});
+const arcP='M415 '+SY+'H525';
 mk('path',{d:arcP,fill:'none',stroke:'#c4dcff','stroke-width':2.5,'stroke-dasharray':'4 8',opacity:.8},sg);
-mk('path',{d:'M550 232l12 18-20 2',fill:'none',stroke:'#c4dcff','stroke-width':2.5,'stroke-linecap':'round'},sg);
-pulse(sg,arcP,'#ffc266',2.2);
-tx(sg,'uji di tempat lain',[480,182],13,'#80849a',{'text-anchor':'middle','letter-spacing':'.08em'});
+mk('path',{d:'M515 '+(SY-10)+'l12 10-12 10',fill:'none',stroke:'#c4dcff','stroke-width':2.5,'stroke-linecap':'round'},sg);
+[0,.8,1.6].forEach(b=>pulse(sg,arcP,'#ffc266',2.4,b));
+tx(sg,'uji di tempat lain',[471,SY-22],13,'#80849a',{'text-anchor':'middle','letter-spacing':'.06em'});
+[0,1,2].forEach(r=>tx(sg,TRAIN.slice(r*3,r*3+3).join('  ·  '),[225,436+r*20],13,'#9fb9e0',{'text-anchor':'middle'}));
+tx(sg,TEST.join('  ·  '),[717,436],13,'#e0b56a',{'text-anchor':'middle'});
 function playSta(){
-  towers.forEach(t=>t.b.set(0));
-  towers.forEach((t,i)=>anim(700,i*90,p=>t.b.set(t.h*p)));
+  const id=runId, t0=performance.now();
+  (function f(now){
+    if(id!==runId)return; const t=(now-t0)/1000;
+    towers.forEach(w=>{ const p=Math.min(1,Math.max(0,(t*1000-w.i%9*70)/650)), e=1-Math.pow(1-p,3);
+      const wave=p>=1?6*Math.sin(t*2.2-(w.i%3+Math.floor((w.i%9)/3))*.9):0; w.b.set(Math.max(0,w.h*e+wave)); });
+    requestAnimationFrame(f);
+  })(performance.now());
 }
 
-/* ═════════ View: pengguna dan keputusan (3D) ═════════ */
+/* ═════════ View: pengguna dan keputusan (3D, berulang) ═════════ */
 const sgn = $('#svg-guna'); const gu = mk('g',{},sgn);
 glow(gu,'gl');
 const gUs=mk('g',{},gu), gAr=mk('g',{},gu), gDk=mk('g',{},gu);
+const COLB='#7db4ff', COLA='#ffc266', COLW='#eef2fa';
+const YT=145, YB=345, YM=245;                       // dua baris sejajar, pusat di tengah
 function slab(g,cx,cy,col,label,sub){
   const G=mk('g',{transform:'translate('+cx+','+cy+')'},g);
-  box(G,-55,-55,110,110,'slab',12); box(G,-55,-55,110,110,col,4,.0);
-  const ring=mk('polygon',{points:[[-55,-55,12],[55,-55,12],[55,55,12],[-55,55,12]].map(q=>isoP(...q).join(',')).join(' '),fill:'none',stroke:col==='blue'?'#7db4ff':'#ffc266','stroke-width':2},G);
-  tx(G,label,[0,92],20,'#f1f2f6',{'text-anchor':'middle','font-family':SANS,'font-weight':600});
-  if(sub) tx(G,sub,[0,114],20,'#f1f2f6',{'text-anchor':'middle','font-family':SANS,'font-weight':600});
-  const ic=mk('g',{class:'bob',transform:'translate(0,-8)'},G); return ic;
+  box(G,-55,-55,110,110,'slab',12);
+  const ring=mk('polygon',{points:[[-55,-55,12],[55,-55,12],[55,55,12],[-55,55,12]].map(q=>isoP(...q).join(',')).join(' '),fill:'none',stroke:col==='blue'?COLB:COLA,'stroke-width':2,class:'ringp'},G);
+  tx(G,label,[0,86],20,'#f1f2f6',{'text-anchor':'middle','font-family':SANS,'font-weight':600});
+  tx(G,sub||'',[0,110],20,'#f1f2f6',{'text-anchor':'middle','font-family':SANS,'font-weight':600});
+  return mk('g',{class:'bob',transform:'translate(0,-8)'},G);
 }
-const COLB='#7db4ff', COLA='#ffc266', COLW='#eef2fa';
-// Warga: orang
-let ic=slab(gUs,150,150,'blue','Warga');
+let ic=slab(gUs,150,YT,'blue','Warga');
 mk('circle',{cx:0,cy:-52,r:16,fill:COLW},ic); mk('path',{d:'M-28 -6Q-28 -34 0 -34Q28 -34 28 -6Z',fill:COLB},ic);
-// Otoritas: gedung
-ic=slab(gUs,150,365,'blue','Otoritas kesehatan','lingkungan');
+ic=slab(gUs,150,YB,'blue','Otoritas kesehatan','lingkungan');
 mk('rect',{x:-24,y:-70,width:48,height:64,fill:'#aab3c8'},ic); mk('rect',{x:-24,y:-70,width:48,height:8,fill:COLB},ic);
 for(let r=0;r<3;r++)for(let c=0;c<2;c++)mk('rect',{x:-15+c*18,y:-54+r*16,width:10,height:10,fill:'#1a2234'},ic);
-// pusat: prediksi
-const hub=mk('g',{transform:'translate(471,265)'},gAr);
-const orb=mk('circle',{r:44,fill:'#0f1c31',stroke:COLB,'stroke-width':3,filter:'url(#gl)'},hub);
+const hub=mk('g',{transform:'translate(471,'+YM+')'},gAr);
+mk('circle',{r:44,fill:'none',stroke:COLB,'stroke-width':2,class:'hubring'},hub);
+mk('circle',{r:44,fill:'#0f1c31',stroke:COLB,'stroke-width':3,filter:'url(#gl)'},hub);
 tx(hub,'PM2.5',[0,-2],17,'#f1f2f6',{'text-anchor':'middle','font-weight':500}); tx(hub,'t+24',[0,20],15,'#ffc266',{'text-anchor':'middle'});
-// Jadwal: jam
-ic=slab(gDk,790,150,'amber','Jadwal aktivitas','di luar ruangan');
+ic=slab(gDk,792,YT,'amber','Jadwal aktivitas','di luar ruangan');
 mk('circle',{cx:0,cy:-40,r:30,fill:'#eef2fa',stroke:COLA,'stroke-width':5},ic);
 mk('line',{x1:0,y1:-40,x2:0,y2:-58,stroke:'#1a2234','stroke-width':4,'stroke-linecap':'round'},ic);
-const hand=mk('line',{x1:0,y1:-40,x2:16,y2:-40,stroke:'#1a2234','stroke-width':4,'stroke-linecap':'round'},ic); hand.setAttribute('class','spin'); hand.style.transformOrigin='0px -40px';
-// Masker
-ic=slab(gDk,790,365,'amber','Imbauan','pemakaian masker');
+const hand=mk('line',{x1:0,y1:-40,x2:16,y2:-40,stroke:'#1a2234','stroke-width':4,'stroke-linecap':'round',class:'spin'},ic); hand.style.transformOrigin='0px -40px';
+ic=slab(gDk,792,YB,'amber','Imbauan','pemakaian masker');
 mk('path',{d:'M-34 -50Q0 -64 34 -50Q36 -20 0 -14Q-36 -20 -34 -50Z',fill:'#eef2fa',stroke:COLA,'stroke-width':4,'stroke-linejoin':'round'},ic);
 [-4,-12,-20].forEach(y=>mk('line',{x1:-22,y1:y-28,x2:22,y2:y-28,stroke:'#aab3c8','stroke-width':2},ic));
 mk('path',{d:'M-34 -48Q-52 -48 -50 -30M34 -48Q52 -48 50 -30',fill:'none',stroke:COLA,'stroke-width':3},ic);
-// aliran
-const FL=['M205 175 Q330 200 430 250','M205 340 Q330 330 430 285','M512 250 Q640 200 735 175','M512 285 Q640 330 735 340'];
-FL.forEach((d,i)=>{ mk('path',{d,fill:'none',stroke:i<2?COLB:COLA,'stroke-width':2.5,'stroke-dasharray':'4 8',opacity:.7},gAr); pulse(gAr,d,i<2?'#c4dcff':'#ffc266',2.4,i%2*.8); });
+const FL=[['M215 '+YT+' Q340 '+YT+' 427 '+(YM-14),COLB],['M215 '+YB+' Q340 '+YB+' 427 '+(YM+14),COLB],['M515 '+(YM-14)+' Q600 '+YT+' 727 '+YT,COLA],['M515 '+(YM+14)+' Q600 '+YB+' 727 '+YB,COLA]];
+FL.forEach(([d,c],i)=>{ mk('path',{d,fill:'none',stroke:c,'stroke-width':2.5,'stroke-dasharray':'4 8',opacity:.7},gAr); [0,1.2].forEach(b=>pulse(gAr,d,c===COLB?'#c4dcff':'#ffc266',2.4,b)); });
 [gUs,gAr,gDk].forEach(g=>g.style.transition='opacity .6s ease');
 function setGuna(k){ gUs.style.opacity=1; gAr.style.opacity=k>=1?1:0; gDk.style.opacity=k>=1?1:0; }
 
-/* ═════════ View: risiko prediksi terlalu rendah (3D, data Tiantan) ═════════ */
+/* ═════════ View: risiko prediksi terlalu rendah (grafik datar, data Tiantan, berulang) ═════════ */
 const rg = mk('g',{},se);
-glow(rg,'gl2');
-const RISK_T=82, R_PRED=EX[RISK_T], R_REAL=EX[RISK_T+24], RS=1.3;
+const RISK_T=82, R_PRED=EX[RISK_T], R_REAL=EX[RISK_T+24];
+const RB={y0:90,y1:420,vmax:180}; const ryv=v=>RB.y1-v/RB.vmax*(RB.y1-RB.y0);
 tx(rg,'CONTOH DATA TIANTAN: '+jamStr(RISK_T).toUpperCase()+' (JAM T)',[70,52],14,'#80849a',{'letter-spacing':'.12em'});
-const gR=mk('g',{transform:'translate(330,320)'},rg);
-box(gR,-100,-60,330,130,'slab',10);
-const bP=box(gR,-60,-30,70,70,'blue',0), bR=box(gR,110,-30,70,70,'amber',0);
-const vP=tx(rg,'',[0,0],28,'#f1f2f6',{'text-anchor':'middle','font-weight':500,opacity:0});
-const vR=tx(rg,'',[0,0],28,'#ffc266',{'text-anchor':'middle','font-weight':500,opacity:0});
-const lP=tx(gR,'Prediksi',[isoP(-25,5,0)[0],isoP(-25,5,0)[1]+52],17,'#c4c7d4',{'text-anchor':'middle','font-family':SANS});
-const lR=tx(gR,'Kenyataan t+24',[isoP(145,5,0)[0],isoP(145,5,0)[1]+52],17,'#c4c7d4',{'text-anchor':'middle','font-family':SANS});
+tx(rg,'µg/m³',[70,RB.y0-14],13,'#80849a');
+mk('line',{x1:70,x2:560,y1:RB.y1,y2:RB.y1,stroke:'rgba(255,255,255,.28)'},rg);
+const RBAR=[[130,R_PRED,'Prediksi','#7db4ff'],[330,R_REAL,'Kenyataan t+24','#ffc266']].map(([x,v,lb,c])=>{
+  const rect=mk('rect',{x,width:110,fill:c,'fill-opacity':.7},rg);
+  const val=tx(rg,'',[x+55,0],26,'#f1f2f6',{'text-anchor':'middle','font-weight':500});
+  tx(rg,lb,[x+55,RB.y1+30],16,'#c4c7d4',{'text-anchor':'middle','font-family':SANS});
+  return {rect,val,v};
+});
 const brk=mk('g',{opacity:0},rg);
-const gal=tx(brk,'galat '+(R_REAL-R_PRED),[0,0],26,'#ffc266',{'font-weight':500});
-const brl=mk('path',{fill:'none',stroke:'#ffc266','stroke-width':2.5,'stroke-dasharray':'6 5'},brk);
-tx(rg,'Prediksi di sini memakai nilai jam t sebagai tebakan untuk jam t+24.',[70,494],13,'#80849a');
-tx(rg,'Udara tampak bersih, tetapi esoknya tinggi: warga tidak diperingatkan.',[70,516],14,'#80849a');
+mk('path',{d:'M470 '+ryv(R_PRED)+'H490V'+ryv(R_REAL)+'H470',fill:'none',stroke:'#ffc266','stroke-width':2},brk);
+tx(brk,'galat '+(R_REAL-R_PRED),[504,(ryv(R_PRED)+ryv(R_REAL))/2+8],24,'#ffc266',{'font-weight':500});
+tx(rg,'Prediksi di sini memakai nilai jam t sebagai tebakan untuk jam t+24.',[70,482],14,'#80849a');
+tx(rg,'Udara tampak bersih, tetapi esoknya tinggi: warga tidak diperingatkan.',[70,506],14,'#80849a');
 function playRisk(){
-  bP.set(0); bR.set(0); vP.setAttribute('opacity',0); vR.setAttribute('opacity',0); brk.setAttribute('opacity',0);
-  const place=()=>{
-    const [px,py]=bP.top(R_PRED*RS), [rx,ry]=bR.top(R_REAL*RS);
-    return {px:330+px,py:320+py,rx:330+rx,ry:320+ry};
-  };
-  anim(800,100,p=>{ bP.set(R_PRED*RS*p); const o=place(); vP.setAttribute('x',o.px); vP.setAttribute('y',o.py-40); vP.textContent=Math.round(R_PRED*p); vP.setAttribute('opacity',p>.15?1:0); });
-  anim(1200,500,p=>{ bR.set(R_REAL*RS*p); const o=place(); vR.setAttribute('x',o.rx); vR.setAttribute('y',o.ry-40); vR.textContent=Math.round(R_REAL*p); vR.setAttribute('opacity',p>.15?1:0);
-    if(p>=1){ const bx=o.rx+70, y1=o.py+10, y2=o.ry+10; brl.setAttribute('d','M'+bx+' '+y1+'H'+(bx+14)+'V'+y2+'H'+bx); gal.setAttribute('x',bx+28); gal.setAttribute('y',(y1+y2)/2+8); brk.setAttribute('opacity',1);} });
+  brk.setAttribute('opacity',0);
+  RBAR.forEach((b,i)=>anim(900,i*500,p=>{ const v=b.v*p, y=ryv(v); b.rect.setAttribute('y',y); b.rect.setAttribute('height',RB.y1-y); b.val.setAttribute('x',+b.rect.getAttribute('x')+55); b.val.setAttribute('y',y-12); b.val.textContent=Math.round(v); }));
+  later(()=>brk.setAttribute('opacity',1),1500);
+  later(playRisk,5500);
 }
 
 /* ═════════ View: RMSE pada contoh hipotetis (bukan data) ═════════ */
