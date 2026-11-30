@@ -176,7 +176,6 @@ svg.vz{display:block;width:100%;height:526px}
 .cc.tg{color:#1c1305;background:var(--amber);border-color:var(--amber);font-weight:500}
 .note{margin-top:14px;font-size:17px;color:var(--mute);line-height:1.4;opacity:0;transition:opacity .6s ease .6s}
 .on .sbox,.on .col,.on .note{opacity:1;transform:none}
-.tabs{position:absolute;left:74px;top:14px;z-index:4}
 .eda{position:absolute;left:0;right:0;top:56px;bottom:0}
 .lk{opacity:0;transition:opacity .5s ease}
 .lk.on{opacity:1}
@@ -202,15 +201,13 @@ svg.go .bar{transform:scaleY(1)}
   <div class="copy">
     <div class="blk" id="b1"><span class="lbl">01 · Struktur Dataset</span>
       <p>Dataset mencakup <b>12 stasiun</b> pemantau dengan data 35.064 jam per stasiun (Maret 2013 sampai Februari 2017), menghasilkan total <b>420.768 baris</b> dan 18 variabel waktu, polutan, serta cuaca.</p></div>
-    <div class="blk" id="b2"><span class="lbl">02 · Penyusunan Sampel Latih</span>
-      <p>Model regresi membaca data per baris. Karena itu, riwayat hingga jam t diringkas menjadi <b>29 fitur</b>: polutan dan cuaca saat ini, <em>lag</em> PM2.5, <em>rolling mean</em>, serta siklus waktu (sinus dan kosinus), untuk memprediksi <b>target</b> PM2.5 pada jam t+24.</p></div>
+    <div class="blk" id="b2"><span class="lbl">02 · Pembentukan Fitur &amp; Target</span>
+      <p>Setiap baris sampel latih berisi <b>29 fitur</b> (kondisi polutan dan cuaca saat ini, <em>lag</em> PM2.5, <em>rolling mean</em>, dan siklus waktu) hingga jam t sebagai input untuk memprediksi satu <b>target</b> PM2.5 pada jam t+24.</p></div>
     <div class="blk" id="b3"><span class="lbl">03 · Pencegahan Kebocoran Data</span>
       <p>Seluruh fitur wajib berasal dari waktu ≤ jam t, termasuk <em>rolling mean</em> yang jendelanya berhenti di jam t. Median untuk imputasi dihitung dari data latih saja. Menggunakan informasi setelah jam t memicu <em>data leakage</em>, sehingga skor validasi tampak lebih baik daripada kenyataan dan model gagal saat diterapkan.</p></div>
-    <div class="blk" id="b4"><span class="lbl">04 · Pola &amp; Distribusi Data</span>
-      <p>Distribusi PM2.5 condong ke kanan (<em>right-skewed</em>) dengan <b>median 57</b> dan rata-rata 81,1 µg/m³. Lonjakan polusi ekstrem inilah yang menarik rata-rata dan mendominasi galat RMSE.</p></div>
-    <div class="blk" id="b5"><span class="lbl">05 · Penanganan Data Hilang</span>
+    <div class="blk" id="b4"><span class="lbl">04 · Penanganan Data Hilang</span>
       <p>Terdapat <b>2,16%</b> jam dengan nilai PM2.5 kosong. Karena uji imputasi <em>forward fill</em> (0 sampai 24 jam) tidak memberi peningkatan yang dapat dibedakan dari <em>noise</em>, data dibiarkan <b>tanpa <em>forward fill</em></b>.</p></div>
-    <div class="blk" id="b6"><span class="lbl">06 · Hasil Praproses</span>
+    <div class="blk" id="b5"><span class="lbl">05 · Hasil Praproses</span>
       <p>Tahap ini menghasilkan <b>246.798</b> baris data latih (dari 9 stasiun, 29 fitur), sementara <b>82.151</b> baris data uji disisihkan dan tidak disentuh dalam proses eksplorasi.</p></div>
   </div>
 
@@ -237,10 +234,6 @@ svg.go .bar{transform:scaleY(1)}
       <div class="view" id="v-row">
         <svg class="vz" id="svg-row" viewBox="0 0 942 526"></svg>
         <div class="sw" id="lk" style="position:absolute;left:74px;top:456px;opacity:0;pointer-events:none;transition:opacity .4s ease"><button data-m="aman" class="on">Aman: hanya jam t ke kiri</button><button data-m="bocor">Bocor: pakai jam t+1</button></div>
-      </div>
-      <div class="view" id="v-eda">
-        <div class="sw tabs" id="tabs"><button data-t="sebaran" class="on">Sebaran</button><button data-t="bulan">Per bulan</button><button data-t="jam">Per jam</button></div>
-        <svg class="vz" id="svg-eda" viewBox="0 0 942 526" style="position:absolute;left:0;top:0"></svg>
       </div>
       <div class="view" id="v-gap"><svg class="vz" id="svg-gap" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-flow"><svg class="vz" id="svg-flow" viewBox="0 0 942 526"></svg></div>
@@ -311,7 +304,6 @@ function drawAxes(g){
 const linePath=(a,b)=>{let d='';for(let i=a;i<=b;i++)d+=(i===a?'M':'L')+xs(i).toFixed(1)+' '+ys(EX[i]).toFixed(1);return d;};
 const areaPath=(a,b)=>linePath(a,b)+'L'+xs(b).toFixed(1)+' '+CY1+'L'+xs(a).toFixed(1)+' '+CY1+'Z';
 
-const HIST={"tepi": [0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400], "jumlah": [57039, 39525, 30467, 25708, 21014, 16244, 12664, 9752, 7620, 5724, 4488, 3807, 2962, 2386, 1814, 1430, 1063, 728, 589, 1990], "lebih_dari_400": 1550}, BULAN=[88, 94, 95, 73, 67, 73, 73, 57, 65, 96, 94, 99], JAM=[89, 88, 86, 84, 81, 78, 76, 75, 77, 78, 79, 79, 78, 77, 77, 75, 75, 76, 78, 83, 88, 90, 90, 89], RING=null;
 const MONO='JetBrains Mono,Consolas,monospace', SANS='Space Grotesk,Segoe UI,sans-serif';
 const tx=(g,t,a,s=14,fill='#80849a',ex={})=>{const e=mk('text',Object.assign({x:a[0],y:a[1],fill,'font-size':s,'font-family':MONO},ex),g);e.textContent=t;return e;};
 const tt=$('#tt');
@@ -423,55 +415,6 @@ hit.addEventListener('pointermove',e=>{if(drag)setFromEv(e);});
 hit.addEventListener('pointerup',()=>{drag=false;}); hit.addEventListener('pointercancel',()=>{drag=false;});
 $$('#lk button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();leak=b.dataset.m==='bocor';$$('#lk button').forEach(x=>x.classList.toggle('on',x===b));placeT();}));
 
-/* ═════════ View EDA: sebaran, bulan, jam ═════════ */
-const se=$('#svg-eda'); const EG={sebaran:mk('g',{},se),bulan:mk('g',{},se),jam:mk('g',{},se)};
-const EX0=74, EX1=872, EY1=400, EY0=70;
-function axisY(g,max,ticks,fmtv){ ticks.forEach(v=>{ const y=EY1-v/max*(EY1-EY0);
-  mk('line',{x1:EX0,x2:EX1,y1:y,y2:y,stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)'},g);
-  tx(g,fmtv(v),[EX0-12,y+1],14,'#80849a',{'text-anchor':'end','dominant-baseline':'central'}); }); }
-// sebaran
-(function(){ const g=EG.sebaran, N=HIST.jumlah.length+1, bw=(EX1-EX0)/N; const cnt=HIST.jumlah.concat([HIST.lebih_dari_400]); const max=Math.ceil(Math.max(...cnt)/10000)*10000;
-  axisY(g,max,[0,10000,20000,30000,40000,50000].filter(v=>v<=max),v=>v===0?'0':(v/1000)+' rb');
-  tx(g,'JUMLAH JAM-STASIUN',[EX1,EY0-26],13,'#80849a',{'letter-spacing':'.1em','text-anchor':'end'});
-  cnt.forEach((c,i)=>{ const h=c/max*(EY1-EY0), x=EX0+i*bw; const tail=i===cnt.length-1;
-    const r=mk('rect',{class:'bar bar-h',x:x+2,y:EY1-h,width:bw-4,height:h,fill:tail?'#ffc266':'#7db4ff','fill-opacity':tail?.9:.7},g); r.style.setProperty('--d',(i*25)+'ms');
-    const lo=tail?400:HIST.tepi[i], hi=tail?null:HIST.tepi[i+1];
-    const hit=mk('rect',{x:x,y:EY0,width:bw,height:EY1-EY0,fill:'transparent'},g);
-    hit.addEventListener('mousemove',ev=>tip('<small>PM2.5 '+(tail?'400 atau lebih':lo+' sampai '+hi)+'</small>'+fmt(c)+' jam-stasiun',ev)); hit.addEventListener('mouseleave',tipOff); });
-  [0,100,200,300,400].forEach(v=>tx(g,v===400?'400+':v,[EX0+v/20*bw,EY1+24],14,'#80849a',{'text-anchor':'middle'}));
-  tx(g,'PM2.5 (µg/m³)',[EX1,EY1+50],13,'#80849a',{'text-anchor':'end','letter-spacing':'.1em'});
-  const xv=v=>EX0+v/20*bw;
-  [[57,'MEDIAN 57','#f1f2f6',EY0+4],[81.1,'RATA-RATA '+fd(81.1),'#ffc266',EY0+30]].forEach(([v,l,c,yy])=>{
-    mk('line',{x1:xv(v),x2:xv(v),y1:yy+8,y2:EY1,stroke:c,'stroke-width':1.6,'stroke-dasharray':'5 5'},g);
-    tx(g,l,[xv(v)+8,yy+16],14,c,{'letter-spacing':'.08em'}); });
-})();
-// bulan
-(function(){ const g=EG.bulan, N=12, bw=(EX1-EX0)/N, max=120, M=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-  axisY(g,max,[0,40,80,120],v=>v); tx(g,'RATA-RATA PM2.5 (µg/m³)',[EX1,EY0-26],13,'#80849a',{'letter-spacing':'.1em','text-anchor':'end'});
-  const hi=BULAN.indexOf(Math.max(...BULAN)), lo=BULAN.indexOf(Math.min(...BULAN));
-  BULAN.forEach((v,i)=>{ const h=v/max*(EY1-EY0), x=EX0+i*bw; const col=i===hi?'#ffc266':(i===lo?'#c4dcff':'#7db4ff');
-    const r=mk('rect',{class:'bar',x:x+7,y:EY1-h,width:bw-14,height:h,fill:col,'fill-opacity':(i===hi||i===lo)?.95:.55},g); r.style.setProperty('--d',(i*50)+'ms');
-    tx(g,M[i],[x+bw/2,EY1+24],14,'#80849a',{'text-anchor':'middle'});
-    tx(g,v,[x+bw/2,EY1-h-10],16,(i===hi||i===lo)?col:'#c4c7d4',{'text-anchor':'middle','font-weight':500}); }); })();
-// jam
-(function(){ const g=EG.jam, N=24, bw=(EX1-EX0)/N, max=120;
-  axisY(g,max,[0,40,80,120],v=>v); tx(g,'RATA-RATA PM2.5 (µg/m³)',[EX1,EY0-26],13,'#80849a',{'letter-spacing':'.1em','text-anchor':'end'});
-  const hi=JAM.indexOf(Math.max(...JAM)), lo=JAM.indexOf(75);
-  JAM.forEach((v,i)=>{ const h=v/max*(EY1-EY0), x=EX0+i*bw; const col=i===hi?'#ffc266':(i===16?'#c4dcff':'#7db4ff');
-    const r=mk('rect',{class:'bar',x:x+3,y:EY1-h,width:bw-6,height:h,fill:col,'fill-opacity':(i===hi||i===16)?.95:.55},g); r.style.setProperty('--d',(i*22)+'ms');
-    if((i%3===0&&Math.abs(i-16)>1)||i===hi||i===16) tx(g,String(i).padStart(2,'0')+'.00',[x+bw/2,EY1+24],12,(i===hi||i===16)?col:'#80849a',{'text-anchor':'middle'});
-    if(i===hi||i===16) tx(g,v,[x+bw/2,EY1-h-10],16,col,{'text-anchor':'middle','font-weight':500}); }); })();
-const TAB_CAP={
- sebaran:['Median · rata-rata','57 <span class="u">·</span> 81,1<span class="u">µg/m³</span>','Distribusi PM2.5 condong ke kanan: mayoritas jam berada di level rendah, namun sedikit lonjakan ekstrem akan <b>mendominasi RMSE</b>.'],
- bulan:['Tertinggi · terendah','Des 99 <span class="u">·</span> Agu 57<span class="u">µg/m³</span>','Pola musiman terlihat jelas: rata-rata tertinggi terjadi pada <b>Desember</b> (99 µg/m³) dan terendah pada <b>Agustus</b> (57 µg/m³).'],
- jam:['Tertinggi · terendah','21.00 <span class="u">·</span> 16.00','Variasi per jam dalam sehari cenderung landai: tertinggi pukul <b>21.00</b> (90) dan terendah pukul <b>16.00</b> (75), jauh lebih kecil dibanding fluktuasi antarmusim.']};
-let tab='sebaran';
-function setTab(t,animate){ tab=t; $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  Object.keys(EG).forEach(k=>{EG[k].style.display=k===t?'':'none';});
-  se.classList.remove('go'); void se.getBoundingClientRect(); setTimeout(()=>se.classList.add('go'),60);
-  readoutNow(TAB_CAP[t][0],TAB_CAP[t][1]); caption(TAB_CAP[t][2]); }
-$$('#tabs button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setTab(b.dataset.t);}));
-
 /* ═════════ View nilai hilang ═════════ */
 const sg=$('#svg-gap'); const GAPS=[['1 jam',996],['2 sampai 3 jam',505],['4 sampai 6 jam',127],['7 sampai 24 jam',80],['lebih dari 24 jam',22]];
 (function(){ const g=mk('g',{},sg), GX0=74, GX1=872, GY1=380, GY0=84, bw=(GX1-GX0)/5, max=1200;
@@ -511,27 +454,26 @@ OUT.forEach((o,i)=>{ const x=44+i*434, g=mk('g',{transform:'translate('+x+',260)
 const conn=mk('path',{d:'M776 172V232H242V256M776 232H676V256',fill:'none',stroke:'#80849a','stroke-width':2,'stroke-dasharray':'5 5'},gf); conn.style.opacity=0; conn.style.transition='opacity .5s ease .8s'; FB.push(conn);
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 6 · Dataset','Gambar 7 · Satu baris latihan','Gambar 8 · Aturan fitur','Gambar 9 · Apa yang tampak di data','Gambar 10 · Nilai hilang','Gambar 11 · Alur praproses'];
-const VIEWS=['v-data','v-row','v-row','v-eda','v-gap','v-flow'];
+const FIG=['Gambar 6 · Dataset','Gambar 7 · Satu baris latihan','Gambar 8 · Aturan fitur','Gambar 9 · Nilai hilang','Gambar 10 · Alur praproses'];
+const VIEWS=['v-data','v-row','v-row','v-gap','v-flow'];
 function setView(i){
   $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i]));
   $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>');
   $('#v-data').classList.toggle('on',i===0); $('#dgrid').classList.toggle('on',i===0);
   const lk=$('#lk'); lk.style.opacity=i===2?1:0; lk.style.pointerEvents=i===2?'auto':'none';
   gC.style.opacity=i===1?1:0; gC.style.pointerEvents=i===1?'auto':'none'; hov=null;
-  se.classList.toggle('go',i===3); sg.classList.toggle('go',i===4);
-  FB.forEach(e=>{ const on=i===5; if(e.tagName==='path'){e.style.opacity=on?1:0;} else {e.style.opacity=on?1:0;e.style.transform=on?'none':'translateY(14px)';} });
+  sg.classList.toggle('go',i===3);
+  FB.forEach(e=>{ const on=i===4; if(e.tagName==='path'){e.style.opacity=on?1:0;} else {e.style.opacity=on?1:0;e.style.transform=on?'none':'translateY(14px)';} });
   tipOff();
 }
 const STEPS=[
   ()=>{ blocks(0); setView(0); readoutNow('Baris data','420.768'); caption('Satu baris = satu jam di satu stasiun. Kolom kuning, <b>PM2.5</b>, merupakan variabel target yang diprediksi.'); },
   ()=>{ blocks(1); mode=1; leak=false; setView(1); placeT(); readoutNow('Satu baris latihan','29 fitur <span class="u">→</span> 1 target'); caption('<b>Fitur</b> (biru): yang sudah terukur sampai jam t, termasuk riwayat PM2.5 (titik biru). <b>Target</b> (kuning): PM2.5 24 jam kemudian. Seret garis putih, lalu arahkan kursor ke tiap kelompok fitur di bawah.'); },
   ()=>{ blocks(2); mode=2; setView(2); placeT(); readoutNow('Fitur boleh dari','≤ jam t'); caption('Fitur <b>tidak boleh</b> memakai data sesudah jam t. Seret garis putih, lalu coba tombol <b>Bocor</b> di kiri bawah.'); },
-  ()=>{ blocks(3); setView(3); setTab('sebaran'); },
-  ()=>{ blocks(4); setView(4); readoutNow('Rentang nilai hilang PM2.5','1.730'); caption('<b>87%</b> rentang nilai hilang hanya berdurasi 1 sampai 3 jam (terpanjang 343 jam). Strategi yang diambil: tanpa <em>forward fill</em>, menghapus baris dengan target kosong, serta mengisi fitur kosong memakai median di dalam <em>pipeline</em>.'); },
-  ()=>{ blocks(5); setView(5); readoutNow('Baris latih','246.798'); caption('Hasil Tahap 2: <b>246.798</b> baris latih dengan 29 fitur. <b>82.151</b> baris uji disisihkan, belum pernah disentuh.'); }
+  ()=>{ blocks(3); setView(3); readoutNow('Rentang nilai hilang PM2.5','1.730'); caption('<b>87%</b> rentang nilai hilang hanya berdurasi 1 sampai 3 jam (terpanjang 343 jam). Strategi yang diambil: tanpa <em>forward fill</em>, menghapus baris dengan target kosong, serta mengisi fitur kosong memakai median di dalam <em>pipeline</em>.'); },
+  ()=>{ blocks(4); setView(4); readoutNow('Baris latih','246.798'); caption('Hasil Tahap 2: <b>246.798</b> baris latih dengan 29 fitur. <b>82.151</b> baris uji disisihkan, belum pernah disentuh.'); }
 ];
-function RESET_HOOK(){ tIdx=106; leak=false; mode=1; $$('#lk button').forEach((b,i)=>b.classList.toggle('on',i===0)); $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); $('#dgrid').classList.remove('on'); FB.forEach(e=>{e.style.opacity=0;}); se.classList.remove('go'); sg.classList.remove('go'); }
+function RESET_HOOK(){ tIdx=106; leak=false; mode=1; $$('#lk button').forEach((b,i)=>b.classList.toggle('on',i===0)); $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); $('#dgrid').classList.remove('on'); FB.forEach(e=>{e.style.opacity=0;}); sg.classList.remove('go'); }
 
 
 /* ═════════ Progres bawah ═════════ */

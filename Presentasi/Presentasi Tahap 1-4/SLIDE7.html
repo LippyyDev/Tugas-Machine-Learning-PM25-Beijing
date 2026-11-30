@@ -276,7 +276,7 @@ const fd1=v=>fd(v,1), fd2=v=>fd(v,2);
 const clear=g=>{while(g.firstChild)g.removeChild(g.firstChild);};
 const lbl={ridge:'Ridge',rf:'Random forest'};
 
-/* ═════════ Gambar 32: kurva belajar (dua langkah: kurva, lalu diagnosis) ═════════ */
+/* ═════════ Gambar 31: kurva belajar (dua langkah: kurva, lalu diagnosis) ═════════ */
 const sl=$('#svg-lc'); let lcM='ridge', annOn=false, gLeg=null, gAnn=null, gRef=null, refM=null;
 const LX0=110, LX1=730, LY0=64, LY1=384, LMIN=0, LMAX=120;
 const lx=f=>LX0+(f-0.1)/0.9*(LX1-LX0), ly=v=>LY1-(v-LMIN)/(LMAX-LMIN)*(LY1-LY0);
@@ -329,7 +329,7 @@ $$('#sw-lc button').forEach(b=>b.addEventListener('click',()=>{ lcM=b.dataset.m;
 
 function setRef(r){ refM=r||null; $$('#sw-ref button').forEach(b=>b.classList.toggle('on',(b.dataset.r||null)===refM)); drawLC(); }
 $$('#sw-ref button').forEach(b=>b.addEventListener('click',()=>setRef(b.dataset.r)));
-/* ═════════ Gambar 33: alur pengujian ═════════ */
+/* ═════════ Gambar 32: alur pengujian ═════════ */
 const sp=$('#svg-prot'); const protG=[];
 (function(){
   const cards=[
@@ -353,7 +353,7 @@ const sp=$('#svg-prot'); const protG=[];
 })();
 function revealProt(){ protG.forEach(g=>g.style.opacity=0); protG.forEach((g,i)=>later(()=>{g.style.opacity=1;},180+i*260)); }
 
-/* ═════════ Gambar 34: RMSE di data uji ═════════ */
+/* ═════════ Gambar 33: RMSE di data uji ═════════ */
 const su=$('#svg-uji'); let ujiM=0;
 const UX0=100, UX1=900, UY0=64, UY1=384, SLOTW=(UX1-UX0)/3, BWU=58;
 const GR=[['semua','12 stasiun (semua)',TXT],['stasiun_latih','9 stasiun latih',TXT],['stasiun_uji','3 stasiun uji',AMB]];
@@ -378,7 +378,7 @@ function drawUji(){
 }
 function ujiReadout(){ const g=D.uji.semua; readoutNow('RMSE uji, Ridge',fd2(g.ridge[ujiM])+' <span class="u">vs naive '+fd2(g.naive[ujiM])+'</span>'); }
 
-/* ═════════ Gambar 35: RMSE uji per stasiun ═════════ */
+/* ═════════ Gambar 34: RMSE uji per stasiun ═════════ */
 const ss=$('#svg-st');
 (function(){
   const SX=232, SC=5.0, sx=v=>SX+v*SC, RH=34;
@@ -401,7 +401,7 @@ const ss=$('#svg-st');
   mk('rect',{x:760,y:y+30,width:14,height:14,fill:AMB},ss); tx(ss,'Ridge, stasiun uji',[782,y+42],13,BODY);
 })();
 
-/* ═════════ Gambar 36: batasan, puncak polusi dan upaya perbaikan ═════════ */
+/* ═════════ Gambar 35: batasan, puncak polusi dan upaya perbaikan ═════════ */
 const sb=$('#svg-bat');
 (function(){
   const X0=84, X1=470, Y0=70, Y1=360, xr=v=>X0+(v-70)/(84-70)*(X1-X0), yr=v=>Y1-v/0.6*(Y1-Y0);
@@ -437,7 +437,7 @@ const sb=$('#svg-bat');
 })();
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 32 · Kurva belajar','Gambar 32 · Membaca kurva belajar','Gambar 33 · Alur pengujian','Gambar 34 · RMSE di data uji','Gambar 35 · RMSE uji per stasiun','Gambar 36 · Batasan: puncak polusi'];
+const FIG=['Gambar 31 · Kurva belajar','Gambar 31 · Membaca kurva belajar','Gambar 32 · Alur pengujian','Gambar 33 · RMSE di data uji','Gambar 34 · RMSE uji per stasiun','Gambar 35 · Batasan: puncak polusi'];
 const VIEWS=['v-lc','v-lc','v-prot','v-uji','v-st','v-bat'];
 let curStep=0;
 function setView(i){ curStep=i; $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff();
