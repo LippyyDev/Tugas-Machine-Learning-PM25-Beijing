@@ -63,4 +63,4 @@ Tidak bisa:
 - [x] Persetujuan penulis atas protokol ini sudah ada (29 Nov 2026).
 - [ ] Tiga stasiun uji sudah ditetapkan dengan aturan tertulis, dan tidak ada datanya yang dipakai untuk latih atau *tuning*.
 - [x] `Hasil/Tabel/log_pembukaan_data_uji.csv` belum ada atau belum memuat berkas yang sama (dicek sebelum pembukaan, 29 Nov 2026).
-- [ ] Sebelum menutup: log di-*commit* bersama prediksi uji dan skor pertama.
+- [x] Sebelum menutup: log di-*commit* bersama prediksi uji dan skor pertama (29 Nov 2026). Pembukaan tambahan 30 Nov 2026 (Tahap 7) juga tercatat di log.

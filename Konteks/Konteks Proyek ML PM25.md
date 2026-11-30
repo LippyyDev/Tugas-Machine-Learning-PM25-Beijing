@@ -486,9 +486,9 @@ Proyek dikerjakan sendiri. Prinsip: **boleh dibantu, wajib paham.**
 - [ ] Ada *learning curve* dan diagnosis bias dan varians.
 
 **Analisis dan etika**
-- [ ] Ada analisis pola kesalahan, bukan hanya angka.
-- [ ] Ada interpretasi fitur penting yang dikaitkan dengan pengetahuan domain.
-- [ ] Empat pertanyaan etis di Tahap 7 dijawab.
+- [x] Ada analisis pola kesalahan, bukan hanya angka.
+- [x] Ada interpretasi fitur penting yang dikaitkan dengan pengetahuan domain.
+- [x] Empat pertanyaan etis di Tahap 7 dijawab.
 - [ ] Umpan balik dari Pertemuan 13 sudah ditindaklanjuti dan dijelaskan.
 
 **Berkas**

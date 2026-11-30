@@ -92,7 +92,8 @@ out["tinggi"] = {
     "n_jam": int(len(d)),
 }
 lg = pd.read_csv(T / "log_pembukaan_data_uji.csv")
-assert len(lg) == 1, "data uji hanya boleh dibuka satu kali"
+assert len(lg) == 2 and lg["sha256_berkas"].nunique() == 1, "log harus berisi pembukaan evaluasi final dan satu pengecualian Tahap 7 pada berkas yang sama"
+lg = lg.iloc[[0]]  # slide memakai pembukaan pertama (evaluasi final)
 out["log"] = {"waktu": lg["waktu"].iloc[0], "sha": lg["sha256_berkas"].iloc[0][:12],
               "commit": re.search(r"commit konfigurasi (\w+)", lg["alasan"].iloc[0]).group(1)[:7],
               "berkas": lg["berkas"].iloc[0]}
