@@ -183,9 +183,9 @@ svg .fade{transition:opacity .45s ease}
 
   <div class="copy">
     <div class="blk" id="b1"><span class="lbl">01 · Pemilihan Model Lanjutan</span>
-      <p>Dua model dipilih berdasarkan kecocokannya dengan karakteristik data. <b>Ridge Regression</b> digunakan karena penalti L2-nya mampu menjaga stabilitas koefisien dan mencegah <em>overfitting</em> pada fitur-fitur yang saling berkorelasi. <b><em>Random Forest</em></b> dipilih karena mampu menangkap pola kompleks serta tahan terhadap nilai ekstrem (<em>outlier</em>).</p></div>
+      <p>Dua model dipilih berdasarkan kecocokannya dengan karakteristik data. <b>Ridge Regression</b>: penalti L2-nya menjaga stabilitas koefisien dan mencegah <em>overfitting</em> pada fitur yang saling berkorelasi. <b><em>Random Forest</em></b>: mampu menangkap pola kompleks dan tahan terhadap nilai ekstrem (<em>outlier</em>).</p></div>
     <div class="blk" id="b2"><span class="lbl">02 · Mengapa Dua Model Dibandingkan</span>
-      <p>Kedua model dievaluasi pada <em>fold</em> yang sama dengan <em>baseline</em>, <b>bukan untuk mencari model terbaik secara mutlak</b>, melainkan untuk menguji pola hubungan data: apakah kadar PM2.5 jam t+24 lebih akurat diprediksi melalui pendekatan linear (Ridge) atau interaksi cuaca nonlinear (<em>Random Forest</em>).</p></div>
+      <p>Kedua model dievaluasi pada <em>fold</em> yang sama dengan <em>baseline</em>, <b>bukan untuk mencari model terbaik secara mutlak</b>, melainkan menguji pola hubungan data: apakah PM2.5 jam t+24 lebih akurat diprediksi lewat pendekatan linear (Ridge) atau interaksi cuaca nonlinear (<em>Random Forest</em>).</p></div>
     <div class="blk" id="b3"><span class="lbl">03 · Ridge</span>
       <p><b>Ridge</b> adalah model linear yang <b>mengecilkan semua bobot</b> fitur, tetapi tidak ada yang jadi nol.</p></div>
     <div class="blk" id="b4"><span class="lbl">04 · <em>Random Forest</em></span>
