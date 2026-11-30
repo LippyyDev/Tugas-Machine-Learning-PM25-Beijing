@@ -335,9 +335,11 @@ RF.forEach((v,i)=>{ const x=BX0+i*SLOT+(SLOT-BW)/2, h=BY1-by(v), col=WIN[i]?AMB:
   const hr=mk('rect',{x:BX0+i*SLOT,y:BY0-10,width:SLOT,height:BY1-BY0+10,fill:'transparent',class:'hov'},sf);
   const n=TRAIN[i];
   hr.addEventListener('mousemove',ev=>tip('<small>Fold '+(i+1)+' · validasi '+dstr(n+GAPH)+' sampai '+dstr(n+GAPH+VAL-1)+'</small>RMSE '+fd1(v),ev)); hr.addEventListener('mouseleave',tipOff); });
-mk('rect',{x:BX0,y:455,width:14,height:14,fill:AMB,'fill-opacity':.8},sf); tx(sf,'Musim dingin',[BX0+24,467],14,'#c4c7d4');
-mk('rect',{x:BX0+200,y:455,width:14,height:14,fill:BLUE,'fill-opacity':.8},sf); tx(sf,'Musim hangat',[BX0+224,467],14,'#c4c7d4');
-mk('line',{x1:BX0+400,x2:BX0+426,y1:462,y2:462,stroke:'#f1f2f6','stroke-width':1.8,'stroke-dasharray':'5 4'},sf); tx(sf,'Rata-rata',[BX0+436,467],14,'#c4c7d4');
+[['Musim dingin','sq',AMB],['Musim hangat','sq',BLUE],['Rata-rata','ln','#f1f2f6']].forEach(([t,k,c],n)=>{
+  const colW=(BX1-BX0)/3, iw=34, cw=t.length*10.4, x0=BX0+n*colW+(colW-(iw+cw))/2, cy=466;
+  if(k==='sq') mk('rect',{x:x0,y:cy-9,width:18,height:18,fill:c,'fill-opacity':.85},sf);
+  else mk('line',{x1:x0-4,x2:x0+24,y1:cy,y2:cy,stroke:c,'stroke-width':2.2,'stroke-dasharray':'6 4'},sf);
+  tx(sf,t,[x0+iw,cy],17,'#c4c7d4',{'dominant-baseline':'central'}); });
 
 /* ═════════ V2: RMSE dan MAE ═════════ */
 const sm=$('#svg-mae'); const MX0=214, MX1=840, MSC=(MX1-MX0)/130, mxv=v=>MX0+v*MSC;
