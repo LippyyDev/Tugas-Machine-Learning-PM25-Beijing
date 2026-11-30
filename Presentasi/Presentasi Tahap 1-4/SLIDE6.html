@@ -417,7 +417,7 @@ function animA(){ anim(SCN[6],ms=>{
 /* ═════════ Gambar 19: linear lawan nonlinear pada satu fitur, dengan sebaran titik nyata ═════════ */
 const sb=$('#svg-banding'); const GB=[]; const gB=fade(sb); GB.push(gB);
 const CX0=84, CX1=900, CY0=44, CY1=350, CYM=300, cxx=v=>CX0+(v+35)/65*(CX1-CX0), cyy=v=>CY1-v/CYM*(CY1-CY0);
-tx(gB,'SATU FITUR SAJA: TITIK EMBUN DAN PM2.5 JAM t+24 (µg/m³)',[24,22],13,GREY,{'letter-spacing':'.1em'});
+tx(gB,'TITIK EMBUN DAN PM2.5 JAM t+24 (µg/m³)',[24,22],13,GREY,{'letter-spacing':'.1em'});
 [0,100,200,300].forEach(v=>{ mk('line',{x1:CX0,x2:CX1,y1:cyy(v),y2:cyy(v),stroke:'rgba(255,255,255,.1)'},gB); tx(gB,String(v),[CX0-10,cyy(v)+4],12,GREY,{'text-anchor':'end'}); });
 [-30,-20,-10,0,10,20,30].forEach(v=>tx(gB,String(v),[cxx(v),CY1+22],12,GREY,{'text-anchor':'middle'}));
 tx(gB,'titik embun (°C)',[(CX0+CX1)/2,CY1+42],13,GREY,{'text-anchor':'middle'});
@@ -429,16 +429,15 @@ const lineB=mk('polyline',{points:D6.garis_x.map((x,i)=>cxx(x)+','+cyy(D6.garis_
 const treeB=mk('polyline',{points:D6.garis_x.map((x,i)=>cxx(x)+','+cyy(D6.garis_pohon[i])).join(' '),fill:'none',stroke:AMB,'stroke-width':4},gB);
 const lenL=lineB.getTotalLength(), lenT=treeB.getTotalLength();
 [lineB,treeB].forEach((l,k)=>{ const L=k?lenT:lenL; l.setAttribute('stroke-dasharray',L); l.setAttribute('stroke-dashoffset',L); });
-const gLg0=mk('g',{opacity:0},gB), gLg1=mk('g',{opacity:0},gB), gLg2=mk('g',{opacity:0},gB), gNt=mk('g',{opacity:0},gB);
-tx(gLg0,'Titik abu-abu: jam nyata. Titik putih: rata-rata tiap kelompok titik embun.',[24,CY1+72],14,'#c4c7d4',{'font-family':SANS});
-mk('line',{x1:24,x2:62,y1:CY1+96,y2:CY1+96,stroke:BLUE,'stroke-width':4},gLg1);
-tx(gLg1,'Linear (pendekatan Ridge): satu garis lurus, RMSE '+fd(D6.rmse_linear,2),[72,CY1+101],15,BLUE,{'font-family':SANS});
-mk('line',{x1:24,x2:62,y1:CY1+120,y2:CY1+120,stroke:AMB,'stroke-width':4},gLg2);
-tx(gLg2,'Nonlinear (dasar Random Forest): garis bertangga, RMSE '+fd(D6.rmse_pohon,2),[72,CY1+125],15,AMB,{'font-family':SANS});
-tx(gNt,'Pola naik lalu turun nyata, tetapi titiknya tersebar lebar, jadi selisih RMSE kecil.',[24,CY1+150],14,'#f1f2f6',{'font-family':SANS});
-tx(gB,'Ilustrasi satu fitur, dalam sampel, data latih. Bukan hasil model akhir (29 fitur). Titik di atas 300 tidak digambar.',[24,CY1+172],12,GREY,{});
+const gLg1=mk('g',{opacity:0},gB), gLg2=mk('g',{opacity:0},gB), gNt=mk('g',{opacity:0},gB);
+mk('line',{x1:24,x2:62,y1:CY1+74,y2:CY1+74,stroke:BLUE,'stroke-width':4},gLg1);
+tx(gLg1,'Garis lurus (Ridge)',[72,CY1+79],15,BLUE,{'font-family':SANS});
+mk('line',{x1:24,x2:62,y1:CY1+100,y2:CY1+100,stroke:AMB,'stroke-width':4},gLg2);
+tx(gLg2,'Bertangga (pohon)',[72,CY1+105],15,AMB,{'font-family':SANS});
+tx(gNt,'Polanya ada, tetapi titik tersebar lebar.',[24,CY1+134],14,'#f1f2f6',{'font-family':SANS});
+tx(gB,'Ilustrasi satu fitur, bukan hasil model. Titik di atas 300 tidak digambar.',[24,CY1+158],12,GREY,{});
 function animB(){ anim(12000,ms=>{
-  awan.forEach((d,i)=>d.setAttribute('opacity',seg(ms,i*3,i*3+250)*.4)); gLg0.setAttribute('opacity',seg(ms,1200,1700));
+  awan.forEach((d,i)=>d.setAttribute('opacity',seg(ms,i*3,i*3+250)*.4)); 
   dotsB.forEach((d,k)=>d.setAttribute('opacity',seg(ms,2600+k*90,2850+k*90)));
   const a=seg(ms,4300,5500); lineB.setAttribute('stroke-dashoffset',lenL*(1-a)); gLg1.setAttribute('opacity',seg(ms,4300,4700));
   const b=seg(ms,6300,8300); treeB.setAttribute('stroke-dashoffset',lenT*(1-b)); gLg2.setAttribute('opacity',seg(ms,6300,6700));
@@ -585,7 +584,7 @@ const GAPS=[300,260,300,160,90,260];
 function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff(); play(GRP[i], GAPS[i]); }
 const STEPS=[
   ()=>{ blocks(0); setView(0); animA(); readoutNow('Studi kasus','satu <span class=\"u\">jam nyata</span>'); caption('Satu jam nyata diramal dua model. Ridge menjumlahkan sumbangan fitur, Random Forest merata-ratakan jawaban banyak pohon.'); },
-  ()=>{ blocks(1); setView(1); animB(); readoutNow('Dibandingkan','linear <span class="u">vs</span> nonlinear'); caption('Titik embun dan PM2.5 jam t+24 berpola naik lalu turun. Garis lurus tidak mengikutinya, pohon mengikutinya, tetapi selisih RMSE kecil. Ilustrasi satu fitur, <b>bukan hasil model</b>.'); },
+  ()=>{ blocks(1); setView(1); animB(); readoutNow('Dibandingkan','linear <span class="u">vs</span> nonlinear'); caption('Garis lurus tidak mengikuti pola naik lalu turun, pohon mengikutinya. Ilustrasi satu fitur, <b>bukan hasil model</b>.'); },
   ()=>{ blocks(2); setView(2); animG(); readoutNow('Konfigurasi','11 <span class="u">diuji</span>'); caption('Tiap konfigurasi diuji di 5 <em>fold</em> validasi. Dipilih yang RMSE rata-ratanya paling rendah (kuning).'); },
   ()=>{ blocks(3); setView(3); animT(); readoutNow('RMSE terbaik','72,83 · 72,91 <span class="u">µg/m³</span>'); caption('Ridge hampir tidak berubah terhadap <em>alpha</em>, <em>random forest</em> berubah jelas. Kedua yang terbaik ada di tepi batas pencarian, jadi nilai di luar daftar belum diuji.'); },
   ()=>{ blocks(4); setView(4); readoutNow('Rata-rata 5 fold','86,82 · 72,83 · 72,91'); caption('Di <b>setiap</b> <em>fold</em>, kedua model lebih rendah dari <em>naive</em>. <em>Random forest</em> lebih rendah dari Ridge di fold 3, 4, dan 5.'); },
