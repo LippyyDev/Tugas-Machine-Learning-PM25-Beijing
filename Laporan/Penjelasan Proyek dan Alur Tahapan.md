@@ -53,7 +53,7 @@ Fitur yang sama dibuat untuk tiap stasiun (9 stasiun latih dan 3 stasiun uji, li
 2. **Mengenali data (EDA).** Temuan pada data latih 9 stasiun:
    - PM2.5 miring ke kanan: kebanyakan jam bernilai rendah (median 57), tetapi ada jam bernilai sangat tinggi yang menarik rata-rata ke 81. Jam sangat tinggi ini menghasilkan galat besar sehingga akan mendominasi RMSE.
    - Rata-rata tertinggi terjadi di bulan Desember (terendah Agustus) dan pada pukul 21.00 (terendah pukul 16.00).
-   - PM2.5 kosong pada 2,16% jam. Nilai ekstrem 999 dipertahankan.
+   - Nilai kosong ada di setiap kolom sensor, dari 0,04% (cuaca) dan 2,16% (PM2.5) sampai 5,22% (CO). Fitur kosong diisi median data latih, sedangkan baris yang targetnya kosong dibuang. Nilai ekstrem 999 dipertahankan.
 
 ![Sebaran PM2.5 per jam pada data latih: median 57, rata-rata 81, ekor panjang ke kanan](../Hasil/Gambar/t2_04_sebaran_pm25.png)
 
