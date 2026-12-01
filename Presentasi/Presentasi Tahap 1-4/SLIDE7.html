@@ -189,18 +189,18 @@ svg .fade{transition:opacity .45s ease}
   <div class="kicker"><h1><em>Evaluasi</em> dan diagnosis</h1></div>
 
   <div class="copy">
-    <div class="blk" id="b1"><span class="lbl">01 · Kurva Belajar</span>
-      <p>Model dilatih ulang dengan 10% sampai 100% data latih. Galat latih dan galat validasi dibandingkan untuk melihat apakah model <em>underfitting</em>, seimbang, atau <em>overfitting</em>.</p></div>
-    <div class="blk" id="b2"><span class="lbl">02 · Diagnosis</span>
-      <p>Mulai 50% data, galat validasi nyaris tidak turun lagi dan selisihnya dengan galat latih kecil. Jadi <b>bukan <em>overfitting</em></b>. Polanya mendekati <em>underfitting</em> atau batas informasi pada fitur, dan kurva ini tidak bisa membedakan keduanya. Tingkat keyakinan: sedang.</p></div>
-    <div class="blk" id="b3"><span class="lbl">03 · Alur Pengujian</span>
-      <p>Ridge dipilih dari validasi 5 <em>fold</em> di data latih. Lalu model diuji pada data yang belum pernah dipakai: 12 stasiun pada periode sesudah 12 Mei 2016, termasuk 3 stasiun yang tidak ikut melatih. Hasil uji tidak dipakai mengubah model.</p></div>
-    <div class="blk" id="b4"><span class="lbl">04 · Hasil di Data Uji</span>
-      <p>Ridge: RMSE <b>72,27</b> dan MAE <b>50,46</b> µg/m³, RMSE 18,0% lebih baik dari <em>naive</em> (88,16 dan 57,59). <em>Random forest</em> 71,72 dan 49,11 hanya unggul tipis, jadi Ridge tetap dipakai.</p></div>
-    <div class="blk" id="b5"><span class="lbl">05 · Antar Stasiun</span>
-      <p>Ridge mengalahkan <em>naive</em> di <b>12 dari 12</b> stasiun. Perbaikan di 3 stasiun uji 18,7% dan di 9 stasiun latih 17,8%, jadi tidak tampak penurunan di stasiun baru. Buktinya masih tipis karena hanya 3 stasiun.</p></div>
-    <div class="blk" id="b6"><span class="lbl">06 · Batasan</span>
-      <p>Puncak polusi di atas 250 hampir tidak terbaca: dari <b>3.660</b> jam, Ridge hanya memprediksi <b>114</b>. Empat upaya perbaikan tidak berhasil. Periode uji hanya satu (sekitar 9,5 bulan) dan nilai <em>tuning</em> terbaik ada di tepi grid.</p></div>
+    <div class="blk" id="b1"><span class="lbl">01 · Bagaimana Model Belajar?</span>
+      <p>Model dilatih bertahap dari 10% sampai 100% data latih. Mulai 50% data, galat validasi mendatar dan selisihnya dengan galat latih hanya <b>5,86</b> µg/m³: pola <em>underfitting</em>, bukan <em>overfitting</em>. <em>Random forest</em> berhenti di galat validasi yang hampir sama (72,91), walau selisih latih dan validasinya lebih lebar (14,35). Penyebabnya diduga batas informasi fitur, belum diuji.</p></div>
+    <div class="blk" id="b2"><span class="lbl">02 · Bagaimana Cara Mengujinya?</span>
+      <p>Ridge (alpha = 1000) dipilih hanya dari validasi 5 <em>fold</em> berurutan waktu di data latih. Data uji (12 stasiun, periode sesudah 12 Mei 2016, termasuk 3 stasiun baru) dibuka <b>satu kali</b> tanpa menyetel ulang model.</p></div>
+    <div class="blk" id="b3"><span class="lbl">03 · Seberapa Akurat Hasilnya?</span>
+      <p>Ridge: RMSE <b>72,27</b> dan MAE <b>50,46</b> µg/m³, RMSE 18,0% lebih baik dari <em>naive</em> (88,16 dan 57,59). <em>Random forest</em>: RMSE 71,72 dan MAE 49,11, RMSE 18,7% lebih baik dari <em>naive</em>.</p></div>
+    <div class="blk" id="b4"><span class="lbl">04 · Mengapa Ridge dan RF Nyaris Kembar?</span>
+      <p>Selisihnya kecil: 0,55 µg/m³ (0,8%) pada RMSE dan 1,35 pada MAE. <em>Random forest</em> sedikit lebih baik di 11 dari 12 stasiun, jadi nyaris sama, bukan identik. Dugaan penyebab (belum diuji): tanpa prakiraan cuaca 24 jam ke depan, 29 fitur historis didominasi pola linear. Ridge dipilih dengan aturan kesederhanaan yang ditulis sebelum data uji dibuka.</p></div>
+    <div class="blk" id="b5"><span class="lbl">05 · Apakah Stabil di Semua Lokasi?</span>
+      <p>Ridge mengalahkan <em>naive</em> di <b>12 dari 12</b> stasiun. Perbaikan RMSE di 3 stasiun baru 18,7%, setara 17,8% di 9 stasiun latih, jadi tidak tampak penurunan di lokasi baru. Buktinya masih terbatas: hanya 3 stasiun dan satu periode uji.</p></div>
+    <div class="blk" id="b6"><span class="lbl">06 · Di Mana Titik Lemahnya?</span>
+      <p>Untuk menekan galat kuadrat di tengah ketidakpastian cuaca 24 jam, model cenderung memprediksi nilai tengah yang aman. Akibatnya puncak di atas 250 µg/m³ hanya terdeteksi <b>114</b> dari <b>3.660</b> jam nyata, dan empat skema perbaikan (K1 sampai K4) tidak menaikkan deteksi tanpa memperburuk RMSE.</p></div>
   </div>
 
   <div class="panel">
@@ -216,6 +216,7 @@ svg .fade{transition:opacity .45s ease}
       <div class="view" id="v-prot"><svg class="vz" id="svg-prot" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-uji"><svg class="vz" id="svg-uji" viewBox="0 0 942 526"></svg>
         <div class="sw sw-pos" id="sw-uji"><button data-m="0" class="on">RMSE</button><button data-m="1">MAE</button></div></div>
+      <div class="view" id="v-sel"><svg class="vz" id="svg-sel" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-st"><svg class="vz" id="svg-st" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-bat"><svg class="vz" id="svg-bat" viewBox="0 0 942 526"></svg></div>
     </div>
@@ -262,7 +263,7 @@ function svgPt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.client
 
 
 /* ═════════ Data: dibangun oleh Skrip/bangun_data_slide7.py dari Hasil/Tabel (jangan diubah tangan) ═════════ */
-const D=/*D7*/{"lc":{"ridge":{"frak":[0.1,0.25,0.5,0.75,1.0],"latih":[55.24,60.89,66.38,67.09,66.97],"latih_sd":[23.42,20.65,9.77,7.72,4.78],"val":[85.11,93.24,74.22,76.45,72.83],"val_sd":[17.96,25.56,19.5,22.97,19.38]},"rf":{"frak":[0.1,0.25,0.5,0.75,1.0],"latih":[48.37,53.52,57.68,58.32,58.56],"latih_sd":[18.91,18.01,8.41,6.92,4.51],"val":[80.09,78.23,75.54,73.36,72.91],"val_sd":[20.01,20.72,21.29,19.73,19.4]}},"lc_cek":{"ridge":{"turun_50_ke_100":1.39,"sd_selisih_berpasangan":1.6,"selisih_relatif":0.08,"selisih_latih_val":5.86},"rf":{"turun_50_ke_100":2.62,"sd_selisih_berpasangan":2.68,"selisih_relatif":0.197,"selisih_latih_val":14.35}},"uji":{"semua":{"baris":80704,"naive":[88.16,57.59],"ridge":[72.27,50.46],"rf":[71.72,49.11],"gain_ridge":18.0,"gain_rf":18.7},"stasiun_latih":{"baris":60630,"naive":[89.66,58.51],"ridge":[73.67,51.23],"rf":[73.12,49.84],"gain_ridge":17.8,"gain_rf":18.4},"stasiun_uji":{"baris":20074,"naive":[83.48,54.83],"ridge":[67.88,48.13],"rf":[67.31,46.91],"gain_ridge":18.7,"gain_rf":19.4}},"stasiun":[{"n":"Huairou","uji":false,"naive":75.31,"ridge":61.79,"gain":18.0},{"n":"Changping","uji":false,"naive":78.11,"ridge":63.77,"gain":18.4},{"n":"Guanyuan","uji":false,"naive":89.48,"ridge":72.96,"gain":18.5},{"n":"Tiantan","uji":false,"naive":88.25,"ridge":73.16,"gain":17.1},{"n":"Aotizhongxin","uji":false,"naive":90.51,"ridge":73.34,"gain":19.0},{"n":"Nongzhanguan","uji":false,"naive":93.45,"ridge":76.31,"gain":18.3},{"n":"Gucheng","uji":false,"naive":94.77,"ridge":79.12,"gain":16.5},{"n":"Wanshouxigong","uji":false,"naive":96.93,"ridge":80.05,"gain":17.4},{"n":"Dongsi","uji":false,"naive":97.93,"ridge":80.54,"gain":17.8},{"n":"Dingling","uji":true,"naive":73.16,"ridge":58.62,"gain":19.9},{"n":"Wanliu","uji":true,"naive":86.01,"ridge":71.0,"gain":17.5},{"n":"Shunyi","uji":true,"naive":90.23,"ridge":73.02,"gain":19.1}],"stasiun_menang":12,"sd_stasiun":{"ridge_rmse":7.16,"jumlah":12},"under":[{"k":"K0","nama":"K0 Ridge (acuan)","rmse":72.83,"recall150":0.129,"alarm":0.494},{"k":"K1","nama":"K1 Ridge berbobot","rmse":77.67,"recall150":0.446,"alarm":0.565},{"k":"K2","nama":"K2 Ridge log-target","rmse":77.29,"recall150":0.112,"alarm":0.618},{"k":"K3","nama":"K3 HGB galat kuadrat","rmse":75.28,"recall150":0.225,"alarm":0.533},{"k":"K4","nama":"K4 HGB kuantil 0,75","rmse":81.04,"recall150":0.496,"alarm":0.6}],"tinggi":{"n_aktual_250":3660,"n_ridge_250":114,"rata_aktual":349,"rata_ridge":147,"n_jam":80704},"log":{"waktu":"2026-11-29T21:24:40","sha":"6179f60e9024","commit":"f3b811f","berkas":"fitur_uji.csv"}}/*D7END*/;
+const D=/*D7*/{"lc":{"ridge":{"frak":[0.1,0.25,0.5,0.75,1.0],"latih":[55.24,60.89,66.38,67.09,66.97],"latih_sd":[23.42,20.65,9.77,7.72,4.78],"val":[85.11,93.24,74.22,76.45,72.83],"val_sd":[17.96,25.56,19.5,22.97,19.38]},"rf":{"frak":[0.1,0.25,0.5,0.75,1.0],"latih":[48.37,53.52,57.68,58.32,58.56],"latih_sd":[18.91,18.01,8.41,6.92,4.51],"val":[80.09,78.23,75.54,73.36,72.91],"val_sd":[20.01,20.72,21.29,19.73,19.4]}},"lc_cek":{"ridge":{"turun_50_ke_100":1.39,"sd_selisih_berpasangan":1.6,"selisih_relatif":0.08,"selisih_latih_val":5.86},"rf":{"turun_50_ke_100":2.62,"sd_selisih_berpasangan":2.68,"selisih_relatif":0.197,"selisih_latih_val":14.35}},"uji":{"semua":{"baris":80704,"naive":[88.16,57.59],"ridge":[72.27,50.46],"rf":[71.72,49.11],"gain_ridge":18.0,"gain_rf":18.7},"stasiun_latih":{"baris":60630,"naive":[89.66,58.51],"ridge":[73.67,51.23],"rf":[73.12,49.84],"gain_ridge":17.8,"gain_rf":18.4},"stasiun_uji":{"baris":20074,"naive":[83.48,54.83],"ridge":[67.88,48.13],"rf":[67.31,46.91],"gain_ridge":18.7,"gain_rf":19.4}},"stasiun":[{"n":"Huairou","uji":false,"naive":75.31,"ridge":61.79,"gain":18.0},{"n":"Changping","uji":false,"naive":78.11,"ridge":63.77,"gain":18.4},{"n":"Guanyuan","uji":false,"naive":89.48,"ridge":72.96,"gain":18.5},{"n":"Tiantan","uji":false,"naive":88.25,"ridge":73.16,"gain":17.1},{"n":"Aotizhongxin","uji":false,"naive":90.51,"ridge":73.34,"gain":19.0},{"n":"Nongzhanguan","uji":false,"naive":93.45,"ridge":76.31,"gain":18.3},{"n":"Gucheng","uji":false,"naive":94.77,"ridge":79.12,"gain":16.5},{"n":"Wanshouxigong","uji":false,"naive":96.93,"ridge":80.05,"gain":17.4},{"n":"Dongsi","uji":false,"naive":97.93,"ridge":80.54,"gain":17.8},{"n":"Dingling","uji":true,"naive":73.16,"ridge":58.62,"gain":19.9},{"n":"Wanliu","uji":true,"naive":86.01,"ridge":71.0,"gain":17.5},{"n":"Shunyi","uji":true,"naive":90.23,"ridge":73.02,"gain":19.1}],"stasiun_menang":12,"rf_vs_ridge":{"stasiun":[{"n":"Huairou","uji":false,"d_rmse":-0.865,"d_mae":-0.786},{"n":"Changping","uji":false,"d_rmse":-0.095,"d_mae":-0.268},{"n":"Guanyuan","uji":false,"d_rmse":-1.081,"d_mae":-2.14},{"n":"Tiantan","uji":false,"d_rmse":-0.449,"d_mae":-1.433},{"n":"Aotizhongxin","uji":false,"d_rmse":-1.296,"d_mae":-2.173},{"n":"Nongzhanguan","uji":false,"d_rmse":-0.695,"d_mae":-1.542},{"n":"Gucheng","uji":false,"d_rmse":0.349,"d_mae":-1.241},{"n":"Wanshouxigong","uji":false,"d_rmse":-0.009,"d_mae":-1.307},{"n":"Dongsi","uji":false,"d_rmse":-0.917,"d_mae":-1.623},{"n":"Dingling","uji":true,"d_rmse":-0.38,"d_mae":-0.422},{"n":"Wanliu","uji":true,"d_rmse":-0.664,"d_mae":-2.234},{"n":"Shunyi","uji":true,"d_rmse":-0.625,"d_mae":-0.974}],"rmse_rf_lebih_kecil":11,"mae_rf_lebih_kecil":12,"jumlah":12,"mean_d_rmse":-0.561,"sd_d_rmse":0.473,"mean_d_mae":-1.345,"sd_d_mae":0.654},"sd_stasiun":{"ridge_rmse":7.16,"jumlah":12},"under":[{"k":"K0","nama":"K0 Ridge (acuan)","rmse":72.83,"recall150":0.129,"alarm":0.494},{"k":"K1","nama":"K1 Ridge berbobot","rmse":77.67,"recall150":0.446,"alarm":0.565},{"k":"K2","nama":"K2 Ridge log-target","rmse":77.29,"recall150":0.112,"alarm":0.618},{"k":"K3","nama":"K3 HGB galat kuadrat","rmse":75.28,"recall150":0.225,"alarm":0.533},{"k":"K4","nama":"K4 HGB kuantil 0,75","rmse":81.04,"recall150":0.496,"alarm":0.6}],"tinggi":{"n_aktual_250":3660,"n_ridge_250":114,"rata_aktual":349,"rata_ridge":147,"n_jam":80704},"log":{"waktu":"2026-11-29T21:24:40","sha":"6179f60e9024","commit":"f3b811f","berkas":"fitur_uji.csv"}}/*D7END*/;
 
 const MONO='JetBrains Mono,Consolas,monospace', SANS='Space Grotesk,Segoe UI,sans-serif';
 const tx=(g,t,a,s=14,fill='#80849a',ex={})=>{const e=mk('text',Object.assign({x:a[0],y:a[1],fill,'font-size':s,'font-family':MONO},ex),g);e.textContent=t;return e;};
@@ -277,7 +278,7 @@ const fd1=v=>fd(v,1), fd2=v=>fd(v,2);
 const clear=g=>{while(g.firstChild)g.removeChild(g.firstChild);};
 const lbl={ridge:'Ridge',rf:'Random forest'};
 
-/* ═════════ Gambar 26: kurva belajar (dua langkah: kurva, lalu diagnosis) ═════════ */
+/* ═════════ Gambar 24: kurva belajar (kurva, lalu diagnosis) ═════════ */
 const sl=$('#svg-lc'); let lcM='ridge', annOn=false, gLeg=null, gAnn=null, gRef=null, refM=null;
 const LX0=110, LX1=730, LY0=64, LY1=384, LMIN=0, LMAX=120;
 const lx=f=>LX0+(f-0.1)/0.9*(LX1-LX0), ly=v=>LY1-(v-LMIN)/(LMAX-LMIN)*(LY1-LY0);
@@ -317,25 +318,30 @@ function drawLC(){
   mk('line',{x1:X+9,x2:X+9,y1:yv+8,y2:yl-8,stroke:TXT,'stroke-width':2},gAnn);
   [yv+8,yl-8].forEach(y=>mk('line',{x1:X+4,x2:X+14,y1:y,y2:y,stroke:TXT,'stroke-width':2},gAnn));
   tx(gAnn,'selisih '+fd2(ck.selisih_latih_val),[X+26,(yv+yl)/2+5],14,TXT,Object.assign({'font-weight':500},H));
-  const chips=[['TURUN 50% KE 100%',fd2(ck.turun_50_ke_100)+' (sd '+fd2(ck.sd_selisih_berpasangan)+')'],['SELISIH LATIH, VALIDASI',fd1(ck.selisih_relatif*100)+'%'],['BUKAN','overfitting']];
-  chips.forEach(([a,b],i)=>{ tx(gAnn,a,[74+i*300,462],12,GREY,{'letter-spacing':'.1em'}); tx(gAnn,b,[74+i*300,494],24,i===2?BLUE:TXT,{'font-weight':500}); });
+  const chips=[['TURUN 50% KE 100%',fd2(ck.turun_50_ke_100)+' (sd '+fd2(ck.sd_selisih_berpasangan)+')'],['SELISIH LATIH, VALIDASI',fd1(ck.selisih_relatif*100)+'%'],lcM==='rf'?['POLA','selisih lebar']:['BUKAN','overfitting']];
+  chips.forEach(([a,b],i)=>{ tx(gAnn,a,[74+i*300,462],12,GREY,{'letter-spacing':'.1em'}); tx(gAnn,b,[74+i*300,494],24,i===2?(lcM==='rf'?AMB:BLUE):TXT,{'font-weight':500}); });
   setAnn(annOn);
   /* kolom sentuh */
   F.forEach((f,i)=>{ const h=mk('rect',{x:lx(f)-48,y:LY0-10,width:96,height:LY1-LY0+12,fill:'transparent',class:'hov'},sl);
     h.addEventListener('mousemove',ev=>tip('<small>'+lbl[lcM]+' · '+Math.round(f*100)+'% data latih</small>latih '+fd2(m.latih[i])+' ± '+fd2(m.latih_sd[i])+'<br>validasi '+fd2(m.val[i])+' ± '+fd2(m.val_sd[i])+'<span class="hs">rata-rata ± sd antar 5 fold</span>',ev));
     h.addEventListener('mouseleave',tipOff); });
 }
+function lcRO(){ if(annOn){ const ck=D.lc_cek[lcM]; readoutNow('Selisih latih dan validasi, '+lbl[lcM],fd2(ck.selisih_latih_val)+' <span class="u">µg/m³</span>'); } else lcReadout(); }
+function lcCap(){ if(!annOn){ caption('<span class="cb">Biru</span> galat latih, <span class="ca">kuning</span> galat validasi. Ganti model dengan tombol, arahkan kursor ke kolom untuk angka dan sd.'); return; }
+  const ck=D.lc_cek[lcM];
+  caption(lcM==='ridge'?'Penurunan 50% ke 100% data (Ridge '+fd2(ck.turun_50_ke_100)+') lebih kecil dari sd selisih antar <em>fold</em> ('+fd2(ck.sd_selisih_berpasangan)+'). Garis putus = pola contoh hipotetis, bukan hasil model.'
+    :'<em>Random forest</em> berakhir di galat validasi yang hampir sama, tetapi selisih latih dan validasinya <b>'+fd2(ck.selisih_latih_val)+'</b>, lebih lebar dari Ridge ('+fd2(D.lc_cek.ridge.selisih_latih_val)+').'); }
 function lcReadout(){ const m=D.lc[lcM], e=m.val.length-1; readoutNow('RMSE validasi, 100% data, '+lbl[lcM],fd2(m.val[e])+' <span class="u">µg/m³</span>'); }
-$$('#sw-lc button').forEach(b=>b.addEventListener('click',()=>{ lcM=b.dataset.m; $$('#sw-lc button').forEach(x=>x.classList.toggle('on',x===b)); drawLC(); if(curStep<=1) lcReadout(); }));
+$$('#sw-lc button').forEach(b=>b.addEventListener('click',()=>{ lcM=b.dataset.m; $$('#sw-lc button').forEach(x=>x.classList.toggle('on',x===b)); drawLC(); if(curStep===0){ lcRO(); lcCap(); } }));
 
 function setRef(r){ refM=r||null; $$('#sw-ref button').forEach(b=>b.classList.toggle('on',(b.dataset.r||null)===refM)); drawLC(); }
 $$('#sw-ref button').forEach(b=>b.addEventListener('click',()=>setRef(b.dataset.r)));
-/* ═════════ Gambar 27: alur pengujian ═════════ */
+/* ═════════ Gambar 25: alur pengujian ═════════ */
 const sp=$('#svg-prot'); const protG=[];
 (function(){
   const cards=[
     ['LANGKAH 1','Pilih model',['Ridge, alpha = 1000','29 fitur','validasi 5 fold di data latih','praproses di dalam pipeline'],BLUE,'Model dipilih hanya dari hasil validasi di data latih.'],
-    ['LANGKAH 2','Uji di data baru',['12 stasiun, 3 di antaranya baru','periode sesudah 12 Mei 2016',fmt(D.uji.semua.baris)+' jam-stasiun'],AMB,'Data uji tidak dipakai untuk melatih, memilih, atau mengubah model.'],
+    ['LANGKAH 2','Uji di data baru',['12 stasiun, 3 di antaranya baru','periode sesudah 12 Mei 2016','dibuka satu kali'],AMB,'Data uji tidak dipakai untuk melatih, memilih, atau mengubah model.'],
     ['LANGKAH 3','Bandingkan',['dengan naive forecast','RMSE dan MAE','per kelompok dan per stasiun'],BLUE,'Naive forecast menjadi acuan, random forest pembanding.']];
   cards.forEach(([k,t,ls,c,tp],i)=>{ const x=26+i*308, g=mk('g',{class:'fade',style:'opacity:0'},sp);
     mk('rect',{x:x,y:34,width:280,height:226,fill:'rgba(255,255,255,.025)',stroke:c,'stroke-opacity':.7,'stroke-width':1.4},g);
@@ -354,7 +360,7 @@ const sp=$('#svg-prot'); const protG=[];
 })();
 function revealProt(){ protG.forEach(g=>g.style.opacity=0); protG.forEach((g,i)=>later(()=>{g.style.opacity=1;},180+i*260)); }
 
-/* ═════════ Gambar 30: RMSE dan MAE di data uji ═════════ */
+/* ═════════ Gambar 26: RMSE dan MAE di data uji ═════════ */
 const su=$('#svg-uji'); let ujiM=0;
 const UX0=100, UX1=900, UY0=64, UY1=384, SLOTW=(UX1-UX0)/3, BWU=58;
 const GR=[['semua','12 stasiun (semua)',TXT],['stasiun_latih','9 stasiun latih',TXT],['stasiun_uji','3 stasiun uji',AMB]];
@@ -378,9 +384,36 @@ function drawUji(){
   void su.getBoundingClientRect(); setTimeout(()=>su.classList.add('go'),60);
 }
 function ujiReadout(){ const g=D.uji.semua; readoutNow(['RMSE','MAE'][ujiM]+' uji, Ridge',fd2(g.ridge[ujiM])+' <span class="u">vs naive '+fd2(g.naive[ujiM])+'</span>'); }
-$$('#sw-uji button').forEach(b=>b.addEventListener('click',()=>{ ujiM=+b.dataset.m; $$('#sw-uji button').forEach(x=>x.classList.toggle('on',x===b)); drawUji(); if(curStep===3) ujiReadout(); }));
+$$('#sw-uji button').forEach(b=>b.addEventListener('click',()=>{ ujiM=+b.dataset.m; $$('#sw-uji button').forEach(x=>x.classList.toggle('on',x===b)); drawUji(); if(curStep===2) ujiReadout(); }));
 
-/* ═════════ Gambar 29: RMSE uji per stasiun ═════════ */
+/* ═════════ Gambar 27: selisih random forest dan Ridge per stasiun ═════════ */
+const sv=$('#svg-sel'); const selG=[];
+(function(){
+  const R=D.rf_vs_ridge, X0=214, X1=900, VMIN=-2.6, VMAX=0.6, sx=v=>X0+(v-VMIN)/(VMAX-VMIN)*(X1-X0), RH=27, Z=sx(0);
+  tx(sv,'SELISIH GALAT UJI PER STASIUN: RANDOM FOREST DIKURANGI RIDGE (µg/m³)',[26,26],12,GREY,{'letter-spacing':'.1em'});
+  tx(sv,'‹ random forest lebih baik',[Z-12,54],13,BR,{'text-anchor':'end'}); tx(sv,'Ridge lebih baik ›',[Z+12,54],13,BLUE);
+  let y=72; const first=R.stasiun.findIndex(t=>t.uji), rows=[];
+  R.stasiun.forEach((t,i)=>{ if(i===first) y+=16; rows.push([t,y]); y+=RH; });
+  const yEnd=y;
+  [-2,-1,0].forEach(v=>{ mk('line',{x1:sx(v),x2:sx(v),y1:64,y2:yEnd,stroke:v===0?AX0:AXL},sv); tx(sv,v===0?'0':'−'+Math.abs(v),[sx(v),yEnd+18],13,GREY,{'text-anchor':'middle'}); });
+  mk('line',{x1:26,x2:X1+10,y1:rows[first][1]-9,y2:rows[first][1]-9,stroke:AXL,'stroke-dasharray':'4 6'},sv);
+  rows.forEach(([t,yy],i)=>{ const g=mk('g',{style:'opacity:0;transition:opacity .45s ease'},sv), cy=yy+RH/2-2;
+    tx(g,t.n,[X0-18,cy+5],15,t.uji?AMB:TXT,{'text-anchor':'end','font-family':SANS,'font-weight':500});
+    [[t.d_mae,TXT,5],[t.d_rmse,BR,-5]].forEach(([v,c,o],j)=>{ mk('line',{x1:Z,x2:sx(v),y1:cy+o*0.8,y2:cy+o*0.8,stroke:c,'stroke-opacity':.35,'stroke-width':2},g);
+      mk('circle',{cx:sx(v),cy:cy+o*0.8,r:5.2,fill:j===0?'#0a0b10':c,stroke:c,'stroke-width':2.2},g); });
+    const h=mk('rect',{x:20,y:yy,width:900,height:RH,fill:'transparent',class:'hov'},g);
+    h.addEventListener('mousemove',ev=>tip('<small>'+t.n+(t.uji?' · stasiun uji':' · stasiun latih')+'</small>RMSE: '+fd2(t.d_rmse)+'<br>MAE: '+fd2(t.d_mae)+'<span class="hs">random forest dikurangi Ridge, µg/m³</span>',ev)); h.addEventListener('mouseleave',tipOff);
+    selG.push(g); });
+  const ly0=yEnd+44;
+  mk('circle',{cx:34,cy:ly0,r:5.2,fill:BR,stroke:BR,'stroke-width':2.2},sv); tx(sv,'RMSE',[48,ly0+5],14,BODY);
+  mk('circle',{cx:128,cy:ly0,r:5.2,fill:'#0a0b10',stroke:TXT,'stroke-width':2.2},sv); tx(sv,'MAE',[142,ly0+5],14,BODY);
+  tx(sv,'nama kuning = stasiun uji',[230,ly0+5],14,AMB);
+  const mx=Math.max.apply(null,R.stasiun.map(t=>Math.abs(t.d_mae)));
+  tx(sv,'Selisih terbesar '+fd2(mx)+' (MAE). Kecil, tetapi hampir selalu searah.',[26,ly0+34],13,GREY);
+})();
+function revealSel(){ selG.forEach(g=>g.style.opacity=0); selG.forEach((g,i)=>later(()=>{g.style.opacity=1;},160+i*90)); }
+
+/* ═════════ Gambar 28: RMSE uji per stasiun ═════════ */
 const ss=$('#svg-st');
 (function(){
   const SX=232, SC=5.0, sx=v=>SX+v*SC, RH=34;
@@ -403,7 +436,7 @@ const ss=$('#svg-st');
   mk('rect',{x:760,y:y+30,width:14,height:14,fill:AMB},ss); tx(ss,'Ridge, stasiun uji',[782,y+42],13,BODY);
 })();
 
-/* ═════════ Gambar 30: batasan, puncak polusi dan upaya perbaikan ═════════ */
+/* ═════════ Gambar 29: batasan, puncak polusi dan upaya perbaikan ═════════ */
 const sb=$('#svg-bat');
 (function(){
   const X0=84, X1=470, Y0=70, Y1=360, xr=v=>X0+(v-70)/(84-70)*(X1-X0), yr=v=>Y1-v/0.6*(Y1-Y0);
@@ -439,23 +472,24 @@ const sb=$('#svg-bat');
 })();
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 24 · Kurva belajar','Gambar 24 · Membaca kurva belajar','Gambar 25 · Alur pengujian','Gambar 26 · RMSE dan MAE di data uji','Gambar 27 · RMSE uji per stasiun','Gambar 28 · Batasan: puncak polusi'];
-const VIEWS=['v-lc','v-lc','v-prot','v-uji','v-st','v-bat'];
+const FIG=['Gambar 24 · Kurva belajar','Gambar 25 · Alur pengujian','Gambar 26 · RMSE dan MAE di data uji','Gambar 27 · Selisih random forest dan Ridge','Gambar 28 · RMSE uji per stasiun','Gambar 29 · Batasan: puncak polusi'];
+const VIEWS=['v-lc','v-prot','v-uji','v-sel','v-st','v-bat'];
 let curStep=0;
 function setView(i){ curStep=i; $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff();
   ss.classList.remove('go'); sb.classList.remove('go'); void ss.getBoundingClientRect();
-  if(i===3) drawUji(); if(i===4) setTimeout(()=>ss.classList.add('go'),80); if(i===5) setTimeout(()=>sb.classList.add('go'),80); }
-const ST=D.uji.stasiun_uji, SL=D.uji.stasiun_latih;
+  if(i===2) drawUji(); if(i===4) setTimeout(()=>ss.classList.add('go'),80); if(i===5) setTimeout(()=>sb.classList.add('go'),80); }
+const ST=D.uji.stasiun_uji, SL=D.uji.stasiun_latih, RV=D.rf_vs_ridge;
 const STEPS=[
-  ()=>{ blocks(0); setView(0); refM=null; $('#sw-ref').style.display='none'; drawLC(); setAnn(false); lcReadout(); caption('<span class="cb">Biru</span> galat latih, <span class="ca">kuning</span> galat validasi. Ganti model dengan tombol, arahkan kursor ke kolom untuk angka dan sd.'); },
-  ()=>{ blocks(1); setView(1); $('#sw-ref').style.display=''; setRef('under'); setAnn(true); readoutNow('Selisih latih dan validasi, '+lbl[lcM],fd2(D.lc_cek[lcM].selisih_latih_val)+' <span class="u">µg/m³</span>'); caption('Penurunan 50% ke 100% data (Ridge '+fd2(D.lc_cek.ridge.turun_50_ke_100)+') lebih kecil dari sd selisih antar <em>fold</em> ('+fd2(D.lc_cek.ridge.sd_selisih_berpasangan)+'). Garis putus = pola contoh hipotetis, bukan hasil model.'); },
-  ()=>{ blocks(2); setView(2); revealProt(); readoutNow('Stasiun diuji','12'); caption('Alur: <b>pilih model, uji di data baru, bandingkan dengan <em>naive</em></b>. Arahkan kursor ke kartu untuk penjelasan.'); },
-  ()=>{ blocks(3); setView(3); ujiReadout(); caption('Ridge lebih baik dari <em>naive</em> di ketiga kelompok. <em>Random forest</em> unggul tipis, tetapi Ridge tetap dipakai. Pilih RMSE atau MAE dengan tombol.'); },
+  ()=>{ blocks(0); setView(0); refM=null; $('#sw-ref').style.display='none'; drawLC(); setAnn(false); lcRO(); lcCap();
+    later(()=>{ $('#sw-ref').style.display=''; setRef('under'); setAnn(true); lcRO(); lcCap(); },3400); },
+  ()=>{ blocks(1); setView(1); revealProt(); readoutNow('Stasiun diuji','12'); caption('Alur: <b>pilih model, uji di data baru, bandingkan dengan <em>naive</em></b>. Arahkan kursor ke kartu untuk penjelasan.'); },
+  ()=>{ blocks(2); setView(2); ujiReadout(); caption('Ridge lebih baik dari <em>naive</em> di ketiga kelompok. <em>Random forest</em> sedikit lebih rendah. Pilih RMSE atau MAE dengan tombol.'); },
+  ()=>{ blocks(3); setView(3); revealSel(); readoutNow('RF lebih kecil, RMSE',RV.rmse_rf_lebih_kecil+' <span class="u">dari '+RV.jumlah+' stasiun</span>'); caption('Titik di kiri nol berarti <em>random forest</em> lebih baik. MAE: <b>'+RV.mae_rf_lebih_kecil+' dari '+RV.jumlah+'</b> stasiun. Selisih rata-rata RMSE per stasiun '+fd2(Math.abs(RV.mean_d_rmse))+' (sd '+fd2(RV.sd_d_rmse)+').'); },
   ()=>{ blocks(4); setView(4); readoutNow('Ridge mengalahkan naive di',D.stasiun_menang+' <span class="u">dari 12 stasiun</span>'); caption('Stasiun uji (kuning) <b>'+fd1(ST.gain_ridge)+'%</b> lebih baik, stasiun latih <b>'+fd1(SL.gain_ridge)+'%</b>. Baru 3 stasiun dan satu periode, jadi belum cukup membuktikan model tahan terhadap pergeseran distribusi.'); },
-  ()=>{ blocks(5); setView(5); readoutNow('Prediksi > 250',D.tinggi.n_ridge_250+' <span class="u">dari '+fmt(D.tinggi.n_aktual_250)+'</span>'); caption('Puncak polusi tidak terbaca. Simpangan antar stasiun (±'+fd1(D.sd_stasiun.ridge_rmse)+') bukan ketidakpastian antar periode.'); }
+  ()=>{ blocks(5); setView(5); readoutNow('Prediksi > 250',D.tinggi.n_ridge_250+' <span class="u">dari '+fmt(D.tinggi.n_aktual_250)+'</span>'); caption('Puncak polusi tidak terbaca. Upaya K1 sampai K4 dinilai di validasi. Simpangan antar stasiun (±'+fd1(D.sd_stasiun.ridge_rmse)+') bukan ketidakpastian antar periode.'); }
 ];
 function RESET_HOOK(){ refM=null; $('#sw-ref').style.display='none'; lcM='ridge'; ujiM=0; annOn=false; $$('#sw-lc button').forEach((b,i)=>b.classList.toggle('on',i===0)); $$('#sw-uji button').forEach((b,i)=>b.classList.toggle('on',i===0));
-  $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); ss.classList.remove('go'); sb.classList.remove('go'); su.classList.remove('go'); protG.forEach(g=>g.style.opacity=0); }
+  $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); ss.classList.remove('go'); sb.classList.remove('go'); su.classList.remove('go'); protG.forEach(g=>g.style.opacity=0); selG.forEach(g=>g.style.opacity=0); }
 
 /* ═════════ Progres bawah ═════════ */
 const LAST = STEPS.length-1;

@@ -229,6 +229,89 @@
   }
  ],
  "stasiun_menang": 12,
+ "rf_vs_ridge": {
+  "stasiun": [
+   {
+    "n": "Huairou",
+    "uji": false,
+    "d_rmse": -0.865,
+    "d_mae": -0.786
+   },
+   {
+    "n": "Changping",
+    "uji": false,
+    "d_rmse": -0.095,
+    "d_mae": -0.268
+   },
+   {
+    "n": "Guanyuan",
+    "uji": false,
+    "d_rmse": -1.081,
+    "d_mae": -2.14
+   },
+   {
+    "n": "Tiantan",
+    "uji": false,
+    "d_rmse": -0.449,
+    "d_mae": -1.433
+   },
+   {
+    "n": "Aotizhongxin",
+    "uji": false,
+    "d_rmse": -1.296,
+    "d_mae": -2.173
+   },
+   {
+    "n": "Nongzhanguan",
+    "uji": false,
+    "d_rmse": -0.695,
+    "d_mae": -1.542
+   },
+   {
+    "n": "Gucheng",
+    "uji": false,
+    "d_rmse": 0.349,
+    "d_mae": -1.241
+   },
+   {
+    "n": "Wanshouxigong",
+    "uji": false,
+    "d_rmse": -0.009,
+    "d_mae": -1.307
+   },
+   {
+    "n": "Dongsi",
+    "uji": false,
+    "d_rmse": -0.917,
+    "d_mae": -1.623
+   },
+   {
+    "n": "Dingling",
+    "uji": true,
+    "d_rmse": -0.38,
+    "d_mae": -0.422
+   },
+   {
+    "n": "Wanliu",
+    "uji": true,
+    "d_rmse": -0.664,
+    "d_mae": -2.234
+   },
+   {
+    "n": "Shunyi",
+    "uji": true,
+    "d_rmse": -0.625,
+    "d_mae": -0.974
+   }
+  ],
+  "rmse_rf_lebih_kecil": 11,
+  "mae_rf_lebih_kecil": 12,
+  "jumlah": 12,
+  "mean_d_rmse": -0.561,
+  "sd_d_rmse": 0.473,
+  "mean_d_mae": -1.345,
+  "sd_d_mae": 0.654
+ },
  "sd_stasiun": {
   "ridge_rmse": 7.16,
   "jumlah": 12

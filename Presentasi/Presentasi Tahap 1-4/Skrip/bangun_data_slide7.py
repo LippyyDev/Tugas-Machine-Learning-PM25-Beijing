@@ -71,6 +71,19 @@ out["stasiun"] = [
 ]
 out["stasiun_menang"] = int((st["RMSE ridge"] < st["RMSE naive"]).sum())
 
+# Selisih RF dikurangi Ridge per stasiun (negatif = RF lebih kecil galatnya)
+dr = (st["RMSE rf"] - st["RMSE ridge"]).to_numpy()
+dm = (st["MAE rf"] - st["MAE ridge"]).to_numpy()
+out["rf_vs_ridge"] = {
+    "stasiun": [{"n": n, "uji": bool(u), "d_rmse": round(float(a), 3), "d_mae": round(float(b), 3)}
+                for n, u, a, b in zip(st["stasiun"], st["uji"], dr, dm)],
+    "rmse_rf_lebih_kecil": int((dr < 0).sum()),
+    "mae_rf_lebih_kecil": int((dm < 0).sum()),
+    "jumlah": int(len(st)),
+    "mean_d_rmse": round(float(dr.mean()), 3), "sd_d_rmse": round(float(dr.std(ddof=1)), 3),
+    "mean_d_mae": round(float(dm.mean()), 3), "sd_d_mae": round(float(dm.std(ddof=1)), 3),
+}
+
 sd = pd.read_csv(T / "t7_tabel_hasil_uji_sd_stasiun.csv").set_index("kelompok").loc["semua"]
 out["sd_stasiun"] = {"ridge_rmse": round(float(sd["RMSE ridge sd"]), 2), "jumlah": int(sd["jumlah stasiun"])}
 
