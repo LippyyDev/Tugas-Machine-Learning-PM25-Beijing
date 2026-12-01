@@ -19,7 +19,7 @@ Maju di langkah terakhir pindah ke slide berikutnya, mundur di langkah pertama k
 
 | No | Slide | Waktu | Langkah | Isi utama | Sumber di Penjelasan Proyek |
 |---|---|---|---|---|---|
-| 1 | Judul | 0,5 mnt | 1 | Judul "Peramalan PM2.5 Beijing 24 Jam ke Depan", satu baris teks kecil lima tahap (rumusan masalah, eksplorasi dan praproses, skema validasi, *baseline*, model lanjutan) tanpa kotak, penyaji, NIM, gambar garis SVG gerbang Tiananmen (ikon Beijing) lengkap dengan awan, pepohonan, tembok samping, tugu *huabiao*, dan perbukitan, memudar di bagian dasar, samar di belakang animasi *time series*, tiga gambar meme (kakek di depan, emoji jempol dan *social credit* di belakangnya, tidak sejajar) dengan balon ucapan kecil | |
+| 1 | Judul | 0,5 mnt | 1 | Judul "Peramalan PM2.5 Beijing 24 Jam ke Depan", satu baris teks kecil lima tahap, penyaji, NIM. Latar: animasi peta 3D otomatis sekitar 10 detik (seluruh Tiongkok, zoom ke Beijing, 16 distrik, 12 stasiun dengan arus data menuju t + 24 jam). Posisi stasiun perkiraan, bukan dari dataset. Tombol R memutar ulang | |
 | 2 | Tahap 1: rumusan masalah dan metrik | 1,5 | 6 | Enam butir rumusan: tugas utama (jam t ke t+24, Beijing), 9 stasiun latih dan 3 stasiun uji, target pengguna, pemanfaatan hasil, risiko utama (contoh data Tiantan), metrik RMSE dan MAE (contoh sederhana) | Tahap 1 |
 | 3 | Tahap 2: eksplorasi dan praproses | 2,5 | 5 | 12 × 35.064 = 420.768 baris dengan 18 variabel, 29 fitur dan 1 target, pencegahan kebocoran (aman atau bocor), nilai hilang per kolom beserta penanganannya, hasil praproses (latih dan uji) | Tahap 2 |
 | 4 | Tahap 3: skema validasi | 2,5 | 3 | Berurutan lawan acak, lima *fold* (dengan *gap* 24 jam), 9 stasiun latih dan 3 stasiun uji | Tahap 3 |
