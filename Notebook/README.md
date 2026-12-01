@@ -2,10 +2,22 @@
 
 | Berkas | Isi |
 |---|---|
-| `Tahap 2 EDA dan Praproses.ipynb` | Muat 12 stasiun, pisahkan 9 stasiun latih dan 3 stasiun uji, EDA, pembagian kronologis dengan satu batas waktu, validasi dari jam unik, fitur per stasiun, *baseline*, pemeriksaan kesesuaian desain (bagian 00 sampai 04), dan model lanjutan dengan *cross-validation* (bagian 05: fitur F1, *tuning* Ridge 5 nilai `alpha`, pembanding *random forest* dengan 6 konfigurasi, kepekaan terhadap *seed*, galat menurut rentang konsentrasi; data uji tidak dibuka). Bagian 06.1: percobaan memperbaiki *underestimation* di rentang tinggi (empat kandidat, kalibrasi). Bagian 06.2: *learning curve* Ridge dan RF. Bagian 07: pembekuan konfigurasi, waktu latih Ridge dan RF (sel 07.1b), dan evaluasi final (data uji dibuka satu kali lewat `buka_data_uji`). Bagian 08: Tahap 7 (kepentingan fitur dengan *permutation importance* berkelompok, analisis kesalahan menurut jam, musim, rentang konsentrasi dan stasiun, plot residual dan kalibrasi; bagian 08.3b memuat tabel kinerja per stasiun `t7_tabel_per_stasiun.csv` dari prediksi tersimpan tanpa membuka data uji lagi). Bagian 09: empat pertanyaan etis dan keterbatasan. Data uji dibuka satu kali lagi di 08.1 sebagai pengecualian protokol (tercatat di log). Akan digabung menjadi *notebook* akhir |
+| `Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb` | *Notebook* utama, tujuh tahap dengan urutan dan judul yang sama seperti presentasi (Slide 2 sampai 8). Tahap 1 sampai 5 hanya memakai data latih, data uji dibuka satu kali di Tahap 6. |
+
+| Tahap | Slide | Isi singkat |
+|---|---|---|
+| 1. Rumusan masalah dan metrik | 2 | Rumusan, pengaturan, RMSE dan MAE |
+| 2. Eksplorasi dan praproses | 3 | Muat 12 stasiun, sisihkan data uji dan 3 stasiun uji, EDA data latih, fitur dan target, pemotongan fitur, *pipeline* praproses (2.1 sampai 2.14) |
+| 3. Skema validasi | 4 | Aturan pembagian dan *fold*, risiko kebocoran dan keterbatasan, penjaga pembukaan data uji, pemeriksaan desain 9/3, dasar keputusan nilai hilang (3.1 sampai 3.6) |
+| 4. *Baseline* | 5 | *Naive forecast* di lima *fold* (4.1) |
+| 5. Model lanjutan | 6 | Ridge dengan *tuning* `alpha`, pembanding *random forest* dengan 6 konfigurasi, kepekaan *seed*, galat menurut rentang (5.1 sampai 5.7) |
+| 6. Evaluasi dan diagnosis | 7 | *Learning curve*, percobaan memperbaiki *underestimation*, pembekuan konfigurasi, waktu komputasi, pembukaan data uji satu kali, pembacaan hasil (6.1 sampai 6.6) |
+| 7. Analisis kesalahan dan etika | 8 | Kepentingan fitur (pengecualian protokol, tercatat di log), galat menurut jam, musim, rentang, dan stasiun, residual, empat pertanyaan etis dan keterbatasan (7.1 sampai 7.6) |
+
+Susunan ini menggantikan penomoran lama 00 sampai 09 (keputusan penulis, 1 Des 2026). Isi kode dan angka tidak diubah, hanya urutan, judul, dan penomoran.
 
 Cara menjalankan ada di `README.md` utama. *Notebook* mencari data di folder Google Drive, lalu `Data/Data Mentah` (dari akar repo atau dari folder ini), dan bila keduanya tidak ada mengunduh repo ini.
 
-Keluarannya ditulis ke struktur yang sama dengan repo: grafik ke `Hasil/Gambar`, tabel ke `Hasil/Tabel`, fitur ke `Data/Data Olahan`. Di Google Drive, ketiga folder itu dibuat di bawah folder `Dataset PM25 Beijing`. Nama grafik dan tabel diawali `t2_` (tahap 2), `t4_` (tahap 4), atau `t5_` (tahap 5), `t6_` (tahap 6), atau `t7_` (tahap 7).
+Keluarannya ditulis ke struktur yang sama dengan repo: grafik ke `Hasil/Gambar`, tabel ke `Hasil/Tabel`, fitur ke `Data/Data Olahan`. Di Google Drive, ketiga folder itu dibuat di bawah folder `Dataset PM25 Beijing`. Nama grafik dan tabel diawali `t2_` sampai `t7_`. Awalan itu mengikuti penomoran kerja sebelumnya, jadi `t6_` memuat diagnosis (6.1, 6.2) dan `t7_` memuat evaluasi final di data uji (6.5) serta analisis kesalahan (Tahap 7).
 
-Berkas fitur yang dibuat: `fitur_latih.csv` (sekitar 77 MB) dan `fitur_uji.csv` (sekitar 27 MB). Keduanya tidak di-*commit* (lihat `.gitignore`). Menjalankan seluruh *notebook* memakan sekitar 3 menit pada 2 inti CPU. *Notebook* ini disimpan tanpa keluaran sel, jadi keluaran muncul setelah dijalankan.
+Berkas fitur yang dibuat: `fitur_latih.csv` (sekitar 77 MB) dan `fitur_uji.csv` (sekitar 27 MB). Keduanya tidak di-*commit* (lihat `.gitignore`). Menjalankan seluruh *notebook* memakan beberapa menit pada 2 inti CPU (eksekusi 1 Des 2026 sekitar 14 menit, sebagian karena berbagi CPU dengan proses lain). *Notebook* ini disimpan beserta keluaran selnya dari eksekusi penuh 1 Des 2026 (*Restart & Run All*, tanpa galat), supaya bisa dibaca tanpa menjalankan ulang.

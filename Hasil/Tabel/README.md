@@ -1,6 +1,6 @@
 # Tabel
 
-Beberapa tabel dibuat *notebook*: tiga dari EDA dan pemilihan stasiun uji (bagian 02), satu dari dasar keputusan *forward fill* (04.6), satu dari *baseline* tahap 4 (04.5), dan tabel model lanjutan serta *tuning* tahap 5 (bagian 05).
+Beberapa tabel dibuat *notebook*: tiga dari EDA dan pemilihan stasiun uji (Tahap 2), satu dari dasar keputusan *forward fill* (3.6), satu dari *baseline* tahap 4 (4.1), dan tabel model lanjutan serta *tuning* tahap 5 (Tahap 5).
 
 | Berkas | Isi |
 |---|---|
@@ -9,32 +9,32 @@ Beberapa tabel dibuat *notebook*: tiga dari EDA dan pemilihan stasiun uji (bagia
 | `t2_tabel_distribusi_stasiun.csv` | Jarak distribusi PM2.5 tiap stasiun terhadap 11 stasiun lain (Wasserstein dan KS, sebelum batas uji), dasar memilih tiga stasiun uji |
 | `t2_tabel_ffill.csv` | RMSE Ridge (rata-rata dan simpangan baku antar *fold*) untuk batas *forward fill* 0 sampai 24 jam (9 stasiun latih, data latih) |
 | `t4_tabel_baseline.csv` | RMSE dan MAE (rata-rata dan sd antar *fold*) *naive forecast* |
-| `t5_tabel_ridge.csv` | RMSE dan MAE (rata-rata dan sd antar *fold*) *naive* dan Ridge, perbaikan terhadap *naive* (bagian 05.2) |
-| `t5_tabel_ridge_per_fold.csv` | RMSE tiap *fold* untuk *naive* dan Ridge (bagian 05.2) |
-| `t5_tabel_tuning_ridge.csv` | Ringkasan 5 nilai `alpha` *tuning* Ridge (bagian 05.1): RMSE dan MAE rata-rata dan sd, selisih berpasangan terhadap `alpha=1` |
+| `t5_tabel_ridge.csv` | RMSE dan MAE (rata-rata dan sd antar *fold*) *naive* dan Ridge, perbaikan terhadap *naive* (bagian 5.2) |
+| `t5_tabel_ridge_per_fold.csv` | RMSE tiap *fold* untuk *naive* dan Ridge (bagian 5.2) |
+| `t5_tabel_tuning_ridge.csv` | Ringkasan 5 nilai `alpha` *tuning* Ridge (bagian 5.1): RMSE dan MAE rata-rata dan sd, selisih berpasangan terhadap `alpha=1` |
 | `t5_tabel_tuning_ridge_per_fold.csv` | RMSE dan MAE tiap *fold* untuk 5 nilai `alpha` Ridge |
-| `t5_tabel_tuning_rf.csv` | Ringkasan 6 konfigurasi *tuning random forest* (bagian 05.3): RMSE dan MAE rata-rata dan sd |
+| `t5_tabel_tuning_rf.csv` | Ringkasan 6 konfigurasi *tuning random forest* (bagian 5.3): RMSE dan MAE rata-rata dan sd |
 | `t5_tabel_tuning_rf_per_fold.csv` | RMSE dan MAE tiap *fold* untuk 6 konfigurasi RF |
-| `t5_tabel_rf_vs_ridge.csv` | *Naive*, Ridge, dan RF terpilih: RMSE dan MAE rata-rata dan sd, perbaikan terhadap *naive* (bagian 05.4) |
-| `t5_tabel_rf_vs_ridge_per_fold.csv` | RMSE tiap *fold* untuk *naive*, Ridge, RF, dan selisih RF dikurangi Ridge (bagian 05.4) |
-| `t5_tabel_rf_seed.csv` | RMSE RF terpilih dengan 4 *seed* (bagian 05.5) |
-| `t5_tabel_galat_rentang.csv` | Bias dan RMSE *naive*, Ridge, RF menurut rentang PM2.5 sebenarnya, data validasi (bagian 05.6) |
+| `t5_tabel_rf_vs_ridge.csv` | *Naive*, Ridge, dan RF terpilih: RMSE dan MAE rata-rata dan sd, perbaikan terhadap *naive* (bagian 5.4) |
+| `t5_tabel_rf_vs_ridge_per_fold.csv` | RMSE tiap *fold* untuk *naive*, Ridge, RF, dan selisih RF dikurangi Ridge (bagian 5.4) |
+| `t5_tabel_rf_seed.csv` | RMSE RF terpilih dengan 4 *seed* (bagian 5.5) |
+| `t5_tabel_galat_rentang.csv` | Bias dan RMSE *naive*, Ridge, RF menurut rentang PM2.5 sebenarnya, data validasi (bagian 5.6) |
 | `t5_tabel_semua_eksperimen.csv` | 7 konfigurasi Ridge (nilai `alpha` dan fitur) dan *naive forecast* dengan RMSE, MAE, sd, perbaikan terhadap *naive*, dan RMSE tiap *fold*. Konfigurasi *random forest* ada di `t5_tabel_tuning_rf.csv`. Tabel gabungan 13 konfigurasi dan *naive* ada di `Laporan/Tabel Hasil Percobaan Tahap 5.md` |
 
 Dibuat ulang setiap *notebook* tahap 2 dijalankan.
 
 **Catatan 21 Nov 2026:** lima tabel (`t2_tabel_distribusi_stasiun`, `t2_tabel_ffill`, `t2_tabel_nilai_hilang`, `t2_tabel_ringkas_stasiun`, `t4_tabel_baseline`) dibuat dari jalan penuh *notebook* desain 9/3. `t2_tabel_transfer.csv` (RMSE model Tiantan di stasiun lain) adalah sisa pilot dan tidak dibuat lagi oleh *notebook* 9/3.
-| `t6_tabel_percobaan_underestimasi.csv` | Lima model (Ridge acuan dan empat kandidat) pada validasi 5 *fold*: RMSE, MAE, selisih terhadap Ridge, RMSE dan bias di atas 250, *recall* dan alarm palsu di atas 150 (bagian 06.1) |
-| `t6_tabel_percobaan_per_fold.csv` | RMSE tiap *fold* untuk kelima model bagian 06.1 |
-| `t6_tabel_kalibrasi.csv` | Rata-rata prediksi dan rata-rata sebenarnya menurut rentang prediksi, untuk kelima model (bagian 06.1) |
-| `t6_tabel_learning_curve.csv` | RMSE dan MAE latih dan validasi (rata-rata dan sd antar *fold*) untuk Ridge dan RF pada 10, 25, 50, 75, 100 persen data latih terbaru (bagian 06.2) |
+| `t6_tabel_percobaan_underestimasi.csv` | Lima model (Ridge acuan dan empat kandidat) pada validasi 5 *fold*: RMSE, MAE, selisih terhadap Ridge, RMSE dan bias di atas 250, *recall* dan alarm palsu di atas 150 (bagian 6.2) |
+| `t6_tabel_percobaan_per_fold.csv` | RMSE tiap *fold* untuk kelima model bagian 6.2 |
+| `t6_tabel_kalibrasi.csv` | Rata-rata prediksi dan rata-rata sebenarnya menurut rentang prediksi, untuk kelima model (bagian 6.2) |
+| `t6_tabel_learning_curve.csv` | RMSE dan MAE latih dan validasi (rata-rata dan sd antar *fold*) untuk Ridge dan RF pada 10, 25, 50, 75, 100 persen data latih terbaru (bagian 6.1) |
 | `t6_tabel_learning_curve_per_fold.csv` | Hasil per *fold* dan per ukuran untuk *learning curve* (jam dan baris latih, RMSE, MAE) |
 | `log_pembukaan_data_uji.csv` | Log pembukaan data uji (waktu, *hash* berkas, *hash* konfigurasi, *hash commit*). Satu baris: 29 Nov 2026 |
-| `t7_tabel_hasil_uji_kelompok.csv` | RMSE, MAE, dan perbaikan terhadap *naive* data uji per kelompok (9 stasiun latih, 3 stasiun uji, semua) untuk *naive*, Ridge, RF (bagian 07) |
+| `t7_tabel_hasil_uji_kelompok.csv` | RMSE, MAE, dan perbaikan terhadap *naive* data uji per kelompok (9 stasiun latih, 3 stasiun uji, semua) untuk *naive*, Ridge, RF (bagian 6.5) |
 | `t7_tabel_hasil_uji_stasiun.csv` | RMSE dan MAE data uji per stasiun untuk tiga model |
 | `t7_prediksi_uji.csv` | Prediksi dan nilai sebenarnya tiap baris uji (stasiun, kelompok, aktual, *naive*, Ridge, RF), untuk analisis kesalahan Tahap 7 |
-| `t7_tabel_galat_musim.csv`, `t7_tabel_galat_jam.csv`, `t7_tabel_galat_rentang.csv`, `t7_tabel_galat_tinggi.csv` | Galat Ridge dan *naive* per musim, jam, rentang konsentrasi, dan deteksi jam di atas 150 dan 250 (Tahap 7, notebook 08.2) |
-| `t7_tabel_profil_salah_besar.csv`, `t7_tabel_kalibrasi_uji.csv` | Profil 10% galat terbesar lawan sisanya; rata-rata aktual per kelompok prediksi (notebook 08.2 dan 08.3) |
-| `t7_tabel_kepentingan_fitur.csv` | Kenaikan RMSE uji bila kelompok fitur diacak (*permutation importance* per kelompok, Ridge), Tahap 7, notebook 08.1 |
-| `t7_tabel_per_stasiun.csv` | Rata-rata PM2.5, RMSE Ridge dan *naive*, jam aktual di atas 150, deteksi Ridge dan *naive*, perbaikan RMSE per stasiun (12 stasiun), dari prediksi uji tersimpan, Tahap 7, notebook 08.3b |
+| `t7_tabel_galat_musim.csv`, `t7_tabel_galat_jam.csv`, `t7_tabel_galat_rentang.csv`, `t7_tabel_galat_tinggi.csv` | Galat Ridge dan *naive* per musim, jam, rentang konsentrasi, dan deteksi jam di atas 150 dan 250 (Tahap 7, notebook 7.2) |
+| `t7_tabel_profil_salah_besar.csv`, `t7_tabel_kalibrasi_uji.csv` | Profil 10% galat terbesar lawan sisanya; rata-rata aktual per kelompok prediksi (notebook 7.2 dan 7.3) |
+| `t7_tabel_kepentingan_fitur.csv` | Kenaikan RMSE uji bila kelompok fitur diacak (*permutation importance* per kelompok, Ridge), Tahap 7, notebook 7.1 |
+| `t7_tabel_per_stasiun.csv` | Rata-rata PM2.5, RMSE Ridge dan *naive*, jam aktual di atas 150, deteksi Ridge dan *naive*, perbaikan RMSE per stasiun (12 stasiun), dari prediksi uji tersimpan, Tahap 7, notebook 7.4 |
 | `t7_tabel_hasil_uji_sd_stasiun.csv` | Rata-rata dan sd antar stasiun untuk RMSE dan MAE data uji (9 stasiun latih, 3 stasiun uji, semua) |
