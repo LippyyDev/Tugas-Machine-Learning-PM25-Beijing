@@ -178,8 +178,8 @@ svg .fade{transition:opacity .45s ease}
 .blk p.sub::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--accent);opacity:.75}
 .blk.seen p.sub::before{width:6px;height:6px}
 .blk.seen p.sub{padding-left:18px;margin-top:5px}
-.copy .blk p.sub{font-size:24px;line-height:1.36}
-.copy .blk.seen p.sub{font-size:16px;line-height:1.3}
+.copy .blk p.sub{font-size:23px;line-height:1.34}
+.copy .blk.seen p.sub{font-size:15px;line-height:1.28}
 .copy .blk .lbl{margin-bottom:8px}
 .blk.show{margin-top:20px}
 </style>
@@ -199,27 +199,24 @@ svg .fade{transition:opacity .45s ease}
 
   <div class="copy">
     <div class="blk" id="b1"><span class="lbl">01 · Bagaimana Model Belajar?</span>
-      <p class="sub">Model dilatih bertahap dari 10% sampai 100% data latih. Mulai 50% data, galat validasi mendatar dan selisihnya dengan galat latih hanya <b>5,86</b> µg/m³.</p>
-      <p class="sub">Pola <em>underfitting</em>, bukan <em>overfitting</em>.</p>
-      <p class="sub"><em>Random forest</em> berhenti di galat validasi yang hampir sama (72,91), tetapi selisih latih dan validasinya lebih lebar (14,35). Penyebab diduga batas informasi fitur (belum diuji).</p></div>
+      <p class="sub">Model dilatih bertahap dari 10% hingga 100% data latih; mulai 50% data, galat validasi mendatar dekat galat latih (selisih <b>5,86</b> µg/m³).</p>
+      <p class="sub">Kurva berpola <em>underfitting</em> (bukan <em>overfitting</em>). Walaupun mengganti model yang berbeda (<em>Random forest</em>), kurva validasinya nyaris sama, diduga masalahnya pada batas informasi fitur tanpa data cuaca besok, bukan algoritmanya (belum diuji).</p></div>
     <div class="blk" id="b2"><span class="lbl">02 · Bagaimana Cara Mengujinya?</span>
-      <p class="sub">Ridge (alpha = 1000) dipilih hanya dari validasi 5 <em>fold</em> berurutan waktu di data latih.</p>
-      <p class="sub">Data uji (12 stasiun, sesudah 12 Mei 2016, termasuk 3 stasiun baru) dibuka <b>satu kali</b>, tanpa menyetel ulang model.</p></div>
+      <p class="sub">Pemilihan model (Ridge, α = 1000) dilakukan murni lewat validasi silang berurutan waktu 5-<em>fold</em> di data latih.</p>
+      <p class="sub">Data uji (periode sesudah 12 Mei 2016 pada 12 stasiun, termasuk 3 stasiun baru) dibuka hanya <b>satu kali</b> tanpa menyetel ulang model.</p></div>
     <div class="blk" id="b3"><span class="lbl">03 · Seberapa Akurat Hasilnya?</span>
-      <p class="sub">Ridge: RMSE <b>72,27</b> dan MAE <b>50,46</b> µg/m³, RMSE 18,0% lebih baik dari <em>naive</em> (88,16 dan 57,59).</p>
-      <p class="sub"><em>Random forest</em>: RMSE 71,72 dan MAE 49,11, RMSE 18,7% lebih baik dari <em>naive</em>.</p></div>
-    <div class="blk" id="b4"><span class="lbl">04 · Mengapa Ridge dan RF Nyaris Kembar?</span>
-      <p class="sub">Selisih kecil: 0,55 µg/m³ (0,8%) pada RMSE dan 1,35 pada MAE. <em>Random forest</em> lebih baik di 11 dari 12 stasiun, jadi nyaris sama, bukan identik.</p>
-      <p class="sub">Dugaan penyebab (belum diuji): tanpa prakiraan cuaca 24 jam, 29 fitur historis didominasi pola linear.</p>
-      <p class="sub">Ridge dipilih dengan aturan kesederhanaan yang ditulis sebelum data uji dibuka.</p></div>
+      <p class="sub">Ridge: RMSE <b>72,27</b> dan MAE <b>50,46</b> µg/m³, unggul 18,0% (RMSE) dari <em>naive baseline</em> (88,16 dan 57,59).</p>
+      <p class="sub"><em>Random forest</em>: RMSE 71,72 dan MAE 49,11 µg/m³ (unggul 18,7% pada RMSE dari <em>naive</em>).</p></div>
+    <div class="blk" id="b4"><span class="lbl">04 · Mengapa Ridge & RF Kembar?</span>
+      <p class="sub"><b>Skor nyaris sama:</b> selisih kedua model pada data uji sangat tipis, hanya 0,55 µg/m³ (0,8%) pada RMSE dan 1,35 µg/m³ pada MAE.</p>
+      <p class="sub"><b>Dugaan penyebab (belum diuji):</b> tanpa prakiraan cuaca 24 jam ke depan, sinyal yang bisa diekstrak dari 29 fitur historis didominasi pola linear (autokorelasi dan siklus harian), sehingga kedua model terbentur batas informasi yang sama.</p>
+      <p class="sub"><b>Keputusan:</b> karena kompleksitas ekstra pohon keputusan tidak memberi keunggulan berarti, Ridge dipilih berdasarkan prinsip kesederhanaan (<em>parsimony</em>).</p></div>
     <div class="blk" id="b5"><span class="lbl">05 · Apakah Stabil di Semua Lokasi?</span>
-      <p class="sub">Ridge mengalahkan <em>naive</em> di <b>12 dari 12</b> stasiun.</p>
-      <p class="sub">Perbaikan RMSE di 3 stasiun baru 18,7%, setara 17,8% di 9 stasiun latih: tidak tampak penurunan di lokasi baru.</p>
-      <p class="sub">Buktinya terbatas: hanya 3 stasiun dan satu periode uji.</p></div>
+      <p class="sub">Ridge mengungguli <em>naive baseline</em> di <b>12 dari 12</b> stasiun.</p>
+      <p class="sub">Perbaikan di 3 stasiun baru mencapai 18,7% (setara dengan 17,8% di 9 stasiun latih), tidak tampak penurunan performa di lokasi baru; buktinya masih terbatas (3 stasiun, satu periode uji).</p></div>
     <div class="blk" id="b6"><span class="lbl">06 · Di Mana Titik Lemahnya?</span>
-      <p class="sub">Untuk menekan galat kuadrat di tengah ketidakpastian cuaca 24 jam, model cenderung memprediksi nilai tengah yang aman.</p>
-      <p class="sub">Akibatnya puncak di atas 250 µg/m³ hanya terdeteksi <b>114</b> dari <b>3.660</b> jam nyata.</p>
-      <p class="sub">Empat skema perbaikan (K1 sampai K4) tidak menaikkan deteksi tanpa memperburuk RMSE.</p></div>
+      <p class="sub">Untuk meminimalkan galat kuadrat (RMSE/MSE) di tengah ketidakpastian atmosfer 24 jam, model cenderung memprediksi nilai rata-rata yang aman.</p>
+      <p class="sub">Akibatnya, puncak polusi di atas 250 µg/m³ hanya terprediksi <b>114</b> dari <b>3.660</b> jam nyata, dan empat skema modifikasi (K1 sampai K4) gagal menaikkan deteksi puncak tanpa memperburuk RMSE.</p></div>
   </div>
 
   <div class="panel">
