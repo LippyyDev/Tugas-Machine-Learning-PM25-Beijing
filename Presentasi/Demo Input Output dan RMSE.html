@@ -7,15 +7,16 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#050507;--panel:#0b0c11;--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.07);
+  --bg:#050507;--panel:#0b0c11;--line:rgba(var(--ov),.13);--line2:rgba(var(--ov),.07);
   --text:#f1f2f6;--body:#c4c7d4;--mute:#80849a;--accent:#7db4ff;--amber:#ffc266;--red:#ff8a80;--green:#7fd8a6;
-  --sans:'Space Grotesk','Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono','Cascadia Mono',Consolas,monospace;
+  --ov:255,255,255;--inp:#08090d;--thbg:#0d0f15;--onacc:#06121f;--accent-b:#c4dcff;--sans:'Space Grotesk','Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono','Cascadia Mono',Consolas,monospace;
 }
+:root[data-tema=light]{--bg:#f6f7fb;--panel:#fff;--line:rgba(0,0,0,.18);--line2:rgba(0,0,0,.09);--text:#14161d;--body:#363a4a;--mute:#6a6f85;--accent:#1f5fd1;--amber:#b86a00;--red:#c62828;--green:#1b7f4b;--ov:0,0,0;--inp:#fff;--thbg:#eef0f6;--onacc:#fff;--accent-b:#1f5fd1}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.5;
-  background-image:radial-gradient(1100px 600px at 18% -8%,rgba(110,140,220,.13),transparent 70%),radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px);background-size:auto,32px 32px}
-.wrap{max-width:1180px;margin:0 auto;padding:40px 28px 80px}
+  background-image:radial-gradient(1100px 600px at 18% -8%,rgba(110,140,220,.13),transparent 70%),radial-gradient(rgba(var(--ov),.05) 1px,transparent 1.2px);background-size:auto,32px 32px}
+.wrap{max-width:none;margin:0;padding:32px 14px 80px}
 em{font-style:italic;color:var(--text)}
 b{font-weight:600;color:var(--text)}
 header{border-bottom:1px solid var(--line2);padding-bottom:22px;margin-bottom:34px}
@@ -24,30 +25,30 @@ h1{font-size:44px;line-height:1.1;letter-spacing:-.03em;margin:10px 0 12px}
 h1 em{color:var(--accent)}
 .lead{font-size:19px;color:var(--body);max-width:900px}
 .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.flow span{border:1px solid var(--line);padding:7px 12px;color:var(--body);background:rgba(255,255,255,.02)}
+.flow span{border:1px solid var(--line);padding:7px 12px;color:var(--body);background:rgba(var(--ov),.02)}
 .flow i{color:var(--accent);font-style:normal}
 section{margin-top:44px}
 .step{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
 .step .no{font-family:var(--mono);font-size:15px;letter-spacing:.18em;color:var(--accent)}
 h2{font-size:28px;letter-spacing:-.02em}
 .sub{color:var(--mute);font-size:16px;margin-bottom:18px;max-width:900px}
-.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));padding:22px;position:relative}
+.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(var(--ov),.03),rgba(var(--ov),.008));padding:22px;position:relative}
 .card::before,.card::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--accent);opacity:.85}
 .card::before{left:-2px;top:-2px;border-right:0;border-bottom:0}
 .card::after{right:-2px;bottom:-2px;border-left:0;border-top:0}
 .presets{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
 .presets .t{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-right:4px}
-button{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);padding:9px 14px;cursor:pointer;transition:.2s}
+button{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--text);background:rgba(var(--ov),.04);border:1px solid var(--line);padding:9px 14px;cursor:pointer;transition:.2s}
 button:hover{border-color:var(--accent);color:var(--accent-b,#c4dcff)}
-button.on{background:var(--accent);color:#06121f;border-color:var(--accent)}
-button.pri{background:var(--accent);color:#06121f;border-color:var(--accent)}
+button.on{background:var(--accent);color:var(--onacc);border-color:var(--accent)}
+button.pri{background:var(--accent);color:var(--onacc);border-color:var(--accent)}
 button:disabled{opacity:.35;cursor:default}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px}
 .grp h3{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:400;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
 label.f{display:block;font-size:13px;color:var(--body)}
 label.f small{display:block;font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.04em}
-input,select{width:100%;margin-top:3px;background:#08090d;border:1px solid var(--line);color:var(--text);font-family:var(--mono);font-size:15px;padding:7px 9px;outline:none}
+input,select{width:100%;margin-top:3px;background:var(--inp);border:1px solid var(--line);color:var(--text);font-family:var(--mono);font-size:15px;padding:7px 9px;outline:none}
 input:focus,select:focus{border-color:var(--accent)}
 input.kosong{border-style:dashed;border-color:var(--amber)}
 .hint{font-size:13px;color:var(--mute);margin-top:14px}
@@ -56,7 +57,7 @@ input.kosong{border-style:dashed;border-color:var(--amber)}
 .out{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
 @media(max-width:900px){.out{grid-template-columns:1fr}}
 .pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;font-size:14px}
-.pipe span{border:1px solid var(--line);padding:6px 10px;color:var(--body);background:rgba(255,255,255,.02)}
+.pipe span{border:1px solid var(--line);padding:6px 10px;color:var(--body);background:rgba(var(--ov),.02)}
 .pipe i{font-style:normal;color:var(--accent)}
 .big{font-family:var(--mono);font-size:68px;font-weight:500;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
 .big .u{font-size:20px;color:var(--mute);margin-left:8px}
@@ -68,15 +69,15 @@ input.kosong{border-style:dashed;border-color:var(--amber)}
 .bars h4{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:400;margin-bottom:6px}
 .bars p.s{font-size:13px;color:var(--mute);margin-bottom:12px}
 .brow{display:grid;grid-template-columns:170px 1fr 70px;gap:10px;align-items:center;margin:9px 0;font-size:13.5px;color:var(--body)}
-.brow .tr{position:relative;height:18px;background:rgba(255,255,255,.04)}
-.brow .tr::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.35)}
+.brow .tr{position:relative;height:18px;background:rgba(var(--ov),.04)}
+.brow .tr::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(var(--ov),.35)}
 .brow .fill{position:absolute;top:2px;bottom:2px;transition:all .45s ease}
 .brow .v{font-family:var(--mono);font-size:13px;text-align:right;color:var(--text)}
 .base{font-size:14px;color:var(--body);margin-bottom:6px;border-bottom:1px dashed var(--line);padding-bottom:10px}
 /* RMSE */
 .ctrl{display:flex;flex-wrap:wrap;gap:22px;align-items:end;margin-bottom:16px}
 .ctrl label{font-size:13px;color:var(--body);min-width:240px}
-.ctrl input[type=range]{padding:0;border:0;margin-top:8px;accent-color:#7db4ff;background:none}
+.ctrl input[type=range]{padding:0;border:0;margin-top:8px;accent-color:var(--accent);background:none}
 .ctrl .val{font-family:var(--mono);color:var(--accent)}
 svg{display:block;width:100%;height:auto}
 .legend{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0 14px;font-size:13px;color:var(--body)}
@@ -84,17 +85,17 @@ svg{display:block;width:100%;height:auto}
 .tw{max-height:330px;overflow:auto;border:1px solid var(--line2);margin-top:6px}
 table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap}
-th{position:sticky;top:0;background:#0d0f15;color:var(--mute);font-weight:400;letter-spacing:.04em;font-size:12px;z-index:1}
+th{position:sticky;top:0;background:var(--thbg);color:var(--mute);font-weight:400;letter-spacing:.04em;font-size:12px;z-index:1}
 th:first-child,td:first-child{text-align:left}
 td.hid,th.hid{display:none}
 td.hl{color:var(--accent)}
 td.hn{color:var(--amber)}
 .stepbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 10px}
 .stepbar .info{font-size:15px;color:var(--body);flex:1;min-width:260px}
-.formula{font-family:var(--mono);font-size:16px;color:var(--body);border:1px solid var(--line2);background:rgba(255,255,255,.02);padding:14px 16px;margin-top:12px;line-height:1.9}
+.formula{font-family:var(--mono);font-size:16px;color:var(--body);border:1px solid var(--line2);background:rgba(var(--ov),.02);padding:14px 16px;margin-top:12px;line-height:1.9}
 .formula b{color:var(--text)}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
-.res .r{border:1px solid var(--line);padding:16px;background:rgba(255,255,255,.02)}
+.res .r{border:1px solid var(--line);padding:16px;background:rgba(var(--ov),.02)}
 .res .r .n{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .res .r .v{font-family:var(--mono);font-size:38px;font-weight:500;margin:4px 0}
 .res .r .v small{font-size:15px;color:var(--mute);margin-left:6px}
@@ -109,9 +110,11 @@ td.hn{color:var(--amber)}
 .warn{margin-top:18px;border-left:3px solid var(--amber);padding:10px 14px;background:rgba(255,194,102,.06);font-size:14px;color:var(--body)}
 footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line2);font-size:13px;color:var(--mute)}
 footer p{margin-bottom:6px}
+#tema{position:fixed;top:12px;right:14px;z-index:20;background:var(--panel);}
 </style>
 </head>
 <body>
+<button id="tema" title="Ganti tema terang atau gelap">Tema terang</button>
 <div class="wrap">
 
 <header>
@@ -168,7 +171,7 @@ footer p{margin-bottom:6px}
       <label>Panjang jendela: <span class="val" id="nVal"></span> jam<input type="range" id="nSl" min="3" max="48" value="8"></label>
       <label>Mulai dari jam ke-<span class="val" id="sVal"></span><input type="range" id="sSl" min="0" max="160" value="0"></label>
     </div>
-    <div class="legend"><span><i style="background:#f1f2f6"></i>Aktual</span><span><i style="background:#7db4ff"></i>Ridge</span><span><i style="background:#ffc266"></i>Naive</span><span><i style="background:rgba(255,138,128,.8);height:2px"></i>Selisih Ridge dan aktual (galat)</span></div>
+    <div class="legend"><span><i style="background:var(--text)"></i>Aktual</span><span><i style="background:var(--accent)"></i>Ridge</span><span><i style="background:var(--amber)"></i>Naive</span><span><i style="background:var(--red);height:2px"></i>Selisih Ridge dan aktual (galat)</span></div>
     <svg id="chart" viewBox="0 0 1100 300" role="img" aria-label="Grafik PM2.5 aktual, Ridge, dan naive"></svg>
 
     <div class="stepbar">
@@ -321,12 +324,12 @@ function gambar(){
   const Wd=1100,H=300,pl=54,pr=34,pt=14,pb=34, all=[...A,...R,...N], ymax=Math.max(20,Math.ceil(Math.max(...all)/50)*50), ymin=Math.min(0,Math.floor(Math.min(...all)/50)*50);
   const X=i=>pl+(n===1?0:i/(n-1)*(Wd-pl-pr)), Y=v=>pt+(1-(v-ymin)/(ymax-ymin))*(H-pt-pb);
   let svg='';
-  for(let v=ymin;v<=ymax;v+=50){ svg+='<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.07)"/><text x="'+(pl-8)+'" y="'+(Y(v)+4)+'" fill="#80849a" font-size="12" font-family="JetBrains Mono,monospace" text-anchor="end">'+v+'</text>'; }
+  for(let v=ymin;v<=ymax;v+=50){ svg+='<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" style="stroke:rgba(var(--ov),.09)"/><text x="'+(pl-8)+'" y="'+(Y(v)+4)+'" style="fill:var(--mute)" font-size="12" font-family="JetBrains Mono,monospace" text-anchor="end">'+v+'</text>'; }
   const stepx=Math.max(1,Math.ceil(n/12));
-  for(let i=0;i<n;i+=stepx) svg+='<text x="'+X(i)+'" y="'+(H-10)+'" fill="#80849a" font-size="11.5" font-family="JetBrains Mono,monospace" text-anchor="middle">'+T[i].slice(5,13).replace(' ',' ')+'h</text>';
-  if(step>=1) for(let i=0;i<n;i++) svg+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+Y(A[i])+'" y2="'+Y(R[i])+'" stroke="rgba(255,138,128,.8)" stroke-width="2"/>';
-  const path=(arr,c,w)=>'<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" points="'+arr.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>'+arr.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.2" fill="'+c+'"/>').join('');
-  svg+=path(N,'#ffc266',1.8)+path(R,'#7db4ff',2.4)+path(A,'#f1f2f6',2.4);
+  for(let i=0;i<n;i+=stepx) svg+='<text x="'+X(i)+'" y="'+(H-10)+'" style="fill:var(--mute)" font-size="11.5" font-family="JetBrains Mono,monospace" text-anchor="middle">'+T[i].slice(5,13).replace(' ',' ')+'h</text>';
+  if(step>=1) for(let i=0;i<n;i++) svg+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+Y(A[i])+'" y2="'+Y(R[i])+'" style="stroke:var(--red);opacity:.8" stroke-width="2"/>';
+  const path=(arr,c,w)=>'<polyline fill="none" style="stroke:'+c+'" stroke-width="'+w+'" points="'+arr.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>'+arr.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.2" style="fill:'+c+'"/>').join('');
+  svg+=path(N,'var(--amber)',1.8)+path(R,'var(--accent)',2.4)+path(A,'var(--text)',2.4);
   $('#chart').innerHTML=svg;
   // tabel
   const show=(k)=>step>=k?'':' hid';
@@ -362,6 +365,12 @@ $('#bNext').addEventListener('click',()=>{step=Math.min(MAXSTEP,step+1);gambar()
 $('#bPrev').addEventListener('click',()=>{step=Math.max(0,step-1);gambar();});
 $('#bAll').addEventListener('click',()=>{step=MAXSTEP;gambar();});
 
+(function(){
+  const b=$('#tema'), r=document.documentElement;
+  const set=t=>{ if(t==='light')r.setAttribute('data-tema','light'); else r.removeAttribute('data-tema'); b.textContent=t==='light'?'Tema gelap':'Tema terang'; try{localStorage.setItem('tema_demo',t);}catch(e){} };
+  let t0='dark'; try{t0=localStorage.getItem('tema_demo')||'dark';}catch(e){}
+  set(t0); b.addEventListener('click',()=>set(r.hasAttribute('data-tema')?'dark':'light'));
+})();
 muatPreset(1); gambar();
 </script>
 </body>
