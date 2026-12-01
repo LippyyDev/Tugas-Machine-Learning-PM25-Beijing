@@ -208,9 +208,7 @@ svg.go .dot{opacity:1}
       <p>Galat absolut lebih tinggi di perkotaan padat (Dongsi, RMSE <b>80,5</b>) dibanding pinggiran (Dingling, <b>58,6</b>) mengikuti tingkat polusinya, meski perbaikan terhadap <em>naive</em> merata (<b>16,5%</b> sampai <b>19,9%</b>).</p></div>
     <div class="blk" id="b4"><span class="lbl">04 · Siapa yang Paling Dirugikan?</span>
       <p>Kelompok rentan (anak, lansia, penderita gangguan napas) di area padat paling dirugikan. Negatif palsu membuat <b>98,8%</b> lonjakan di atas 250 terlewat (hanya <b>1,2%</b> terdeteksi) sehingga peringatan dini gagal terbit.</p></div>
-    <div class="blk" id="b5"><span class="lbl">05 · Apakah Ada Bias atau Proksi?</span>
-      <p>Model tidak memakai nama stasiun maupun data demografi. Namun, risiko proksi tetap ada jika sistem mengabaikan wilayah urban dengan galat tinggi atau stasiun pinggiran yang deteksinya terendah (<b>8,7%</b> sampai <b>12,1%</b>).</p></div>
-    <div class="blk" id="b6"><span class="lbl">06 · Bagaimana Sebaiknya Dipakai?</span>
+    <div class="blk" id="b5"><span class="lbl">05 · Bagaimana Sebaiknya Dipakai?</span>
       <p>Karena lemah menangkap puncak ekstrem, model tidak boleh berjalan otomatis penuh. Posisikan sebagai alat bantu keputusan bagi otoritas lingkungan bersama prakiraan cuaca sinoptik.</p></div>
   </div>
 
@@ -225,7 +223,6 @@ svg.go .dot{opacity:1}
       <div class="view" id="v-fitur"><svg class="vz" id="svg-fitur" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-wil"><svg class="vz" id="svg-wil" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-neg"><svg class="vz" id="svg-neg" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-proksi"><svg class="vz" id="svg-proksi" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-alur"><svg class="vz" id="svg-alur" viewBox="0 0 942 526"></svg></div>
     </div>
     <div class="tt" id="tt"></div>
@@ -370,29 +367,7 @@ const sn=$('#svg-neg');
   tx(sn,'Di atas 150 µg/m³: Ridge '+f1(TH1.ridge)+'%, naive '+f1(TH1.naive)+'%. Naive memakai nilai jam terakhir.',[26,486],13,GREY);
 })();
 
-/* ═════════ Gambar 34: fitur sensitif dan proksi ═════════ */
-const sx=$('#svg-proksi'); const proG=[];
-(function(){
-  tx(sx,'YANG DIPAKAI MODEL (29 FITUR)',[26,30],12,BLUE,{'letter-spacing':'.1em'});
-  D.fitur.forEach((f,i)=>{ const y=50+i*36, g=mk('g',{class:'fade',style:'opacity:0'},sx);
-    mk('rect',{x:26,y:y,width:14,height:14,fill:BLUE,'fill-opacity':.85},g); tx(g,f.n,[52,y+13],15,TXT,{'font-family':SANS}); proG.push(g); });
-  tx(sx,'TIDAK DIPAKAI',[26,266],12,AMB,{'letter-spacing':'.1em'});
-  ['nama atau kode stasiun','lokasi atau koordinat','data demografi atau pribadi'].forEach((t,i)=>{ const y=286+i*36, g=mk('g',{class:'fade',style:'opacity:0'},sx);
-    mk('rect',{x:26,y:y,width:14,height:14,fill:'none',stroke:AMB,'stroke-width':2},g); mk('line',{x1:29,x2:37,y1:y+3,y2:y+11,stroke:AMB,'stroke-width':2},g); mk('line',{x1:37,x2:29,y1:y+3,y2:y+11,stroke:AMB,'stroke-width':2},g);
-    tx(g,t,[52,y+13],15,BODY,{'font-family':SANS}); proG.push(g); });
-  const RX=520, BX=RX+110, SC=290/32;
-  tx(sx,'TERDETEKSI RIDGE DI ATAS 150 µg/m³ (%)',[RX,30],12,AMB,{'letter-spacing':'.08em'});
-  const L=D.stasiun.slice().sort((a,b)=>a.rec150-b.rec150);
-  L.forEach((t,i)=>{ const y=46+i*30, c=i<3?AMB:BLUE;
-    tx(sx,t.n,[BX-10,y+17],13,i<3?AMB:TXT,{'text-anchor':'end','font-family':SANS,'font-weight':500});
-    const b=mk('rect',{class:'hbar',x:BX,y:y+3,width:t.rec150*SC,height:20,fill:c,'fill-opacity':i<3?.95:.6},sx); b.style.setProperty('--d',(i*60)+'ms');
-    tx(sx,f1(t.rec150),[BX+t.rec150*SC+8,y+18],14,TXT,{'font-weight':500});
-    hov(sx,RX-20,y,420,30,'<small>'+t.n+'</small>terdeteksi di atas 150: '+f1(t.rec150)+'%<br>RMSE Ridge '+f1(t.rmse)+'<span class="hs">dari jam aktual di atas 150, data uji</span>'); });
-  tx(sx,'Terendah di Dingling, Huairou, Changping.',[RX,46+12*30+24],12,BODY);
-})();
-function revealPro(){ proG.forEach(g=>g.style.opacity=0); proG.forEach((g,i)=>later(()=>{g.style.opacity=1;},160+i*110)); }
-
-/* ═════════ Gambar 35: alur pemakaian ═════════ */
+/* ═════════ Gambar 34: alur pemakaian ═════════ */
 const sa=$('#svg-alur'); const alG=[];
 (function(){
   const bx=[[26,'1 · MODEL RIDGE','Prakiraan PM2.5 24 jam',['usulan: tampilkan rentang','ketidakpastian, bukan satu angka'],BLUE],
@@ -412,8 +387,8 @@ const sa=$('#svg-alur'); const alG=[];
 function revealAlur(){ alG.forEach(g=>g.style.opacity=0); alG.forEach((g,i)=>later(()=>{g.style.opacity=1;},180+i*300)); }
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 30 · Pola kesalahan prediksi','Gambar 31 · Kepentingan fitur Ridge','Gambar 32 · RMSE per stasiun','Gambar 33 · Negatif palsu di puncak polusi','Gambar 34 · Fitur dipakai dan deteksi per stasiun','Gambar 35 · Alur pemakaian model'];
-const VIEWS=['v-pola','v-fitur','v-wil','v-neg','v-proksi','v-alur'], SVGS=['pola','fitur','wil','neg','proksi',null];
+const FIG=['Gambar 30 · Pola kesalahan prediksi','Gambar 31 · Kepentingan fitur Ridge','Gambar 32 · RMSE per stasiun','Gambar 33 · Negatif palsu di puncak polusi','Gambar 34 · Alur pemakaian model'];
+const VIEWS=['v-pola','v-fitur','v-wil','v-neg','v-alur'], SVGS=['pola','fitur','wil','neg',null];
 let curStep=0;
 function setView(i){ curStep=i; $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff();
   $$('svg.vz').forEach(e=>e.classList.remove('go')); if(SVGS[i]) goOn(SVGS[i]); }
@@ -422,8 +397,7 @@ const STEPS=[
   ()=>{ blocks(1); setView(1); readoutNow('Kenaikan RMSE bila diacak',f2(D.fitur[0].naik)+' <span class="u">polutan dan cuaca jam t</span>'); caption('Kelompok yang memuat PM2.5 jam terakhir paling diandalkan. Tafsir domain adalah penilaian penulis, bukan hasil uji.'); },
   ()=>{ blocks(2); setView(2); readoutNow('RMSE Ridge antar stasiun',f1(D.stasiun[0].rmse)+' <span class="u">sampai '+f1(D.stasiun[D.stasiun.length-1].rmse)+'</span>'); caption('Galat absolut lebih tinggi di stasiun dengan polusi rata-rata lebih tinggi, tetapi perbaikan terhadap <em>naive</em> merata ('+f1(D.gain_min)+'% sampai '+f1(D.gain_maks)+'%).'); },
   ()=>{ blocks(3); setView(3); readoutNow('Terdeteksi Ridge di atas 250',f1(TH.ridge)+' <span class="u">% dari '+fmt(TH.n)+' jam</span>'); caption('Kerugian terbesar ada pada negatif palsu: lonjakan tidak terdeteksi, peringatan dini tidak terbit. Kerugian kesehatan tidak diukur di proyek ini.'); },
-  ()=>{ blocks(4); setView(4); revealPro(); readoutNow('Fitur nama stasiun atau demografi','tidak ada'); caption('Nama stasiun bukan fitur. Risiko proksi bersifat tidak langsung, dan deteksi lonjakan berbeda antar stasiun ('+f1(D.stasiun.slice().sort((a,b)=>a.rec150-b.rec150)[0].rec150)+'% sampai '+f1(D.stasiun.slice().sort((a,b)=>b.rec150-a.rec150)[0].rec150)+'%).'); },
-  ()=>{ blocks(5); setView(5); revealAlur(); readoutNow('Peran model','alat bantu'); caption('Model membantu, manusia memutuskan. Usulan ini belum diuji di lapangan.'); }
+  ()=>{ blocks(4); setView(4); revealAlur(); readoutNow('Peran model','alat bantu'); caption('Model membantu, manusia memutuskan. Usulan ini belum diuji di lapangan.'); }
 ];
 function RESET_HOOK(){ $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); $$('svg.vz').forEach(e=>e.classList.remove('go')); proG.forEach(g=>g.style.opacity=0); alG.forEach(g=>g.style.opacity=0); }
 
