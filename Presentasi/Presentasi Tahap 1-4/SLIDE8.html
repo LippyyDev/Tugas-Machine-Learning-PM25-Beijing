@@ -200,18 +200,18 @@ svg.go .dot{opacity:1}
   <div class="kicker"><h1><em>Analisis</em> kesalahan dan etika</h1></div>
 
   <div class="copy">
-    <div class="blk" id="b1"><span class="lbl">01 · Pola Kesalahan Prediksi</span>
-      <p>Kesalahan tidak merata: menumpuk di rentang nilai tinggi (PM2.5 di atas 250 µg/m³) dan di musim dingin. Di rentang menengah galat relatif rendah, tetapi di puncak polusi model <em>under-prediction</em>: rata-rata prediksi <b>147</b> lawan aktual <b>349</b> µg/m³.</p></div>
-    <div class="blk" id="b2"><span class="lbl">02 · Interpretasi Fitur dan Kesesuaian Domain</span>
-      <p>Ridge paling bergantung pada kelompok polutan dan cuaca jam terakhir (RMSE naik <b>13,33</b> bila diacak), lalu kalender, rata-rata bergulir, <em>lag</em> PM2.5, dan arah angin. Masuk akal secara domain: polusi punya persistensi tinggi dan bergantung pada akumulasi serta dispersi angin.</p></div>
-    <div class="blk" id="b3"><span class="lbl">03 · Etika 1: Keadilan Antar Wilayah</span>
-      <p>Galat absolut lebih tinggi di stasiun perkotaan padat (Dongsi dan Wanshouxigong, RMSE sekitar 80) daripada stasiun pinggiran (Dingling dan Huairou, 59 sampai 62), sejalan dengan tingkat polusinya. Perbaikan terhadap <em>naive</em> merata, 16,5% sampai 19,9%.</p></div>
-    <div class="blk" id="b4"><span class="lbl">04 · Etika 2: Pihak yang Dirugikan</span>
-      <p>Yang paling dirugikan adalah kelompok rentan (anak-anak, lansia, penderita gangguan pernapasan) dan petugas kesehatan di area padat. Kerugian terbesar pada negatif palsu: Ridge hanya mendeteksi <b>1,2%</b> jam di atas 250, sehingga peringatan dini tidak terbit.</p></div>
-    <div class="blk" id="b5"><span class="lbl">05 · Etika 3: Fitur Sensitif dan Proksi</span>
-      <p>Model hanya memakai data sensor polutan, cuaca, dan waktu, tanpa data demografi dan tanpa nama stasiun. Risiko proksi tetap ada bila peringatan mengabaikan area padat yang galatnya lebih besar, dan deteksi lonjakan juga terendah di stasiun pinggiran (9% sampai 12%).</p></div>
-    <div class="blk" id="b6"><span class="lbl">06 · Etika 4: Tata Cara Penggunaan Model</span>
-      <p>Model tidak boleh menjadi sistem peringatan otomatis penuh karena lemah menangkap lonjakan ekstrem. Usulan: alat bantu keputusan bagi ahli meteorologi dan otoritas lingkungan, yang memadukannya dengan prakiraan cuaca sinoptik sebelum peringatan publik terbit.</p></div>
+    <div class="blk" id="b1"><span class="lbl">01 · Di Mana Model Sering Salah?</span>
+      <p>Kesalahan menumpuk pada lonjakan di atas <b>250</b> µg/m³ dan musim dingin. Pada puncak polusi, model memprediksi terlalu rendah: rata-rata <b>147</b> lawan aktual <b>349</b> µg/m³.</p></div>
+    <div class="blk" id="b2"><span class="lbl">02 · Fitur Apa yang Paling Diandalkan?</span>
+      <p>Ridge paling bergantung pada polutan dan cuaca jam terakhir (RMSE naik <b>13,33</b> bila diacak). Ini masuk akal secara meteorologi karena polusi dipengaruhi kondisi terkini dan dispersi angin.</p></div>
+    <div class="blk" id="b3"><span class="lbl">03 · Apakah Adil di Semua Wilayah?</span>
+      <p>Galat absolut lebih tinggi di perkotaan padat (Dongsi, RMSE <b>80,5</b>) dibanding pinggiran (Dingling, <b>58,6</b>) mengikuti tingkat polusinya, meski perbaikan terhadap <em>naive</em> merata (<b>16,5%</b> sampai <b>19,9%</b>).</p></div>
+    <div class="blk" id="b4"><span class="lbl">04 · Siapa yang Paling Dirugikan?</span>
+      <p>Kelompok rentan (anak, lansia, penderita gangguan napas) di area padat paling dirugikan. Negatif palsu membuat <b>98,8%</b> lonjakan di atas 250 terlewat (hanya <b>1,2%</b> terdeteksi) sehingga peringatan dini gagal terbit.</p></div>
+    <div class="blk" id="b5"><span class="lbl">05 · Apakah Ada Bias atau Proksi?</span>
+      <p>Model tidak memakai nama stasiun maupun data demografi. Namun, risiko proksi tetap ada jika sistem mengabaikan wilayah urban dengan galat tinggi atau stasiun pinggiran yang deteksinya terendah (<b>8,7%</b> sampai <b>12,1%</b>).</p></div>
+    <div class="blk" id="b6"><span class="lbl">06 · Bagaimana Sebaiknya Dipakai?</span>
+      <p>Karena lemah menangkap puncak ekstrem, model tidak boleh berjalan otomatis penuh. Posisikan sebagai alat bantu keputusan bagi otoritas lingkungan bersama prakiraan cuaca sinoptik.</p></div>
   </div>
 
   <div class="panel">
