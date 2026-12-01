@@ -439,7 +439,7 @@ const sb=$('#svg-bat');
 })();
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 24 · Kurva belajar','Gambar 24 · Membaca kurva belajar','Gambar 25 · Alur pengujian','Gambar 26 · RMSE dan MAE di data uji','Gambar 27 · RMSE uji per stasiun','Gambar 28 · Batasan: puncak polusi'];
+const FIG=['Gambar 23 · Kurva belajar','Gambar 23 · Membaca kurva belajar','Gambar 24 · Alur pengujian','Gambar 25 · RMSE dan MAE di data uji','Gambar 26 · RMSE uji per stasiun','Gambar 27 · Batasan: puncak polusi'];
 const VIEWS=['v-lc','v-lc','v-prot','v-uji','v-st','v-bat'];
 let curStep=0;
 function setView(i){ curStep=i; $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff();
