@@ -208,8 +208,6 @@ svg .fade{transition:opacity .45s ease}
       <p>Selisih keduanya tipis (0,55 µg/m³ pada RMSE, 1,35 pada MAE), diduga karena batas informasi yang sama, jadi pilihan pada Ridge tetap dipertahankan karena lebih sederhana.</p></div>
     <div class="blk" id="b5"><span class="lbl">05 · Apakah Stabil di Semua Lokasi?</span>
       <p>Ridge mengalahkan <em>naive</em> di <b>12 dari 12</b> stasiun, dengan perbaikan 18,7% di stasiun baru dan 17,8% di stasiun latih, tetapi baru mencakup 3 stasiun dan satu periode.</p></div>
-    <div class="blk" id="b6"><span class="lbl">06 · Di Mana Titik Lemahnya?</span>
-      <p>Karena model cenderung menahan prediksi di sekitar rata-rata, puncak di atas 250 µg/m³ hanya terdeteksi <b>114</b> dari <b>3.660</b> jam nyata, dan empat skema perbaikan tidak membantu.</p></div>
   </div>
 
   <div class="panel">
@@ -447,7 +445,7 @@ const ss=$('#svg-st');
   mk('rect',{x:760,y:y+30,width:14,height:14,fill:AMB},ss); tx(ss,'Ridge, stasiun uji',[782,y+42],13,BODY);
 })();
 
-/* ═════════ Gambar 29: batasan, puncak polusi dan upaya perbaikan ═════════ */
+/* ═════════ Gambar 29: batasan puncak polusi. Sedang dilepas dari alur slide (belum dipakai), kode dipertahankan ═════════ */
 const sb=$('#svg-bat');
 (function(){
   const X0=84, X1=470, Y0=70, Y1=360, xr=v=>X0+(v-70)/(84-70)*(X1-X0), yr=v=>Y1-v/0.6*(Y1-Y0);
@@ -483,8 +481,8 @@ const sb=$('#svg-bat');
 })();
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 24 · Kurva belajar','Gambar 25 · Alur pengujian','Gambar 26 · RMSE dan MAE di data uji','Gambar 27 · Tiga model per stasiun','Gambar 28 · RMSE uji per stasiun','Gambar 29 · Batasan: puncak polusi'];
-const VIEWS=['v-lc','v-prot','v-uji','v-sel','v-st','v-bat'];
+const FIG=['Gambar 24 · Kurva belajar','Gambar 25 · Alur pengujian','Gambar 26 · RMSE dan MAE di data uji','Gambar 27 · Tiga model per stasiun','Gambar 28 · RMSE uji per stasiun'];
+const VIEWS=['v-lc','v-prot','v-uji','v-sel','v-st'];
 let curStep=0;
 function setView(i){ curStep=i; $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff();
   ss.classList.remove('go'); sb.classList.remove('go'); void ss.getBoundingClientRect();
@@ -496,8 +494,7 @@ const STEPS=[
   ()=>{ blocks(1); setView(1); revealProt(); readoutNow('Stasiun diuji','12'); caption('Alur: <b>pilih model, uji di data baru, bandingkan dengan <em>naive</em></b>. Arahkan kursor ke kartu untuk penjelasan.'); },
   ()=>{ blocks(2); setView(2); ujiReadout(); caption('Ridge lebih baik dari <em>naive</em> di ketiga kelompok. <em>Random forest</em> sedikit lebih rendah. Pilih RMSE atau MAE dengan tombol.'); },
   ()=>{ blocks(3); setView(3); revealSel(); readoutNow('Selisih Ridge dan RF, RMSE',fd2(D.uji.semua.ridge[0]-D.uji.semua.rf[0])+' <span class="u">µg/m³</span>'); caption('Titik Ridge dan <em>random forest</em> nyaris berimpit di setiap stasiun, jauh lebih dekat satu sama lain daripada ke <em>naive</em> (rata-rata '+fd2(SELJARAK.rf)+' lawan '+fd1(SELJARAK.naive)+').'); },
-  ()=>{ blocks(4); setView(4); readoutNow('Ridge mengalahkan naive di',D.stasiun_menang+' <span class="u">dari 12 stasiun</span>'); caption('Stasiun uji (kuning) <b>'+fd1(ST.gain_ridge)+'%</b> lebih baik, stasiun latih <b>'+fd1(SL.gain_ridge)+'%</b>. Baru 3 stasiun dan satu periode, jadi belum cukup membuktikan model tahan terhadap pergeseran distribusi.'); },
-  ()=>{ blocks(5); setView(5); readoutNow('Prediksi > 250',D.tinggi.n_ridge_250+' <span class="u">dari '+fmt(D.tinggi.n_aktual_250)+'</span>'); caption('Puncak polusi tidak terbaca. Upaya K1 sampai K4 dinilai di validasi. Simpangan antar stasiun (±'+fd1(D.sd_stasiun.ridge_rmse)+') bukan ketidakpastian antar periode.'); }
+  ()=>{ blocks(4); setView(4); readoutNow('Ridge mengalahkan naive di',D.stasiun_menang+' <span class="u">dari 12 stasiun</span>'); caption('Stasiun uji (kuning) <b>'+fd1(ST.gain_ridge)+'%</b> lebih baik, stasiun latih <b>'+fd1(SL.gain_ridge)+'%</b>. Baru 3 stasiun dan satu periode, jadi belum cukup membuktikan model tahan terhadap pergeseran distribusi.'); }
 ];
 function RESET_HOOK(){ refM=null; $('#sw-ref').style.display='none'; lcM='ridge'; ujiM=0; annOn=false; $$('#sw-lc button').forEach((b,i)=>b.classList.toggle('on',i===0)); $$('#sw-uji button').forEach((b,i)=>b.classList.toggle('on',i===0));
   $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); ss.classList.remove('go'); sb.classList.remove('go'); su.classList.remove('go'); protG.forEach(g=>g.style.opacity=0); selG.forEach(g=>g.style.opacity=0); }
