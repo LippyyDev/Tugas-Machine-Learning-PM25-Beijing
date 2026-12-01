@@ -44,3 +44,7 @@ Total 14 menit.
 * Durasi 3 menit untuk 6 langkah slide 7 adalah perkiraan, belum dicoba berbicara. Pangkas langkah 2 atau 5 bila kelebihan waktu.
 * Nama folder `Presentasi Tahap 1-4` tidak diubah supaya tautan lama tetap berlaku, walaupun isinya sampai Tahap 6.
 * Nama dosen tidak dicantumkan karena belum tertulis di sumber.
+
+## Peragaan input, output, dan RMSE
+
+`Presentasi/Demo Input Output dan RMSE.html` adalah satu berkas mandiri (HTML, CSS, JS) untuk menjelaskan alur data masuk, perhitungan Ridge final, dan perhitungan RMSE langkah demi langkah. Bobot Ridge dilatih ulang dari berkas latih dengan konfigurasi *notebook* dan dicocokkan dengan RMSE validasi 5 lipatan (72,8337). Jendela RMSE memakai keluaran uji yang sudah dilaporkan (`t7_prediksi_uji.csv`), hanya untuk peragaan.

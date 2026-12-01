@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Input, Output, dan RMSE · Peramalan PM2.5 Beijing 24 Jam ke Depan</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050507;--panel:#0b0c11;--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.07);
+  --text:#f1f2f6;--body:#c4c7d4;--mute:#80849a;--accent:#7db4ff;--amber:#ffc266;--red:#ff8a80;--green:#7fd8a6;
+  --sans:'Space Grotesk','Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono','Cascadia Mono',Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.5;
+  background-image:radial-gradient(1100px 600px at 18% -8%,rgba(110,140,220,.13),transparent 70%),radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px);background-size:auto,32px 32px}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 28px 80px}
+em{font-style:italic;color:var(--text)}
+b{font-weight:600;color:var(--text)}
+header{border-bottom:1px solid var(--line2);padding-bottom:22px;margin-bottom:34px}
+.tag{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:44px;line-height:1.1;letter-spacing:-.03em;margin:10px 0 12px}
+h1 em{color:var(--accent)}
+.lead{font-size:19px;color:var(--body);max-width:900px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.flow span{border:1px solid var(--line);padding:7px 12px;color:var(--body);background:rgba(255,255,255,.02)}
+.flow i{color:var(--accent);font-style:normal}
+section{margin-top:44px}
+.step{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.step .no{font-family:var(--mono);font-size:15px;letter-spacing:.18em;color:var(--accent)}
+h2{font-size:28px;letter-spacing:-.02em}
+.sub{color:var(--mute);font-size:16px;margin-bottom:18px;max-width:900px}
+.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));padding:22px;position:relative}
+.card::before,.card::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--accent);opacity:.85}
+.card::before{left:-2px;top:-2px;border-right:0;border-bottom:0}
+.card::after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.presets{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.presets .t{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+button{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);padding:9px 14px;cursor:pointer;transition:.2s}
+button:hover{border-color:var(--accent);color:var(--accent-b,#c4dcff)}
+button.on{background:var(--accent);color:#06121f;border-color:var(--accent)}
+button.pri{background:var(--accent);color:#06121f;border-color:var(--accent)}
+button:disabled{opacity:.35;cursor:default}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px}
+.grp h3{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:400;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+label.f{display:block;font-size:13px;color:var(--body)}
+label.f small{display:block;font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.04em}
+input,select{width:100%;margin-top:3px;background:#08090d;border:1px solid var(--line);color:var(--text);font-family:var(--mono);font-size:15px;padding:7px 9px;outline:none}
+input:focus,select:focus{border-color:var(--accent)}
+input.kosong{border-style:dashed;border-color:var(--amber)}
+.hint{font-size:13px;color:var(--mute);margin-top:14px}
+.hint b{color:var(--amber)}
+/* output */
+.out{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+@media(max-width:900px){.out{grid-template-columns:1fr}}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;font-size:14px}
+.pipe span{border:1px solid var(--line);padding:6px 10px;color:var(--body);background:rgba(255,255,255,.02)}
+.pipe i{font-style:normal;color:var(--accent)}
+.big{font-family:var(--mono);font-size:68px;font-weight:500;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
+.big .u{font-size:20px;color:var(--mute);margin-left:8px}
+.bl{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.cmp{margin-top:20px;display:grid;gap:8px}
+.cmp div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line2);padding-top:8px;font-size:15px;color:var(--body)}
+.cmp div b{font-family:var(--mono);font-weight:500}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.bars h4{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:400;margin-bottom:6px}
+.bars p.s{font-size:13px;color:var(--mute);margin-bottom:12px}
+.brow{display:grid;grid-template-columns:170px 1fr 70px;gap:10px;align-items:center;margin:9px 0;font-size:13.5px;color:var(--body)}
+.brow .tr{position:relative;height:18px;background:rgba(255,255,255,.04)}
+.brow .tr::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.35)}
+.brow .fill{position:absolute;top:2px;bottom:2px;transition:all .45s ease}
+.brow .v{font-family:var(--mono);font-size:13px;text-align:right;color:var(--text)}
+.base{font-size:14px;color:var(--body);margin-bottom:6px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+/* RMSE */
+.ctrl{display:flex;flex-wrap:wrap;gap:22px;align-items:end;margin-bottom:16px}
+.ctrl label{font-size:13px;color:var(--body);min-width:240px}
+.ctrl input[type=range]{padding:0;border:0;margin-top:8px;accent-color:#7db4ff;background:none}
+.ctrl .val{font-family:var(--mono);color:var(--accent)}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0 14px;font-size:13px;color:var(--body)}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px}
+.tw{max-height:330px;overflow:auto;border:1px solid var(--line2);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap}
+th{position:sticky;top:0;background:#0d0f15;color:var(--mute);font-weight:400;letter-spacing:.04em;font-size:12px;z-index:1}
+th:first-child,td:first-child{text-align:left}
+td.hid,th.hid{display:none}
+td.hl{color:var(--accent)}
+td.hn{color:var(--amber)}
+.stepbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 10px}
+.stepbar .info{font-size:15px;color:var(--body);flex:1;min-width:260px}
+.formula{font-family:var(--mono);font-size:16px;color:var(--body);border:1px solid var(--line2);background:rgba(255,255,255,.02);padding:14px 16px;margin-top:12px;line-height:1.9}
+.formula b{color:var(--text)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.res .r{border:1px solid var(--line);padding:16px;background:rgba(255,255,255,.02)}
+.res .r .n{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.res .r .v{font-family:var(--mono);font-size:38px;font-weight:500;margin:4px 0}
+.res .r .v small{font-size:15px;color:var(--mute);margin-left:6px}
+.res .r .d{font-size:13px;color:var(--mute)}
+.res .r.a .v{color:var(--accent)} .res .r.b .v{color:var(--amber)}
+.res.hidden{opacity:.12;filter:blur(2px)}
+.full{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.full .r{border:1px solid var(--line);padding:16px}
+.full .r .n{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.full .r .v{font-family:var(--mono);font-size:34px;margin:4px 0}
+.full .r .d{font-size:13px;color:var(--mute)}
+.warn{margin-top:18px;border-left:3px solid var(--amber);padding:10px 14px;background:rgba(255,194,102,.06);font-size:14px;color:var(--body)}
+footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line2);font-size:13px;color:var(--mute)}
+footer p{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">Universitas Hasanuddin · Proyek Individu Pembelajaran Mesin</div>
+  <h1>Dari <em>data masuk</em> sampai <em>RMSE</em></h1>
+  <p class="lead">Model memperkirakan PM2.5 di sebuah stasiun di Beijing untuk <b>24 jam ke depan</b>. Halaman ini memperlihatkan apa yang dimasukkan, bagaimana model menghitung, dan bagaimana kesalahannya diukur dengan RMSE. Model di sini adalah Ridge final proyek (alpha = 1000), diperagakan langsung di peramban.</p>
+  <div class="flow"><span>1 · Data sekarang dan riwayat</span><i>→</i><span>2 · Model Ridge</span><i>→</i><span>PM2.5 24 jam lagi</span><i>→</i><span>3 · Bandingkan dengan kenyataan (RMSE)</span></div>
+</header>
+
+<!-- ═══════════ 1 INPUT ═══════════ -->
+<section id="s1">
+  <div class="step"><span class="no">01</span><h2>Data yang dimasukkan</h2></div>
+  <p class="sub">Semua nilai adalah kondisi <b>sampai jam ini saja</b>. Tidak ada data masa depan, termasuk prakiraan cuaca besok. Pilih contoh nyata atau ubah angkanya sendiri. Kolom yang dikosongkan diisi median data latih, seperti yang dilakukan model saat sensor rusak.</p>
+  <div class="card">
+    <div class="presets"><span class="t">Contoh nyata dari data latih</span>
+      <button data-p="0">Kisaran rendah</button><button data-p="1">Kisaran sedang</button><button data-p="2">Kisaran tinggi</button>
+      <button id="btnKosong" style="margin-left:auto">Kosongkan riwayat PM2.5</button>
+    </div>
+    <div id="presetInfo" class="note" style="margin:-6px 0 14px"></div>
+    <div class="groups" id="groups"></div>
+    <p class="hint">Kotak berbingkai <b>kuning putus-putus</b> berarti kosong dan diisi median data latih. Ketiga contoh dipilih acak dari kisaran nilai sebenarnya (seed tetap), <b>bukan</b> dipilih karena tebakan modelnya bagus.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 2 OUTPUT ═══════════ -->
+<section id="s2">
+  <div class="step"><span class="no">02</span><h2>Model menghitung dan mengeluarkan angka</h2></div>
+  <p class="sub">Ridge adalah regresi linear dengan penalti. Setiap fitur diubah ke skala yang sama (<em>StandardScaler</em>), dikalikan bobot yang dipelajari dari data latih, lalu dijumlahkan.</p>
+  <div class="card">
+    <div class="pipe"><span>29 fitur</span><i>→</i><span>isi kosong dengan median</span><i>→</i><span>samakan skala</span><i>→</i><span>bobot × nilai, dijumlah</span><i>→</i><span><b>prediksi</b></span></div>
+    <div class="out">
+      <div>
+        <div class="bl">Perkiraan PM2.5, 24 jam lagi</div>
+        <div class="big"><span id="pred">0</span><span class="u">µg/m³</span></div>
+        <div class="cmp" id="cmp"></div>
+        <p class="note" id="outNote"></p>
+      </div>
+      <div class="bars">
+        <h4>Apa yang mendorong angka ini?</h4>
+        <p class="s">Batang ke kanan menaikkan prediksi, ke kiri menurunkannya, dihitung dari rata-rata PM2.5 data latih.</p>
+        <div class="base" id="base"></div>
+        <div id="bars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 3 RMSE ═══════════ -->
+<section id="s3">
+  <div class="step"><span class="no">03</span><h2>Seberapa jauh meleset? Hitung RMSE</h2></div>
+  <p class="sub">Di sini data nyata hasil pengujian model: <b>aktual</b> adalah PM2.5 yang benar terjadi, <b>Ridge</b> adalah tebakan model, <b>naive</b> adalah tebakan paling sederhana "besok sama dengan sekarang". Data berasal dari stasiun <b>Wanliu</b> (stasiun yang tidak dipakai untuk melatih), 168 jam berurutan pertama di data uji. Geser jendelanya, lalu ikuti perhitungannya langkah demi langkah.</p>
+  <div class="card">
+    <div class="ctrl">
+      <label>Panjang jendela: <span class="val" id="nVal"></span> jam<input type="range" id="nSl" min="3" max="48" value="8"></label>
+      <label>Mulai dari jam ke-<span class="val" id="sVal"></span><input type="range" id="sSl" min="0" max="160" value="0"></label>
+    </div>
+    <div class="legend"><span><i style="background:#f1f2f6"></i>Aktual</span><span><i style="background:#7db4ff"></i>Ridge</span><span><i style="background:#ffc266"></i>Naive</span><span><i style="background:rgba(255,138,128,.8);height:2px"></i>Selisih Ridge dan aktual (galat)</span></div>
+    <svg id="chart" viewBox="0 0 1100 300" role="img" aria-label="Grafik PM2.5 aktual, Ridge, dan naive"></svg>
+
+    <div class="stepbar">
+      <button id="bPrev">← Mundur</button><button id="bNext" class="pri">Langkah berikutnya →</button><button id="bAll">Tampilkan semua</button>
+      <div class="info" id="stepInfo"></div>
+    </div>
+    <div class="tw"><table id="tbl"></table></div>
+    <div class="formula" id="formula"></div>
+    <div class="res" id="res"></div>
+    <p class="warn" id="warnWin"></p>
+  </div>
+
+  <h3 style="margin:34px 0 4px;font-size:20px">Hasil sebenarnya pada seluruh data uji</h3>
+  <p class="sub" style="margin-bottom:0">Rumus yang sama, tetapi dihitung atas <b>80.704 jam</b> dari 12 stasiun (termasuk 3 stasiun baru), bukan jendela kecil di atas. Angka inilah yang dilaporkan di presentasi.</p>
+  <div class="full">
+    <div class="r"><div class="n">Naive forecast</div><div class="v" style="color:var(--amber)">88,16</div><div class="d">RMSE µg/m³ · MAE 57,59</div></div>
+    <div class="r"><div class="n">Ridge (model final)</div><div class="v" style="color:var(--accent)">72,27</div><div class="d">RMSE µg/m³ · MAE 50,46 · 18,0% lebih baik dari naive</div></div>
+    <div class="r"><div class="n">Random forest (pembanding)</div><div class="v">71,72</div><div class="d">RMSE µg/m³ · MAE 49,11 · 18,7% lebih baik dari naive</div></div>
+  </div>
+  <p class="note" style="margin-top:10px">Pada validasi 5 lipatan berurutan waktu (data latih), <em>naive</em> RMSE 86,82 dan Ridge 72,83. Selisih Ridge dan <em>random forest</em> sangat kecil, jadi Ridge dipilih karena sederhana.</p>
+</section>
+
+<footer>
+  <p><b>Asal data.</b> Bobot Ridge dilatih ulang di halaman ini dari berkas latih yang sama dengan <em>notebook</em> (9 stasiun, 246.798 baris, alpha = 1000, imputasi median, <em>StandardScaler</em>). Replika divalidasi dengan menghasilkan RMSE validasi 5 lipatan yang sama dengan <em>notebook</em> (72,8337). Contoh di langkah 1 diambil dari data latih, jadi tebakannya <b>bukan</b> ukuran akurasi. Ukuran akurasi ada di langkah 3.</p>
+  <p>Data di langkah 3 adalah keluaran evaluasi uji yang sudah dilaporkan (<code>Hasil/Tabel/t7_prediksi_uji.csv</code>). Data itu hanya diperagakan di sini dan tidak dipakai untuk menyetel apa pun. Angka seluruh data uji berasal dari <code>t7_tabel_hasil_uji_kelompok.csv</code>.</p>
+  <p>Ridge dapat menghasilkan angka di bawah nol untuk kondisi yang tidak lazim. Model tidak membatasi hasilnya, dan peragaan ini menampilkannya apa adanya.</p>
+</footer>
+</div>
+
+<script>
+const DATA={"model":{"cols":["PM2.5","PM10","SO2","NO2","CO","O3","TEMP","PRES","DEWP","RAIN","WSPM","PM2.5_lag1","PM2.5_lag2","PM2.5_lag3","PM2.5_lag6","PM2.5_lag12","PM2.5_lag24","PM2.5_lag48","PM2.5_rata6j","PM2.5_rata24j","PM2.5_rata72j","angin_sin","angin_cos","jam_sin","jam_cos","hari_sin","hari_cos","bulan_sin","bulan_cos"],"median":[57.0,87.0,9.0,46.0,900.0,45.0,14.3,1010.2,2.2,0.0,1.4,57.0,57.0,57.0,57.0,57.0,57.0,57.0,58.666667,62.541667,68.972222,0.0,0.382683,0.0,0.0,0.0,-0.222521,0.0,-0.0],"mean":[80.525275,108.126901,17.837491,52.466599,1236.827025,57.136545,13.379036,1010.609016,2.068909,0.057679,1.734148,80.525491,80.527392,80.539682,80.557745,80.509918,80.551133,80.586491,80.737171,80.870296,81.07357,0.048432,0.093418,0.001646,0.003207,-0.001947,-0.000661,0.048778,-0.021479],"scale":[79.410155,91.369348,23.507903,34.18321,1101.555802,55.635703,11.223865,10.327334,13.710474,0.765435,1.275857,79.392464,79.409813,79.449261,79.472044,79.46335,79.474618,79.704071,76.781385,68.319374,54.102507,0.727389,0.677093,0.707599,0.706605,0.707388,0.706822,0.717531,0.694484],"coef":[17.05593,-0.533896,1.862151,11.240978,-1.507885,8.936193,0.986254,14.838571,6.804466,-0.80604,-8.306285,0.041955,-0.003295,-0.858364,0.404031,-1.131151,1.205338,2.699609,6.145367,1.720422,-5.869101,1.28935,-5.632641,0.859454,1.331167,1.5934,-2.807945,5.58194,4.63397],"intercept":81.200228},"presets":[{"label":"rendah","stasiun":"Dongsi","waktu":"2015-08-19 23:00:00","target":20.0,"x":{"PM2.5":41.0,"PM10":47.0,"SO2":2.0,"NO2":53.0,"CO":900.0,"O3":49.0,"TEMP":22.4,"PRES":1006.6,"DEWP":17.5,"RAIN":0.0,"WSPM":0.8,"PM2.5_lag1":74.0,"PM2.5_lag2":78.0,"PM2.5_lag3":59.0,"PM2.5_lag6":55.0,"PM2.5_lag12":79.0,"PM2.5_lag24":34.0,"PM2.5_lag48":85.0,"PM2.5_rata6j":61.16666666666666,"PM2.5_rata24j":57.583333333333336,"PM2.5_rata72j":63.19444444444444,"angin_sin":0.7071067811865475,"angin_cos":0.7071067811865476,"jam_sin":-0.2588190451025215,"jam_cos":0.965925826289068,"hari_sin":0.9749279121818236,"hari_cos":-0.2225209339563143,"bulan_sin":-0.8660254037844384,"bulan_cos":-0.5000000000000004}},{"label":"sedang","stasiun":"Guanyuan","waktu":"2015-10-14 01:00:00","target":119.0,"x":{"PM2.5":60.0,"PM10":127.0,"SO2":6.0,"NO2":96.0,"CO":1300.0,"O3":2.0,"TEMP":12.4,"PRES":1014.2,"DEWP":8.1,"RAIN":0.0,"WSPM":1.0,"PM2.5_lag1":67.0,"PM2.5_lag2":85.0,"PM2.5_lag3":85.0,"PM2.5_lag6":46.0,"PM2.5_lag12":14.0,"PM2.5_lag24":36.0,"PM2.5_lag48":10.0,"PM2.5_rata6j":74.33333333333333,"PM2.5_rata24j":37.79166666666666,"PM2.5_rata72j":22.875,"angin_sin":0.3826834323650898,"angin_cos":0.9238795325112868,"jam_sin":0.2588190451025207,"jam_cos":0.9659258262890684,"hari_sin":0.9749279121818236,"hari_cos":-0.2225209339563143,"bulan_sin":-0.8660254037844386,"bulan_cos":0.5000000000000001}},{"label":"tinggi","stasiun":"Dongsi","waktu":"2015-12-09 03:00:00","target":282.0,"x":{"PM2.5":271.0,"PM10":271.0,"SO2":31.0,"NO2":84.0,"CO":3000.0,"O3":4.0,"TEMP":1.1,"PRES":1022.9,"DEWP":1.1,"RAIN":0.0,"WSPM":0.9,"PM2.5_lag1":276.0,"PM2.5_lag2":291.0,"PM2.5_lag3":293.0,"PM2.5_lag6":265.0,"PM2.5_lag12":314.0,"PM2.5_lag24":191.0,"PM2.5_lag48":188.0,"PM2.5_rata6j":280.3333333333333,"PM2.5_rata24j":259.5833333333333,"PM2.5_rata72j":202.88888888888889,"angin_sin":0.7071067811865475,"angin_cos":0.7071067811865476,"jam_sin":0.7071067811865475,"jam_cos":0.7071067811865476,"hari_sin":0.9749279121818236,"hari_cos":-0.2225209339563143,"bulan_sin":-2.4492935982947064e-16,"bulan_cos":1.0}}],"jendela":{"stasiun":"Wanliu","waktu":["2016-05-27 17:00:00","2016-05-27 18:00:00","2016-05-27 19:00:00","2016-05-27 20:00:00","2016-05-27 21:00:00","2016-05-27 22:00:00","2016-05-27 23:00:00","2016-05-28 00:00:00","2016-05-28 01:00:00","2016-05-28 02:00:00","2016-05-28 03:00:00","2016-05-28 04:00:00","2016-05-28 05:00:00","2016-05-28 06:00:00","2016-05-28 07:00:00","2016-05-28 08:00:00","2016-05-28 09:00:00","2016-05-28 10:00:00","2016-05-28 11:00:00","2016-05-28 12:00:00","2016-05-28 13:00:00","2016-05-28 14:00:00","2016-05-28 15:00:00","2016-05-28 16:00:00","2016-05-28 17:00:00","2016-05-28 18:00:00","2016-05-28 19:00:00","2016-05-28 20:00:00","2016-05-28 21:00:00","2016-05-28 22:00:00","2016-05-28 23:00:00","2016-05-29 00:00:00","2016-05-29 01:00:00","2016-05-29 02:00:00","2016-05-29 03:00:00","2016-05-29 04:00:00","2016-05-29 05:00:00","2016-05-29 06:00:00","2016-05-29 07:00:00","2016-05-29 08:00:00","2016-05-29 09:00:00","2016-05-29 10:00:00","2016-05-29 11:00:00","2016-05-29 12:00:00","2016-05-29 13:00:00","2016-05-29 14:00:00","2016-05-29 15:00:00","2016-05-29 16:00:00","2016-05-29 17:00:00","2016-05-29 18:00:00","2016-05-29 19:00:00","2016-05-29 20:00:00","2016-05-29 21:00:00","2016-05-29 22:00:00","2016-05-29 23:00:00","2016-05-30 00:00:00","2016-05-30 01:00:00","2016-05-30 02:00:00","2016-05-30 03:00:00","2016-05-30 04:00:00","2016-05-30 05:00:00","2016-05-30 06:00:00","2016-05-30 07:00:00","2016-05-30 08:00:00","2016-05-30 09:00:00","2016-05-30 10:00:00","2016-05-30 11:00:00","2016-05-30 12:00:00","2016-05-30 13:00:00","2016-05-30 14:00:00","2016-05-30 15:00:00","2016-05-30 16:00:00","2016-05-30 17:00:00","2016-05-30 18:00:00","2016-05-30 19:00:00","2016-05-30 20:00:00","2016-05-30 21:00:00","2016-05-30 22:00:00","2016-05-30 23:00:00","2016-05-31 00:00:00","2016-05-31 01:00:00","2016-05-31 02:00:00","2016-05-31 03:00:00","2016-05-31 04:00:00","2016-05-31 05:00:00","2016-05-31 06:00:00","2016-05-31 07:00:00","2016-05-31 08:00:00","2016-05-31 09:00:00","2016-05-31 10:00:00","2016-05-31 11:00:00","2016-05-31 12:00:00","2016-05-31 13:00:00","2016-05-31 14:00:00","2016-05-31 15:00:00","2016-05-31 16:00:00","2016-05-31 17:00:00","2016-05-31 18:00:00","2016-05-31 19:00:00","2016-05-31 20:00:00","2016-05-31 21:00:00","2016-05-31 22:00:00","2016-05-31 23:00:00","2016-06-01 00:00:00","2016-06-01 01:00:00","2016-06-01 02:00:00","2016-06-01 03:00:00","2016-06-01 04:00:00","2016-06-01 05:00:00","2016-06-01 06:00:00","2016-06-01 07:00:00","2016-06-01 08:00:00","2016-06-01 09:00:00","2016-06-01 10:00:00","2016-06-01 11:00:00","2016-06-01 12:00:00","2016-06-01 13:00:00","2016-06-01 14:00:00","2016-06-01 15:00:00","2016-06-01 16:00:00","2016-06-01 17:00:00","2016-06-01 18:00:00","2016-06-01 19:00:00","2016-06-01 20:00:00","2016-06-01 21:00:00","2016-06-01 22:00:00","2016-06-01 23:00:00","2016-06-02 00:00:00","2016-06-02 01:00:00","2016-06-02 02:00:00","2016-06-02 03:00:00","2016-06-02 04:00:00","2016-06-02 05:00:00","2016-06-02 06:00:00","2016-06-02 07:00:00","2016-06-02 08:00:00","2016-06-02 09:00:00","2016-06-02 10:00:00","2016-06-02 11:00:00","2016-06-02 12:00:00","2016-06-02 13:00:00","2016-06-02 14:00:00","2016-06-02 15:00:00","2016-06-02 16:00:00","2016-06-02 17:00:00","2016-06-02 18:00:00","2016-06-02 19:00:00","2016-06-02 20:00:00","2016-06-02 21:00:00","2016-06-02 22:00:00","2016-06-02 23:00:00","2016-06-03 00:00:00","2016-06-03 01:00:00","2016-06-03 02:00:00","2016-06-03 03:00:00","2016-06-03 04:00:00","2016-06-03 05:00:00","2016-06-03 06:00:00","2016-06-03 07:00:00","2016-06-03 08:00:00","2016-06-03 09:00:00","2016-06-03 10:00:00","2016-06-03 11:00:00","2016-06-03 12:00:00","2016-06-03 13:00:00","2016-06-03 14:00:00","2016-06-03 15:00:00","2016-06-03 16:00:00"],"aktual":[32.0,43.0,43.0,42.0,41.0,45.0,57.0,60.0,55.0,72.0,59.0,62.0,54.0,41.0,4.0,6.0,3.0,6.0,13.0,3.0,6.0,20.0,15.0,12.0,13.0,18.0,25.0,16.0,22.0,56.0,53.0,59.0,57.0,60.0,59.0,48.0,49.0,38.0,48.0,50.0,59.0,64.0,73.0,76.0,90.0,91.0,95.0,101.0,101.0,111.0,122.0,113.0,118.0,96.0,82.0,65.0,69.0,59.0,74.0,123.0,118.0,86.0,72.0,30.0,28.0,24.0,21.0,30.0,27.0,26.0,25.0,21.0,24.0,22.0,26.0,15.0,28.0,25.0,28.0,19.0,10.0,13.0,15.0,11.0,21.0,10.0,29.0,25.0,22.0,14.0,64.0,53.0,35.0,49.0,42.0,34.0,45.0,35.0,40.0,35.0,33.0,36.0,40.0,38.0,36.0,32.0,36.0,40.0,47.0,58.0,53.0,57.0,60.0,58.0,66.0,44.0,43.0,53.0,46.0,36.0,44.0,41.0,34.0,37.0,37.0,40.0,46.0,48.0,55.0,57.0,49.0,66.0,54.0,61.0,68.0,73.0,82.0,89.0,89.0,105.0,101.0,102.0,95.0,95.0,62.0,49.0,63.0,100.0,128.0,116.0,102.0,97.0,97.0,67.0,64.0,67.0,75.0,72.0,86.0,108.0,140.0,140.0,140.0,111.0,81.0,92.0,76.0,70.0],"naive":[57.0,47.0,67.0,76.0,43.0,35.0,33.0,23.0,22.0,13.0,28.0,37.0,59.0,61.0,57.0,62.0,57.0,57.0,43.0,17.0,32.0,33.0,39.0,31.0,32.0,43.0,43.0,42.0,41.0,45.0,57.0,60.0,55.0,72.0,59.0,62.0,54.0,41.0,4.0,6.0,3.0,6.0,13.0,3.0,6.0,20.0,15.0,12.0,13.0,18.0,25.0,16.0,22.0,56.0,53.0,59.0,57.0,60.0,59.0,48.0,49.0,38.0,48.0,50.0,59.0,64.0,73.0,76.0,90.0,91.0,95.0,101.0,101.0,111.0,122.0,113.0,118.0,96.0,82.0,65.0,69.0,59.0,74.0,123.0,118.0,86.0,72.0,30.0,28.0,24.0,21.0,30.0,27.0,26.0,25.0,21.0,24.0,22.0,26.0,15.0,28.0,25.0,28.0,19.0,10.0,13.0,15.0,11.0,21.0,10.0,29.0,25.0,22.0,14.0,64.0,53.0,35.0,49.0,42.0,34.0,45.0,35.0,40.0,35.0,33.0,36.0,40.0,38.0,36.0,32.0,36.0,40.0,47.0,58.0,53.0,57.0,60.0,58.0,66.0,44.0,43.0,53.0,46.0,36.0,44.0,41.0,34.0,37.0,37.0,40.0,46.0,48.0,55.0,57.0,49.0,66.0,54.0,61.0,68.0,73.0,82.0,89.0,89.0,105.0,101.0,102.0,95.0,95.0],"ridge":[73.15,68.48,70.79,76.45,69.9,68.35,64.45,60.71,71.12,69.61,57.35,81.64,79.33,78.03,64.64,81.37,66.36,69.84,63.17,60.19,56.89,62.47,66.19,56.58,62.33,64.83,65.47,72.0,69.06,70.24,73.28,78.09,64.06,68.28,72.75,70.57,64.24,44.43,30.33,23.82,26.81,38.3,42.59,45.0,43.2,40.51,49.96,44.81,52.03,51.83,56.02,54.98,55.39,65.52,61.89,73.62,78.01,57.42,59.65,65.62,55.35,51.51,52.18,51.55,55.9,74.14,71.13,79.25,88.98,104.1,108.68,108.36,100.31,111.69,116.25,113.03,109.77,99.92,88.6,92.68,82.43,86.46,78.89,93.01,100.73,85.42,73.31,68.71,67.55,61.48,63.82,63.44,67.49,64.51,58.38,56.53,64.27,62.18,80.68,78.6,84.02,83.89,78.79,71.71,65.52,66.02,63.68,63.8,57.46,59.53,61.86,66.18,63.71,59.2,73.58,72.34,76.57,80.04,82.56,83.88,84.23,79.41,78.55,86.26,83.27,80.18,77.61,82.72,76.36,75.35,71.93,68.69,77.97,76.86,71.48,71.05,76.88,77.81,96.6,79.76,77.54,85.99,73.91,75.61,78.46,77.03,82.93,86.51,89.13,93.98,95.07,96.01,97.57,98.73,89.07,85.66,81.59,81.05,80.1,79.34,82.24,88.37,90.85,95.23,99.54,101.35,109.52,103.81]}};
+const M=DATA.model, COLS=M.cols, $=s=>document.querySelector(s);
+const nf=(v,d=1)=>v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* ───────── Definisi kolom input ───────── */
+const G=[
+ {t:'Polutan sekarang',f:[['PM2.5','PM2.5','µg/m³'],['PM10','PM10','µg/m³'],['SO2','SO2','µg/m³'],['NO2','NO2','µg/m³'],['CO','CO','µg/m³'],['O3','O3','µg/m³']]},
+ {t:'Cuaca sekarang',f:[['TEMP','Suhu','°C'],['PRES','Tekanan','hPa'],['DEWP','Titik embun','°C'],['RAIN','Hujan','mm'],['WSPM','Kecepatan angin','m/s'],['ARAH','Arah angin','derajat 0 sampai 360']]},
+ {t:'Waktu pengukuran',f:[['JAM','Jam','0 sampai 23'],['HARI','Hari',''],['BULAN','Bulan','1 sampai 12']]},
+ {t:'Riwayat PM2.5 (jam sebelumnya)',f:[['PM2.5_lag1','1 jam lalu','µg/m³'],['PM2.5_lag2','2 jam lalu','µg/m³'],['PM2.5_lag3','3 jam lalu','µg/m³'],['PM2.5_lag6','6 jam lalu','µg/m³'],['PM2.5_lag12','12 jam lalu','µg/m³'],['PM2.5_lag24','24 jam lalu','µg/m³'],['PM2.5_lag48','48 jam lalu','µg/m³'],['PM2.5_rata6j','Rata-rata 6 jam','µg/m³'],['PM2.5_rata24j','Rata-rata 24 jam','µg/m³'],['PM2.5_rata72j','Rata-rata 72 jam','µg/m³']]}
+];
+const HARI=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const el={};
+(function build(){
+  const box=$('#groups');
+  G.forEach(g=>{
+    const d=document.createElement('div');d.className='grp';d.innerHTML='<h3>'+g.t+'</h3><div class="fields"></div>';
+    const fs=d.querySelector('.fields');
+    g.f.forEach(([id,lab,u])=>{
+      const l=document.createElement('label');l.className='f';
+      let inp;
+      if(id==='HARI'){inp='<select id="in_HARI">'+HARI.map((h,i)=>'<option value="'+i+'">'+h+'</option>').join('')+'</select>';}
+      else inp='<input type="number" step="any" id="in_'+id+'">';
+      l.innerHTML=lab+'<small>'+u+'</small>'+inp;fs.appendChild(l);
+    });
+    box.appendChild(d);
+  });
+  document.querySelectorAll('#groups input,#groups select').forEach(e=>{el[e.id.slice(3)]=e;e.addEventListener('input',()=>{presetSaatIni=null;hitung();});});
+})();
+
+/* ───────── Contoh nyata ───────── */
+let presetSaatIni=null;
+const NAMA=['Kisaran rendah','Kisaran sedang','Kisaran tinggi'];
+function isi(id,v){ if(!el[id])return; el[id].value=(v===null||v===undefined||Number.isNaN(v))?'':Math.round(v*100)/100; }
+function muatPreset(i){
+  const p=DATA.presets[i], x=p.x; presetSaatIni=i;
+  COLS.forEach(c=>{ if(!['angin_sin','angin_cos','jam_sin','jam_cos','hari_sin','hari_cos','bulan_sin','bulan_cos'].includes(c)) isi(c,x[c]); });
+  let deg=Math.atan2(x.angin_sin,x.angin_cos)*180/Math.PI; if(deg<0)deg+=360; isi('ARAH',Math.round(deg*10)/10);
+  const m=p.waktu.match(/(\d+)-(\d+)-(\d+) (\d+):/); const dt=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+  isi('JAM',+m[4]); isi('BULAN',+m[2]); el.HARI.value=String((dt.getUTCDay()+6)%7);
+  document.querySelectorAll('.presets button[data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p===i));
+  $('#presetInfo').innerHTML='Stasiun <b>'+p.stasiun+'</b>, '+p.waktu.slice(0,16)+'. Nilai PM2.5 sebenarnya 24 jam kemudian: <b>'+nf(p.target,0)+' µg/m³</b> (disembunyikan dari model).';
+  hitung();
+}
+document.querySelectorAll('.presets button[data-p]').forEach(b=>b.addEventListener('click',()=>muatPreset(+b.dataset.p)));
+$('#btnKosong').addEventListener('click',()=>{ COLS.filter(c=>/lag|rata/.test(c)).forEach(c=>isi(c,'')); presetSaatIni=null; document.querySelectorAll('.presets button[data-p]').forEach(b=>b.classList.remove('on')); $('#presetInfo').textContent=''; hitung(); });
+
+/* ───────── Hitung prediksi ───────── */
+const val=id=>{const v=el[id].value;return v===''?null:Number(v);};
+function fitur(){
+  const x={}, kosong={};
+  COLS.forEach(c=>{ if(el[c]){const v=val(c); x[c]=v; kosong[c]=(v===null);} });
+  const a=val('ARAH'); const j=val('JAM'), b=val('BULAN'), h=Number(el.HARI.value);
+  const iMed=c=>M.median[COLS.indexOf(c)];
+  if(a===null){x.angin_sin=null;x.angin_cos=null;kosong.angin_sin=kosong.angin_cos=true;}
+  else{x.angin_sin=Math.sin(a*Math.PI/180);x.angin_cos=Math.cos(a*Math.PI/180);kosong.angin_sin=kosong.angin_cos=false;}
+  if(j===null){x.jam_sin=null;x.jam_cos=null;kosong.jam_sin=kosong.jam_cos=true;}
+  else{x.jam_sin=Math.sin(2*Math.PI*j/24);x.jam_cos=Math.cos(2*Math.PI*j/24);kosong.jam_sin=kosong.jam_cos=false;}
+  x.hari_sin=Math.sin(2*Math.PI*h/7);x.hari_cos=Math.cos(2*Math.PI*h/7);kosong.hari_sin=kosong.hari_cos=false;
+  if(b===null){x.bulan_sin=null;x.bulan_cos=null;kosong.bulan_sin=kosong.bulan_cos=true;}
+  else{x.bulan_sin=Math.sin(2*Math.PI*b/12);x.bulan_cos=Math.cos(2*Math.PI*b/12);kosong.bulan_sin=kosong.bulan_cos=false;}
+  return {x,kosong};
+}
+const GRP=[
+ ['PM2.5 sekarang',c=>c==='PM2.5'],
+ ['Polutan lain sekarang',c=>['PM10','SO2','NO2','CO','O3'].includes(c)],
+ ['Cuaca sekarang (termasuk angin)',c=>['TEMP','PRES','DEWP','RAIN','WSPM','angin_sin','angin_cos'].includes(c)],
+ ['Riwayat PM2.5 (lag dan rata-rata)',c=>/lag|rata/.test(c)],
+ ['Jam, hari, bulan',c=>/^(jam|hari|bulan)_/.test(c)]
+];
+function hitung(){
+  const {x,kosong}=fitur();
+  let total=M.intercept; const kontrib={};
+  COLS.forEach((c,i)=>{
+    const raw=(x[c]===null||x[c]===undefined)?M.median[i]:x[c];
+    const z=(raw-M.mean[i])/M.scale[i]; const k=M.coef[i]*z; total+=k; kontrib[c]=k;
+  });
+  Object.entries(kosong).forEach(([c,k])=>{ if(el[c]) el[c].classList.toggle('kosong',k); });
+  ['ARAH','JAM','BULAN'].forEach(id=>el[id].classList.toggle('kosong',el[id].value===''));
+  $('#pred').textContent=nf(total,1);
+  // pembanding
+  const cm=$('#cmp'), naive=x['PM2.5'];
+  let h='<div><span>Tebakan naive (sama dengan PM2.5 sekarang)</span><b>'+(naive===null?'tidak tersedia':nf(naive,1)+' µg/m³')+'</b></div>';
+  let note='';
+  if(presetSaatIni!==null){
+    const act=DATA.presets[presetSaatIni].target;
+    h+='<div><span>PM2.5 sebenarnya 24 jam kemudian</span><b>'+nf(act,0)+' µg/m³</b></div>';
+    h+='<div><span>Meleset (prediksi dikurangi sebenarnya)</span><b style="color:var(--red)">'+(total-act>=0?'+':'')+nf(total-act,1)+'</b></div>';
+    if(naive!==null) h+='<div><span>Naive meleset</span><b style="color:var(--amber)">'+(naive-act>=0?'+':'')+nf(naive-act,1)+'</b></div>';
+    note='Contoh ini dari data latih, jadi satu angka meleset ini tidak mewakili akurasi model. Lihat langkah 3.';
+  } else note='Data sudah kamu ubah, jadi tidak ada nilai sebenarnya untuk dibandingkan. Prediksi tetap dihitung dari 29 fitur.';
+  if(total<0) note+=' Model memberi angka di bawah nol dan tidak dipotong.';
+  cm.innerHTML=h; $('#outNote').textContent=note;
+  // batang kontribusi
+  $('#base').innerHTML='Titik awal (rata-rata PM2.5 data latih): <b>'+nf(M.intercept,1)+'</b> µg/m³';
+  const rows=GRP.map(([n,f])=>[n,COLS.filter(f).reduce((s,c)=>s+kontrib[c],0)]);
+  const mx=Math.max(20,...rows.map(r=>Math.abs(r[1])));
+  $('#bars').innerHTML=rows.map(([n,v])=>{
+    const w=Math.min(50,Math.abs(v)/mx*50), col=v>=0?'var(--accent)':'var(--amber)', left=v>=0?50:50-w;
+    return '<div class="brow"><span>'+n+'</span><div class="tr"><div class="fill" style="left:'+left+'%;width:'+w+'%;background:'+col+'"></div></div><span class="v">'+(v>=0?'+':'')+nf(v,1)+'</span></div>';
+  }).join('')+'<div class="brow" style="margin-top:14px;border-top:1px solid var(--line2);padding-top:10px"><span><b>Hasil akhir</b></span><span></span><span class="v"><b>'+nf(total,1)+'</b></span></div>';
+}
+
+/* ───────── Langkah 3: RMSE ───────── */
+const W=DATA.jendela, NT=W.aktual.length;
+let step=0; const MAXSTEP=4;
+const nSl=$('#nSl'), sSl=$('#sSl');
+function jendela(){ const n=+nSl.value; sSl.max=NT-n; if(+sSl.value>NT-n) sSl.value=NT-n; const s=+sSl.value;
+  $('#nVal').textContent=n; $('#sVal').textContent=(s+1)+' sampai '+(s+n)+' dari '+NT; return {n,s}; }
+function gambar(){
+  const {n,s}=jendela(); step=Math.min(step,MAXSTEP);
+  const idx=[...Array(n).keys()].map(i=>s+i);
+  const A=idx.map(i=>W.aktual[i]), R=idx.map(i=>W.ridge[i]), N=idx.map(i=>W.naive[i]), T=idx.map(i=>W.waktu[i]);
+  const gR=R.map((v,i)=>v-A[i]), gN=N.map((v,i)=>v-A[i]);
+  const kR=gR.map(v=>v*v), kN=gN.map(v=>v*v);
+  const mse=a=>a.reduce((p,c)=>p+c,0)/n;
+  const mseR=mse(kR), mseN=mse(kN), rmR=Math.sqrt(mseR), rmN=Math.sqrt(mseN);
+  const maeR=mse(gR.map(Math.abs)), maeN=mse(gN.map(Math.abs));
+  // grafik
+  const Wd=1100,H=300,pl=54,pr=34,pt=14,pb=34, all=[...A,...R,...N], ymax=Math.max(20,Math.ceil(Math.max(...all)/50)*50), ymin=Math.min(0,Math.floor(Math.min(...all)/50)*50);
+  const X=i=>pl+(n===1?0:i/(n-1)*(Wd-pl-pr)), Y=v=>pt+(1-(v-ymin)/(ymax-ymin))*(H-pt-pb);
+  let svg='';
+  for(let v=ymin;v<=ymax;v+=50){ svg+='<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.07)"/><text x="'+(pl-8)+'" y="'+(Y(v)+4)+'" fill="#80849a" font-size="12" font-family="JetBrains Mono,monospace" text-anchor="end">'+v+'</text>'; }
+  const stepx=Math.max(1,Math.ceil(n/12));
+  for(let i=0;i<n;i+=stepx) svg+='<text x="'+X(i)+'" y="'+(H-10)+'" fill="#80849a" font-size="11.5" font-family="JetBrains Mono,monospace" text-anchor="middle">'+T[i].slice(5,13).replace(' ',' ')+'h</text>';
+  if(step>=1) for(let i=0;i<n;i++) svg+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+Y(A[i])+'" y2="'+Y(R[i])+'" stroke="rgba(255,138,128,.8)" stroke-width="2"/>';
+  const path=(arr,c,w)=>'<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" points="'+arr.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>'+arr.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.2" fill="'+c+'"/>').join('');
+  svg+=path(N,'#ffc266',1.8)+path(R,'#7db4ff',2.4)+path(A,'#f1f2f6',2.4);
+  $('#chart').innerHTML=svg;
+  // tabel
+  const show=(k)=>step>=k?'':' hid';
+  let t='<thead><tr><th>Jam t (waktu pada berkas)</th><th>Aktual</th><th>Ridge</th><th class="'+show(1).trim()+'">Galat Ridge</th><th class="'+show(2).trim()+'">Galat² Ridge</th><th>Naive</th><th class="'+show(1).trim()+'">Galat naive</th><th class="'+show(2).trim()+'">Galat² naive</th></tr></thead><tbody>';
+  for(let i=0;i<n;i++){
+    t+='<tr><td>'+T[i].slice(0,16)+'</td><td>'+nf(A[i],1)+'</td><td class="hl">'+nf(R[i],1)+'</td><td class="'+show(1).trim()+' hl">'+(gR[i]>=0?'+':'')+nf(gR[i],1)+'</td><td class="'+show(2).trim()+' hl">'+nf(kR[i],0)+'</td><td class="hn">'+nf(N[i],1)+'</td><td class="'+show(1).trim()+' hn">'+(gN[i]>=0?'+':'')+nf(gN[i],1)+'</td><td class="'+show(2).trim()+' hn">'+nf(kN[i],0)+'</td></tr>';
+  }
+  $('#tbl').innerHTML=t+'</tbody>';
+  const info=['Mulai: tabel berisi tebakan dan kenyataan. Tekan "Langkah berikutnya".',
+    'Langkah 1. Galat = prediksi dikurangi aktual. Garis merah di grafik adalah galat Ridge. Positif berarti terlalu tinggi, negatif terlalu rendah.',
+    'Langkah 2. Kuadratkan setiap galat. Galat besar jadi sangat besar, dan tanda plus atau minus hilang agar tidak saling meniadakan.',
+    'Langkah 3. Rata-ratakan kuadrat itu, hasilnya MSE (rata-rata galat kuadrat).',
+    'Langkah 4. Tarik akar kuadrat supaya satuannya kembali ke µg/m³. Itulah RMSE.'];
+  $('#stepInfo').textContent=info[step];
+  // rumus
+  let f='';
+  const sR=kR.reduce((p,c)=>p+c,0), sN=kN.reduce((p,c)=>p+c,0);
+  f+='RMSE = √( (1 ÷ n) × Σ (prediksi − aktual)² ),  n = <b>'+n+'</b> jam';
+  if(step>=2) f+='<br>Σ galat² Ridge = <b>'+nf(sR,0)+'</b> · Σ galat² naive = <b>'+nf(sN,0)+'</b>';
+  if(step>=3) f+='<br>MSE Ridge = '+nf(sR,0)+' ÷ '+n+' = <b>'+nf(mseR,1)+'</b> · MSE naive = '+nf(sN,0)+' ÷ '+n+' = <b>'+nf(mseN,1)+'</b>';
+  if(step>=4) f+='<br>RMSE Ridge = √'+nf(mseR,1)+' = <b style="color:var(--accent)">'+nf(rmR,2)+'</b> · RMSE naive = √'+nf(mseN,1)+' = <b style="color:var(--amber)">'+nf(rmN,2)+'</b>';
+  $('#formula').innerHTML=f;
+  const res=$('#res'); res.classList.toggle('hidden',step<4);
+  const beda=(rmN-rmR)/rmN*100;
+  res.innerHTML='<div class="r a"><div class="n">RMSE Ridge pada jendela ini</div><div class="v">'+nf(rmR,2)+'<small>µg/m³</small></div><div class="d">MAE (rata-rata galat mutlak) '+nf(maeR,2)+'</div></div>'+
+    '<div class="r b"><div class="n">RMSE naive pada jendela ini</div><div class="v">'+nf(rmN,2)+'<small>µg/m³</small></div><div class="d">MAE '+nf(maeN,2)+'</div></div>'+
+    '<div class="r"><div class="n">Ridge dibanding naive</div><div class="v" style="color:'+(beda>=0?'var(--green)':'var(--red)')+'">'+(beda>=0?'−':'+')+nf(Math.abs(beda),1)+'<small>% RMSE</small></div><div class="d">'+(beda>=0?'Ridge lebih kecil galatnya':'Naive lebih baik pada jendela ini')+'</div></div>';
+  $('#warnWin').innerHTML='<b>Hati-hati menyimpulkan.</b> Ini hanya '+n+' jam dari satu stasiun, jadi angkanya berubah-ubah mengikuti jendela yang dipilih (coba geser). Ukuran akurasi model adalah RMSE seluruh data uji di bagian bawah.';
+  $('#bPrev').disabled=step===0; $('#bNext').disabled=step===MAXSTEP;
+}
+nSl.addEventListener('input',gambar); sSl.addEventListener('input',gambar);
+$('#bNext').addEventListener('click',()=>{step=Math.min(MAXSTEP,step+1);gambar();});
+$('#bPrev').addEventListener('click',()=>{step=Math.max(0,step-1);gambar();});
+$('#bAll').addEventListener('click',()=>{step=MAXSTEP;gambar();});
+
+muatPreset(1); gambar();
+</script>
+</body>
+</html>
