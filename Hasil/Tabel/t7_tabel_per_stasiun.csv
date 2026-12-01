@@ -1,0 +1,13 @@
+stasiun,kelompok_uji,baris,rata-rata PM2.5 aktual,RMSE Ridge,RMSE naive,jam aktual > 150,terdeteksi Ridge > 150 (%),terdeteksi naive > 150 (%),perbaikan RMSE vs naive (%)
+Dingling,stasiun_uji,6623,61.63,58.62,73.16,644,8.7,36.18,19.87
+Huairou,stasiun_latih,6810,64.79,61.79,75.31,649,8.94,32.82,17.96
+Changping,stasiun_latih,6824,68.23,63.77,78.11,780,12.05,43.46,18.36
+Wanliu,stasiun_uji,6823,78.55,71.0,86.01,989,22.85,48.94,17.46
+Guanyuan,stasiun_latih,6704,83.77,72.96,89.48,1050,24.76,47.81,18.46
+Shunyi,stasiun_uji,6628,77.16,73.02,90.23,886,26.75,45.71,19.07
+Tiantan,stasiun_latih,6804,82.51,73.16,88.25,1070,24.86,49.44,17.1
+Aotizhongxin,stasiun_latih,6778,80.68,73.34,90.51,1052,27.38,49.05,18.97
+Nongzhanguan,stasiun_latih,6799,84.22,76.31,93.45,1111,26.01,48.69,18.34
+Gucheng,stasiun_latih,6756,84.77,79.12,94.77,1027,19.28,48.69,16.51
+Wanshouxigong,stasiun_latih,6692,88.19,80.05,96.93,1135,29.43,51.1,17.41
+Dongsi,stasiun_latih,6463,89.19,80.54,97.93,1159,27.96,49.27,17.76

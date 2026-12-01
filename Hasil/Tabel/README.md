@@ -36,4 +36,5 @@ Dibuat ulang setiap *notebook* tahap 2 dijalankan.
 | `t7_tabel_galat_musim.csv`, `t7_tabel_galat_jam.csv`, `t7_tabel_galat_rentang.csv`, `t7_tabel_galat_tinggi.csv` | Galat Ridge dan *naive* per musim, jam, rentang konsentrasi, dan deteksi jam di atas 150 dan 250 (Tahap 7, notebook 08.2) |
 | `t7_tabel_profil_salah_besar.csv`, `t7_tabel_kalibrasi_uji.csv` | Profil 10% galat terbesar lawan sisanya; rata-rata aktual per kelompok prediksi (notebook 08.2 dan 08.3) |
 | `t7_tabel_kepentingan_fitur.csv` | Kenaikan RMSE uji bila kelompok fitur diacak (*permutation importance* per kelompok, Ridge), Tahap 7, notebook 08.1 |
+| `t7_tabel_per_stasiun.csv` | Rata-rata PM2.5, RMSE Ridge dan *naive*, jam aktual di atas 150, deteksi Ridge dan *naive*, perbaikan RMSE per stasiun (12 stasiun), dari prediksi uji tersimpan, Tahap 7, notebook 08.3b |
 | `t7_tabel_hasil_uji_sd_stasiun.csv` | Rata-rata dan sd antar stasiun untuk RMSE dan MAE data uji (9 stasiun latih, 3 stasiun uji, semua) |

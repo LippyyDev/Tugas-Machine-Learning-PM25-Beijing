@@ -66,6 +66,10 @@
       "destination": "/SLIDE7.html"
     },
     {
+      "source": "/slide8",
+      "destination": "/SLIDE8.html"
+    },
+    {
       "source": "/slide7.html",
       "destination": "/SLIDE7.html"
     }
