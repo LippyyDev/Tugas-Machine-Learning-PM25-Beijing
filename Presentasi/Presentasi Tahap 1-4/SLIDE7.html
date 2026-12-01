@@ -199,24 +199,17 @@ svg .fade{transition:opacity .45s ease}
 
   <div class="copy">
     <div class="blk" id="b1"><span class="lbl">01 · Bagaimana Model Belajar?</span>
-      <p class="sub">Model dilatih bertahap dari 10% hingga 100% data latih; mulai 50% data, galat validasi mendatar dekat galat latih (selisih <b>5,86</b> µg/m³).</p>
-      <p class="sub">Kurva berpola <em>underfitting</em> (bukan <em>overfitting</em>). Walaupun mengganti model yang berbeda (<em>Random forest</em>), kurva validasinya nyaris sama, diduga masalahnya pada batas informasi fitur tanpa data cuaca besok, bukan algoritmanya (belum diuji).</p></div>
+      <p>Mulai 50% data, galat validasi mendatar dekat galat latih (selisih <b>5,86</b> µg/m³): pola <em>underfitting</em>, bukan <em>overfitting</em>. <em>Random forest</em> berakhir di galat validasi yang hampir sama, jadi diduga batas informasi fitur, bukan algoritma (belum diuji).</p></div>
     <div class="blk" id="b2"><span class="lbl">02 · Bagaimana Cara Mengujinya?</span>
-      <p class="sub">Pemilihan model (Ridge, α = 1000) dilakukan murni lewat validasi silang berurutan waktu 5-<em>fold</em> di data latih.</p>
-      <p class="sub">Data uji (periode sesudah 12 Mei 2016 pada 12 stasiun, termasuk 3 stasiun baru) dibuka hanya <b>satu kali</b> tanpa menyetel ulang model.</p></div>
+      <p>Ridge (α = 1000) dipilih hanya dari validasi 5 <em>fold</em> berurutan waktu di data latih. Data uji dibuka <b>satu kali</b> tanpa menyetel ulang model.</p></div>
     <div class="blk" id="b3"><span class="lbl">03 · Seberapa Akurat Hasilnya?</span>
-      <p class="sub">Ridge: RMSE <b>72,27</b> dan MAE <b>50,46</b> µg/m³, unggul 18,0% (RMSE) dari <em>naive baseline</em> (88,16 dan 57,59).</p>
-      <p class="sub"><em>Random forest</em>: RMSE 71,72 dan MAE 49,11 µg/m³ (unggul 18,7% pada RMSE dari <em>naive</em>).</p></div>
+      <p>Ridge: RMSE <b>72,27</b> dan MAE <b>50,46</b> µg/m³, RMSE 18,0% lebih baik dari <em>naive</em> (88,16 dan 57,59). <em>Random forest</em>: 71,72 dan 49,11 (18,7%).</p></div>
     <div class="blk" id="b4"><span class="lbl">04 · Mengapa Ridge & RF Kembar?</span>
-      <p class="sub"><b>Skor nyaris sama:</b> selisih kedua model pada data uji sangat tipis, hanya 0,55 µg/m³ (0,8%) pada RMSE dan 1,35 µg/m³ pada MAE.</p>
-      <p class="sub"><b>Dugaan penyebab (belum diuji):</b> tanpa prakiraan cuaca 24 jam ke depan, sinyal yang bisa diekstrak dari 29 fitur historis didominasi pola linear (autokorelasi dan siklus harian), sehingga kedua model terbentur batas informasi yang sama.</p>
-      <p class="sub"><b>Keputusan:</b> karena kompleksitas ekstra pohon keputusan tidak memberi keunggulan berarti, Ridge dipilih berdasarkan prinsip kesederhanaan (<em>parsimony</em>).</p></div>
+      <p>Selisihnya tipis: 0,55 µg/m³ (0,8%) pada RMSE dan 1,35 pada MAE. Diduga karena tanpa prakiraan cuaca besok, fitur historis terbentur batas informasi yang sama (belum diuji), jadi Ridge dipilih karena lebih sederhana.</p></div>
     <div class="blk" id="b5"><span class="lbl">05 · Apakah Stabil di Semua Lokasi?</span>
-      <p class="sub">Ridge mengungguli <em>naive baseline</em> di <b>12 dari 12</b> stasiun.</p>
-      <p class="sub">Perbaikan di 3 stasiun baru mencapai 18,7% (setara dengan 17,8% di 9 stasiun latih), tidak tampak penurunan performa di lokasi baru; buktinya masih terbatas (3 stasiun, satu periode uji).</p></div>
+      <p>Ridge mengalahkan <em>naive</em> di <b>12 dari 12</b> stasiun. Perbaikan di 3 stasiun baru 18,7%, setara 17,8% di 9 stasiun latih, tetapi baru 3 stasiun dan satu periode.</p></div>
     <div class="blk" id="b6"><span class="lbl">06 · Di Mana Titik Lemahnya?</span>
-      <p class="sub">Untuk meminimalkan galat kuadrat (RMSE/MSE) di tengah ketidakpastian atmosfer 24 jam, model cenderung memprediksi nilai rata-rata yang aman.</p>
-      <p class="sub">Akibatnya, puncak polusi di atas 250 µg/m³ hanya terprediksi <b>114</b> dari <b>3.660</b> jam nyata, dan empat skema modifikasi (K1 sampai K4) gagal menaikkan deteksi puncak tanpa memperburuk RMSE.</p></div>
+      <p>Model cenderung memprediksi nilai tengah yang aman, sehingga puncak di atas 250 µg/m³ hanya terdeteksi <b>114</b> dari <b>3.660</b> jam nyata. Empat skema perbaikan (K1 sampai K4) tidak menaikkan deteksi tanpa memperburuk RMSE.</p></div>
   </div>
 
   <div class="panel">
