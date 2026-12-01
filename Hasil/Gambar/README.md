@@ -1,6 +1,6 @@
 # Gambar
 
-Dua puluh grafik dari *notebook* (`Notebook/Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb`). Awalan `t2_` sampai `t7_` menandai tahap, nomor mengikuti urutan kerja sebelumnya, bukan tahap pada presentasi (misalnya `t7_01` memuat evaluasi final yang kini ada di Tahap 6, bagian 6.5). Gambar dibuat dari eksekusi *notebook* 9/3 pada 16 Nov 2026 dan ditimpa setiap *notebook* dijalankan.
+Dua puluh grafik dari *notebook* (`Notebook/Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb`). Awalan `t2_` sampai `t7_` menandai tahap, nomor mengikuti urutan kerja sebelumnya, bukan tahap pada presentasi (misalnya `t7_01` memuat evaluasi final yang kini ada di Tahap 6, bagian 6.4). Gambar dibuat dari eksekusi *notebook* 9/3 pada 16 Nov 2026 dan ditimpa setiap *notebook* dijalankan.
 
 **Data uji tidak divisualisasikan nilainya.** Grafik yang menyebut data uji (`t2_01`, `t2_02`, `t3_01`) hanya memakai waktu dan jumlah baris. Nilai PM2.5 data uji dibuka satu kali di akhir proyek.
 
@@ -23,6 +23,6 @@ Dua puluh grafik dari *notebook* (`Notebook/Peramalan PM2.5 Beijing 24 Jam ke De
 | `t6_02_learning_curve.png` | Diagnosis | *Learning curve* RMSE latih dan validasi untuk Ridge dan RF (rata-rata ± sd antar *fold*), dengan garis *naive* |
 | `t7_02_residual.png` | Analisis kesalahan | Aktual dan residual terhadap prediksi Ridge pada data uji (hexbin dan rata-rata per kelompok prediksi) |
 | `t7_01_rmse_uji_per_stasiun.png` | Evaluasi final | RMSE data uji per stasiun untuk *naive*, Ridge, dan RF |
-| `t6_03_hasil_uji_kelompok.png` | Evaluasi final (6.5) | RMSE dan MAE data uji per kelompok (9 stasiun latih, 3 stasiun uji, semua) untuk *naive*, Ridge final, dan RF pembanding. Dibuat 1 Des 2026 dari tabel yang sudah ada |
+| `t6_03_hasil_uji_kelompok.png` | Evaluasi final (6.4) | RMSE dan MAE data uji per kelompok (9 stasiun latih, 3 stasiun uji, semua) untuk *naive*, Ridge final, dan RF pembanding. Dibuat 1 Des 2026 dari tabel yang sudah ada |
 | `t7_03_rmse_menurut_rentang.png` | Analisis kesalahan (7.2) | RMSE Ridge dan *naive* menurut rentang PM2.5 aktual pada data uji |
 | `t7_04_kepentingan_fitur.png` | Kepentingan fitur (7.1) | Kenaikan RMSE uji bila satu kelompok fitur diacak, 10 pengulangan |

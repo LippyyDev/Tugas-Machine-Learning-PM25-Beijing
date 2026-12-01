@@ -29,9 +29,9 @@ Tujuan: membuat pembukaan data uji terjadi satu kali dengan aturan yang sudah di
 
 1. **Protokol ini disetujui.**
 2. **Data uji dibuka satu kali untuk dua model: Ridge dan *random forest*, dengan *naive forecast* tetap sebagai acuan** (tidak dilatih, hanya dihitung pada periode uji yang sama). Syarat yang ditulis di sini sebelum data uji dibuka: pemilihan model final **tetap Ridge** (aturan butir 2, selisih di bawah satu sd dianggap tidak terbedakan, pilih yang lebih sederhana) dan **tidak berubah oleh skor uji**. Skor uji RF dilaporkan sebagai pembanding, bukan dasar memilih. Konfigurasi di `buka_data_uji()` memuat kedua model dalam satu *hash*.
-3. **Perbaikan *underestimation* di rentang tinggi sudah dicoba** (*notebook* 6.2, data validasi). Tidak ada dari empat kandidat yang memenuhi aturan keputusan, jadi model tetap Ridge `alpha=1000`. Hasil dilaporkan sebagai temuan diagnosis.
+3. **Perbaikan *underestimation* di rentang tinggi sudah dicoba** (percobaan di versi *notebook* sebelum 1 Des 2026, data validasi, tabel `t6_tabel_percobaan_*`). Tidak ada dari empat kandidat yang memenuhi aturan keputusan, jadi model tetap Ridge `alpha=1000`. Hasil dilaporkan sebagai temuan diagnosis.
 4. ***Grid* tidak diperluas.** Optimum di tepi *grid* (Ridge dan RF) dilaporkan sebagai keterbatasan.
-5. **Fokus laporan pada RMSE dan MAE, model utama tetap Ridge `alpha=1000`.** *Recall* dan alarm palsu di 6.2 hanya catatan diagnosis.
+5. **Fokus laporan pada RMSE dan MAE, model utama tetap Ridge `alpha=1000`.** *Recall* dan alarm palsu di percobaan itu hanya catatan diagnosis.
 
 ## Pengecualian 30 Nov 2026 (Tahap 7)
 
@@ -58,7 +58,7 @@ Tidak bisa:
 
 ## Daftar periksa sebelum membuka data uji
 
-- [x] Konfigurasi model final sudah di-*commit* (bagian 6.3 *notebook*, 29 Nov 2026), dan *hash commit* dicatat otomatis di log oleh sel 6.5.
+- [x] Konfigurasi model final sudah di-*commit* (bagian 6.2 *notebook*, 29 Nov 2026), dan *hash commit* dicatat otomatis di log oleh sel 6.4.
 - [ ] Aturan pemilihan (butir 2) diterapkan pada tabel validasi, tanpa mengubah aturan setelah melihat hasil.
 - [x] Persetujuan penulis atas protokol ini sudah ada (29 Nov 2026).
 - [ ] Tiga stasiun uji sudah ditetapkan dengan aturan tertulis, dan tidak ada datanya yang dipakai untuk latih atau *tuning*.

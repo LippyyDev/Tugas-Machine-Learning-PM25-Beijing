@@ -9,7 +9,7 @@ Berisi inti hasil tiap tahap, diperbarui setiap satu tahap selesai. Rincian leng
 | 3. Skema validasi | Desain 9/3 sudah diimplementasikan dan dijalankan 21 Nov 2026 (skema, pengecekan otomatis, alasan, dan keterbatasan ada di *notebook* Tahap 3). Penjaga pembukaan data uji ada di bagian 3.4 dan protokol (disetujui penulis 29 Nov 2026) di `Protokol Evaluasi Data Uji.md`. Penjaga hanya mencegah pembukaan ganda yang tidak disengaja, dan baru teruji saat data uji dibuka. Literatur pendukung: lihat `Proposal/Catatan Verifikasi Referensi.md` (aturan `gap` sama dengan horizon belum punya sumber *peer review* yang terbaca) |
 | 4. *Baseline* | Selesai, hasil validasi 9 stasiun latih (dijalankan 21 Nov 2026) |
 | 5. Model lanjutan dan *tuning* | Selesai sebagian: model lanjutan Ridge `alpha=1000` (RMSE 72,83 ± 19,38 lawan *naive* 86,82), fitur F1. Pembanding *random forest* (RMSE 72,91 ± 19,40, tidak terbedakan dari Ridge). Belum: pembekuan konfigurasi. Data uji belum dibuka |
-| 6. Evaluasi dan diagnosis | Sebagian (29 Nov 2026): percobaan memperbaiki *underestimation* (6.2, tidak ada kandidat yang menggantikan Ridge) dan *learning curve* dengan diagnosis bias dan varians (6.1) selesai. Konfigurasi dibekukan (commit `f3b811f`) dan evaluasi final pada data uji dijalankan satu kali (29 Nov 2026): Ridge RMSE 72,27 dan MAE 50,46 pada data uji |
+| 6. Evaluasi dan diagnosis | Sebagian (29 Nov 2026): percobaan memperbaiki *underestimation* (versi *notebook* sebelum 1 Des 2026, tidak ada kandidat yang menggantikan Ridge) dan *learning curve* dengan diagnosis bias dan varians (6.1) selesai. Konfigurasi dibekukan (commit `f3b811f`) dan evaluasi final pada data uji dijalankan satu kali (29 Nov 2026): Ridge RMSE 72,27 dan MAE 50,46 pada data uji |
 | 7. Analisis kesalahan dan etika | Belum dikerjakan |
 
 ## Revisi desain evaluasi (16 Nov 2026)
@@ -153,7 +153,7 @@ Rincian lengkap: `Laporan/Tabel Hasil Percobaan Tahap 5.md` (tabel 14 konfiguras
 
 **Diagnosis (*learning curve*, 5 *fold* validasi).** Kurva datar sejak 50 persen data (Ridge 74,22 menjadi 72,83, penurunan 1,39 dengan sd selisih 1,60) dan celah latih dengan validasi kecil (0,08). RMSE latih Ridge sendiri 66,97 dan validasi hanya sekitar 10 persen di bawah tebakan rata-rata latih (81,12). Kurva RF tidak identik: galat validasinya hampir sama (72,91), tetapi selisih latih dan validasinya 14,35 (Ridge 5,86). Kesimpulan: cenderung *underfitting* atau keterbatasan informasi fitur pada horizon 24 jam, bukan *overfitting* (keyakinan sedang, keduanya tidak bisa dipisahkan dari kurva).
 
-**Percobaan tambahan (6.2).** Empat kandidat memperbaiki *underestimation* di rentang tinggi, tidak ada yang lolos aturan keputusan: menaikkan *recall* episode tinggi hanya dengan membayar RMSE (misalnya 72,83 menjadi 77,67) dan alarm palsu. Dilaporkan sebagai keterbatasan. Poin batasan puncak polusi ini dilepas dari Slide 7 pada 1 Des 2026 (analisisnya tetap ada di sini dan di notebook).
+**Percobaan tambahan (versi *notebook* sebelum 1 Des 2026, tabel `t6_tabel_percobaan_*`).** Empat kandidat memperbaiki *underestimation* di rentang tinggi, tidak ada yang lolos aturan keputusan: menaikkan *recall* episode tinggi hanya dengan membayar RMSE (misalnya 72,83 menjadi 77,67) dan alarm palsu. Dilaporkan sebagai keterbatasan. Poin batasan puncak polusi ini dilepas dari Slide 7 pada 1 Des 2026 (analisisnya tetap ada di sini dan di notebook).
 
 Tabel dan gambar: `Hasil/Tabel/t6_*` dan `t7_*`, `Hasil/Gambar/t6_02_learning_curve.png` dan `t7_01_rmse_uji_per_stasiun.png`. Berkas uji dibuka satu kali di Tahap 6. Pemakaian kedua (30 Nov 2026) hanya untuk kepentingan fitur Tahap 7, sebagai pengecualian protokol yang disetujui penulis (lihat bagian berikut).
 
@@ -184,6 +184,6 @@ Tabel: `Hasil/Tabel/t7_tabel_kepentingan_fitur.csv`.
 
 **Yang tidak dianalisis.** Jam transisi cuaca mendadak tidak dianalisis karena tidak ada fitur atau label peralihan cuaca. RMSE per jam relatif rata (65,4 sampai 80,9), sedangkan pola yang terukur adalah musim dingin. Pernyataan "galat rendah pada kondisi normal" hanya berlaku untuk rentang menengah (RMSE 30,2 sampai 32,5 di 36 sampai 115 dan 49,4 di 116 sampai 150); rentang terendah (35 ke bawah) memiliki RMSE 65,0 karena ditebak terlalu tinggi.
 
-**Keterbatasan.** Satu periode uji (sekitar 9,5 bulan, tanpa Maret sampai awal Mei), 3 stasiun uji, nilai terbaik *tuning* ada di tepi *grid*, diagnosis kurva belajar tidak bisa memisahkan *underfitting* dari batas informasi, upaya memperbaiki puncak (6.2) tidak berhasil, dan kepentingan fitur dihitung di data uji sebagai pengecualian protokol.
+**Keterbatasan.** Satu periode uji (sekitar 9,5 bulan, tanpa Maret sampai awal Mei), 3 stasiun uji, nilai terbaik *tuning* ada di tepi *grid*, diagnosis kurva belajar tidak bisa memisahkan *underfitting* dari batas informasi, upaya memperbaiki puncak tidak berhasil, dan kepentingan fitur dihitung di data uji sebagai pengecualian protokol.
 
 Tabel: `Hasil/Tabel/t7_tabel_galat_*.csv`, `t7_tabel_profil_salah_besar.csv`, `t7_tabel_kalibrasi_uji.csv`, `t7_tabel_per_stasiun.csv`. Gambar: `Hasil/Gambar/t7_02_residual.png`.
