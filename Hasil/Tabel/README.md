@@ -1,6 +1,6 @@
 # Tabel
 
-Beberapa tabel dibuat *notebook*: dua dari EDA dan pemilihan stasiun uji (Tahap 2), satu dari dasar keputusan *forward fill* (3.6), satu dari *baseline* tahap 4 (4.1), dan tabel model lanjutan serta *tuning* tahap 5 (Tahap 5).
+Beberapa tabel dibuat *notebook*: dua dari EDA dan pemilihan stasiun uji (Tahap 2), satu dari dasar keputusan *forward fill* (3.5), satu dari *baseline* tahap 4 (4.1), dan tabel model lanjutan serta *tuning* tahap 5 (Tahap 5).
 
 | Berkas | Isi |
 |---|---|

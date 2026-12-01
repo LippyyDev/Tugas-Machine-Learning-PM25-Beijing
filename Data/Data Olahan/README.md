@@ -33,6 +33,6 @@ Ada 29 fitur. Fitur untuk model adalah semua kolom selain `waktu`, `stasiun`, `k
 - **Hanya data sampai jam *t*, dihitung per stasiun.** Tidak ada interpolasi, tidak ada nilai dari masa depan, dan *lag* tidak pernah mengambil nilai dari stasiun lain. *Notebook* 3.5 memeriksanya dengan memotong deret di tengah dan membandingkan fitur.
 - **Celah kebocoran sudah ditutup.** Baris latih yang targetnya jatuh di periode uji (24 jam terakhir sebelum batas) tidak ikut berkas latih.
 - **Stasiun uji hanya ada di `fitur_uji.csv`.** Tidak ada barisnya di `fitur_latih.csv`.
-- **Nilai kosong pada fitur belum diimputasi** (tanpa *forward fill*, keputusan 15 Nov 2026, dasarnya dihitung ulang di *notebook* 3.6). Sisa nilai kosong diisi median di dalam *pipeline* pada setiap *fold*, jangan dihitung dari seluruh berkas.
-- **`fitur_uji.csv` hanya disimpan.** Berkas ini dibuka satu kali pada evaluasi final lewat `buka_data_uji` (*notebook* 3.4). Jangan dipakai untuk memilih fitur, model, atau *hyperparameter*.
+- **Nilai kosong pada fitur belum diimputasi** (tanpa *forward fill*, keputusan 15 Nov 2026, dasarnya dihitung ulang di *notebook* 3.5). Sisa nilai kosong diisi median di dalam *pipeline* pada setiap *fold*, jangan dihitung dari seluruh berkas.
+- **`fitur_uji.csv` hanya disimpan.** Berkas ini dibuka satu kali pada evaluasi final lewat `buka_data_uji` (*notebook* 3.3). Jangan dipakai untuk memilih fitur, model, atau *hyperparameter*.
 - **Validasi** memakai *fold* dari jam unik (`TimeSeriesSplit`, `gap=24`), bukan dari baris gabungan stasiun.

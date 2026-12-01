@@ -7,14 +7,14 @@
 | Tahap | Slide | Isi singkat |
 |---|---|---|
 | 1. Rumusan masalah dan metrik | 2 | Rumusan, pengaturan, RMSE dan MAE |
-| 2. Eksplorasi dan praproses | 3 | Muat 12 stasiun, sisihkan data uji dan 3 stasiun uji, EDA data latih, fitur dan target, pemotongan fitur, *pipeline* praproses (2.1 sampai 2.9) |
-| 3. Skema validasi | 4 | Aturan pembagian dan *fold*, risiko kebocoran dan keterbatasan, penjaga pembukaan data uji, pemeriksaan desain 9/3, dasar keputusan nilai hilang (3.1 sampai 3.6) |
+| 2. Eksplorasi dan praproses | 3 | Muat 12 stasiun, sisihkan data uji dan 3 stasiun uji, EDA data latih, fitur dan target, pemotongan fitur, *pipeline* praproses (2.1 sampai 2.8) |
+| 3. Skema validasi | 4 | Aturan pembagian dan *fold*, risiko kebocoran dan penjagaannya, penjaga pembukaan data uji, pemeriksaan desain 9/3, dasar keputusan nilai hilang (3.1 sampai 3.5) |
 | 4. *Baseline* | 5 | *Naive forecast* di lima *fold* (4.1) |
 | 5. Model lanjutan | 6 | Ridge dengan *tuning* `alpha`, pembanding *random forest* dengan 6 konfigurasi, perbandingan di lima *fold*, cara membaca hasil dan keterbatasan (5.1 sampai 5.5) |
 | 6. Evaluasi dan diagnosis | 7 | *Learning curve*, pembekuan konfigurasi, waktu komputasi, pembukaan data uji satu kali, pembacaan hasil (6.1 sampai 6.5) |
 | 7. Analisis kesalahan dan etika | 8 | Kepentingan fitur (pengecualian protokol, tercatat di log), galat menurut jam, musim, rentang, dan stasiun, residual, empat pertanyaan etis dan keterbatasan (7.1 sampai 7.6) |
 
-Susunan ini menggantikan penomoran lama 00 sampai 09 (keputusan penulis, 1 Des 2026). Penyederhanaan 1 Des 2026: bagian yang tidak punya padanan di slide dibuang (statistik deskriptif, pola harian dan musiman, korelasi, perbandingan antarstasiun, kepekaan *seed*, galat menurut rentang di validasi, dan percobaan memperbaiki *underestimation*). Tabel hasilnya tetap ada di `Hasil/Tabel` tetapi tidak lagi dibuat *notebook* ini. Kode model dan angka yang dipakai bagian lain tidak diubah.
+Susunan ini menggantikan penomoran lama 00 sampai 09 (keputusan penulis, 1 Des 2026). Penyederhanaan 1 Des 2026: bagian yang tidak punya padanan di slide dibuang (statistik deskriptif, nilai ekstrem, keterbatasan skema, catatan penutup, pola harian dan musiman, korelasi, perbandingan antarstasiun, kepekaan *seed*, galat menurut rentang di validasi, dan percobaan memperbaiki *underestimation*). Tabel hasilnya tetap ada di `Hasil/Tabel` tetapi tidak lagi dibuat *notebook* ini. Kode model dan angka yang dipakai bagian lain tidak diubah.
 
 Cara menjalankan ada di `README.md` utama. *Notebook* mencari data di folder Google Drive, lalu `Data/Data Mentah` (dari akar repo atau dari folder ini), dan bila keduanya tidak ada mengunduh repo ini.
 
