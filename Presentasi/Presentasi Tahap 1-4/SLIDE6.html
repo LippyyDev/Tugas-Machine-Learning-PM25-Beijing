@@ -192,6 +192,8 @@ svg .fade{transition:opacity .45s ease}
       <p>Ridge hampir tidak berubah terhadap <em>alpha</em> (RMSE <b>72,94 ke 72,83</b>), sedangkan <em>random forest</em> turun dari <b>75,79 ke 72,91</b>.</p></div>
     <div class="blk" id="b5"><span class="lbl">05 · RMSE di Lima <em>Fold</em></span>
       <p>Di <b>setiap <em>fold</em></b>, kedua model lebih rendah dari <em>naive</em>. Rata-rata lima <em>fold</em>: <em>naive</em> <b>86,82</b>, Ridge <b>72,83</b>, <em>random forest</em> <b>72,91</b>. <em>Random forest</em> lebih baik di 3 dari 5 <em>fold</em>, tetapi Ridge sedikit lebih baik pada rata-rata lima <em>fold</em>.</p></div>
+    <div class="blk" id="b6"><span class="lbl">06 · Total RMSE, MAE, dan Selisihnya</span>
+      <p>Dibanding <em>naive</em>, RMSE turun sekitar <b>16%</b> dan MAE sekitar <b>8%</b> pada kedua model. Ridge dan <em>random forest</em> <b>tidak terbedakan</b>. Ini nilai validasi, data uji baru dibuka di Tahap 6.</p></div>
 
   </div>
 
@@ -207,6 +209,7 @@ svg .fade{transition:opacity .45s ease}
       <div class="view" id="v-grid"><svg class="vz" id="svg-grid" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-tuning"><svg class="vz" id="svg-tuning" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-hasil"><svg class="vz" id="svg-hasil" viewBox="0 0 942 526"></svg></div>
+      <div class="view" id="v-total"><svg class="vz" id="svg-total" viewBox="0 0 942 526"></svg></div>
     </div>
     <div class="tt" id="tt"></div>
     <div class="pfoot"><div class="pf" id="pf-cap"><div class="cap" id="cap"></div></div></div>
@@ -550,11 +553,35 @@ const gHL=fade(s3); G4.push(gHL);
 SERH.forEach(([nm,arr,col],k)=>{ const x=74+k*190; mk('rect',{x:x,y:430,width:16,height:16,fill:col,'fill-opacity':k===0?.55:.85},gHL); tx(gHL,nm,[x+26,443],15,'#c4c7d4',{'font-family':SANS}); });
 tx(gHL,'Naive sama dengan slide 5. Hasil validasi, bukan data uji.',[74,486],13,GREY);
 
+/* ═════════ V5: total RMSE, MAE, dan selisih dengan naive ═════════ */
+const s5v=$('#svg-total'); const G5=[];
+const TOT=[
+ {nm:'RMSE',y:10,rows:[['Naive forecast',86.82,GREY,null,null],['Ridge',72.83,BLUE,13.99,16.1],['Random forest',72.91,AMB,13.91,16.0]]},
+ {nm:'MAE',y:244,rows:[['Naive forecast',59.39,GREY,null,null],['Ridge',54.51,BLUE,4.88,8.2],['Random forest',54.38,AMB,5.01,8.4]]}
+];
+const BX=206, BSC=520/90;
+TOT.forEach((T,ti)=>{
+  const g=fade(s5v); G5.push(g);
+  mk('rect',{x:24,y:T.y,width:894,height:226,fill:'#07080b',stroke:'rgba(255,255,255,.12)'},g);
+  tx(g,T.nm,[44,T.y+34],26,'#f1f2f6',{'font-family':SANS,'font-weight':700});
+  tx(g,'µg/m³, rata-rata 5 fold',[T.nm==='RMSE'?130:114,T.y+33],12,GREY,{});
+  T.rows.forEach((r,i)=>{ const y=T.y+52+i*56, w=r[1]*BSC;
+    tx(g,r[0],[BX-12,y+27],17,'#c4c7d4',{'text-anchor':'end','font-family':SANS});
+    mk('rect',{x:BX,y:y,width:w,height:40,fill:r[2],'fill-opacity':i===0?.55:.88},g);
+    tx(g,fd2(r[1]),[BX+w+12,y+28],22,'#f1f2f6',{'font-weight':500});
+    if(r[3]!==null){ tx(g,'−'+fd2(r[3])+'  ('+'−'+fd1(r[4])+'%)',[BX+w+92,y+28],19,AMB,{'font-weight':500});
+      const hr=mk('rect',{x:BX,y:y-4,width:700,height:48,fill:'transparent',class:'hov'},g);
+      hr.addEventListener('mousemove',ev=>tip('<small>'+r[0]+' · '+T.nm+'</small>Naive '+fd2(T.rows[0][1])+' → '+fd2(r[1])+'<br><span class="hs">Turun '+fd2(r[3])+' µg/m³ ('+fd1(r[4])+'%) dari naive</span>',ev)); hr.addEventListener('mouseleave',tipOff); } });
+});
+const gN=fade(s5v); G5.push(gN);
+tx(gN,'Selisih dan persen dihitung dari angka yang tampil. Kuning pada angka = penurunan dari naive.',[24,488],13,GREY,{});
+tx(gN,'Ridge dan random forest tidak terbedakan: selisih RMSE berpasangan rata-rata 0,08 (sd 1,15).',[24,508],13,AMB,{});
+
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 18 · Pemilihan model lanjutan','Gambar 19 · Mengapa dua model dibandingkan','Gambar 20 · Pengaturan hiperparameter','Gambar 21 · Hasil tuning Ridge dan random forest','Gambar 22 · RMSE tiap fold dan rata-rata'];
-const VIEWS=['v-alasan','v-banding','v-grid','v-tuning','v-hasil'];
-const GRP=[GA,GB,G2,G3,G4];
-const GAPS=[300,260,300,160,90];
+const FIG=['Gambar 18 · Pemilihan model lanjutan','Gambar 19 · Mengapa dua model dibandingkan','Gambar 20 · Pengaturan hiperparameter','Gambar 21 · Hasil tuning Ridge dan random forest','Gambar 22 · RMSE tiap fold dan rata-rata','Gambar 23 · Total RMSE, MAE, dan selisih'];
+const VIEWS=['v-alasan','v-banding','v-grid','v-tuning','v-hasil','v-total'];
+const GRP=[GA,GB,G2,G3,G4,G5];
+const GAPS=[300,260,300,160,90,260];
 function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff(); play(GRP[i], GAPS[i]); }
 const STEPS=[
   ()=>{ blocks(0); setView(0); animA(); readoutNow('Studi kasus','satu <span class=\"u\">jam nyata</span>'); caption('Satu jam nyata diramal dua model. Ridge menjumlahkan sumbangan fitur, Random Forest merata-ratakan jawaban banyak pohon.'); },
@@ -562,6 +589,7 @@ const STEPS=[
   ()=>{ blocks(2); setView(2); animG(); readoutNow('Konfigurasi','11 <span class="u">diuji</span>'); caption('Tiap konfigurasi diuji di 5 <em>fold</em> validasi. Dipilih yang RMSE rata-ratanya paling rendah (kuning).'); },
   ()=>{ blocks(3); setView(3); animT(); readoutNow('RMSE terbaik','72,83 · 72,91 <span class="u">µg/m³</span>'); caption('Ridge hampir tidak berubah terhadap <em>alpha</em>, <em>random forest</em> berubah jelas. Kedua yang terbaik ada di tepi batas pencarian, jadi nilai di luar daftar belum diuji.'); },
   ()=>{ blocks(4); setView(4); readoutNow('Rata-rata 5 fold','86,82 · 72,83 · 72,91'); caption('Di <b>setiap</b> <em>fold</em>, kedua model lebih rendah dari <em>naive</em>. <em>Random forest</em> lebih rendah dari Ridge di fold 3, 4, dan 5.'); },
+  ()=>{ blocks(5); setView(5); readoutNow('RMSE turun','13,99 · 13,91 <span class="u">µg/m³</span>'); caption('Angka kuning = turun dari <em>naive</em>: RMSE sekitar <b>16%</b>, MAE sekitar <b>8%</b>. Ridge dan RF <b>tidak terbedakan</b>.'); }
 ];
 function RESET_HOOK(){ $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); }
 
