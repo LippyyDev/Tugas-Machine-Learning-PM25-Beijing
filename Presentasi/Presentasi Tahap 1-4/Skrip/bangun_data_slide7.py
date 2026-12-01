@@ -66,7 +66,7 @@ st["uji"] = st["kelompok_uji"] == "stasiun_uji"
 st = st.sort_values(["uji", "RMSE ridge"])
 out["stasiun"] = [
     {"n": r["stasiun"], "uji": bool(r["uji"]), "naive": round(float(r["RMSE naive"]), 2),
-     "ridge": round(float(r["RMSE ridge"]), 2), "gain": round(float(r["gain"]), 1)}
+     "ridge": round(float(r["RMSE ridge"]), 2), "rf": round(float(r["RMSE rf"]), 2), "gain": round(float(r["gain"]), 1)}
     for r in st.to_dict("records")
 ]
 out["stasiun_menang"] = int((st["RMSE ridge"] < st["RMSE naive"]).sum())
