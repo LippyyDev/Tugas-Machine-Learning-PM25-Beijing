@@ -53,6 +53,8 @@ for g in ("semua", "stasiun_latih", "stasiun_uji"):
     s = k[k["kelompok"] == g].set_index("model")
     out["uji"][g] = {
         "baris": int(s["baris"].iloc[0]),
+        # Catatan: CSV hanya 3 desimal (73.665, 54.825), sehingga round() di sini memberi 73.67 dan 54.83.
+        # Nilai di data_slide7.json disamakan dengan keluaran notebook 6.3 (presisi penuh): 73.66 dan 54.82.
         "naive": [round(float(s.loc["Naive forecast", c]), 2) for c in ("RMSE", "MAE")],
         "ridge": [round(float(s.loc["Ridge (model final)", c]), 2) for c in ("RMSE", "MAE")],
         "rf": [round(float(s.loc["Random forest (pembanding)", c]), 2) for c in ("RMSE", "MAE")],

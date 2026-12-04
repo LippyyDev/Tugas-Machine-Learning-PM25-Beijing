@@ -26,7 +26,7 @@ Tabel CSV keluaran *notebook* (Tahap 2 sampai 7). Tabel yang ditandai "tidak lag
 | `t6_tabel_learning_curve.csv` | RMSE dan MAE latih dan validasi (rata-rata dan sd antar *fold*) untuk Ridge dan RF pada 10, 25, 50, 75, 100 persen data latih terbaru (bagian 6.1) |
 | `t6_tabel_learning_curve_per_fold.csv` | Hasil per *fold* dan per ukuran untuk *learning curve* (jam dan baris latih, RMSE, MAE) |
 | `log_pembukaan_data_uji.csv` | Log pembukaan data uji (waktu, *hash* berkas, *hash* konfigurasi, *hash commit*). Dua baris: evaluasi final 29 Nov 2026 dan pengecualian Tahap 7 30 Nov 2026 |
-| `t7_tabel_hasil_uji_kelompok.csv` | RMSE, MAE, dan perbaikan terhadap *naive* data uji per kelompok (9 stasiun latih, 3 stasiun uji, semua) untuk *naive*, Ridge, RF (bagian 6.4) |
+| `t7_tabel_hasil_uji_kelompok.csv` | RMSE, MAE, dan perbaikan terhadap *naive* data uji per kelompok (9 stasiun latih, 3 stasiun uji, semua) untuk *naive*, Ridge, RF (bagian 6.3) |
 | `t7_tabel_hasil_uji_stasiun.csv` | RMSE dan MAE data uji per stasiun untuk tiga model |
 | `t7_prediksi_uji.csv` | Prediksi dan nilai sebenarnya tiap baris uji (stasiun, kelompok, aktual, *naive*, Ridge, RF), untuk analisis kesalahan Tahap 7 |
 | `t7_tabel_galat_musim.csv`, `t7_tabel_galat_jam.csv`, `t7_tabel_galat_rentang.csv`, `t7_tabel_galat_tinggi.csv` | Galat Ridge dan *naive* per musim, jam, rentang konsentrasi, dan deteksi jam di atas 150 dan 250 (Tahap 7, notebook 7.2) |

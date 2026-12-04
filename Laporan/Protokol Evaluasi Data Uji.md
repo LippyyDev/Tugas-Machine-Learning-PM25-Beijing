@@ -58,7 +58,7 @@ Tidak bisa:
 
 ## Daftar periksa sebelum membuka data uji
 
-- [x] Konfigurasi model final sudah di-*commit* (bagian 6.2 *notebook*, 29 Nov 2026), dan *hash commit* dicatat otomatis di log oleh sel 6.4.
+- [x] Konfigurasi model final sudah di-*commit* (bagian 6.2 *notebook*, 29 Nov 2026), dan *hash commit* dicatat otomatis di log oleh sel 6.3.
 - [x] Aturan pemilihan (butir 2) diterapkan pada tabel validasi: selisih RMSE Ridge dan *random forest* 0,08, di bawah satu simpangan baku (sekitar 19,4), jadi yang lebih sederhana (Ridge) dipilih (bagian 6.2 *notebook*).
 - [x] Persetujuan penulis atas protokol ini sudah ada (29 Nov 2026).
 - [x] Tiga stasiun uji (Dingling, Wanliu, Shunyi) ditetapkan 16 Nov 2026 dengan aturan tertulis (jarak Wasserstein, data sebelum batas waktu), dan tidak masuk ke 9 stasiun latih (pemeriksaan desain di bagian 3.4 *notebook*).
