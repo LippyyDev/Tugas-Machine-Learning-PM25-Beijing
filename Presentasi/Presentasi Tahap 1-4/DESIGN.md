@@ -1,4 +1,4 @@
-# DESIGN.md: Panduan Gaya dan Asal Angka Presentasi Tahap 1 sampai 6
+# DESIGN.md: Panduan Gaya dan Asal Angka Presentasi Tahap 1 sampai 7 dan Kesimpulan
 
 Gaya mengikuti presentasi Tugas Besar Algoritma Komputasi (repo `LippyyDev/Tugas-Besar-Algoritma-Komputasi`, folder `PRESENTASI`): tema gelap bergaya Palantir, garis tipis, label mono kapital, satu warna aksen biru, satu warna pendamping kuning. Bila dokumen ini berbeda dengan kode, kode yang benar.
 

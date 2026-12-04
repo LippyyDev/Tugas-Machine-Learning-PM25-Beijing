@@ -59,8 +59,8 @@ Tidak bisa:
 ## Daftar periksa sebelum membuka data uji
 
 - [x] Konfigurasi model final sudah di-*commit* (bagian 6.2 *notebook*, 29 Nov 2026), dan *hash commit* dicatat otomatis di log oleh sel 6.4.
-- [ ] Aturan pemilihan (butir 2) diterapkan pada tabel validasi, tanpa mengubah aturan setelah melihat hasil.
+- [x] Aturan pemilihan (butir 2) diterapkan pada tabel validasi: selisih RMSE Ridge dan *random forest* 0,08, di bawah satu simpangan baku (sekitar 19,4), jadi yang lebih sederhana (Ridge) dipilih (bagian 6.2 *notebook*).
 - [x] Persetujuan penulis atas protokol ini sudah ada (29 Nov 2026).
-- [ ] Tiga stasiun uji sudah ditetapkan dengan aturan tertulis, dan tidak ada datanya yang dipakai untuk latih atau *tuning*.
+- [x] Tiga stasiun uji (Dingling, Wanliu, Shunyi) ditetapkan 16 Nov 2026 dengan aturan tertulis (jarak Wasserstein, data sebelum batas waktu), dan tidak masuk ke 9 stasiun latih (pemeriksaan desain di bagian 3.4 *notebook*).
 - [x] `Hasil/Tabel/log_pembukaan_data_uji.csv` belum ada atau belum memuat berkas yang sama (dicek sebelum pembukaan, 29 Nov 2026).
 - [x] Sebelum menutup: log di-*commit* bersama prediksi uji dan skor pertama (29 Nov 2026). Pembukaan tambahan 30 Nov 2026 (Tahap 7) juga tercatat di log.

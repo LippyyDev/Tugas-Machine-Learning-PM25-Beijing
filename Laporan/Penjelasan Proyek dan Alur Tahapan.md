@@ -1,6 +1,6 @@
 # Penjelasan Proyek dan Alur Tahapan
 
-Ringkasan versi mudah dibaca. Angka diambil dari hasil eksekusi *notebook* pada data latih. Data uji belum pernah dibuka.
+Ringkasan versi mudah dibaca. Angka Tahap 2 sampai 5 diambil dari hasil eksekusi *notebook* pada data latih. Angka Tahap 6 dan 7 berasal dari data uji, yang dibuka satu kali (29 Nov 2026) dengan satu pengecualian untuk kepentingan fitur (30 Nov 2026, tercatat di log).
 
 Proyek ini memprediksi konsentrasi PM2.5 di Beijing 24 jam ke depan (regresi deret waktu) dengan dataset Beijing Multi-Site Air Quality dari UCI (12 stasiun, data per jam, Maret 2013 sampai Februari 2017). Model dilatih pada 9 stasiun dan diuji pada 20% periode terakhir, termasuk 3 stasiun yang tidak pernah dilihat saat pelatihan (Dingling, Wanliu, Shunyi). Metrik utama RMSE, dengan MAE sebagai pendamping. Tiga tantangan dari dosen: nilai hilang pada sensor, validasi berurutan waktu, dan uji di stasiun lain (pergeseran distribusi). Yang dinilai bukan skor tertinggi, melainkan evaluasi yang benar dan bebas kebocoran data. Alurnya tujuh tahap, dijelaskan di bawah.
 

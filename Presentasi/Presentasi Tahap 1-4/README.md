@@ -1,6 +1,6 @@
-# Presentasi Tahap 1 sampai 6
+# Presentasi Tahap 1 sampai 7 dan Kesimpulan
 
-Slide web 7 halaman untuk progres Tahap 1 sampai 6 Tugas Proyek Individu Pembelajaran Mesin: peramalan PM2.5 Beijing 24 jam ke depan dengan validasi berurutan waktu. Penyaji: Muhammad Alif Qadri. Rencana durasi 14 menit (jumlah jatah di `INDEX.html`). Sumber isi: `Laporan/Penjelasan Proyek dan Alur Tahapan.md`.
+Slide web 9 halaman untuk Tahap 1 sampai 7 dan kesimpulan Tugas Proyek Individu Pembelajaran Mesin: peramalan PM2.5 Beijing 24 jam ke depan dengan validasi berurutan waktu. Penyaji: Muhammad Alif Qadri. Rencana durasi 18,5 menit (jumlah jatah di `INDEX.html`). Sumber isi: `Laporan/Penjelasan Proyek dan Alur Tahapan.md`.
 
 ## Cara pakai
 
@@ -29,12 +29,12 @@ Maju di langkah terakhir pindah ke slide berikutnya, mundur di langkah pertama k
 | 8 | Tahap 7: analisis kesalahan dan etika | 3 | 5 | Pola kesalahan menurut rentang PM2.5 dan musim, kepentingan fitur, RMSE antar stasiun, negatif palsu di atas 250 (1,2% terdeteksi), peran model sebagai alat bantu | Tahap 7, hasil eksekusi *notebook* bagian 07 |
 | 9 | Kesimpulan | 1,5 | 5 | Lima poin teks tanpa visualisasi: tujuan, dataset dan pembagian data, perbandingan dengan *baseline*, model final dan diagnosis, pola kesalahan dan penggunaan | Ringkasan Tahap 1 sampai 7 |
 
-Total 14 menit.
+Total 18,5 menit (0,5 + 1,5 + 2,5 + 2,5 + 1,5 + 2,5 + 3 + 3 + 1,5). Panduan dosen menetapkan presentasi akhir 10 menit dan 5 menit tanya jawab, jadi jatah ini harus dipangkas.
 
 ## Hal yang perlu dicek sebelum tampil
 
 * Slide 2 kini 7 langkah (sebelumnya 5), jadi mungkin butuh lebih dari 1,5 menit. Sesuaikan jatah waktu atau pangkas langkah saat latihan.
-* Panduan dosen membatasi slide progres Pertemuan 13 hingga 5 slide. Presentasi ini 7 halaman (satu slide judul dan satu slide per tahap, Tahap 1 sampai 6). Konfirmasikan apakah slide judul dihitung dan apakah Tahap 6 boleh ditambahkan, atau ringkas slide lama.
+* Panduan dosen membatasi presentasi akhir hingga 10 slide dan 10 menit. Deck ini 9 halaman (satu slide judul, satu per tahap, satu kesimpulan), jadi jumlahnya memenuhi, tetapi jatah waktu 18,5 menit tidak. Slide lama yang dibuat untuk progres Pertemuan 13 (maksimal 5 slide) sudah diperluas.
 * Desain 9 stasiun latih dan 3 stasiun uji adalah keputusan penulis (16 Nov 2026) dan sudah dikonfirmasi dosen.
 * Slide ringkasan Tahap 1 sampai 4 sudah diganti slide Tahap 5 atas permintaan penulis (22 Nov 2026). Slide 6 tidak lagi merangkum Tahap 1 sampai 4 dan tidak memuat rencana tahap 6 dan 7. Pengakuan bahwa statistik ringkas periode uji pernah terlihat tetap ada di slide 4.
 * Slide 6 kini berisi 10 langkah (sebelumnya 7, sebelum *random forest* ditambahkan) dalam jatah 2,5 menit, jadi mungkin perlu dipangkas saat latihan. PDF presentasi dihapus dari repositori (25 Nov 2026) dan akan dibuat ulang setelah isi slide final.
@@ -42,7 +42,7 @@ Total 14 menit.
 * Slide 7 (29 dan 30 Nov 2026) menampilkan hasil data uji. Angkanya hanya dari `Hasil/Tabel` (`t6_*`, `t7_*`, `log_pembukaan_data_uji.csv`) lewat `Skrip/bangun_data_slide7.py`, yang tidak membuka `fitur_uji.csv`. Data uji dibuka satu kali (lihat log). Bila angka tabel berubah, jalankan ulang skrip itu supaya blok data di `SLIDE7.html` ikut berubah.
 * Slide 7 tidak memuat sitasi pustaka. Aturan diagnosis kurva belajar (penurunan 50% ke 100% dibandingkan sd selisih berpasangan, selisih latih dan validasi di atas 20%) adalah usulan penulis yang ditulis sebelum dijalankan, bukan aturan dosen.
 * Durasi 3 menit untuk 6 langkah slide 7 adalah perkiraan, belum dicoba berbicara. Pangkas langkah 2 atau 5 bila kelebihan waktu.
-* Nama folder `Presentasi Tahap 1-4` tidak diubah supaya tautan lama tetap berlaku, walaupun isinya sampai Tahap 6.
+* Nama folder `Presentasi Tahap 1-4` tidak diubah supaya tautan lama tetap berlaku, walaupun isinya sampai Tahap 7 dan kesimpulan.
 * Nama dosen tidak dicantumkan karena belum tertulis di sumber.
 
 ## Peragaan input, output, dan RMSE

@@ -17,7 +17,7 @@ Proyek individu mata kuliah Pembelajaran Mesin, S2 Teknik Informatika, Universit
 | `Notebook` | *Notebook* utama "Peramalan PM2.5 Beijing 24 Jam ke Depan", tujuh tahap sesuai presentasi (rumusan, EDA dan praproses, skema validasi, *baseline*, model lanjutan Ridge dan pembanding *random forest*, evaluasi dan diagnosis, analisis kesalahan dan etika) |
 | `Proposal` | Draf proposal (Markdown) dan catatan verifikasi referensi. PDF 1 sampai 2 halaman belum dibuat |
 | `Laporan` | Laporan akhir PDF 8 sampai 12 halaman, deklarasi penggunaan AI, dan ringkasan hasil per tahapan |
-| `Presentasi` | Slide progres (Pertemuan 13) dan slide akhir (Pertemuan 15) |
+| `Presentasi` | Slide web 9 halaman (Tahap 1 sampai 7 dan kesimpulan) dan peragaan interaktif input, output, dan RMSE |
 | `Hasil` | Gambar dan tabel keluaran (`Gambar`, `Tabel`) |
 | `Referensi` | PDF referensi [2] sampai [5] berlisensi terbuka beserta daftar pustaka IEEE |
 | `Konteks` | Ringkasan panduan tugas, panduan dosen (PDF), dan catatan kerja |
