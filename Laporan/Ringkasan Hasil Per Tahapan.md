@@ -4,7 +4,7 @@ Berisi inti hasil tiap tahap, diperbarui setiap satu tahap selesai. Rincian leng
 
 | Tahap | Status |
 |---|---|
-| 1. Proposal dan rumusan masalah | Selesai sebagian (draf selesai, menunggu konfirmasi dosen) |
+| 1. Proposal dan rumusan masalah | Selesai (final) |
 | 2. EDA dan praproses | Selesai, dijalankan penuh 21 Nov 2026 pada desain 9/3 (lokal dan Colab, angka sama). Angka di bawah memakai data latih 9 stasiun |
 | 3. Skema validasi | Desain 9/3 sudah diimplementasikan dan dijalankan 21 Nov 2026 (skema, pengecekan otomatis, dan alasan ada di *notebook* Tahap 3). Penjaga pembukaan data uji ada di bagian 3.3 dan protokol (disetujui penulis 29 Nov 2026) di `Protokol Evaluasi Data Uji.md`. Penjaga hanya mencegah pembukaan ganda yang tidak disengaja, dan baru teruji saat data uji dibuka. Literatur pendukung: lihat `Proposal/Catatan Verifikasi Referensi.md` (aturan `gap` sama dengan horizon belum punya sumber *peer review* yang terbaca) |
 | 4. *Baseline* | Selesai, hasil validasi 9 stasiun latih (dijalankan 21 Nov 2026) |
@@ -43,7 +43,7 @@ Keputusan penulis 16 Nov 2026 menggantikan skema "latih di Tiantan, uji di Dingl
 
 Semua angka berasal dari eksekusi `Notebook/Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb` pada 9 stasiun latih dan **hanya memakai data latih**, kecuali disebut lain. *Notebook* dijalankan penuh 21 Nov 2026 di lingkungan lokal dan di Colab, tanpa *error*. Angka sama.
 
-Keluaran *notebook*: delapan grafik di `Hasil/Gambar/`, enam tabel di `Hasil/Tabel/` (dua EDA, tiga dasar keputusan, satu *baseline*; `t2_tabel_transfer.csv` adalah sisa pilot), dan fitur siap pakai (latih dan uji) di `Data/Data Olahan/` (tidak ikut di repo, dibuat dengan menjalankan *notebook*). Berkas fitur uji hanya disimpan, tidak dibuka untuk analisis.
+Keluaran *notebook*: grafik di `Hasil/Gambar/` dan tabel di `Hasil/Tabel/` (daftar di README tiap folder; `t2_tabel_transfer.csv` adalah sisa pilot), dan fitur siap pakai (latih dan uji) di `Data/Data Olahan/` (tidak ikut di repo, dibuat dengan menjalankan *notebook*). Berkas fitur uji hanya disimpan, tidak dibuka untuk analisis.
 
 - **Pembagian waktu:** data uji dimulai 2016-05-12 19:00 (20% jam terakhir), disisihkan sebelum eksplorasi dan tidak dibuka. Data latih seluruh stasiun 336.612 baris (80%).
 - **Sebaran PM2.5:** median 57, rata-rata 81,1, miring ke kanan (*skewness* 1,95). Galat besar saat episode polusi tinggi akan mendominasi RMSE.
@@ -122,7 +122,7 @@ Parameter RF yang dikunci: `n_estimators=100`, `max_depth=None`, `max_samples=0,
 * **Keduanya mengalahkan *naive* di kelima *fold*.** RMSE turun sekitar 14 (sekitar 16%) dan MAE turun sekitar 5 (sekitar 8%).
 * **Ridge dan RF tidak terbedakan.** Pada rata-rata lima *fold*, Ridge (72,83) sedikit lebih rendah daripada RF (72,91). Selisih RMSE berpasangan (RF dikurangi Ridge) rata-rata 0,08 dengan sd 1,15, dan RF lebih baik di 3 dari 5 *fold*. Rentang RMSE antar *seed* RF (42 sampai 45) hanya 0,09. Tidak ada klaim bahwa salah satunya lebih baik.
 * **Ridge tidak peka terhadap `alpha`, RF lebih peka.** Ridge: RMSE 72,94 pada `alpha` 0,1 sampai 10, 72,93 pada 100, 72,83 pada 1000. RF: 72,91 sampai 75,79 antar konfigurasi, turun saat `min_samples_leaf` membesar dan `max_features` mengecil.
-* **Keterbatasan.** Optimum Ridge (`alpha=1000`) dan RF (`min_samples_leaf=200`, `max_features=0,33`) berada di tepi *grid*, sehingga belum tentu yang terbaik. Konfigurasi dipilih pada lima *fold* yang sama, sehingga skornya optimistis. Eksperimen lama 22 Nov yang memuat RF pernah dilihat, jadi *tuning* RF tidak sepenuhnya buta. Konfigurasi belum dibekukan dan data uji belum dibuka.
+* **Keterbatasan.** Optimum Ridge (`alpha=1000`) dan RF (`min_samples_leaf=200`, `max_features=0,33`) berada di tepi *grid*, sehingga belum tentu yang terbaik. Konfigurasi dipilih pada lima *fold* yang sama, sehingga skornya optimistis. Eksperimen lama 22 Nov yang memuat RF pernah dilihat, jadi *tuning* RF tidak sepenuhnya buta. Konfigurasi kemudian dibekukan di Tahap 6 sebelum data uji dibuka.
 
 ![RMSE tiap fold untuk naive dan Ridge](../Hasil/Gambar/t5_01_ridge_per_fold.png)
 
@@ -132,7 +132,7 @@ Parameter RF yang dikunci: `n_estimators=100`, `max_depth=None`, `max_samples=0,
 
 ![RMSE tiap fold untuk naive, Ridge, dan random forest](../Hasil/Gambar/t5_05_ridge_vs_rf_per_fold.png)
 
-Rincian lengkap: `Laporan/Tabel Hasil Percobaan Tahap 5.md` (tabel 14 konfigurasi) dan berkas CSV di `Hasil/Tabel/` (`t5_tabel_*`).
+Rincian lengkap: `Laporan/Tabel Hasil Percobaan Tahap 5.md` (13 konfigurasi dan *naive forecast*) dan berkas CSV di `Hasil/Tabel/` (`t5_tabel_*`).
 
 ## Tahap 6. Evaluasi dan diagnosis (29 Nov 2026)
 
@@ -152,7 +152,7 @@ Rincian lengkap: `Laporan/Tabel Hasil Percobaan Tahap 5.md` (tabel 14 konfiguras
 
 ![Learning curve RMSE latih dan validasi untuk Ridge dan random forest: kurva datar sejak 50 persen data dan celah kecil](../Hasil/Gambar/t6_02_learning_curve.png)
 
-**Diagnosis (*learning curve*, 5 *fold* validasi).** Kurva datar sejak 50 persen data (Ridge 74,22 menjadi 72,83, penurunan 1,39 dengan sd selisih 1,60) dan celah latih dengan validasi kecil (0,08). RMSE latih Ridge sendiri 66,97 dan validasi hanya sekitar 10 persen di bawah tebakan rata-rata latih (81,12). Kurva RF tidak identik: galat validasinya hampir sama (72,91), tetapi selisih latih dan validasinya 14,35 (Ridge 5,86). Kesimpulan: cenderung *underfitting* atau keterbatasan informasi fitur pada horizon 24 jam, bukan *overfitting* (keyakinan sedang, keduanya tidak bisa dipisahkan dari kurva).
+**Diagnosis (*learning curve*, 5 *fold* validasi).** Kurva datar sejak 50 persen data (Ridge 74,22 menjadi 72,83, penurunan 1,39 dengan sd selisih 1,60) dan celah latih dengan validasi kecil (celah relatif 0,08). RMSE latih Ridge sendiri 66,97 dan validasi hanya sekitar 10 persen di bawah tebakan rata-rata latih (81,12). Kurva RF tidak identik: galat validasinya hampir sama (72,91), tetapi selisih latih dan validasinya 14,35 (Ridge 5,86). Kesimpulan: cenderung *underfitting* atau keterbatasan informasi fitur pada horizon 24 jam, bukan *overfitting* (keyakinan sedang, keduanya tidak bisa dipisahkan dari kurva).
 
 **Percobaan tambahan (versi *notebook* sebelum 1 Des 2026, tabel `t6_tabel_percobaan_*`).** Empat kandidat memperbaiki *underestimation* di rentang tinggi, tidak ada yang lolos aturan keputusan: menaikkan *recall* episode tinggi hanya dengan membayar RMSE (misalnya 72,83 menjadi 77,67) dan alarm palsu. Dilaporkan sebagai keterbatasan. Poin batasan puncak polusi ini dilepas dari Slide 7 pada 1 Des 2026 (analisisnya tetap ada di sini dan di notebook).
 
@@ -169,7 +169,7 @@ Tabel: `Hasil/Tabel/t7_tabel_kepentingan_fitur.csv`.
 
 **Analisis kesalahan** (dari `t7_prediksi_uji.csv`, tanpa membuka berkas uji).
 * **Kesalahan menumpuk di episode polusi tinggi dan musim dingin.** RMSE Ridge 106,2 di musim dingin dan 39,0 di musim panas. 10% galat terbesar menyumbang 63,8% jumlah kuadrat galat, 74% di antaranya di musim dingin (musim dingin hanya 31% data), rata-rata PM2.5 aktualnya 203 (sisanya 65), dan 65% terlalu rendah (sisanya 38%).
-* **Per jam dan per stasiun jauh lebih rata:** RMSE 65,4 (jam 9) sampai 80,9 (jam 2), dan 58,6 sampai 80,5 antar stasiun. Stasiun uji dan stasiun latih sejajar (lihat 07).
+* **Per jam dan per stasiun jauh lebih rata:** RMSE 65,4 (jam 9) sampai 80,9 (jam 2), dan 58,6 sampai 80,5 antar stasiun. Stasiun uji dan stasiun latih sejajar (lihat Tahap 6).
 * **Kalibrasi baik, sebaran lebar.** Per kelompok prediksi, rata-rata aktual dekat prediksi (prediksi 101 sampai 150 dengan aktual 122,8). Masalahnya sebaran sangat lebar dan Ridge jarang memprediksi tinggi: hanya 901 jam diprediksi di atas 200, sedangkan 3.660 jam aktualnya di atas 250.
 * **Di puncak, *naive* lebih baik dari Ridge.** Jam aktual di atas 250 terdeteksi 1,2% oleh Ridge dan 36,3% oleh *naive*; di atas 150, 22,8% dan 46,9%. RMSE di rentang di atas 250: Ridge 222,2, *naive* 190,7. Keunggulan Ridge atas *naive* (18,0% secara keseluruhan) berasal dari rentang rendah dan menengah.
 * **Musim semi** (5.134 baris, 12 sampai 31 Mei 2016): *naive* 35,6 sedikit lebih baik dari Ridge 38,5. Terlalu sedikit untuk ditafsirkan.
@@ -177,7 +177,7 @@ Tabel: `Hasil/Tabel/t7_tabel_kepentingan_fitur.csv`.
 
 ![Aktual dan residual terhadap prediksi Ridge pada data uji](../Hasil/Gambar/t7_02_residual.png)
 
-**Etika dan keterbatasan** (disusun mengikuti enam poin slide 8; angka dari `t7_tabel_per_stasiun.csv` dan `t7_prediksi_uji.csv`).
+**Etika dan keterbatasan** (empat pertanyaan etis panduan; Slide 8 memuat lima poin; angka dari `t7_tabel_per_stasiun.csv` dan `t7_prediksi_uji.csv`).
 1. **Keadilan antar wilayah (kinerja per kelompok).** RMSE Ridge per stasiun 58,6 (Dingling) sampai 80,5 (Dongsi), dan stasiun perkotaan padat (Dongsi, Wanshouxigong, sekitar 80) lebih tinggi daripada stasiun pinggiran (Dingling, Huairou, 58,6 sampai 61,8). RMSE per stasiun berkorelasi 0,98 dengan rata-rata PM2.5 stasiun (12 titik), jadi selisih absolut sebagian besar mengikuti tingkat polusi. Perbaikan terhadap *naive* merata, 16,5% sampai 19,9%. Pengelompokan perkotaan dan pinggiran adalah penilaian penulis, bukan atribut dari data. Data tidak memuat atribut pribadi, jadi kelompok yang dibandingkan adalah wilayah (stasiun), musim, dan jam.
 2. **Pihak yang dirugikan dan besar kerugiannya.** Warga yang bergantung pada peringatan, terutama kelompok rentan (anak-anak, lansia, penderita gangguan pernapasan) dan petugas kesehatan di area padat, bila model menebak terlalu rendah saat polusi tinggi (negatif palsu). Besarnya: Ridge hanya mendeteksi 1,2% jam di atas 250 dan 22,8% jam di atas 150, dan rata-rata prediksi di jam di atas 250 adalah 147 lawan aktual 349. Penentuan kelompok rentan adalah penalaran penulis, kerugian kesehatan tidak diukur di proyek ini.
 3. **Fitur sensitif dan proksi diskriminasi.** Model memakai 29 fitur (polutan, cuaca, *lag*, rata-rata bergulir, kalender) tanpa nama stasiun, koordinat, atau data demografi. Risiko tidak langsung: bila peringatan hanya difokuskan atau justru mengabaikan wilayah tertentu, identitas stasiun bisa menjadi proksi sosial ekonomi. Deteksi lonjakan di atas 150 per stasiun berkisar 8,7% sampai 29,4% dan terendah di stasiun pinggiran (Dingling 8,7%, Huairou 8,9%, Changping 12,1%). Jadi risiko tidak hanya di area padat. Sebabnya belum diperiksa.

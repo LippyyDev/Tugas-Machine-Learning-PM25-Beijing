@@ -1,6 +1,6 @@
 # Tabel
 
-Beberapa tabel dibuat *notebook*: dua dari EDA dan pemilihan stasiun uji (Tahap 2), satu dari dasar keputusan *forward fill* (3.5), satu dari *baseline* tahap 4 (4.1), dan tabel model lanjutan serta *tuning* tahap 5 (Tahap 5).
+Tabel CSV keluaran *notebook* (Tahap 2 sampai 7). Tabel yang ditandai "tidak lagi dibuat *notebook*" berasal dari versi sebelum 1 Des 2026 dan disimpan sebagai arsip.
 
 | Berkas | Isi |
 |---|---|
@@ -20,16 +20,12 @@ Beberapa tabel dibuat *notebook*: dua dari EDA dan pemilihan stasiun uji (Tahap 
 | `t5_tabel_rf_seed.csv` | RMSE RF terpilih dengan 4 *seed* (dibuat versi *notebook* sebelum 1 Des 2026, tidak lagi dibuat *notebook*) |
 | `t5_tabel_galat_rentang.csv` | Bias dan RMSE *naive*, Ridge, RF menurut rentang PM2.5 sebenarnya, data validasi (dibuat versi *notebook* sebelum 1 Des 2026, tidak lagi dibuat *notebook*) |
 | `t5_tabel_semua_eksperimen.csv` | 7 konfigurasi Ridge (nilai `alpha` dan fitur) dan *naive forecast* dengan RMSE, MAE, sd, perbaikan terhadap *naive*, dan RMSE tiap *fold*. Konfigurasi *random forest* ada di `t5_tabel_tuning_rf.csv`. Tabel gabungan 13 konfigurasi dan *naive* ada di `Laporan/Tabel Hasil Percobaan Tahap 5.md` |
-
-Dibuat ulang setiap *notebook* tahap 2 dijalankan.
-
-**Catatan 21 Nov 2026:** lima tabel (`t2_tabel_distribusi_stasiun`, `t2_tabel_ffill`, `t2_tabel_nilai_hilang`, `t2_tabel_ringkas_stasiun`, `t4_tabel_baseline`) dibuat dari jalan penuh *notebook* desain 9/3. `t2_tabel_transfer.csv` (RMSE model Tiantan di stasiun lain) adalah sisa pilot dan tidak dibuat lagi oleh *notebook* 9/3.
 | `t6_tabel_percobaan_underestimasi.csv` | Lima model (Ridge acuan dan empat kandidat) pada validasi 5 *fold*: RMSE, MAE, selisih terhadap Ridge, RMSE dan bias di atas 250, *recall* dan alarm palsu di atas 150 (dibuat versi *notebook* sebelum 1 Des 2026, tidak lagi dibuat *notebook*) |
 | `t6_tabel_percobaan_per_fold.csv` | RMSE tiap *fold* untuk kelima model (dibuat versi *notebook* sebelum 1 Des 2026, tidak lagi dibuat *notebook*) |
 | `t6_tabel_kalibrasi.csv` | Rata-rata prediksi dan rata-rata sebenarnya menurut rentang prediksi, untuk kelima model (dibuat versi *notebook* sebelum 1 Des 2026, tidak lagi dibuat *notebook*) |
 | `t6_tabel_learning_curve.csv` | RMSE dan MAE latih dan validasi (rata-rata dan sd antar *fold*) untuk Ridge dan RF pada 10, 25, 50, 75, 100 persen data latih terbaru (bagian 6.1) |
 | `t6_tabel_learning_curve_per_fold.csv` | Hasil per *fold* dan per ukuran untuk *learning curve* (jam dan baris latih, RMSE, MAE) |
-| `log_pembukaan_data_uji.csv` | Log pembukaan data uji (waktu, *hash* berkas, *hash* konfigurasi, *hash commit*). Satu baris: 29 Nov 2026 |
+| `log_pembukaan_data_uji.csv` | Log pembukaan data uji (waktu, *hash* berkas, *hash* konfigurasi, *hash commit*). Dua baris: evaluasi final 29 Nov 2026 dan pengecualian Tahap 7 30 Nov 2026 |
 | `t7_tabel_hasil_uji_kelompok.csv` | RMSE, MAE, dan perbaikan terhadap *naive* data uji per kelompok (9 stasiun latih, 3 stasiun uji, semua) untuk *naive*, Ridge, RF (bagian 6.4) |
 | `t7_tabel_hasil_uji_stasiun.csv` | RMSE dan MAE data uji per stasiun untuk tiga model |
 | `t7_prediksi_uji.csv` | Prediksi dan nilai sebenarnya tiap baris uji (stasiun, kelompok, aktual, *naive*, Ridge, RF), untuk analisis kesalahan Tahap 7 |
@@ -38,3 +34,7 @@ Dibuat ulang setiap *notebook* tahap 2 dijalankan.
 | `t7_tabel_kepentingan_fitur.csv` | Kenaikan RMSE uji bila kelompok fitur diacak (*permutation importance* per kelompok, Ridge), Tahap 7, notebook 7.1 |
 | `t7_tabel_per_stasiun.csv` | Rata-rata PM2.5, RMSE Ridge dan *naive*, jam aktual di atas 150, deteksi Ridge dan *naive*, perbaikan RMSE per stasiun (12 stasiun), dari prediksi uji tersimpan, Tahap 7, notebook 7.4 |
 | `t7_tabel_hasil_uji_sd_stasiun.csv` | Rata-rata dan sd antar stasiun untuk RMSE dan MAE data uji (9 stasiun latih, 3 stasiun uji, semua) |
+
+**Catatan 21 Nov 2026:** lima tabel (`t2_tabel_distribusi_stasiun`, `t2_tabel_ffill`, `t2_tabel_nilai_hilang`, `t2_tabel_ringkas_stasiun`, `t4_tabel_baseline`) dibuat dari jalan penuh *notebook* desain 9/3. `t2_tabel_transfer.csv` (RMSE model Tiantan di stasiun lain) adalah sisa pilot dan tidak dibuat lagi oleh *notebook* 9/3.
+
+Tabel ditimpa setiap *notebook* dijalankan.

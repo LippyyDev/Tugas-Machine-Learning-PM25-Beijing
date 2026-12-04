@@ -30,7 +30,7 @@ Dikeluarkan karena tidak memenuhi syarat: Albelali dan Ahmed (arXiv 2512.06932, 
 
 ## Literatur untuk skema validasi dan kebocoran data (dicek 15 November 2026)
 
-Tujuan: mencari dukungan literatur untuk keputusan di bagian 03 notebook (pemisahan kronologis, `TimeSeriesSplit` dengan `gap=24`, praproses di dalam *pipeline* per *fold*, data uji dibuka satu kali). Hasil pencarian dibaca lewat halaman PMC, penerbit, arXiv, dan dokumentasi *scikit-learn*. Tidak ada angka dari literatur yang dipakai.
+Tujuan: mencari dukungan literatur untuk keputusan di Tahap 3 *notebook* (pemisahan kronologis, `TimeSeriesSplit` dengan `gap=24`, praproses di dalam *pipeline* per *fold*, data uji dibuka satu kali). Hasil pencarian dibaca lewat halaman PMC, penerbit, arXiv, dan dokumentasi *scikit-learn*. Tidak ada angka dari literatur yang dipakai.
 
 | No | Referensi | Verifikasi metadata | Indeks dan kuartil | Akses | Peran | Status |
 |---|---|---|---|---|---|---|
