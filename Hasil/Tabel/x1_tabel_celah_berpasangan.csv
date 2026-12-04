@@ -1,0 +1,5 @@
+Model,Himpunan,Pelebaran celah vs S0,sd,Fold melebar,Selisih per fold,RMSE validasi 10% minus 100%: S0,himpunan ini,selisih (sd)
+Ridge,S1,0.88,1.492,4 dari 5,+3.38 +0.71 +0.70 -0.56 +0.17,12.273,13.532,+1.26 (3.37)
+Ridge,S3,2.867,3.127,5 dari 5,+8.12 +3.38 +1.22 +0.87 +0.74,12.273,13.815,+1.54 (7.19)
+Random forest,S1,1.184,0.552,5 dari 5,+1.62 +1.00 +1.85 +0.47 +0.99,7.179,9.474,+2.30 (2.58)
+Random forest,S3,2.88,1.101,5 dari 5,+4.56 +1.98 +3.40 +2.01 +2.45,7.179,11.321,+4.14 (5.31)

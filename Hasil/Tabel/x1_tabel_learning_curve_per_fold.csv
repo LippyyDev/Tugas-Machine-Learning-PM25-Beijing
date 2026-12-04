@@ -1,0 +1,151 @@
+himpunan,model,fold,fraksi,baris_latih,RMSE latih,RMSE validasi
+S0 F1 (29 fitur awal),Ridge,1,0.1,4180,30.26,94.998
+S0 F1 (29 fitur awal),Ridge,1,0.25,10354,41.753,132.614
+S0 F1 (29 fitur awal),Ridge,1,0.5,20598,53.589,87.888
+S0 F1 (29 fitur awal),Ridge,1,0.75,30708,54.559,102.094
+S0 F1 (29 fitur awal),Ridge,1,1.0,41123,59.581,84.314
+S0 F1 (29 fitur awal),Random forest,1,0.1,4180,29.684,99.965
+S0 F1 (29 fitur awal),Random forest,1,0.25,10354,38.074,98.87
+S0 F1 (29 fitur awal),Random forest,1,0.5,20598,46.698,92.624
+S0 F1 (29 fitur awal),Random forest,1,0.75,30708,47.046,86.937
+S0 F1 (29 fitur awal),Random forest,1,1.0,41123,51.15,85.521
+S0 F1 (29 fitur awal),Ridge,2,0.1,8276,88.183,94.851
+S0 F1 (29 fitur awal),Ridge,2,0.25,20686,86.735,89.905
+S0 F1 (29 fitur awal),Ridge,2,0.5,41525,80.853,56.456
+S0 F1 (29 fitur awal),Ridge,2,0.75,62132,73.787,55.073
+S0 F1 (29 fitur awal),Ridge,2,1.0,82657,71.916,53.959
+S0 F1 (29 fitur awal),Random forest,2,0.1,8276,75.898,63.884
+S0 F1 (29 fitur awal),Random forest,2,0.25,20686,76.081,53.864
+S0 F1 (29 fitur awal),Random forest,2,0.5,41525,69.968,55.827
+S0 F1 (29 fitur awal),Random forest,2,0.75,62132,63.76,54.95
+S0 F1 (29 fitur awal),Random forest,2,1.0,82657,62.033,55.306
+S0 F1 (29 fitur awal),Ridge,3,0.1,12337,38.33,88.389
+S0 F1 (29 fitur awal),Ridge,3,0.25,30658,45.908,88.82
+S0 F1 (29 fitur awal),Ridge,3,0.5,61519,66.144,83.374
+S0 F1 (29 fitur awal),Ridge,3,0.75,92772,66.514,81.884
+S0 F1 (29 fitur awal),Ridge,3,1.0,123589,66.175,82.442
+S0 F1 (29 fitur awal),Random forest,3,0.1,12337,34.127,91.401
+S0 F1 (29 fitur awal),Random forest,3,0.25,30658,40.271,88.43
+S0 F1 (29 fitur awal),Random forest,3,0.5,61519,56.848,84.424
+S0 F1 (29 fitur awal),Random forest,3,0.75,92772,57.73,82.84
+S0 F1 (29 fitur awal),Random forest,3,1.0,123589,58.422,82.207
+S0 F1 (29 fitur awal),Ridge,4,0.1,16589,68.621,53.346
+S0 F1 (29 fitur awal),Ridge,4,0.25,40866,79.396,61.125
+S0 F1 (29 fitur awal),Ridge,4,0.5,81673,67.586,50.219
+S0 F1 (29 fitur awal),Ridge,4,0.75,123269,73.068,50.17
+S0 F1 (29 fitur awal),Ridge,4,1.0,164464,70.407,50.282
+S0 F1 (29 fitur awal),Random forest,4,0.1,16589,58.371,53.835
+S0 F1 (29 fitur awal),Random forest,4,0.25,40866,69.909,58.054
+S0 F1 (29 fitur awal),Random forest,4,0.5,81673,59.712,49.663
+S0 F1 (29 fitur awal),Random forest,4,0.75,123269,64.155,49.428
+S0 F1 (29 fitur awal),Random forest,4,1.0,164464,62.335,49.083
+S0 F1 (29 fitur awal),Ridge,5,0.1,20340,50.791,93.947
+S0 F1 (29 fitur awal),Ridge,5,0.25,51162,50.65,93.731
+S0 F1 (29 fitur awal),Ridge,5,0.5,102196,63.726,93.166
+S0 F1 (29 fitur awal),Ridge,5,0.75,153719,67.542,93.05
+S0 F1 (29 fitur awal),Ridge,5,1.0,205363,66.775,93.171
+S0 F1 (29 fitur awal),Random forest,5,0.1,20340,43.762,91.37
+S0 F1 (29 fitur awal),Random forest,5,0.25,51162,43.272,91.911
+S0 F1 (29 fitur awal),Random forest,5,0.5,102196,55.16,95.144
+S0 F1 (29 fitur awal),Random forest,5,0.75,153719,58.898,92.633
+S0 F1 (29 fitur awal),Random forest,5,1.0,205363,58.868,92.445
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,1,0.1,4180,29.747,95.628
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,1,0.25,10354,40.998,117.247
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,1,0.5,20598,52.659,88.605
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,1,0.75,30708,53.92,103.794
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,1,1.0,41123,58.104,86.22
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,1,0.1,4180,29.287,100.374
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,1,0.25,10354,36.891,98.188
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,1,0.5,20598,45.105,90.396
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,1,0.75,30708,46.028,87.904
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,1,1.0,41123,49.819,85.809
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,2,0.1,8276,82.626,95.237
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,2,0.25,20686,83.631,88.645
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,2,0.5,41525,79.71,56.751
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,2,0.75,62132,72.879,54.898
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,2,1.0,82657,71.321,54.079
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,2,0.1,8276,71.045,69.391
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,2,0.25,20686,72.505,54.888
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,2,0.5,41525,68.247,55.661
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,2,0.75,62132,62.164,55.68
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,2,1.0,82657,60.751,55.019
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,3,0.1,12337,37.675,86.946
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,3,0.25,30658,45.149,92.373
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,3,0.5,61519,65.51,84.841
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,3,0.75,92772,66.089,82.783
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,3,1.0,123589,65.799,82.762
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,3,0.1,12337,33.324,91.218
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,3,0.25,30658,39.021,87.652
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,3,0.5,61519,55.314,84.994
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,3,0.75,92772,56.686,83.188
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,3,1.0,123589,56.999,82.632
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,4,0.1,16589,65.626,55.102
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,4,0.25,40866,78.476,65.256
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,4,0.5,81673,67.15,50.04
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,4,0.75,123269,72.879,49.661
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,4,1.0,164464,70.127,49.443
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,4,0.1,16589,56.474,56.133
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,4,0.25,40866,67.366,61.475
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,4,0.5,81673,58.233,49.564
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,4,0.75,123269,62.839,48.734
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,4,1.0,164464,61.182,48.398
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,5,0.1,20340,48.309,100.244
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,5,0.25,51162,49.941,94.653
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,5,0.5,102196,63.177,93.628
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,5,0.75,153719,67.378,92.782
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge,5,1.0,205363,66.432,92.994
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,5,0.1,20340,39.952,94.327
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,5,0.25,51162,41.012,96.449
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,5,0.5,102196,53.468,94.876
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,5,0.75,153719,57.783,92.006
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Random forest,5,1.0,205363,57.648,92.213
+S3 semua (G1 sampai G5),Ridge,1,0.1,4180,27.348,99.14
+S3 semua (G1 sampai G5),Ridge,1,0.25,10354,39.208,105.027
+S3 semua (G1 sampai G5),Ridge,1,0.5,20598,50.759,89.85
+S3 semua (G1 sampai G5),Ridge,1,0.75,30708,52.498,109.288
+S3 semua (G1 sampai G5),Ridge,1,1.0,41123,56.534,89.389
+S3 semua (G1 sampai G5),Random forest,1,0.1,4180,28.257,103.604
+S3 semua (G1 sampai G5),Random forest,1,0.25,10354,35.975,99.26
+S3 semua (G1 sampai G5),Random forest,1,0.5,20598,44.223,92.453
+S3 semua (G1 sampai G5),Random forest,1,0.75,30708,44.934,89.858
+S3 semua (G1 sampai G5),Random forest,1,1.0,41123,48.518,87.452
+S3 semua (G1 sampai G5),Ridge,2,0.1,8276,77.24,88.429
+S3 semua (G1 sampai G5),Ridge,2,0.25,20686,81.707,84.202
+S3 semua (G1 sampai G5),Ridge,2,0.5,41525,77.791,60.778
+S3 semua (G1 sampai G5),Ridge,2,0.75,62132,71.657,56.798
+S3 semua (G1 sampai G5),Ridge,2,1.0,82657,70.294,55.719
+S3 semua (G1 sampai G5),Random forest,2,0.1,8276,68.499,76.546
+S3 semua (G1 sampai G5),Random forest,2,0.25,20686,71.27,56.502
+S3 semua (G1 sampai G5),Random forest,2,0.5,41525,67.101,54.769
+S3 semua (G1 sampai G5),Random forest,2,0.75,62132,60.947,54.8
+S3 semua (G1 sampai G5),Random forest,2,1.0,82657,59.4,54.655
+S3 semua (G1 sampai G5),Ridge,3,0.1,12337,36.368,89.64
+S3 semua (G1 sampai G5),Ridge,3,0.25,30658,43.9,95.821
+S3 semua (G1 sampai G5),Ridge,3,0.5,61519,64.671,84.732
+S3 semua (G1 sampai G5),Ridge,3,0.75,92772,65.41,82.56
+S3 semua (G1 sampai G5),Ridge,3,1.0,123589,65.272,82.759
+S3 semua (G1 sampai G5),Random forest,3,0.1,12337,32.597,91.795
+S3 semua (G1 sampai G5),Random forest,3,0.25,30658,38.084,89.291
+S3 semua (G1 sampai G5),Random forest,3,0.5,61519,53.927,84.52
+S3 semua (G1 sampai G5),Random forest,3,0.75,92772,55.495,83.902
+S3 semua (G1 sampai G5),Random forest,3,1.0,123589,55.696,82.878
+S3 semua (G1 sampai G5),Ridge,4,0.1,16589,62.307,57.91
+S3 semua (G1 sampai G5),Ridge,4,0.25,40866,76.251,58.623
+S3 semua (G1 sampai G5),Ridge,4,0.5,81673,65.931,51.737
+S3 semua (G1 sampai G5),Ridge,4,0.75,123269,72.089,50.687
+S3 semua (G1 sampai G5),Ridge,4,1.0,164464,69.585,50.328
+S3 semua (G1 sampai G5),Random forest,4,0.1,16589,54.034,55.303
+S3 semua (G1 sampai G5),Random forest,4,0.25,40866,65.314,59.534
+S3 semua (G1 sampai G5),Random forest,4,0.5,81673,56.708,49.349
+S3 semua (G1 sampai G5),Random forest,4,0.75,123269,61.36,48.697
+S3 semua (G1 sampai G5),Random forest,4,1.0,164464,59.4,48.155
+S3 semua (G1 sampai G5),Ridge,5,0.1,20340,46.578,105.316
+S3 semua (G1 sampai G5),Ridge,5,0.25,51162,48.963,97.183
+S3 semua (G1 sampai G5),Ridge,5,0.5,102196,62.457,95.544
+S3 semua (G1 sampai G5),Ridge,5,0.75,153719,66.8,92.959
+S3 semua (G1 sampai G5),Ridge,5,1.0,205363,66.03,93.167
+S3 semua (G1 sampai G5),Random forest,5,0.1,20340,38.755,94.647
+S3 semua (G1 sampai G5),Random forest,5,0.25,51162,39.572,98.596
+S3 semua (G1 sampai G5),Random forest,5,0.5,102196,52.074,95.574
+S3 semua (G1 sampai G5),Random forest,5,0.75,153719,56.341,92.116
+S3 semua (G1 sampai G5),Random forest,5,1.0,205363,56.12,92.15

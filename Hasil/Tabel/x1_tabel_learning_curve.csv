@@ -1,0 +1,33 @@
+,,,RMSE latih,RMSE latih,RMSE validasi,RMSE validasi
+,,,mean,std,mean,std
+model,himpunan,fraksi,,,,
+Random forest,S0 F1 (29 fitur awal),0.1,48.37,18.91,80.09,20.01
+Random forest,S0 F1 (29 fitur awal),0.25,53.52,18.01,78.23,20.72
+Random forest,S0 F1 (29 fitur awal),0.5,57.68,8.41,75.54,21.29
+Random forest,S0 F1 (29 fitur awal),0.75,58.32,6.92,73.36,19.73
+Random forest,S0 F1 (29 fitur awal),1.0,58.56,4.51,72.91,19.4
+Random forest,"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",0.1,46.02,17.42,82.29,18.72
+Random forest,"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",0.25,51.36,17.12,79.73,20.21
+Random forest,"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",0.5,56.07,8.37,75.1,20.93
+Random forest,"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",0.75,57.1,6.74,73.5,19.84
+Random forest,"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",1.0,57.28,4.56,72.81,19.71
+Random forest,S3 semua (G1 sampai G5),0.1,44.43,16.62,84.38,18.95
+Random forest,S3 semua (G1 sampai G5),0.25,50.04,16.84,80.64,21.05
+Random forest,S3 semua (G1 sampai G5),0.5,54.81,8.29,75.33,21.71
+Random forest,S3 semua (G1 sampai G5),0.75,55.82,6.63,73.87,20.53
+Random forest,S3 semua (G1 sampai G5),1.0,55.83,4.45,73.06,20.17
+Ridge,S0 F1 (29 fitur awal),0.1,55.24,23.42,85.11,17.96
+Ridge,S0 F1 (29 fitur awal),0.25,60.89,20.65,93.24,25.56
+Ridge,S0 F1 (29 fitur awal),0.5,66.38,9.77,74.22,19.5
+Ridge,S0 F1 (29 fitur awal),0.75,67.09,7.72,76.45,22.97
+Ridge,S0 F1 (29 fitur awal),1.0,66.97,4.78,72.83,19.38
+Ridge,"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",0.1,52.8,21.42,86.63,18.27
+Ridge,"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",0.25,59.64,19.89,91.63,18.51
+Ridge,"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",0.5,65.64,9.68,74.77,19.9
+Ridge,"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",0.75,66.63,7.75,76.78,23.64
+Ridge,"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",1.0,66.36,5.18,73.1,19.89
+Ridge,S3 semua (G1 sampai G5),0.1,49.97,20.03,88.09,18.25
+Ridge,S3 semua (G1 sampai G5),0.25,58.01,19.55,88.17,18.12
+Ridge,S3 semua (G1 sampai G5),0.5,64.32,9.64,76.53,19.16
+Ridge,S3 semua (G1 sampai G5),0.75,65.69,7.94,78.46,24.59
+Ridge,S3 semua (G1 sampai G5),1.0,65.54,5.49,74.27,19.84

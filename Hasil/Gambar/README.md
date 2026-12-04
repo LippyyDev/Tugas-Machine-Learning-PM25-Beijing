@@ -27,3 +27,4 @@ Dua puluh grafik dari *notebook* (`Notebook/Peramalan PM2.5 Beijing 24 Jam ke De
 | `t7_03_rmse_menurut_rentang.png` | Analisis kesalahan (7.2) | RMSE Ridge dan *naive* menurut rentang PM2.5 aktual pada data uji |
 | `t7_04_kepentingan_fitur.png` | Kepentingan fitur (7.1) | Kenaikan RMSE uji bila satu kelompok fitur diacak, 10 pengulangan |
 | `x1_01_lag_rolling_per_fold.png` | Eksplorasi pasca-tahap 6 (X1.3) | RMSE validasi per *fold* untuk empat himpunan fitur (F1 sampai semua fitur *lag* dan *rolling*) pada Ridge dan RF. Data uji tidak dibuka |
+| `x1_02_learning_curve_lag_rolling.png` | Eksplorasi pasca-tahap 6 (X1.4) | *Learning curve* Ridge dan RF untuk F1 (S0) dibanding fitur *lag* dan *rolling* tambahan (S1, S3): RMSE latih (putus-putus) dan validasi, rata-rata 5 *fold*. Data uji tidak dibuka |
