@@ -34,6 +34,7 @@ Tabel CSV keluaran *notebook* (Tahap 2 sampai 7). Tabel yang ditandai "tidak lag
 | `t7_tabel_kepentingan_fitur.csv` | Kenaikan RMSE uji bila kelompok fitur diacak (*permutation importance* per kelompok, Ridge), Tahap 7, notebook 7.1 |
 | `t7_tabel_per_stasiun.csv` | Rata-rata PM2.5, RMSE Ridge dan *naive*, jam aktual di atas 150, deteksi Ridge dan *naive*, perbaikan RMSE per stasiun (12 stasiun), dari prediksi uji tersimpan, Tahap 7, notebook 7.4 |
 | `t7_tabel_hasil_uji_sd_stasiun.csv` | Rata-rata dan sd antar stasiun untuk RMSE dan MAE data uji (9 stasiun latih, 3 stasiun uji, semua) |
+| `x1_tabel_lag_rolling_ringkas.csv`, `x1_tabel_lag_rolling_per_fold.csv` | Eksplorasi pasca-tahap 6 (hanya validasi, data uji tidak dibuka): RMSE, MAE, RMSE latih, dan selisih berpasangan terhadap F1 untuk empat himpunan fitur (F1; F1 + sd dan riwayat panjang PM2.5; F1 + *lag*, *rolling mean*, *rolling sd* ko-polutan; semuanya) pada Ridge dan RF beku, per *fold* dan ringkasan. Bagian X1 *notebook* |
 
 **Catatan 21 Nov 2026:** lima tabel (`t2_tabel_distribusi_stasiun`, `t2_tabel_ffill`, `t2_tabel_nilai_hilang`, `t2_tabel_ringkas_stasiun`, `t4_tabel_baseline`) dibuat dari jalan penuh *notebook* desain 9/3. `t2_tabel_transfer.csv` (RMSE model Tiantan di stasiun lain) adalah sisa pilot dan tidak dibuat lagi oleh *notebook* 9/3.
 

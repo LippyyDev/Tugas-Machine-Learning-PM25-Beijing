@@ -1,0 +1,161 @@
+himpunan,model,fold,RMSE,MAE,RMSE latih
+S0 F1 (29 fitur awal),Ridge (alpha=0.1),1,84.5329,62.7061,59.5558
+S0 F1 (29 fitur awal),Ridge (alpha=1),1,84.5326,62.7061,59.5558
+S0 F1 (29 fitur awal),Ridge (alpha=10),1,84.5295,62.7055,59.5558
+S0 F1 (29 fitur awal),Ridge (alpha=100),1,84.5004,62.7005,59.5563
+S0 F1 (29 fitur awal),Ridge (alpha=1000),1,84.3139,62.6986,59.5809
+S0 F1 (29 fitur awal),Ridge (alpha=10000),1,84.0766,63.1893,60.0218
+S0 F1 (29 fitur awal),Ridge (alpha=100000),1,86.0088,65.6801,62.1295
+S0 F1 (29 fitur awal),"Random forest (leaf=200, mf=0.33)",1,85.5213,65.8902,51.1497
+S0 F1 (29 fitur awal),Ridge (alpha=0.1),2,54.1364,41.8592,71.9032
+S0 F1 (29 fitur awal),Ridge (alpha=1),2,54.1362,41.8591,71.9032
+S0 F1 (29 fitur awal),Ridge (alpha=10),2,54.1344,41.8573,71.9032
+S0 F1 (29 fitur awal),Ridge (alpha=100),2,54.1163,41.8401,71.9033
+S0 F1 (29 fitur awal),Ridge (alpha=1000),2,53.959,41.6904,71.9159
+S0 F1 (29 fitur awal),Ridge (alpha=10000),2,53.153,40.9627,72.2326
+S0 F1 (29 fitur awal),Ridge (alpha=100000),2,52.5144,40.8298,73.9362
+S0 F1 (29 fitur awal),"Random forest (leaf=200, mf=0.33)",2,55.3061,42.2593,62.033
+S0 F1 (29 fitur awal),Ridge (alpha=0.1),3,82.4916,63.9299,66.1694
+S0 F1 (29 fitur awal),Ridge (alpha=1),3,82.4915,63.9299,66.1694
+S0 F1 (29 fitur awal),Ridge (alpha=10),3,82.4909,63.9292,66.1694
+S0 F1 (29 fitur awal),Ridge (alpha=100),3,82.4854,63.9228,66.1694
+S0 F1 (29 fitur awal),Ridge (alpha=1000),3,82.4424,63.8719,66.1751
+S0 F1 (29 fitur awal),Ridge (alpha=10000),3,82.3945,63.834,66.3408
+S0 F1 (29 fitur awal),Ridge (alpha=100000),3,83.1762,64.9548,67.3733
+S0 F1 (29 fitur awal),"Random forest (leaf=200, mf=0.33)",3,82.2071,62.7057,58.4217
+S0 F1 (29 fitur awal),Ridge (alpha=0.1),4,50.2997,39.0431,70.404
+S0 F1 (29 fitur awal),Ridge (alpha=1),4,50.2997,39.0431,70.404
+S0 F1 (29 fitur awal),Ridge (alpha=10),4,50.2995,39.0428,70.404
+S0 F1 (29 fitur awal),Ridge (alpha=100),4,50.2977,39.0399,70.4041
+S0 F1 (29 fitur awal),Ridge (alpha=1000),4,50.2818,39.0147,70.4065
+S0 F1 (29 fitur awal),Ridge (alpha=10000),4,50.2425,38.9294,70.5021
+S0 F1 (29 fitur awal),Ridge (alpha=100000),4,50.8836,39.7522,71.3418
+S0 F1 (29 fitur awal),"Random forest (leaf=200, mf=0.33)",4,49.0832,37.6497,62.3349
+S0 F1 (29 fitur awal),Ridge (alpha=0.1),5,93.2462,65.3562,66.7732
+S0 F1 (29 fitur awal),Ridge (alpha=1),5,93.2461,65.3561,66.7732
+S0 F1 (29 fitur awal),Ridge (alpha=10),5,93.2454,65.3556,66.7732
+S0 F1 (29 fitur awal),Ridge (alpha=100),5,93.2383,65.3502,66.7732
+S0 F1 (29 fitur awal),Ridge (alpha=1000),5,93.1712,65.2992,66.7749
+S0 F1 (29 fitur awal),Ridge (alpha=10000),5,92.7362,64.9764,66.8442
+S0 F1 (29 fitur awal),Ridge (alpha=100000),5,91.9608,64.6314,67.5467
+S0 F1 (29 fitur awal),"Random forest (leaf=200, mf=0.33)",5,92.4448,63.3836,58.8677
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=0.1),1,86.9554,63.3689,58.0441
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=1),1,86.9545,63.3684,58.0441
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=10),1,86.9451,63.3642,58.0441
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=100),1,86.8556,63.3246,58.0452
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=1000),1,86.2203,63.1005,58.1044
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=10000),1,84.725,63.2522,58.9919
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=100000),1,86.0459,65.7207,61.8527
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)","Random forest (leaf=200, mf=0.33)",1,85.8093,66.3849,49.8186
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=0.1),2,54.242,41.6204,71.3053
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=1),2,54.2418,41.6203,71.3053
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=10),2,54.2401,41.6188,71.3053
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=100),2,54.2235,41.6046,71.3055
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=1000),2,54.0791,41.4828,71.3212
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=10000),2,53.3371,40.8898,71.703
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=100000),2,52.6262,40.8144,73.6402
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)","Random forest (leaf=200, mf=0.33)",2,55.0187,41.9442,60.7507
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=0.1),3,82.8212,64.1417,65.7919
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=1),3,82.8211,64.1416,65.7919
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=10),3,82.8205,64.1409,65.7919
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=100),3,82.814,64.1342,65.792
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=1000),3,82.762,64.0824,65.7993
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=10000),3,82.6659,64.0421,66.0071
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=100000),3,83.3842,65.1382,67.1914
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)","Random forest (leaf=200, mf=0.33)",3,82.6321,63.3766,56.9992
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=0.1),4,49.4305,38.2135,70.1234
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=1),4,49.4305,38.2135,70.1234
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=10),4,49.4306,38.2134,70.1234
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=100),4,49.4316,38.2122,70.1235
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=1000),4,49.4426,38.2044,70.1272
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=10000),4,49.5852,38.2577,70.2588
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=100000),4,50.6086,39.4513,71.2306
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)","Random forest (leaf=200, mf=0.33)",4,48.3982,37.5572,61.1818
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=0.1),5,93.1024,64.8767,66.4292
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=1),5,93.1023,64.8766,66.4292
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=10),5,93.1012,64.876,66.4292
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=100),5,93.0907,64.8699,66.4293
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=1000),5,92.9941,64.8142,66.432
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=10000),5,92.4504,64.5155,66.5372
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)",Ridge (alpha=100000),5,91.7112,64.4274,67.3925
+"S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)","Random forest (leaf=200, mf=0.33)",5,92.2131,63.2554,57.6476
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=0.1),1,88.4143,64.505,57.1898
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=1),1,88.4123,64.5035,57.1898
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=10),1,88.3928,64.4888,57.1898
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=100),1,88.2114,64.3549,57.1931
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=1000),1,87.1093,63.6597,57.3215
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=10000),1,85.2264,63.4103,58.5037
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=100000),1,86.2471,65.6305,61.4327
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)","Random forest (leaf=200, mf=0.33)",1,87.0931,66.9773,49.3556
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=0.1),2,56.1506,43.1942,70.5714
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=1),2,56.1493,43.1932,70.5714
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=10),2,56.1363,43.1833,70.5714
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=100),2,56.016,43.0909,70.5727
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=1000),2,55.2559,42.5001,70.6288
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=10000),2,53.4475,41.1317,71.2744
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=100000),2,52.666,40.915,73.5035
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)","Random forest (leaf=200, mf=0.33)",2,54.7368,41.8491,60.2767
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=0.1),3,82.4522,63.4913,65.4678
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=1),3,82.4521,63.4912,65.4678
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=10),3,82.4509,63.4904,65.4678
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=100),3,82.4396,63.4829,65.468
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=1000),3,82.3531,63.4315,65.4781
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=10000),3,82.1615,63.4084,65.7112
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=100000),3,82.9144,64.3881,67.0269
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)","Random forest (leaf=200, mf=0.33)",3,83.4039,63.0846,56.5437
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=0.1),4,50.5486,39.3986,69.661
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=1),4,50.5485,39.3985,69.661
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=10),4,50.5476,39.3976,69.661
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=100),4,50.5384,39.3888,69.661
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=1000),4,50.4593,39.3083,69.6665
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=10000),4,50.1014,38.8787,69.8134
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=100000),4,50.1876,38.9518,70.8653
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)","Random forest (leaf=200, mf=0.33)",4,48.7484,37.2445,60.2672
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=0.1),5,93.3649,64.7516,66.114
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=1),5,93.3649,64.7516,66.114
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=10),5,93.3645,64.751,66.114
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=100),5,93.3608,64.7454,66.114
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=1000),5,93.3251,64.6945,66.1174
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=10000),5,93.0946,64.4101,66.2175
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)",Ridge (alpha=100000),5,92.8408,64.1792,67.0438
+"S2 F1 + ko-polutan lag, mean, sd (G3,G4,G5)","Random forest (leaf=200, mf=0.33)",5,92.5877,62.8661,57.0835
+S3 semua (G1 sampai G5),Ridge (alpha=0.1),1,91.5678,66.6479,56.3759
+S3 semua (G1 sampai G5),Ridge (alpha=1),1,91.5645,66.6454,56.3759
+S3 semua (G1 sampai G5),Ridge (alpha=10),1,91.5322,66.6207,56.376
+S3 semua (G1 sampai G5),Ridge (alpha=100),1,91.2307,66.3933,56.3803
+S3 semua (G1 sampai G5),Ridge (alpha=1000),1,89.389,65.1152,56.5337
+S3 semua (G1 sampai G5),Ridge (alpha=10000),1,86.0257,63.7517,57.8374
+S3 semua (G1 sampai G5),Ridge (alpha=100000),1,86.2841,65.6663,61.1454
+S3 semua (G1 sampai G5),"Random forest (leaf=200, mf=0.33)",1,87.4517,67.403,48.5175
+S3 semua (G1 sampai G5),Ridge (alpha=0.1),2,56.5194,43.3375,70.2323
+S3 semua (G1 sampai G5),Ridge (alpha=1),2,56.5182,43.3366,70.2323
+S3 semua (G1 sampai G5),Ridge (alpha=10),2,56.5057,43.3274,70.2324
+S3 semua (G1 sampai G5),Ridge (alpha=100),2,56.3925,43.2431,70.2343
+S3 semua (G1 sampai G5),Ridge (alpha=1000),2,55.719,42.7271,70.2938
+S3 semua (G1 sampai G5),Ridge (alpha=10000),2,53.8426,41.3231,70.913
+S3 semua (G1 sampai G5),Ridge (alpha=100000),2,52.758,40.9025,73.234
+S3 semua (G1 sampai G5),"Random forest (leaf=200, mf=0.33)",2,54.6548,41.7485,59.3997
+S3 semua (G1 sampai G5),Ridge (alpha=0.1),3,82.8882,63.9647,65.2596
+S3 semua (G1 sampai G5),Ridge (alpha=1),3,82.8881,63.9646,65.2596
+S3 semua (G1 sampai G5),Ridge (alpha=10),3,82.8865,63.9634,65.2596
+S3 semua (G1 sampai G5),Ridge (alpha=100),3,82.8719,63.9521,65.2598
+S3 semua (G1 sampai G5),Ridge (alpha=1000),3,82.7591,63.8674,65.2722
+S3 semua (G1 sampai G5),Ridge (alpha=10000),3,82.4652,63.7125,65.5216
+S3 semua (G1 sampai G5),Ridge (alpha=100000),3,83.0632,64.5364,66.8638
+S3 semua (G1 sampai G5),"Random forest (leaf=200, mf=0.33)",3,82.8783,63.0497,55.6964
+S3 semua (G1 sampai G5),Ridge (alpha=0.1),4,50.4415,39.3091,69.5788
+S3 semua (G1 sampai G5),Ridge (alpha=1),4,50.4414,39.3089,69.5788
+S3 semua (G1 sampai G5),Ridge (alpha=10),4,50.4401,39.3078,69.5788
+S3 semua (G1 sampai G5),Ridge (alpha=100),4,50.4277,39.2966,69.5789
+S3 semua (G1 sampai G5),Ridge (alpha=1000),4,50.3283,39.2002,69.5849
+S3 semua (G1 sampai G5),Ridge (alpha=10000),4,49.945,38.7469,69.7303
+S3 semua (G1 sampai G5),Ridge (alpha=100000),4,50.0309,38.7817,70.7708
+S3 semua (G1 sampai G5),"Random forest (leaf=200, mf=0.33)",4,48.155,37.1679,59.3996
+S3 semua (G1 sampai G5),Ridge (alpha=0.1),5,93.198,64.7432,66.0267
+S3 semua (G1 sampai G5),Ridge (alpha=1),5,93.198,64.7432,66.0267
+S3 semua (G1 sampai G5),Ridge (alpha=10),5,93.1978,64.7427,66.0267
+S3 semua (G1 sampai G5),Ridge (alpha=100),5,93.1952,64.7374,66.0268
+S3 semua (G1 sampai G5),Ridge (alpha=1000),5,93.1667,64.6877,66.03
+S3 semua (G1 sampai G5),Ridge (alpha=10000),5,92.9452,64.3939,66.1262
+S3 semua (G1 sampai G5),Ridge (alpha=100000),5,92.6705,64.1314,66.9438
+S3 semua (G1 sampai G5),"Random forest (leaf=200, mf=0.33)",5,92.1498,62.717,56.1199

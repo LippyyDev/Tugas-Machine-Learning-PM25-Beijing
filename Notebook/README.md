@@ -14,6 +14,8 @@
 | 6. Evaluasi dan diagnosis | 7 | *Learning curve*, pembekuan konfigurasi, pembukaan data uji satu kali, pembacaan hasil (6.1 sampai 6.4) |
 | 7. Analisis kesalahan dan etika | 8 | Kepentingan fitur (pengecualian protokol, tercatat di log), galat menurut jam, musim, rentang, dan stasiun, residual, empat pertanyaan etis dan keterbatasan (7.1 sampai 7.6) |
 
+**Tambahan 4 Des 2026:** bagian "Eksplorasi pasca-tahap 6, hanya validasi" (X1.1 sampai X1.3) di akhir *notebook*, di luar tujuh tahap. Menguji fitur *lag* dan *rolling* tambahan pada validasi saja, tanpa membuka data uji dan tanpa mengubah model final. Hasilnya: tidak membaik.
+
 Susunan ini menggantikan penomoran lama 00 sampai 09 (keputusan penulis, 1 Des 2026). Penyederhanaan 1 Des 2026: bagian yang tidak punya padanan di slide dibuang (statistik deskriptif, nilai ekstrem, keterbatasan skema, catatan penutup, pola harian dan musiman, korelasi, perbandingan antarstasiun, kepekaan *seed*, galat menurut rentang di validasi, dan percobaan memperbaiki *underestimation*). Tabel hasilnya tetap ada di `Hasil/Tabel` tetapi tidak lagi dibuat *notebook* ini. Kode model dan angka yang dipakai bagian lain tidak diubah.
 
 Cara menjalankan ada di `README.md` utama. *Notebook* mencari data di folder Google Drive, lalu `Data/Data Mentah` (dari akar repo atau dari folder ini), dan bila keduanya tidak ada mengunduh repo ini.

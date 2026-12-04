@@ -26,3 +26,4 @@ Dua puluh grafik dari *notebook* (`Notebook/Peramalan PM2.5 Beijing 24 Jam ke De
 | `t6_03_hasil_uji_kelompok.png` | Evaluasi final (6.3) | RMSE dan MAE data uji per kelompok (9 stasiun latih, 3 stasiun uji, semua) untuk *naive*, Ridge final, dan RF pembanding. Dibuat 1 Des 2026 dari tabel yang sudah ada |
 | `t7_03_rmse_menurut_rentang.png` | Analisis kesalahan (7.2) | RMSE Ridge dan *naive* menurut rentang PM2.5 aktual pada data uji |
 | `t7_04_kepentingan_fitur.png` | Kepentingan fitur (7.1) | Kenaikan RMSE uji bila satu kelompok fitur diacak, 10 pengulangan |
+| `x1_01_lag_rolling_per_fold.png` | Eksplorasi pasca-tahap 6 (X1.3) | RMSE validasi per *fold* untuk empat himpunan fitur (F1 sampai semua fitur *lag* dan *rolling*) pada Ridge dan RF. Data uji tidak dibuka |
