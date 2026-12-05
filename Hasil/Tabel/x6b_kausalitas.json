@@ -1,0 +1,26 @@
+{
+ "A": {
+  "n": 300,
+  "f1": 300,
+  "seq": 300
+ },
+ "B": {
+  "latih_sama": true,
+  "n_sebelum": 19951,
+  "fitur_sebelum_sama": true,
+  "prediksi_sebelum_sama": true,
+  "n_sesudah": 20199,
+  "fitur_sesudah_beda": true,
+  "seq_latih_sama": true,
+  "seq_valid_sebelum_sama": true
+ },
+ "C": {
+  "ridge_normal": 72.83366177360489,
+  "ridge_bocor": 21.005649178440763
+ },
+ "D": {
+  "konstan_rata_latih": 81.11739473786542,
+  "ridge_target_acak": 81.0461170205227,
+  "mlp_target_acak": 81.09519665712689
+ }
+}

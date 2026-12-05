@@ -1,0 +1,101 @@
+fold,fraksi,baris,model,rmse_latih,rmse_valid
+1,0.1,4180,Ridge (alpha=1000),26.9928,94.9985
+1,0.1,4180,"Random forest (leaf=200, mf=0.33)",26.1965,99.9647
+1,0.1,4180,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),26.127,101.3499
+1,0.25,10354,Ridge (alpha=1000),42.0366,132.6137
+1,0.25,10354,"Random forest (leaf=200, mf=0.33)",37.8632,98.8701
+1,0.25,10354,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),46.4121,98.8861
+1,0.5,20598,Ridge (alpha=1000),56.2919,87.888
+1,0.5,20598,"Random forest (leaf=200, mf=0.33)",48.6893,92.6243
+1,0.5,20598,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),53.6272,89.814
+1,0.75,30708,Ridge (alpha=1000),57.2385,102.0942
+1,0.75,30708,"Random forest (leaf=200, mf=0.33)",49.1276,86.937
+1,0.75,30708,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),52.4979,105.2092
+1,1.0,41123,Ridge (alpha=1000),62.3701,84.3139
+1,1.0,41123,"Random forest (leaf=200, mf=0.33)",53.363,85.5213
+1,1.0,41123,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),62.9016,84.7738
+3,0.1,12337,Ridge (alpha=1000),38.3147,88.3891
+3,0.1,12337,"Random forest (leaf=200, mf=0.33)",33.6128,91.4007
+3,0.1,12337,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),42.2701,90.469
+3,0.25,30658,Ridge (alpha=1000),46.9871,88.8199
+3,0.25,30658,"Random forest (leaf=200, mf=0.33)",40.926,88.4297
+3,0.25,30658,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),44.582,88.428
+3,0.5,61519,Ridge (alpha=1000),69.5231,83.3742
+3,0.5,61519,"Random forest (leaf=200, mf=0.33)",59.6836,84.4237
+3,0.5,61519,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),66.1968,83.2773
+3,0.75,92772,Ridge (alpha=1000),70.0612,81.884
+3,0.75,92772,"Random forest (leaf=200, mf=0.33)",60.6517,82.8397
+3,0.75,92772,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),67.5312,81.9378
+3,1.0,123589,Ridge (alpha=1000),69.5723,82.4424
+3,1.0,123589,"Random forest (leaf=200, mf=0.33)",61.288,82.2071
+3,1.0,123589,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),67.2586,82.2879
+5,0.1,20340,Ridge (alpha=1000),46.9189,93.9469
+5,0.1,20340,"Random forest (leaf=200, mf=0.33)",39.775,91.3698
+5,0.1,20340,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),46.7225,94.6279
+5,0.25,51162,Ridge (alpha=1000),46.6018,93.7308
+5,0.25,51162,"Random forest (leaf=200, mf=0.33)",40.3068,91.9105
+5,0.25,51162,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),43.5327,96.3999
+5,0.5,102196,Ridge (alpha=1000),64.8251,93.1661
+5,0.5,102196,"Random forest (leaf=200, mf=0.33)",56.7585,95.1442
+5,0.5,102196,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),62.0103,95.8373
+5,0.75,153719,Ridge (alpha=1000),69.9168,93.0504
+5,0.75,153719,"Random forest (leaf=200, mf=0.33)",61.2645,92.6328
+5,0.75,153719,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),68.0925,92.9
+5,1.0,205363,Ridge (alpha=1000),69.1645,93.1712
+5,1.0,205363,"Random forest (leaf=200, mf=0.33)",61.2157,92.4448
+5,1.0,205363,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),67.3868,93.2093
+2,0.1,8276,Ridge (alpha=1000),93.7516,94.8509
+2,0.1,8276,"Random forest (leaf=200, mf=0.33)",80.0419,63.884
+2,0.1,8276,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),103.1303,65.6995
+2,0.25,20686,Ridge (alpha=1000),90.3903,89.9049
+2,0.25,20686,"Random forest (leaf=200, mf=0.33)",78.9635,53.8638
+2,0.25,20686,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),94.2786,59.4007
+2,0.5,41525,Ridge (alpha=1000),78.7693,56.4561
+2,0.5,41525,"Random forest (leaf=200, mf=0.33)",68.7381,55.8267
+2,0.5,41525,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),81.4298,55.5173
+2,0.75,62132,Ridge (alpha=1000),68.739,55.073
+2,0.75,62132,"Random forest (leaf=200, mf=0.33)",60.4499,54.9505
+2,0.75,62132,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),64.6754,54.0035
+2,1.0,82657,Ridge (alpha=1000),68.3217,53.959
+2,1.0,82657,"Random forest (leaf=200, mf=0.33)",59.6579,55.3061
+2,1.0,82657,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),64.7777,53.5028
+4,0.1,16589,Ridge (alpha=1000),70.4615,53.3458
+4,0.1,16589,"Random forest (leaf=200, mf=0.33)",59.9881,53.835
+4,0.1,16589,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),69.8836,54.3073
+4,0.25,40866,Ridge (alpha=1000),83.4166,61.1253
+4,0.25,40866,"Random forest (leaf=200, mf=0.33)",73.6306,58.0536
+4,0.25,40866,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),84.4573,61.4094
+4,0.5,81673,Ridge (alpha=1000),67.4629,50.2193
+4,0.5,81673,"Random forest (leaf=200, mf=0.33)",59.8919,49.6629
+4,0.5,81673,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),65.7493,49.2307
+4,0.75,123269,Ridge (alpha=1000),73.2485,50.1695
+4,0.75,123269,"Random forest (leaf=200, mf=0.33)",64.2319,49.4281
+4,0.75,123269,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),72.9511,50.035
+4,1.0,164464,Ridge (alpha=1000),69.3984,50.2818
+4,1.0,164464,"Random forest (leaf=200, mf=0.33)",61.3759,49.0832
+4,1.0,164464,MLP (16) wd=1 p=0.3 (rata-rata 3 seed),68.2544,49.525
+1,0.1,4180,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),33.3465,102.3863
+1,0.25,10354,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),47.0442,96.6017
+1,0.5,20598,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),53.2709,93.294
+1,0.75,30708,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),54.9811,94.173
+1,1.0,41123,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),63.4649,84.453
+3,0.1,12337,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),42.9048,92.3396
+3,0.25,30658,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),46.5066,88.9314
+3,0.5,61519,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),69.9254,83.8448
+3,0.75,92772,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),69.0788,81.6864
+3,1.0,123589,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),68.7353,82.2014
+5,0.1,20340,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),48.7091,94.268
+5,0.25,51162,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),45.1001,95.1567
+5,0.5,102196,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),64.1678,93.0371
+5,0.75,153719,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),69.7041,91.5858
+5,1.0,205363,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),68.866,92.1498
+2,0.1,8276,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),102.9622,72.964
+2,0.25,20686,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),94.4169,65.3481
+2,0.5,41525,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),82.9781,55.3936
+2,0.75,62132,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),67.6466,52.6194
+2,1.0,82657,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),67.2506,52.2786
+4,0.1,16589,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),71.5053,56.6131
+4,0.25,40866,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),86.3183,61.407
+4,0.5,81673,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),68.0823,49.7421
+4,0.75,123269,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),73.1,49.5908
+4,1.0,164464,MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed),68.8891,49.4778

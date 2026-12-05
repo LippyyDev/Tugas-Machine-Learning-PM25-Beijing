@@ -1,0 +1,11 @@
+Model,RMSE latih,RMSE valid,celah,sd valid antar fold,perbaikan vs Ridge,sd selisih,fold membaik,aturan baca,catatan
+Ridge alpha=1000 (acuan),67.77,72.83,5.07,19.38,0.0,0.0,0,False,
+Random forest leaf=200 (acuan),59.38,72.91,13.53,19.4,-0.08,1.15,3,False,
+"MLP terbaik: MLP(16,)|wd=1.0|p=0.3",66.12,72.66,6.54,19.77,0.17,0.47,3,False,dipilih dari 18 konfigurasi
+GRU terbaik: GRU|L=24|h=16|p=0.0,61.35,74.82,13.47,21.8,-1.98,2.83,1,False,dipilih dari 8
+TCN terbaik: TCN|L=24|h=16|p=0.3,60.52,79.47,18.95,25.62,-6.63,9.6,0,False,dipilih dari 4
+"MH-MLP(16,)|wd=1.0|p=0.3",67.44,72.11,4.67,19.76,0.72,0.7,4,True,"pilihan dari 3 konfigurasi, seed 0 sampai 2"
+"MH6 (16,) wd=1 p=0.3, seed baru",67.57,72.11,4.53,19.61,0.73,0.6,5,True,"seed 3 sampai 7, konfigurasi sama"
+"Satu keluaran (16,) wd=1 p=0.3, seed baru",66.16,72.67,6.52,20.13,0.16,0.94,3,False,kontrol: arsitektur sama tanpa horizon bantu
+"MH24 (16,) wd=1 p=0.3",67.61,72.23,4.63,19.78,0.6,0.76,4,False,24 horizon bantu
+"MLP (256,256) tanpa regularisasi, epoch 25",24.28,104.34,80.06,51.35,-31.51,40.66,0,False,"kapasitas besar, tanpa berhenti dini"

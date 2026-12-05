@@ -42,3 +42,5 @@ Berkas fitur yang dibuat: `fitur_latih.csv` (sekitar 77 MB) dan `fitur_uji.csv` 
 **Tambahan 5 Des 2026 (6E):** `Eksplorasi Model dan Ensemble.ipynb` dijalankan bersih dari awal (sekitar 45 menit pada 4 inti, tanpa menyunting *notebook* utama). Lihat bagian Percobaan 6E di `Laporan/Percobaan Mengatasi Underfitting.md`.
 
 **Tambahan 5 Des 2026 (6C):** `Eksplorasi Target dan Bobot.ipynb` dijalankan bersih dari awal (sekitar 20 menit pada 4 inti, tanpa menyunting *notebook* utama). Lihat bagian Percobaan 6C di `Laporan/Percobaan Mengatasi Underfitting.md`.
+
+**Tambahan 5 Des 2026 (6B):** `Eksplorasi Jaringan Saraf.ipynb` (38 sel, *notebook* utama tidak disunting). Hasil percobaan (sekitar 2 jam CPU pada 4 inti, satu utas per proses) disimpan di `Hasil/Tabel/x6b_*.csv` dan dimuat otomatis. `ULANG_PERCOBAAN=1` menghitung ulang semuanya, dan sel cek reproduksi mencocokkan dua potongan hasil. Perlu `torch` (CPU). Hanya membaca baris sebelum batas data uji dari 9 stasiun latih. Lihat Percobaan 6B di `Laporan/Percobaan Mengatasi Underfitting.md`.
