@@ -1,0 +1,5 @@
+Himpunan,Model,RMSE,RMSE sd antar fold,MAE,RMSE latih,Penurunan RMSE vs T0,sd selisih,Fold lebih baik,Selisih per fold
+T0 F1 (29 fitur awal),Ridge alpha=1000,72.834,19.382,54.515,66.971,0.0,0.0,-,+0.000 +0.000 +0.000 +0.000 +0.000
+T0 F1 (29 fitur awal),Random forest seed 42,72.913,19.395,54.378,58.561,0.0,0.0,-,+0.000 +0.000 +0.000 +0.000 +0.000
+T1 F1 + TEMP dikurangi DEWP (30),Ridge alpha=1000,72.835,19.378,54.517,66.971,-0.001,0.005,2 dari 5,+0.002 -0.004 +0.005 -0.007 -0.003
+T1 F1 + TEMP dikurangi DEWP (30),Random forest seed 42,73.01,19.496,54.457,58.662,-0.097,0.321,2 dari 5,-0.419 +0.212 -0.437 -0.056 +0.213

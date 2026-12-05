@@ -1,0 +1,101 @@
+himpunan,model,fold,fraksi,baris_latih,RMSE latih,RMSE validasi
+T0 F1 (29 fitur awal),Ridge,1,0.1,4180,30.26,94.998
+T0 F1 (29 fitur awal),Ridge,1,0.25,10354,41.753,132.614
+T0 F1 (29 fitur awal),Ridge,1,0.5,20598,53.589,87.888
+T0 F1 (29 fitur awal),Ridge,1,0.75,30708,54.559,102.094
+T0 F1 (29 fitur awal),Ridge,1,1.0,41123,59.581,84.314
+T0 F1 (29 fitur awal),Random forest,1,0.1,4180,29.684,99.965
+T0 F1 (29 fitur awal),Random forest,1,0.25,10354,38.074,98.87
+T0 F1 (29 fitur awal),Random forest,1,0.5,20598,46.698,92.624
+T0 F1 (29 fitur awal),Random forest,1,0.75,30708,47.046,86.937
+T0 F1 (29 fitur awal),Random forest,1,1.0,41123,51.15,85.521
+T0 F1 (29 fitur awal),Ridge,2,0.1,8276,88.183,94.851
+T0 F1 (29 fitur awal),Ridge,2,0.25,20686,86.735,89.905
+T0 F1 (29 fitur awal),Ridge,2,0.5,41525,80.853,56.456
+T0 F1 (29 fitur awal),Ridge,2,0.75,62132,73.787,55.073
+T0 F1 (29 fitur awal),Ridge,2,1.0,82657,71.916,53.959
+T0 F1 (29 fitur awal),Random forest,2,0.1,8276,75.898,63.884
+T0 F1 (29 fitur awal),Random forest,2,0.25,20686,76.081,53.864
+T0 F1 (29 fitur awal),Random forest,2,0.5,41525,69.968,55.827
+T0 F1 (29 fitur awal),Random forest,2,0.75,62132,63.76,54.95
+T0 F1 (29 fitur awal),Random forest,2,1.0,82657,62.033,55.306
+T0 F1 (29 fitur awal),Ridge,3,0.1,12337,38.33,88.389
+T0 F1 (29 fitur awal),Ridge,3,0.25,30658,45.908,88.82
+T0 F1 (29 fitur awal),Ridge,3,0.5,61519,66.144,83.374
+T0 F1 (29 fitur awal),Ridge,3,0.75,92772,66.514,81.884
+T0 F1 (29 fitur awal),Ridge,3,1.0,123589,66.175,82.442
+T0 F1 (29 fitur awal),Random forest,3,0.1,12337,34.127,91.401
+T0 F1 (29 fitur awal),Random forest,3,0.25,30658,40.271,88.43
+T0 F1 (29 fitur awal),Random forest,3,0.5,61519,56.848,84.424
+T0 F1 (29 fitur awal),Random forest,3,0.75,92772,57.73,82.84
+T0 F1 (29 fitur awal),Random forest,3,1.0,123589,58.422,82.207
+T0 F1 (29 fitur awal),Ridge,4,0.1,16589,68.621,53.346
+T0 F1 (29 fitur awal),Ridge,4,0.25,40866,79.396,61.125
+T0 F1 (29 fitur awal),Ridge,4,0.5,81673,67.586,50.219
+T0 F1 (29 fitur awal),Ridge,4,0.75,123269,73.068,50.17
+T0 F1 (29 fitur awal),Ridge,4,1.0,164464,70.407,50.282
+T0 F1 (29 fitur awal),Random forest,4,0.1,16589,58.371,53.835
+T0 F1 (29 fitur awal),Random forest,4,0.25,40866,69.909,58.054
+T0 F1 (29 fitur awal),Random forest,4,0.5,81673,59.712,49.663
+T0 F1 (29 fitur awal),Random forest,4,0.75,123269,64.155,49.428
+T0 F1 (29 fitur awal),Random forest,4,1.0,164464,62.335,49.083
+T0 F1 (29 fitur awal),Ridge,5,0.1,20340,50.791,93.947
+T0 F1 (29 fitur awal),Ridge,5,0.25,51162,50.65,93.731
+T0 F1 (29 fitur awal),Ridge,5,0.5,102196,63.726,93.166
+T0 F1 (29 fitur awal),Ridge,5,0.75,153719,67.542,93.05
+T0 F1 (29 fitur awal),Ridge,5,1.0,205363,66.775,93.171
+T0 F1 (29 fitur awal),Random forest,5,0.1,20340,43.762,91.37
+T0 F1 (29 fitur awal),Random forest,5,0.25,51162,43.272,91.911
+T0 F1 (29 fitur awal),Random forest,5,0.5,102196,55.16,95.144
+T0 F1 (29 fitur awal),Random forest,5,0.75,153719,58.898,92.633
+T0 F1 (29 fitur awal),Random forest,5,1.0,205363,58.868,92.445
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,1,0.1,4180,30.251,95.438
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,1,0.25,10354,41.532,138.449
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,1,0.5,20598,53.577,88.268
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,1,0.75,30708,54.558,102.097
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,1,1.0,41123,59.581,84.312
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,1,0.1,4180,29.741,99.696
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,1,0.25,10354,38.043,98.882
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,1,0.5,20598,46.56,92.656
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,1,0.75,30708,47.388,87.098
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,1,1.0,41123,51.191,85.94
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,2,0.1,8276,88.176,89.655
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,2,0.25,20686,86.74,89.09
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,2,0.5,41525,80.848,56.537
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,2,0.75,62132,73.784,55.08
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,2,1.0,82657,71.916,53.963
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,2,0.1,8276,75.292,63.043
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,2,0.25,20686,76.695,54.16
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,2,0.5,41525,70.132,55.415
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,2,0.75,62132,63.7,55.15
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,2,1.0,82657,62.287,55.094
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,3,0.1,12337,38.331,88.417
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,3,0.25,30658,45.903,88.995
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,3,0.5,61519,66.144,83.365
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,3,0.75,92772,66.513,81.876
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,3,1.0,123589,66.175,82.437
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,3,0.1,12337,34.307,91.342
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,3,0.25,30658,40.326,88.181
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,3,0.5,61519,56.901,84.333
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,3,0.75,92772,57.813,82.564
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,3,1.0,123589,58.551,82.644
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,4,0.1,16589,68.612,53.408
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,4,0.25,40866,79.376,61.596
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,4,0.5,81673,67.584,50.24
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,4,0.75,123269,73.068,50.191
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,4,1.0,164464,70.406,50.289
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,4,0.1,16589,58.234,54.206
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,4,0.25,40866,69.747,57.875
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,4,0.5,81673,59.76,49.154
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,4,0.75,123269,64.124,49.363
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,4,1.0,164464,62.323,49.139
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,5,0.1,20340,50.784,93.899
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,5,0.25,51162,50.65,93.736
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,5,0.5,102196,63.724,93.175
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,5,0.75,153719,67.542,93.056
+T1 F1 + TEMP dikurangi DEWP (30),Ridge,5,1.0,205363,66.775,93.174
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,5,0.1,20340,43.915,91.437
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,5,0.25,51162,43.002,92.296
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,5,0.5,102196,55.234,94.809
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,5,0.75,153719,58.851,92.26
+T1 F1 + TEMP dikurangi DEWP (30),Random forest,5,1.0,205363,58.96,92.232

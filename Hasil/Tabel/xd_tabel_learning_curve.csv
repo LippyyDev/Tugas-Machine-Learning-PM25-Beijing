@@ -1,0 +1,23 @@
+,,,RMSE latih,RMSE latih,RMSE validasi,RMSE validasi
+,,,mean,std,mean,std
+model,himpunan,fraksi,,,,
+Random forest,T0 F1 (29 fitur awal),0.1,48.37,18.91,80.09,20.01
+Random forest,T0 F1 (29 fitur awal),0.25,53.52,18.01,78.23,20.72
+Random forest,T0 F1 (29 fitur awal),0.5,57.68,8.41,75.54,21.29
+Random forest,T0 F1 (29 fitur awal),0.75,58.32,6.92,73.36,19.73
+Random forest,T0 F1 (29 fitur awal),1.0,58.56,4.51,72.91,19.4
+Random forest,T1 F1 + TEMP dikurangi DEWP (30),0.1,48.3,18.62,79.95,20.0
+Random forest,T1 F1 + TEMP dikurangi DEWP (30),0.25,53.56,18.2,78.28,20.72
+Random forest,T1 F1 + TEMP dikurangi DEWP (30),0.5,57.72,8.51,75.27,21.46
+Random forest,T1 F1 + TEMP dikurangi DEWP (30),0.75,58.38,6.76,73.29,19.61
+Random forest,T1 F1 + TEMP dikurangi DEWP (30),1.0,58.66,4.54,73.01,19.5
+Ridge,T0 F1 (29 fitur awal),0.1,55.24,23.42,85.11,17.96
+Ridge,T0 F1 (29 fitur awal),0.25,60.89,20.65,93.24,25.56
+Ridge,T0 F1 (29 fitur awal),0.5,66.38,9.77,74.22,19.5
+Ridge,T0 F1 (29 fitur awal),0.75,67.09,7.72,76.45,22.97
+Ridge,T0 F1 (29 fitur awal),1.0,66.97,4.78,72.83,19.38
+Ridge,T1 F1 + TEMP dikurangi DEWP (30),0.1,55.23,23.42,84.16,17.44
+Ridge,T1 F1 + TEMP dikurangi DEWP (30),0.25,60.84,20.7,94.37,27.72
+Ridge,T1 F1 + TEMP dikurangi DEWP (30),0.5,66.38,9.77,74.32,19.54
+Ridge,T1 F1 + TEMP dikurangi DEWP (30),0.75,67.09,7.72,76.46,22.96
+Ridge,T1 F1 + TEMP dikurangi DEWP (30),1.0,66.97,4.78,72.83,19.38

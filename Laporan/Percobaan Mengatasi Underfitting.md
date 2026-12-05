@@ -1,6 +1,6 @@
 # Percobaan Mengatasi *Underfitting*
 
-Catatan singkat eksplorasi pasca-tahap 6. Semua angka berasal dari keluaran *notebook* (Percobaan 1: sel 87 sampai 95, commit `fcaa9ad` dan `3fc1f07`; Percobaan 2: sel 96 sampai 103). Ini eksplorasi, bukan hasil final. Data uji tidak dibuka.
+Catatan singkat eksplorasi pasca-tahap 6. Semua angka berasal dari keluaran *notebook* (Percobaan 1: sel 87 sampai 95, commit `fcaa9ad` dan `3fc1f07`; Percobaan 2: sel 96 sampai 103; Percobaan 3: sel 104 sampai 111). Ini eksplorasi, bukan hasil final. Data uji tidak dibuka.
 
 ## 1. Latar
 *Learning curve* Ridge (`alpha=1000`) dan *random forest* (`min_samples_leaf=200`) mendatar sejak 50 persen data latih, dengan RMSE validasi sekitar 72,8 sampai 72,9. Pembacaan 6.1 menyebutnya cenderung *underfitting* atau keterbatasan informasi fitur pada horizon 24 jam, dan penyetelan hiperparameter tidak mengubah pola itu.
@@ -49,9 +49,29 @@ Yang tampak pada Gambar 3: kurva validasi keempat himpunan hampir berimpit dan m
 
 Satu catatan pembacaan: aturan baca 1 pada *learning curve* terpenuhi hanya untuk RF K2 (penurunan 2,41 dengan sd 2,38), padahal penurunan itu lebih kecil daripada S0 (2,62) dan dataran akhirnya lebih tinggi. Itu perbedaan sd yang tipis, bukan bukti data tambahan membantu.
 
-## 4. Kesimpulan
-* **Tidak terbukti membantu, pada kedua percobaan.** Percobaan 1: selisih terbesar terhadap S0 adalah 1,44 (Ridge S3, memburuk), dan satu-satunya selisih yang membaik adalah RF pada S1 (+0,10), di bawah sd selisihnya (0,45). Percobaan 2: semua selisih negatif (terbesar 1,36, RF K3). Seluruh selisih jauh lebih kecil daripada sd RMSE antar *fold* yang sekitar 19. Keyakinan tinggi bahwa tidak ada perbaikan besar, dan sedang bahwa tidak ada efek kecil di bawah 1 µg/m³, karena lima *fold* tidak cukup untuk menolaknya.
+## 4. Percobaan 3: fitur TEMP dikurangi DEWP
+Satu fitur baru, selisih suhu dan titik embun pada jam *t* (`TEMP` dikurangi `DEWP`, °C), diturunkan dari dua kolom yang sudah ada di 29 fitur awal. Petunjuknya dari Wu dan Qu (2026, *Environmental Monitoring and Assessment*) yang baru dibaca dari abstrak, jadi statusnya usulan dan **belum terverifikasi**; percobaan ini tidak menguji klaim makalah itu. Sel di *notebook*: bagian XD.0 sampai XD.5, di bawah bagian X2. Hanya validasi berurutan (5 *fold*, `gap=24`), Ridge `alpha=1000` dan RF konfigurasi beku 6.2, tanpa penyetelan baru, data uji tidak dibuka. T0 mereproduksi Tahap 5 (72,83 dan 72,91) dan *learning curve* 6.1. Uji potong deret memberi 0 ketidakcocokan dari 36 titik.
+
+| Himpunan fitur | Jumlah | RMSE validasi Ridge | RMSE validasi RF (seed 42) |
+|---|---|---|---|
+| T0 awal | 29 | 72,83 | 72,91 |
+| T1 + `TEMP` dikurangi `DEWP` | 30 | 72,83 | 73,01 |
+
+Penurunan RMSE T1 terhadap T0 (positif berarti membaik): Ridge 0,00 (sd selisih 0,01; membaik di 2 dari 5 *fold*), RF −0,10 (sd selisih 0,32; membaik di 2 dari 5 *fold*). Sebagai ukuran derau RF, dua *seed* lain memberi +0,06 (3 dari 5 *fold*) dan +0,04 (3 dari 5 *fold*), jadi tanda selisih berganti antar *seed*. Aturan baca tidak terpenuhi.
+
+![Learning curve T0 dan T1 pada Ridge dan random forest](../Hasil/Gambar/xd_02_learning_curve_temp_dewp.png)
+
+*Gambar 4. Learning curve fitur awal (T0) dibanding fitur awal ditambah TEMP dikurangi DEWP (T1), rata-rata 5 fold, data uji tidak dibuka.*
+
+Yang tampak pada Gambar 4: kurva T0 dan T1 hampir berimpit pada Ridge dan RF, dan mendatar sejak sekitar 50 persen data. Celah latih-validasi pada 100 persen data tidak berubah (Ridge 5,86 pada keduanya, RF 14,35 pada keduanya).
+
+* **Tidak terbukti membantu.** Selisih rata-rata Ridge 0,00 dan RF −0,10, keduanya jauh di bawah sd RMSE antar *fold* (sekitar 19) dan tidak terbedakan dari derau *seed* RF.
+* **Dugaan, belum terbukti:** `TEMP` dikurangi `DEWP` adalah kombinasi linear dari dua kolom yang sudah ada, sehingga pada Ridge ia praktis tidak menambah informasi. Pada RF, tidak ada tanda manfaat di validasi ini, tetapi percobaan ini tidak membuktikan penyebabnya.
+* **Keterbatasan:** validasi yang sama sudah dipakai berkali-kali, hiperparameter RF tidak ditala ulang, hanya tiga *seed* RF, dan hanya satu bentuk fitur (selisih, bukan kelembapan relatif atau interaksi lain).
+
+## 5. Kesimpulan
+* **Tidak terbukti membantu, pada ketiga percobaan.** Percobaan 1: selisih terbesar terhadap S0 adalah 1,44 (Ridge S3, memburuk), dan satu-satunya selisih yang membaik adalah RF pada S1 (+0,10), di bawah sd selisihnya (0,45). Percobaan 2: semua selisih negatif (terbesar 1,36, RF K3). Percobaan 3: Ridge 0,00 dan RF −0,10 (derau *seed* RF membalik tandanya). Seluruh selisih jauh lebih kecil daripada sd RMSE antar *fold* yang sekitar 19. Keyakinan tinggi bahwa tidak ada perbaikan besar, dan sedang bahwa tidak ada efek kecil di bawah 1 µg/m³, karena lima *fold* tidak cukup untuk menolaknya.
 * **Dugaan, belum terbukti:** hasil ini sejalan dengan batas informasi fitur pada horizon 24 jam, tetapi percobaan ini tidak membuktikan penyebabnya. Pada RF, pelebaran celah paling besar muncul pada himpunan yang memuat `hari_tahun_sin/cos` (K1 dan K3), dan tidak pada kalender saja (K2). Dugaan bahwa fitur hari dalam tahun memudahkan penghafalan episode di periode latih belum diuji terpisah.
 * **Keterbatasan:** validasi yang sama sudah dipakai berkali-kali, hiperparameter RF tidak ditala ulang untuk fitur yang lebih banyak, dan hanya satu *seed*. Pada Percobaan 2, hanya tiga kejadian Tahun Baru Imlek ada di data latih, dan kalender hari target (t+24) tidak diuji karena aturan "hanya informasi sampai jam *t*".
-* **Belum diuji:** TEMP dikurangi DEWP, kalender hari target (t+24), `hari_tahun` saja, dan *gradient boosting* yang disetel.
+* **Belum diuji:** kalender hari target (t+24), `hari_tahun` saja, dan *gradient boosting* yang disetel. TEMP dikurangi DEWP sudah diuji di Percobaan 3.
 * Model final (Ridge 29 fitur, `alpha=1000`) tidak berubah.
