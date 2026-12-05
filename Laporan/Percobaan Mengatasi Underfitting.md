@@ -93,9 +93,32 @@ Yang tampak pada Gambar 5: kurva validasi keempat himpunan hampir berimpit dan m
 * **Galat musim dingin bercampur dengan skala.** Di validasi, RMSE Ridge S0 92,43 di musim dingin dan 47,34 di musim panas, tetapi rata-rata PM2.5 juga 91,9 lawan 63,3. Relatif terhadap *naive*, rasionya justru terkecil di musim dingin (0,80, lawan 0,88 di musim panas dan gugur). Tafsiran yang lebih sederhana, belum diuji lebih jauh: galat besar di musim dingin terutama karena tingkat PM2.5 dan episode ekstrem lebih tinggi, bukan karena struktur hubungannya berbeda.
 * **Keterbatasan:** musim dingin hanya ada di validasi *fold* 1, 3, 5, dan data latih *fold* 1 tidak memuat musim dingin sama sekali, sehingga uji interaksi musim dingin hanya bermakna di *fold* 3 dan 5. Model P hanya melayani 12,7 persen baris validasi *fold* 1 (sisanya model global). Validasi yang sama sudah dipakai berkali-kali, hiperparameter RF dan `alpha` tidak ditala ulang untuk 33 sampai 53 fitur, hanya satu *seed*, dan F1 sudah memuat `bulan_sin` dan `bulan_cos`.
 
-## 6. Kesimpulan
+## 6. Ringkasan perbandingan
+Selisih RMSE validasi terhadap S0 (T0 pada Percobaan 3, nilainya sama dengan S0), dihitung sebagai RMSE S0 dikurangi RMSE himpunan. Tanda positif berarti membaik, negatif berarti memburuk. Angka disalin dari `Hasil/Tabel/x1_tabel_lag_rolling_ringkas.csv`, `x2_tabel_siklik_kalender_ringkas.csv`, `xd_tabel_temp_dewp_ringkas.csv`, dan `x_musim_tabel_ringkas.csv` (Ridge `alpha=1000`, RF konfigurasi beku 6.2, seed 42, rata-rata 5 *fold*, `gap=24`).
+
+| Percobaan | Himpunan | Selisih Ridge | *Fold* membaik (Ridge) | Selisih RF | *Fold* membaik (RF) |
+|---|---|---|---|---|---|
+| 1 *lag* dan *rolling* | S1 | −0,266 | 2 dari 5 | **+0,098** | 3 dari 5 |
+| 1 | S2 | −0,867 | 1 dari 5 | −0,401 | 2 dari 5 |
+| 1 | S3 | −1,439 | 1 dari 5 | −0,145 | 3 dari 5 |
+| 2 siklik dan kalender | K1 | −0,231 | 0 dari 5 | −1,338 | 1 dari 5 |
+| 2 | K2 | −0,378 | 3 dari 5 | −0,195 | 3 dari 5 |
+| 2 | K3 | −0,645 | 3 dari 5 | −1,364 | 1 dari 5 |
+| 3 TEMP dikurangi DEWP | T1 | −0,001 | 2 dari 5 | −0,097 | 2 dari 5 |
+| 4 interaksi musim | M1 | −0,262 | 2 dari 5 | −0,174 | 0 dari 5 |
+| 4 | M2 | −0,672 | 1 dari 5 | −0,385 | 0 dari 5 |
+| 4 | M3 | −0,255 | 2 dari 5 | −0,225 | 1 dari 5 |
+| 4 | M4 | −0,640 | 1 dari 5 | −0,386 | 0 dari 5 |
+| 4 model terpisah per musim | P | −0,782 | 1 dari 5 | −1,068 | 1 dari 5 |
+
+Dari 24 sel perbandingan, hanya satu yang positif (RF pada S1, +0,098) dan itu di bawah sd selisihnya (0,453). Selisih terbesar adalah −1,439 (Ridge S3), jauh di bawah sd RMSE antar *fold* yang sekitar 19. Pada K2 Ridge, tiga dari lima *fold* membaik tetapi rata-rata tetap memburuk karena *fold* 1 memburuk 2,01.
+
+Catatan tentang dua aturan yang berbeda. Aturan baca perbaikan RMSE (rata-rata selisih positif, melebihi sd selisih berpasangan, dan membaik di minimal 4 dari 5 *fold*) tidak terpenuhi oleh himpunan mana pun. Itu berbeda dari Aturan 1 pada tabel *learning curve* ("data tambahan membantu", yaitu penurunan RMSE validasi dari 50 ke 100 persen data melebihi sd selisihnya). Aturan 1 tercatat terpenuhi pada S1 dan S3 (Ridge dan RF), RF K2, dan Ridge M4, tetapi pada semuanya RMSE validasi akhir tidak lebih baik daripada S0 (kecuali RF S1 yang selisihnya +0,098, di bawah sd). Jadi aturan itu menandai bahwa kurva masih turun di ujung, bukan bahwa fitur baru memperbaiki *underfitting*.
+
+## 7. Kesimpulan
 * **Tidak terbukti membantu, pada keempat percobaan.** Percobaan 1: selisih terbesar terhadap S0 adalah 1,44 (Ridge S3, memburuk), dan satu-satunya selisih yang membaik adalah RF pada S1 (+0,10), di bawah sd selisihnya (0,45). Percobaan 2: semua selisih negatif (terbesar 1,36, RF K3). Percobaan 3: Ridge 0,00 dan RF −0,10 (derau *seed* RF membalik tandanya). Percobaan 4: semua selisih negatif (antara −0,17 dan −1,07), termasuk di musim dingin. Seluruh selisih jauh lebih kecil daripada sd RMSE antar *fold* yang sekitar 19. Keyakinan tinggi bahwa tidak ada perbaikan besar, dan sedang bahwa tidak ada efek kecil di bawah 1 µg/m³, karena lima *fold* tidak cukup untuk menolaknya.
 * **Dugaan, belum terbukti:** hasil ini sejalan dengan batas informasi fitur pada horizon 24 jam, tetapi percobaan ini tidak membuktikan penyebabnya. Pada RF, pelebaran celah paling besar muncul pada himpunan yang memuat `hari_tahun_sin/cos` (K1 dan K3), dan tidak pada kalender saja (K2). Dugaan bahwa fitur hari dalam tahun memudahkan penghafalan episode di periode latih belum diuji terpisah.
 * **Keterbatasan:** validasi yang sama sudah dipakai berkali-kali, hiperparameter RF tidak ditala ulang untuk fitur yang lebih banyak, dan hanya satu *seed*. Pada Percobaan 2, hanya tiga kejadian Tahun Baru Imlek ada di data latih, dan kalender hari target (t+24) tidak diuji karena aturan "hanya informasi sampai jam *t*".
 * **Belum diuji:** kalender hari target (t+24), `hari_tahun` saja, dan *gradient boosting* yang disetel. TEMP dikurangi DEWP sudah diuji di Percobaan 3. Interaksi musim sudah diuji di Percobaan 4 (hanya dengan `PM2.5`, `TEMP`, `WSPM`, dan batas musim kalender).
+* **Status:** semua percobaan ini eksplorasi pada validasi berurutan, bukan hasil final. Data uji tidak dibuka dan tidak dipakai untuk memilih apa pun. Karena validasi yang sama sudah dipakai berkali-kali, selisih kecil tidak boleh dibaca sebagai bukti. Penyebab pasti *underfitting* (dugaan batas informasi fitur pada horizon 24 jam) belum terbukti.
 * Model final (Ridge 29 fitur, `alpha=1000`) tidak berubah.
