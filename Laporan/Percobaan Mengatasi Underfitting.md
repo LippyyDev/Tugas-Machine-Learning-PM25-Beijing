@@ -12,20 +12,22 @@ Semua angka disalin dari versi lengkap catatan ini (ada di riwayat git sebelum *
 *Gambar 1. Learning curve fitur awal (S0), rata-rata dan sd antar fold. Pita sd lebar dan saling menutupi, sehingga selisih kecil antar titik tidak dapat dibaca sebagai perbedaan.*
 
 ## 2. Ringkasan per percobaan
-Kolom terakhir memakai "aturan baca", yaitu syarat agar suatu perbaikan dianggap nyata. Selisih rata-rata RMSE terhadap S0 harus positif, lebih besar daripada sd selisih berpasangan, dan membaik di minimal 4 dari 5 *fold*. Sd RMSE antar *fold* sendiri sekitar 19.
+Kolom terakhir menyebut jenis perubahan pada tiap percobaan. Lolos atau tidaknya suatu perbaikan dinilai dengan "aturan baca": selisih rata-rata RMSE terhadap S0 harus positif, lebih besar daripada sd selisih berpasangan, dan membaik di minimal 4 dari 5 *fold*. Sd RMSE antar *fold* sendiri sekitar 19.
 
-| Percobaan | Yang diuji | RMSE validasi (S0: Ridge 72,83, RF 72,91) | Lolos aturan baca |
+| Percobaan | Yang diuji | RMSE validasi (S0: Ridge 72,83, RF 72,91) | Kategori |
 |---|---|---|---|
-| 1 | Fitur *lag* dan *rolling* tambahan PM2.5 dan ko-polutan (S1 sampai S3) | Ridge 73,10 sampai 74,27; RF 72,81 sampai 73,31 | Tidak |
-| 2 | Siklik tambahan dan kalender (K1 sampai K3) | Ridge 73,06 sampai 73,48; RF 73,11 sampai 74,28 | Tidak |
-| 3 | `TEMP` dikurangi `DEWP` (T1) | Ridge 72,83; RF 73,01 | Tidak |
-| 4 | Interaksi musim dan model terpisah per musim (M1 sampai M4, P) | Ridge 73,09 sampai 73,62; RF 73,09 sampai 73,98 | Tidak |
-| 5 | PM2.5 stasiun tetangga (N1 sampai N3) | Ridge 72,48 sampai 72,72; RF 72,89 sampai 73,08 | Hanya Ridge N1 (+0,35) dan N3 (+0,13), secara teknis |
-| 6A | *Gradient boosting* tertala (LightGBM, XGBoost, HGB), validasi bersarang | Konfigurasi LightGBM terpilih 72,89; pemilihan bersarang 74,00 sampai 74,41 | Tidak |
-| 6B | Jaringan saraf | Belum masuk ke catatan ini (sedang dikerjakan di thread lain), diisi nanti | Belum ada |
-| 6C | Target, bobot sampel, dan loss (24 teknik, 50 perbandingan) | Terbaik c3 Ridge 72,35 dan RF 72,55; k1 pasca-hoc Ridge 72,22; log1p memburuk ke sekitar 79 | Tidak (13 selisih positif, 0 lolos) |
-| 6D | Diagnosis per horizon dan batas atas cuaca t+h (bukan upaya menurunkan RMSE) | Lihat bagian 3 | Tidak berlaku |
-| 6E | Keragaman model dan *ensemble* | Tunggal terbaik MLP 72,20 (tidak lolos); E1 rata-rata Ridge+RF 72,00; E2 +MLP 71,86 | Ya untuk E1, E2, E4 (+0,8 sampai +1,0); tidak untuk semua model tunggal dan *stacking* |
+| 1 | Fitur *lag* dan *rolling* tambahan PM2.5 dan ko-polutan (S1 sampai S3) | Ridge 73,10 sampai 74,27; RF 72,81 sampai 73,31 | Ubah fitur |
+| 2 | Siklik tambahan dan kalender (K1 sampai K3) | Ridge 73,06 sampai 73,48; RF 73,11 sampai 74,28 | Ubah fitur |
+| 3 | `TEMP` dikurangi `DEWP` (T1) | Ridge 72,83; RF 73,01 | Ubah fitur |
+| 4 | Interaksi musim dan model terpisah per musim (M1 sampai M4, P) | Ridge 73,09 sampai 73,62; RF 73,09 sampai 73,98 | Ubah fitur dan pemisahan data per musim |
+| 5 | PM2.5 stasiun tetangga (N1 sampai N3) | Ridge 72,48 sampai 72,72; RF 72,89 sampai 73,08 | Ubah fitur (data lintas stasiun) |
+| 6A | *Gradient boosting* tertala (LightGBM, XGBoost, HGB), validasi bersarang | Konfigurasi LightGBM terpilih 72,89; pemilihan bersarang 74,00 sampai 74,41 | Model baru dan *tuning* model |
+| 6B | Jaringan saraf | Belum masuk ke catatan ini (sedang dikerjakan di thread lain), diisi nanti | Model baru |
+| 6C | Target, bobot sampel, dan loss (24 teknik, 50 perbandingan) | Terbaik c3 Ridge 72,35 dan RF 72,55; k1 pasca-hoc Ridge 72,22; log1p memburuk ke sekitar 79 | Ubah target dan pelatihan (bobot sampel, *loss*) |
+| 6D | Diagnosis per horizon dan batas atas cuaca t+h (bukan upaya menurunkan RMSE) | Lihat bagian 3 | Diagnosis (bukan perbaikan) |
+| 6E | Keragaman model dan *ensemble* | Tunggal terbaik MLP 72,20 (tidak lolos); E1 rata-rata Ridge+RF 72,00; E2 +MLP 71,86 | Model baru dan *ensemble* |
+
+Hasil aturan baca per percobaan: tidak ada yang lolos secara bermakna pada percobaan 1 sampai 4, 6A, dan 6C. Pada percobaan 5 hanya Ridge N1 dan N3 yang lolos, secara teknis. Pada percobaan 6E yang lolos adalah E1, E2, dan E4 (+0,8 sampai +1,0), bukan model tunggal maupun *stacking*. Percobaan 6B belum dinilai dan 6D tidak berlaku.
 
 **Pembacaan per percobaan.**
 * **1 sampai 4.** Semua selisih terhadap S0 negatif kecuali RF pada S1 (+0,10, di bawah sd selisihnya 0,45). Fitur tambahan menurunkan RMSE latih tetapi tidak RMSE validasi, sehingga celah latih-validasi (selisih galat keduanya) melebar dan kurva validasi tetap mendatar sejak sekitar 50 persen data (Gambar 2). Karena F1 sudah memuat siklik jam, hari dalam pekan, dan bulan, Percobaan 2 hanya menguji tambahannya.
