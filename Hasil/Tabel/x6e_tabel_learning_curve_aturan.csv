@@ -1,0 +1,6 @@
+Model,RMSE latih 100%,RMSE validasi 100%,Penurunan 50 ke 100%,sd selisih,Turun di fold,Aturan 1 (data tambahan membantu),Celah relatif,"Aturan 2 (celah lebar > 0,2)"
+Ridge (alpha=1000),66.842,72.834,1.387,1.602,3,False,0.082,False
+RF (leaf=200),58.387,72.913,2.624,2.685,5,False,0.199,False
+MLP (alpha=30),66.271,72.202,2.861,4.119,4,False,0.082,False
+E1 rata-rata Ridge+RF,61.846,72.0,1.732,2.142,5,False,0.141,False
+E2 rata-rata Ridge+RF+MLP (alpha=30),63.197,71.857,2.132,2.929,4,False,0.121,False

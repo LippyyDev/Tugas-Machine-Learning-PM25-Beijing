@@ -1,0 +1,21 @@
+Model,RMSE latih,RMSE validasi,sd validasi,MAE validasi,Celah relatif,Selisih vs Ridge,sd selisih,Fold lebih baik dari Ridge,Selisih vs RF,Aturan baca vs Ridge,Seimbang (a dan b)
+Ridge (alpha=1000),66.842,72.834,19.382,54.515,0.082,0.0,0.0,0,0.079,False,False
+RF (leaf=200),58.387,72.913,19.395,54.378,0.199,-0.079,1.147,3,0.0,False,False
+ExtraTrees (leaf=50),56.922,72.643,19.494,54.222,0.216,0.191,0.603,3,0.27,False,False
+ExtraTrees (leaf=200),63.976,72.702,19.469,54.557,0.12,0.132,1.084,4,0.211,False,False
+SVR RBF (C=0.3),57.857,76.189,23.713,55.289,0.241,-3.356,5.703,2,-3.277,False,False
+SVR RBF (C=3),48.104,84.578,29.374,62.692,0.431,-11.744,14.355,0,-11.665,False,False
+Nystroem+Ridge (alpha=100),64.316,72.945,20.168,54.612,0.118,-0.111,1.516,3,-0.032,False,False
+Nystroem+Ridge (alpha=3000),69.672,74.919,20.409,56.718,0.07,-2.085,2.754,1,-2.006,False,False
+Bayesian Ridge,66.833,72.93,19.389,54.572,0.084,-0.096,0.077,0,-0.017,False,False
+MLP (alpha=1),54.178,78.576,22.13,57.813,0.31,-5.743,3.21,0,-5.664,False,False
+MLP (alpha=30),66.271,72.202,19.46,54.598,0.082,0.631,0.816,4,0.71,False,False
+CatBoost (depth=3),62.324,73.304,19.76,54.418,0.15,-0.471,1.697,2,-0.392,False,False
+CatBoost (depth=6),54.531,74.016,20.045,54.615,0.263,-1.182,2.041,1,-1.103,False,False
+kNN (k=100),48.424,77.041,21.286,56.881,0.371,-4.207,3.53,0,-4.128,False,False
+kNN (k=400),59.854,73.502,19.932,55.086,0.186,-0.669,1.476,2,-0.59,False,False
+E1 rata-rata Ridge+RF,61.846,72.0,19.375,53.796,0.141,0.834,0.364,5,0.913,True,True
+E2 rata-rata Ridge+RF+MLP (alpha=30),63.197,71.857,19.314,53.906,0.121,0.977,0.246,5,1.055,True,True
+E3 rata-rata semua 15 tunggal,57.759,72.198,20.011,53.931,0.2,0.635,0.915,3,0.714,False,False
+E4 rata-rata basis stacking (8),61.796,72.016,19.704,53.959,0.142,0.818,0.582,4,0.897,True,True
+E5 stacking Ridge meta (OOF berurutan),63.471,72.703,20.514,53.278,0.127,0.13,1.752,4,0.209,False,False

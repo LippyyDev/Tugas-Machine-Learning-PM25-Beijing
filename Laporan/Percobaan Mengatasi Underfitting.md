@@ -215,6 +215,62 @@ Satu-satunya metode yang bisa dipertahankan: untuk tiap stasiun, regresi Ridge (
 * **Batas atas 12 sampai 15 µg/m³ bersifat optimistis.** Cuaca aktual pada jam yang sama berpasangan langsung dengan PM2.5 jam itu (kelembapan dan titik embun, pelapisan atmosfer), yang tidak sepenuhnya bisa diperoleh dari prakiraan, dan prakiraan nyata punya galat sendiri. Jadi perbaikan yang realistis dari prakiraan cuaca eksternal lebih kecil dari angka ini. Seberapa kecil tidak diuji di sini (butuh data prakiraan di luar CSV, dan itu keputusan penulis, bukan percobaan ini).
 * **Tidak ada klaim bahwa model final boleh memakai fitur t+h.** D4 dan D5 hanya alat ukur. Model final (Ridge 29 fitur, `alpha=1000`) tidak berubah, dan data uji tidak dibuka.
 
+## Percobaan 6E: keragaman model dan ensemble
+**Pertanyaan.** Apakah keragaman model (selain Ridge dan RF) atau *ensemble* membuat kurva belajar benar-benar seimbang, yaitu RMSE latih dan validasi berdekatan **pada galat validasi yang lebih rendah** dari Ridge `alpha=1000` (72,83) dan RF `leaf=200` (72,91), pada fitur F1 (29 fitur) yang sama? Kurva yang berdekatan pada galat setara Ridge tidak dihitung berhasil, dan celah lebar tanpa perbaikan validasi berarti menghafal.
+
+**Rancangan.** *Notebook* terpisah `Notebook/Eksplorasi Model dan Ensemble.ipynb` (23 sel, *notebook* utama tidak disunting). Data uji dan berkas tiga stasiun uji tidak dibaca, dan baris sesudah batas data uji dibuang saat pemuatan. F1, `TimeSeriesSplit(5, gap=24)`, imputer median dan *scaler* per *fold* sama dengan Tahap 5. Sel pemeriksa memastikan *naive* 86,82, Ridge 72,83, dan RF 72,91 tereproduksi. Konfigurasi 15 model tunggal ditetapkan di muka (Ridge dan RF acuan, *ExtraTrees* 2, MLP 2, *CatBoost* 2, *kNN* 2, SVR RBF 2 pada contoh 15.000 baris, *Nystroem*+Ridge 2, *Bayesian Ridge*), lalu lima gabungan: E1 rata-rata Ridge+RF, E2 rata-rata Ridge+RF+model tunggal terbaik di luar keduanya (MLP `alpha=30`, **dipilih dari validasi**), E3 rata-rata semua 15 model, E4 rata-rata 8 basis *stacking* (ditetapkan di muka), dan E5 *stacking* dengan meta-model Ridge (`alpha=1`, koefisien tak negatif) yang dilatih hanya pada prediksi *out-of-fold* berurutan di dalam data latih tiap *fold* (`TimeSeriesSplit(3, gap=24)` di dalamnya, imputer dan *scaler* basis dilatih ulang pada bagian latih dalam, `assert` bahwa semua baris meta dan targetnya jatuh sebelum validasi luar). RMSE latih dihitung pada contoh acak tetap 40.000 baris latih per *fold* (sama untuk semua model), sehingga Ridge 66,84 dan RF 58,39 sedikit berbeda dari 66,97 dan 58,56 di *learning curve* Tahap 6. TabPFN tidak diuji (tidak ada di repo dan tidak dipasang).
+
+**Kriteria "seimbang" (ditetapkan sebelum hasil dibaca, usulan):** celah relatif pada 100 persen data tidak lebih dari 0,2 (ambang Aturan 2 di *notebook* utama) **dan** RMSE validasi lebih baik dari Ridge menurut aturan baca yang sama dengan Percobaan 1 sampai 5 (selisih rata-rata positif, melebihi sd selisih berpasangan, membaik di minimal 4 dari 5 *fold*).
+
+| Model | RMSE latih | RMSE validasi | sd antar *fold* | Celah relatif | Selisih vs Ridge (sd selisih) | *Fold* membaik | Aturan baca |
+|---|---|---|---|---|---|---|---|
+| Ridge (alpha=1000) | 66,84 | 72,83 | 19,38 | 0,08 | acuan | - | - |
+| RF (leaf=200) | 58,39 | 72,91 | 19,39 | 0,20 | −0,08 (1,15) | 3 dari 5 | tidak |
+| ExtraTrees (leaf=50) | 56,92 | 72,64 | 19,49 | 0,22 | 0,19 (0,60) | 3 dari 5 | tidak |
+| ExtraTrees (leaf=200) | 63,98 | 72,70 | 19,47 | 0,12 | 0,13 (1,08) | 4 dari 5 | tidak |
+| MLP (alpha=1) | 54,18 | 78,58 | 22,13 | 0,31 | −5,74 (3,21) | 0 dari 5 | tidak |
+| MLP (alpha=30) | 66,27 | 72,20 | 19,46 | 0,08 | 0,63 (0,82) | 4 dari 5 | tidak |
+| CatBoost (depth=3) | 62,32 | 73,30 | 19,76 | 0,15 | −0,47 (1,70) | 2 dari 5 | tidak |
+| CatBoost (depth=6) | 54,53 | 74,02 | 20,05 | 0,26 | −1,18 (2,04) | 1 dari 5 | tidak |
+| kNN (k=100) | 48,42 | 77,04 | 21,29 | 0,37 | −4,21 (3,53) | 0 dari 5 | tidak |
+| kNN (k=400) | 59,85 | 73,50 | 19,93 | 0,19 | −0,67 (1,48) | 2 dari 5 | tidak |
+| SVR RBF (C=0.3) | 57,86 | 76,19 | 23,71 | 0,24 | −3,36 (5,70) | 2 dari 5 | tidak |
+| SVR RBF (C=3) | 48,10 | 84,58 | 29,37 | 0,43 | −11,74 (14,36) | 0 dari 5 | tidak |
+| Nystroem+Ridge (alpha=100) | 64,32 | 72,94 | 20,17 | 0,12 | −0,11 (1,52) | 3 dari 5 | tidak |
+| Nystroem+Ridge (alpha=3000) | 69,67 | 74,92 | 20,41 | 0,07 | −2,08 (2,75) | 1 dari 5 | tidak |
+| Bayesian Ridge | 66,83 | 72,93 | 19,39 | 0,08 | −0,10 (0,08) | 0 dari 5 | tidak |
+| E1 rata-rata Ridge+RF | 61,85 | 72,00 | 19,38 | 0,14 | 0,83 (0,36) | 5 dari 5 | **ya** |
+| E2 rata-rata Ridge+RF+MLP (alpha=30) | 63,20 | 71,86 | 19,31 | 0,12 | 0,98 (0,25) | 5 dari 5 | **ya** |
+| E3 rata-rata semua 15 tunggal | 57,76 | 72,20 | 20,01 | 0,20 | 0,64 (0,92) | 3 dari 5 | tidak |
+| E4 rata-rata basis stacking (8) | 61,80 | 72,02 | 19,70 | 0,14 | 0,82 (0,58) | 4 dari 5 | **ya** |
+| E5 stacking Ridge meta (OOF berurutan) | 63,47 | 72,70 | 20,51 | 0,13 | 0,13 (1,75) | 4 dari 5 | tidak |
+
+Selisih = RMSE Ridge dikurangi RMSE model (positif = lebih baik). Angka dari `Hasil/Tabel/x6e_tabel_model_ringkas.csv` dan `x6e_tabel_per_fold.csv`.
+
+![RMSE validasi dan latih model tunggal dan ensemble](../Hasil/Gambar/x6e_01_rmse_model_ensemble.png)
+
+*Gambar 6E-1. RMSE validasi (batang) dan RMSE latih (lingkaran) menurut model, rata-rata 5 fold. Sumbu horizontal dimulai dari 40, jadi panjang batang tidak sebanding. Data uji dan stasiun uji tidak dibuka.*
+
+**Yang tampak.**
+* **Tidak ada model tunggal yang memenuhi aturan baca.** Terbaik MLP `alpha=30` 72,20 (selisih +0,63, sd selisih 0,82, 4 dari 5 *fold*), lalu *ExtraTrees* 72,64 dan 72,70 (selisih +0,19 dan +0,13). SVR, *kNN*, MLP `alpha=1`, dan *CatBoost* `depth=6` memburuk.
+* **Model yang lebih lentur melebarkan celah tanpa menurunkan galat validasi**: MLP `alpha=1` celah 0,31 dan RMSE validasi 78,58, *kNN* `k=100` celah 0,37 dan 77,04, SVR `C=3` celah 0,43 dan 84,58, *CatBoost* `depth=6` celah 0,26 dan 74,02. Ini bentuk *overfitting*, bukan kurva seimbang. Sebaliknya, varian yang paling teregularisasi (*Bayesian Ridge*, *Nystroem*+Ridge `alpha=3000`) sama dengan Ridge atau lebih buruk (72,93 dan 74,92).
+* **Rata-rata sederhana membaik sedikit.** E1 (Ridge+RF) 72,00, selisih +0,83 (sd selisih 0,36), membaik di 5 dari 5 *fold* (+0,61, +0,36, +0,86, +1,29, +1,05), MAE 53,80 lawan 54,51 pada Ridge. Terhadap RF selisihnya +0,91, dan per *fold* +1,82, +1,70, +0,63, +0,09, +0,32. E4 (basis *stacking* dirata-ratakan) 72,02 (+0,82, 4 dari 5). E2 (menambah MLP) 71,86 (+0,98, 5 dari 5), tetapi MLP dipilih dari validasi, jadi angka E2 optimistis. E3 (rata-rata semua 15, termasuk model buruk) 72,20 tidak memenuhi aturan baca, dan celahnya 0,20.
+* ***Stacking* tidak lebih baik daripada rata-rata sederhana.** E5 72,70 (+0,13, sd selisih 1,75). Bobot meta antar *fold* tidak stabil: *fold* 1 menaruh bobot 2,77 pada *Nystroem*+Ridge dengan intersep −180, *fold* 2 hampir seluruhnya pada *ExtraTrees* (1,01) dan RF (0,32), *fold* 4 dan 5 pada Ridge (0,52 dan 0,56) (`x6e_tabel_bobot_stacking.csv`). Dugaan, belum diuji: meta-model dilatih pada prediksi periode lebih awal daripada validasi, dan 3 blok dalam pada *fold* 1 terlalu pendek.
+
+![Learning curve Ridge, RF, MLP, E1, dan E2](../Hasil/Gambar/x6e_02_learning_curve_model_ensemble.png)
+
+*Gambar 6E-2. Learning curve Ridge, RF, MLP `alpha=30`, E1, dan E2 (rata-rata ± sd antar fold, validasi berurutan waktu). Panel kanan bawah menumpuk kurva validasi.*
+
+**Learning curve (tanpa *stacking*).** Pada 100 persen data: Ridge 66,84/72,83 (latih/validasi, celah 0,08), RF 58,39/72,91 (0,20), MLP `alpha=30` 66,27/72,20 (0,08), E1 61,85/72,00 (0,14), E2 63,20/71,86 (0,12). Kurva validasi E1 dan E2 mendatar sejak 50 persen data seperti Ridge dan RF. Aturan 1 tidak terpenuhi pada E1 (penurunan 50 ke 100 persen 1,73 lawan sd selisih 2,14) maupun E2 (2,13 lawan 2,93), jadi data tambahan tidak terbukti masih membantu. Titik 25 persen tidak stabil pada Ridge, E1, dan E2 (RMSE validasi 93,24, 82,38, dan 81,94) dan tidak ditafsirkan.
+
+**Uji kausalitas.** Pemotongan deret dan pengacakan nilai sesudah *T* pada dua stasiun dan tiga *T* acak: 6 dari 6 kasus cocok persis, dan 24 baris target berubah akibat pengacakan (uji ini peka). Prediksi Ridge, RF, dan rata-ratanya pada 21.024 baris validasi *fold* 5 dari deret yang diacak sesudah *T* identik untuk baris sampai *T* (selisih maksimum Ridge 0, RF 8,5e-14 akibat urutan penjumlahan paralel). Pemeriksaan *stacking* berupa `assert` di dalam sel (lolos).
+
+**Penilaian menurut kriteria "seimbang".** E1, E2, dan E4 memenuhi kedua syarat, tetapi besarnya perbaikan 0,8 sampai 1,0 µg/m³ (sekitar 1,1 sampai 1,3 persen dari 72,83) kecil terhadap sd RMSE antar *fold* sekitar 19,4 dan terhadap naive 86,82. Level galat validasi hampir tidak berpindah, jadi kurva menjadi "seimbang" sebagian besar karena rata-rata dua model menurunkan varians prediksi, bukan karena menemukan struktur baru. Ini lebih besar daripada perbaikan Percobaan 1 sampai 5 (maksimum +0,35 pada Ridge), tetapi bukan penurunan galat yang berarti.
+
+* **Kelemahan utama.** (1) Validasi yang sama sudah dipakai berkali-kali di proyek ini, dan percobaan ini membandingkan 19 model dan gabungan dengan Ridge (14 tunggal dan 5 gabungan), jadi risiko seleksi nyata. Uji-*t* berpasangan pada selisih E1 per *fold* memberi p = 0,007 tanpa koreksi, dan sekitar 0,13 bila dikalikan 19 (Bonferroni kasar). Angka ini hanya ilustrasi: lima *fold* berurutan tidak saling bebas dan asumsi uji-*t* tidak terpenuhi. (2) E2 memuat model yang dipilih dari validasi, jadi optimistis. E1 dan E4 ditetapkan di muka, sehingga lebih bersih, tetapi tetap hanya satu rangkaian *fold*. (3) Satu *seed*, RF dan *ExtraTrees* 100 pohon, MLP satu inisialisasi (varians antar inisialisasi tidak diukur, padahal E2 bergantung padanya), SVR hanya pada contoh 15.000 baris, *CatBoost* dan MLP tidak ditala di luar dua nilai yang tertulis. (4) RMSE latih dihitung pada contoh 40.000 baris.
+* **Hasil.** Tidak ada model tunggal yang memperbaiki Ridge menurut aturan baca. Rata-rata Ridge+RF memperbaiki RMSE validasi sekitar 0,8 (72,83 menjadi 72,00) dengan celah 0,14, konsisten di 5 dari 5 *fold*, tetapi kecil. *Stacking* berurutan tidak membantu. Keyakinan: tinggi bahwa tidak ada lompatan galat dari keragaman model pada F1 (tidak ada yang mendekati 60-an atau 65), sedang bahwa E1 memang sedikit lebih baik daripada Ridge, rendah bahwa selisihnya bertahan di stasiun uji atau data lain. Catatan sejarah repo: hasil 71,09 (Ridge+RF pada fitur lintas stasiun F3) berasal dari sekitar 85 konfigurasi pada validasi yang sama, memakai F3 yang dibuang penulis, dan tidak diulang di sini. Rata-rata yang setara pada F1 saja memberi 72,00.
+* **Konsekuensi.** Model final (Ridge 29 fitur, `alpha=1000`) tidak berubah. Percobaan ini tidak menyarankan mengganti model final: E1 hanya temuan eksplorasi pada validasi, dan memilihnya berdasarkan skor data uji tidak boleh dilakukan. Keputusan memakai E1 pada pelaporan ada pada penulis. Berkas: `Notebook/Eksplorasi Model dan Ensemble.ipynb`, `Hasil/Tabel/x6e_tabel_*.csv`, `Hasil/Gambar/x6e_01_*.png`, `x6e_02_*.png`.
+
 ## 7. Ringkasan perbandingan
 Selisih RMSE validasi terhadap S0 (T0 pada Percobaan 3, nilainya sama dengan S0), dihitung sebagai RMSE S0 dikurangi RMSE himpunan. Tanda positif berarti membaik, negatif berarti memburuk. Angka disalin dari `Hasil/Tabel/x1_tabel_lag_rolling_ringkas.csv`, `x2_tabel_siklik_kalender_ringkas.csv`, `xd_tabel_temp_dewp_ringkas.csv`, `x_musim_tabel_ringkas.csv`, dan `xn_tabel_tetangga_ringkas.csv` (Ridge `alpha=1000`, RF konfigurasi beku 6.2, seed 42, rata-rata 5 *fold*, `gap=24`).
 

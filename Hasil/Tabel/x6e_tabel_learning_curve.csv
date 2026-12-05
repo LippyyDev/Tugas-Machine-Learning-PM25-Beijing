@@ -1,0 +1,28 @@
+,,RMSE latih,RMSE latih,RMSE validasi,RMSE validasi
+,,mean,std,mean,std
+Model,fraksi,,,,
+E1 rata-rata Ridge+RF,0.1,51.39,21.66,78.45,19.68
+E1 rata-rata Ridge+RF,0.25,56.44,19.35,82.38,22.99
+E1 rata-rata Ridge+RF,0.5,61.17,8.84,73.73,20.62
+E1 rata-rata Ridge+RF,0.75,61.74,7.19,73.55,20.76
+E1 rata-rata Ridge+RF,1.0,61.85,4.55,72.0,19.37
+E2 rata-rata Ridge+RF+MLP (alpha=30),0.1,51.17,21.57,79.18,19.59
+E2 rata-rata Ridge+RF+MLP (alpha=30),0.25,57.29,19.68,81.94,23.0
+E2 rata-rata Ridge+RF+MLP (alpha=30),0.5,62.39,9.31,73.99,20.92
+E2 rata-rata Ridge+RF+MLP (alpha=30),0.75,63.24,7.4,73.62,20.9
+E2 rata-rata Ridge+RF+MLP (alpha=30),1.0,63.2,4.87,71.86,19.31
+MLP (alpha=30),0.1,51.29,21.64,81.81,19.38
+MLP (alpha=30),0.25,59.34,20.47,81.72,22.67
+MLP (alpha=30),0.5,65.25,10.3,75.06,21.55
+MLP (alpha=30),0.75,66.64,7.86,74.16,21.19
+MLP (alpha=30),1.0,66.27,5.51,72.2,19.46
+RF (leaf=200),0.1,48.66,19.67,80.09,20.01
+RF (leaf=200),0.25,53.55,18.35,78.23,20.72
+RF (leaf=200),0.5,57.67,8.34,75.54,21.29
+RF (leaf=200),0.75,58.15,6.84,73.36,19.73
+RF (leaf=200),1.0,58.39,4.4,72.91,19.4
+Ridge (alpha=1000),0.1,55.67,24.26,85.11,17.96
+Ridge (alpha=1000),0.25,60.87,21.02,93.24,25.56
+Ridge (alpha=1000),0.5,66.39,9.73,74.22,19.5
+Ridge (alpha=1000),0.75,66.98,7.68,76.45,22.97
+Ridge (alpha=1000),1.0,66.84,4.73,72.83,19.38
