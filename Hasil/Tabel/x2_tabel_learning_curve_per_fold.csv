@@ -1,0 +1,201 @@
+himpunan,model,fold,fraksi,baris_latih,RMSE latih,RMSE validasi
+S0 F1 (29 fitur awal),Ridge,1,0.1,4180,30.26,94.998
+S0 F1 (29 fitur awal),Ridge,1,0.25,10354,41.753,132.614
+S0 F1 (29 fitur awal),Ridge,1,0.5,20598,53.589,87.888
+S0 F1 (29 fitur awal),Ridge,1,0.75,30708,54.559,102.094
+S0 F1 (29 fitur awal),Ridge,1,1.0,41123,59.581,84.314
+S0 F1 (29 fitur awal),Random forest,1,0.1,4180,29.684,99.965
+S0 F1 (29 fitur awal),Random forest,1,0.25,10354,38.074,98.87
+S0 F1 (29 fitur awal),Random forest,1,0.5,20598,46.698,92.624
+S0 F1 (29 fitur awal),Random forest,1,0.75,30708,47.046,86.937
+S0 F1 (29 fitur awal),Random forest,1,1.0,41123,51.15,85.521
+S0 F1 (29 fitur awal),Ridge,2,0.1,8276,88.183,94.851
+S0 F1 (29 fitur awal),Ridge,2,0.25,20686,86.735,89.905
+S0 F1 (29 fitur awal),Ridge,2,0.5,41525,80.853,56.456
+S0 F1 (29 fitur awal),Ridge,2,0.75,62132,73.787,55.073
+S0 F1 (29 fitur awal),Ridge,2,1.0,82657,71.916,53.959
+S0 F1 (29 fitur awal),Random forest,2,0.1,8276,75.898,63.884
+S0 F1 (29 fitur awal),Random forest,2,0.25,20686,76.081,53.864
+S0 F1 (29 fitur awal),Random forest,2,0.5,41525,69.968,55.827
+S0 F1 (29 fitur awal),Random forest,2,0.75,62132,63.76,54.95
+S0 F1 (29 fitur awal),Random forest,2,1.0,82657,62.033,55.306
+S0 F1 (29 fitur awal),Ridge,3,0.1,12337,38.33,88.389
+S0 F1 (29 fitur awal),Ridge,3,0.25,30658,45.908,88.82
+S0 F1 (29 fitur awal),Ridge,3,0.5,61519,66.144,83.374
+S0 F1 (29 fitur awal),Ridge,3,0.75,92772,66.514,81.884
+S0 F1 (29 fitur awal),Ridge,3,1.0,123589,66.175,82.442
+S0 F1 (29 fitur awal),Random forest,3,0.1,12337,34.127,91.401
+S0 F1 (29 fitur awal),Random forest,3,0.25,30658,40.271,88.43
+S0 F1 (29 fitur awal),Random forest,3,0.5,61519,56.848,84.424
+S0 F1 (29 fitur awal),Random forest,3,0.75,92772,57.73,82.84
+S0 F1 (29 fitur awal),Random forest,3,1.0,123589,58.422,82.207
+S0 F1 (29 fitur awal),Ridge,4,0.1,16589,68.621,53.346
+S0 F1 (29 fitur awal),Ridge,4,0.25,40866,79.396,61.125
+S0 F1 (29 fitur awal),Ridge,4,0.5,81673,67.586,50.219
+S0 F1 (29 fitur awal),Ridge,4,0.75,123269,73.068,50.17
+S0 F1 (29 fitur awal),Ridge,4,1.0,164464,70.407,50.282
+S0 F1 (29 fitur awal),Random forest,4,0.1,16589,58.371,53.835
+S0 F1 (29 fitur awal),Random forest,4,0.25,40866,69.909,58.054
+S0 F1 (29 fitur awal),Random forest,4,0.5,81673,59.712,49.663
+S0 F1 (29 fitur awal),Random forest,4,0.75,123269,64.155,49.428
+S0 F1 (29 fitur awal),Random forest,4,1.0,164464,62.335,49.083
+S0 F1 (29 fitur awal),Ridge,5,0.1,20340,50.791,93.947
+S0 F1 (29 fitur awal),Ridge,5,0.25,51162,50.65,93.731
+S0 F1 (29 fitur awal),Ridge,5,0.5,102196,63.726,93.166
+S0 F1 (29 fitur awal),Ridge,5,0.75,153719,67.542,93.05
+S0 F1 (29 fitur awal),Ridge,5,1.0,205363,66.775,93.171
+S0 F1 (29 fitur awal),Random forest,5,0.1,20340,43.762,91.37
+S0 F1 (29 fitur awal),Random forest,5,0.25,51162,43.272,91.911
+S0 F1 (29 fitur awal),Random forest,5,0.5,102196,55.16,95.144
+S0 F1 (29 fitur awal),Random forest,5,0.75,153719,58.898,92.633
+S0 F1 (29 fitur awal),Random forest,5,1.0,205363,58.868,92.445
+K1 F1 + siklik tambahan (8),Ridge,1,0.1,4180,29.192,95.253
+K1 F1 + siklik tambahan (8),Ridge,1,0.25,10354,40.163,133.208
+K1 F1 + siklik tambahan (8),Ridge,1,0.5,20598,52.972,91.766
+K1 F1 + siklik tambahan (8),Ridge,1,0.75,30708,54.035,104.214
+K1 F1 + siklik tambahan (8),Ridge,1,1.0,41123,58.918,84.733
+K1 F1 + siklik tambahan (8),Random forest,1,0.1,4180,28.812,100.641
+K1 F1 + siklik tambahan (8),Random forest,1,0.25,10354,35.197,97.624
+K1 F1 + siklik tambahan (8),Random forest,1,0.5,20598,43.96,93.153
+K1 F1 + siklik tambahan (8),Random forest,1,0.75,30708,44.276,88.426
+K1 F1 + siklik tambahan (8),Random forest,1,1.0,41123,48.382,87.864
+K1 F1 + siklik tambahan (8),Ridge,2,0.1,8276,87.053,101.728
+K1 F1 + siklik tambahan (8),Ridge,2,0.25,20686,85.632,124.387
+K1 F1 + siklik tambahan (8),Ridge,2,0.5,41525,80.583,57.088
+K1 F1 + siklik tambahan (8),Ridge,2,0.75,62132,73.609,55.442
+K1 F1 + siklik tambahan (8),Ridge,2,1.0,82657,71.724,54.384
+K1 F1 + siklik tambahan (8),Random forest,2,0.1,8276,67.326,74.233
+K1 F1 + siklik tambahan (8),Random forest,2,0.25,20686,72.037,55.054
+K1 F1 + siklik tambahan (8),Random forest,2,0.5,41525,66.77,56.786
+K1 F1 + siklik tambahan (8),Random forest,2,0.75,62132,60.072,57.368
+K1 F1 + siklik tambahan (8),Random forest,2,1.0,82657,59.21,57.299
+K1 F1 + siklik tambahan (8),Ridge,3,0.1,12337,37.734,90.226
+K1 F1 + siklik tambahan (8),Ridge,3,0.25,30658,45.331,89.384
+K1 F1 + siklik tambahan (8),Ridge,3,0.5,61519,65.787,83.63
+K1 F1 + siklik tambahan (8),Ridge,3,0.75,92772,66.398,81.815
+K1 F1 + siklik tambahan (8),Ridge,3,1.0,123589,66.075,82.575
+K1 F1 + siklik tambahan (8),Random forest,3,0.1,12337,31.565,91.532
+K1 F1 + siklik tambahan (8),Random forest,3,0.25,30658,37.379,88.775
+K1 F1 + siklik tambahan (8),Random forest,3,0.5,61519,53.305,84.82
+K1 F1 + siklik tambahan (8),Random forest,3,0.75,92772,54.915,83.359
+K1 F1 + siklik tambahan (8),Random forest,3,1.0,123589,55.578,83.228
+K1 F1 + siklik tambahan (8),Ridge,4,0.1,16589,67.812,55.559
+K1 F1 + siklik tambahan (8),Ridge,4,0.25,40866,78.955,61.075
+K1 F1 + siklik tambahan (8),Ridge,4,0.5,81673,67.329,50.777
+K1 F1 + siklik tambahan (8),Ridge,4,0.75,123269,72.914,50.373
+K1 F1 + siklik tambahan (8),Ridge,4,1.0,164464,70.335,50.353
+K1 F1 + siklik tambahan (8),Random forest,4,0.1,16589,55.247,56.071
+K1 F1 + siklik tambahan (8),Random forest,4,0.25,40866,65.516,57.347
+K1 F1 + siklik tambahan (8),Random forest,4,0.5,81673,55.818,49.08
+K1 F1 + siklik tambahan (8),Random forest,4,0.75,123269,61.15,48.979
+K1 F1 + siklik tambahan (8),Random forest,4,1.0,164464,59.605,48.614
+K1 F1 + siklik tambahan (8),Ridge,5,0.1,20340,50.557,95.747
+K1 F1 + siklik tambahan (8),Ridge,5,0.25,51162,50.188,93.911
+K1 F1 + siklik tambahan (8),Ridge,5,0.5,102196,63.56,93.309
+K1 F1 + siklik tambahan (8),Ridge,5,0.75,153719,67.392,93.286
+K1 F1 + siklik tambahan (8),Ridge,5,1.0,205363,66.697,93.28
+K1 F1 + siklik tambahan (8),Random forest,5,0.1,20340,37.636,93.009
+K1 F1 + siklik tambahan (8),Random forest,5,0.25,51162,39.251,95.168
+K1 F1 + siklik tambahan (8),Random forest,5,0.5,102196,52.036,95.972
+K1 F1 + siklik tambahan (8),Random forest,5,0.75,153719,55.684,95.005
+K1 F1 + siklik tambahan (8),Random forest,5,1.0,205363,56.181,94.246
+K2 F1 + kalender (5),Ridge,1,0.1,4180,30.253,94.995
+K2 F1 + kalender (5),Ridge,1,0.25,10354,41.404,132.802
+K2 F1 + kalender (5),Ridge,1,0.5,20598,52.916,86.896
+K2 F1 + kalender (5),Ridge,1,0.75,30708,53.859,99.694
+K2 F1 + kalender (5),Ridge,1,1.0,41123,58.447,86.324
+K2 F1 + kalender (5),Random forest,1,0.1,4180,29.675,101.464
+K2 F1 + kalender (5),Random forest,1,0.25,10354,37.799,99.287
+K2 F1 + kalender (5),Random forest,1,0.5,20598,46.608,92.735
+K2 F1 + kalender (5),Random forest,1,0.75,30708,47.167,86.828
+K2 F1 + kalender (5),Random forest,1,1.0,41123,50.933,86.418
+K2 F1 + kalender (5),Ridge,2,0.1,8276,87.943,93.518
+K2 F1 + kalender (5),Ridge,2,0.25,20686,86.306,90.987
+K2 F1 + kalender (5),Ridge,2,0.5,41525,80.638,57.004
+K2 F1 + kalender (5),Ridge,2,0.75,62132,73.587,55.598
+K2 F1 + kalender (5),Ridge,2,1.0,82657,71.617,54.394
+K2 F1 + kalender (5),Random forest,2,0.1,8276,74.119,68.084
+K2 F1 + kalender (5),Random forest,2,0.25,20686,76.237,53.746
+K2 F1 + kalender (5),Random forest,2,0.5,41525,69.582,55.974
+K2 F1 + kalender (5),Random forest,2,0.75,62132,63.546,55.529
+K2 F1 + kalender (5),Random forest,2,1.0,82657,61.795,55.187
+K2 F1 + kalender (5),Ridge,3,0.1,12337,38.173,89.259
+K2 F1 + kalender (5),Ridge,3,0.25,30658,45.829,89.698
+K2 F1 + kalender (5),Ridge,3,0.5,61519,65.977,83.237
+K2 F1 + kalender (5),Ridge,3,0.75,92772,66.462,81.569
+K2 F1 + kalender (5),Ridge,3,1.0,123589,66.023,82.217
+K2 F1 + kalender (5),Random forest,3,0.1,12337,33.969,91.426
+K2 F1 + kalender (5),Random forest,3,0.25,30658,40.239,88.465
+K2 F1 + kalender (5),Random forest,3,0.5,61519,56.51,84.495
+K2 F1 + kalender (5),Random forest,3,0.75,92772,57.612,83.316
+K2 F1 + kalender (5),Random forest,3,1.0,123589,58.188,82.496
+K2 F1 + kalender (5),Ridge,4,0.1,16589,67.394,52.832
+K2 F1 + kalender (5),Ridge,4,0.25,40866,78.046,78.551
+K2 F1 + kalender (5),Ridge,4,0.5,81673,67.306,49.872
+K2 F1 + kalender (5),Ridge,4,0.75,123269,72.852,49.957
+K2 F1 + kalender (5),Ridge,4,1.0,164464,70.178,50.146
+K2 F1 + kalender (5),Random forest,4,0.1,16589,57.814,53.567
+K2 F1 + kalender (5),Random forest,4,0.25,40866,69.355,57.662
+K2 F1 + kalender (5),Random forest,4,0.5,81673,59.184,49.33
+K2 F1 + kalender (5),Random forest,4,0.75,123269,63.892,49.397
+K2 F1 + kalender (5),Random forest,4,1.0,164464,61.976,49.033
+K2 F1 + kalender (5),Ridge,5,0.1,20340,50.546,94.094
+K2 F1 + kalender (5),Ridge,5,0.25,51162,50.364,93.464
+K2 F1 + kalender (5),Ridge,5,0.5,102196,63.275,92.898
+K2 F1 + kalender (5),Ridge,5,0.75,153719,67.301,92.776
+K2 F1 + kalender (5),Ridge,5,1.0,205363,66.557,92.976
+K2 F1 + kalender (5),Random forest,5,0.1,20340,43.404,91.663
+K2 F1 + kalender (5),Random forest,5,0.25,51162,42.872,92.497
+K2 F1 + kalender (5),Random forest,5,0.5,102196,54.822,95.074
+K2 F1 + kalender (5),Random forest,5,0.75,153719,58.678,92.995
+K2 F1 + kalender (5),Random forest,5,1.0,205363,58.645,92.406
+K3 F1 + siklik + kalender (13),Ridge,1,0.1,4180,29.184,95.235
+K3 F1 + siklik + kalender (13),Ridge,1,0.25,10354,40.162,133.217
+K3 F1 + siklik + kalender (13),Ridge,1,0.5,20598,52.367,88.291
+K3 F1 + siklik + kalender (13),Ridge,1,0.75,30708,53.326,102.261
+K3 F1 + siklik + kalender (13),Ridge,1,1.0,41123,57.733,87.001
+K3 F1 + siklik + kalender (13),Random forest,1,0.1,4180,28.671,101.256
+K3 F1 + siklik + kalender (13),Random forest,1,0.25,10354,35.391,97.906
+K3 F1 + siklik + kalender (13),Random forest,1,0.5,20598,43.77,93.133
+K3 F1 + siklik + kalender (13),Random forest,1,0.75,30708,44.429,88.023
+K3 F1 + siklik + kalender (13),Random forest,1,1.0,41123,48.432,87.857
+K3 F1 + siklik + kalender (13),Ridge,2,0.1,8276,87.039,101.579
+K3 F1 + siklik + kalender (13),Ridge,2,0.25,20686,85.13,124.739
+K3 F1 + siklik + kalender (13),Ridge,2,0.5,41525,80.433,57.452
+K3 F1 + siklik + kalender (13),Ridge,2,0.75,62132,73.464,55.753
+K3 F1 + siklik + kalender (13),Ridge,2,1.0,82657,71.427,54.697
+K3 F1 + siklik + kalender (13),Random forest,2,0.1,8276,67.575,78.481
+K3 F1 + siklik + kalender (13),Random forest,2,0.25,20686,72.064,55.143
+K3 F1 + siklik + kalender (13),Random forest,2,0.5,41525,66.931,56.92
+K3 F1 + siklik + kalender (13),Random forest,2,0.75,62132,60.299,57.14
+K3 F1 + siklik + kalender (13),Random forest,2,1.0,82657,59.23,57.459
+K3 F1 + siklik + kalender (13),Ridge,3,0.1,12337,37.676,91.589
+K3 F1 + siklik + kalender (13),Ridge,3,0.25,30658,45.311,90.076
+K3 F1 + siklik + kalender (13),Ridge,3,0.5,61519,65.608,83.414
+K3 F1 + siklik + kalender (13),Ridge,3,0.75,92772,66.357,81.53
+K3 F1 + siklik + kalender (13),Ridge,3,1.0,123589,65.912,82.346
+K3 F1 + siklik + kalender (13),Random forest,3,0.1,12337,31.73,91.389
+K3 F1 + siklik + kalender (13),Random forest,3,0.25,30658,37.185,88.499
+K3 F1 + siklik + kalender (13),Random forest,3,0.5,61519,53.424,84.72
+K3 F1 + siklik + kalender (13),Random forest,3,0.75,92772,55.01,83.913
+K3 F1 + siklik + kalender (13),Random forest,3,1.0,123589,55.809,83.09
+K3 F1 + siklik + kalender (13),Ridge,4,0.1,16589,66.713,54.398
+K3 F1 + siklik + kalender (13),Ridge,4,0.25,40866,77.723,83.078
+K3 F1 + siklik + kalender (13),Ridge,4,0.5,81673,67.044,50.443
+K3 F1 + siklik + kalender (13),Ridge,4,0.75,123269,72.717,50.2
+K3 F1 + siklik + kalender (13),Ridge,4,1.0,164464,70.115,50.208
+K3 F1 + siklik + kalender (13),Random forest,4,0.1,16589,55.144,55.435
+K3 F1 + siklik + kalender (13),Random forest,4,0.25,40866,65.423,55.889
+K3 F1 + siklik + kalender (13),Random forest,4,0.5,81673,55.778,49.292
+K3 F1 + siklik + kalender (13),Random forest,4,0.75,123269,61.294,49.096
+K3 F1 + siklik + kalender (13),Random forest,4,1.0,164464,59.784,48.668
+K3 F1 + siklik + kalender (13),Ridge,5,0.1,20340,50.429,96.352
+K3 F1 + siklik + kalender (13),Ridge,5,0.25,51162,49.966,93.675
+K3 F1 + siklik + kalender (13),Ridge,5,0.5,102196,63.164,93.041
+K3 F1 + siklik + kalender (13),Ridge,5,0.75,153719,67.186,93.045
+K3 F1 + siklik + kalender (13),Ridge,5,1.0,205363,66.486,93.14
+K3 F1 + siklik + kalender (13),Random forest,5,0.1,20340,37.8,94.717
+K3 F1 + siklik + kalender (13),Random forest,5,0.25,51162,39.665,94.618
+K3 F1 + siklik + kalender (13),Random forest,5,0.5,102196,51.775,96.606
+K3 F1 + siklik + kalender (13),Random forest,5,0.75,153719,55.609,95.075
+K3 F1 + siklik + kalender (13),Random forest,5,1.0,205363,56.211,94.31

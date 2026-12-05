@@ -16,6 +16,8 @@
 
 **Tambahan 4 Des 2026:** bagian "Eksplorasi pasca-tahap 6, hanya validasi" (X1.1 sampai X1.6) di akhir *notebook*, di luar tujuh tahap. Menguji fitur *lag* dan *rolling* tambahan pada validasi saja, tanpa membuka data uji dan tanpa mengubah model final. Hasilnya: RMSE validasi tidak membaik, dan *learning curve* menunjukkan celah latih-validasi yang melebar.
 
+**Tambahan 5 Des 2026:** bagian "Eksplorasi 2 pasca-tahap 6, fitur siklik dan kalender" (X2.1 sampai X2.6, sel 96 sampai 103). Menguji fitur siklik tambahan (hari dalam tahun, harmonik kedua dan ketiga) dan fitur kalender (akhir pekan, libur nasional, hari kerja pengganti, pekan Imlek, musim pemanas) pada validasi saja, tanpa membuka data uji dan tanpa mengubah model final. Hasilnya: RMSE validasi tidak membaik di himpunan mana pun.
+
 Susunan ini menggantikan penomoran lama 00 sampai 09 (keputusan penulis, 1 Des 2026). Penyederhanaan 1 Des 2026: bagian yang tidak punya padanan di slide dibuang (statistik deskriptif, nilai ekstrem, keterbatasan skema, catatan penutup, pola harian dan musiman, korelasi, perbandingan antarstasiun, kepekaan *seed*, galat menurut rentang di validasi, dan percobaan memperbaiki *underestimation*). Tabel hasilnya tetap ada di `Hasil/Tabel` tetapi tidak lagi dibuat *notebook* ini. Kode model dan angka yang dipakai bagian lain tidak diubah.
 
 Cara menjalankan ada di `README.md` utama. *Notebook* mencari data di folder Google Drive, lalu `Data/Data Mentah` (dari akar repo atau dari folder ini), dan bila keduanya tidak ada mengunduh repo ini.
