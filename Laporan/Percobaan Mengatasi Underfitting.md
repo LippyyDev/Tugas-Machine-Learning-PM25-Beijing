@@ -1,6 +1,6 @@
 # Percobaan Mengatasi *Underfitting*
 
-Catatan singkat eksplorasi pasca-tahap 6. Semua angka berasal dari keluaran *notebook* (Percobaan 1: sel 87 sampai 95, commit `fcaa9ad` dan `3fc1f07`; Percobaan 2: sel 96 sampai 103; Percobaan 3: sel 104 sampai 111; Percobaan 4: sel 112 sampai 118; Percobaan 5: sel 119 sampai 125). Ini eksplorasi, bukan hasil final. Data uji dan ketiga stasiun uji tidak dibuka.
+Catatan singkat eksplorasi pasca-tahap 6. Semua angka berasal dari keluaran *notebook* (Percobaan 1: sel 87 sampai 95, commit `fcaa9ad` dan `3fc1f07`; Percobaan 2: sel 96 sampai 103; Percobaan 3: sel 104 sampai 111; Percobaan 4: sel 112 sampai 118; Percobaan 5: sel 119 sampai 125; Percobaan 6D di *notebook* terpisah `Eksplorasi Diagnosis Horizon.ipynb`). Ini eksplorasi, bukan hasil final. Data uji dan ketiga stasiun uji tidak dibuka.
 
 ## 1. Latar
 *Learning curve* Ridge (`alpha=1000`) dan *random forest* (`min_samples_leaf=200`) mendatar sejak 50 persen data latih, dengan RMSE validasi sekitar 72,8 sampai 72,9. Pembacaan 6.1 menyebutnya cenderung *underfitting* atau keterbatasan informasi fitur pada horizon 24 jam, dan penyetelan hiperparameter tidak mengubah pola itu.
@@ -147,6 +147,73 @@ Kurva iterasi memperlihatkan kapan "seimbang" berubah menjadi *overfitting*. Kon
 * **Kelemahan utama.** (1) Validasi luar yang sama sudah dipakai berkali-kali, jadi tidak ada angka di sini yang kinerja akhir. (2) Validasi dalam mencakup satu rentang musim dan berbeda jauh dari validasi luar (RMSE dalam sekitar 64 sampai 65 lawan sekitar 73 di luar), sehingga pemilihan berisik, terutama di *fold* 1 yang validasi dalamnya hanya sekitar 8.300 baris. Itu kemungkinan sebab pemilihan bersarang lebih buruk 1,2 sampai 1,6 dibanding konfigurasi tetap (dugaan, belum diuji terpisah). (3) Satu *seed* di grid, jumlah pohon dari validasi dalam dipakai ulang pada data latih yang lebih besar tanpa penyesuaian, dan grid kecil (20, 6, 8 konfigurasi). (4) Tidak diuji pada stasiun uji dan tidak dengan fitur selain F1.
 * **Hasil.** Tidak ada konfigurasi *gradient boosting* yang memenuhi aturan baca perbaikan terhadap Ridge maupun RF, dan tidak ada yang menurunkan RMSE validasi luar di bawah 72,83. Kurva "seimbang" yang dicapai (celah relatif 0,13 sampai 0,2 pada 72,6 sampai 73) setara dengan Ridge, bukan lebih baik. Menaikkan kapasitas hanya melebarkan celah (*overfitting*). Keyakinan tinggi bahwa tuning *gradient boosting* tidak memberi perbaikan di atas sekitar 0,3 µg/m³ pada F1 dan horizon 24 jam, dan sedang untuk efek yang lebih kecil, karena lima *fold* dan satu *seed* tidak cukup untuk menolaknya.
 * **Konsekuensi.** Model final (Ridge 29 fitur, `alpha=1000`) tidak berubah. Berkas: `Notebook/Eksplorasi GB Tertala.ipynb`, `Hasil/Tabel/gb_tabel_*.csv`, `Hasil/Gambar/gb_01_*.png`, `gb_02_*.png`.
+## 6D. Percobaan 6D: diagnosis per horizon dan batas atas
+Pertanyaan: kurva 24 jam yang mendatar pada RMSE sekitar 72,8 itu karena model kurang lentur (*high bias*), atau karena informasi yang tersedia memang tidak cukup (batas informasi)? Percobaan ini tidak mencoba fitur atau model baru untuk menurunkan RMSE. Ia mengukur, memakai tiga diagnosis (D3, D4, D5), dari mana galat 24 jam berasal. Semuanya ada di *notebook* terpisah `Notebook/Eksplorasi Diagnosis Horizon.ipynb` (27 sel, dijalankan bersih dari awal); *notebook* utama tidak disunting. Hanya validasi berurutan (5 *fold*, `TimeSeriesSplit` dengan `gap` sama dengan horizon *h*), 9 stasiun latih. Data uji dan tiga stasiun uji dibuang dari memori sebelum fitur dibuat. Ridge `alpha=1000` dan RF konfigurasi beku 6.2 dipakai apa adanya, **tanpa disetel ulang untuk horizon lain**. Pemeriksaan: fitur F1 identik dengan atau tanpa data sesudah *T* (2 stasiun), dan h=24 mereproduksi Tahap 5 (Ridge 72,83, RF 72,91; `assert` di sel).
+
+**Kelemahan dulu.** (1) Konfigurasi beku dipilih untuk h=24, jadi hasil di horizon lain bukan yang terbaik untuk horizon itu (RF `min_samples_leaf=200` jelas terlalu kasar di h=1). (2) *Fold* tiap horizon sedikit bergeser karena batas jam latih dan `gap` mengikuti *h*, dan sd RMSE antar *fold* besar (3,5 di h=1 sampai 21 di h=48). (3) Validasi yang sama sudah dipakai berkali-kali, jadi ini eksplorasi. (4) D4 dan D5 **bocor secara desain**: nilai pada jam target t+h tidak ada saat prediksi dibuat, hasilnya hanya alat ukur dan tidak boleh dilaporkan sebagai kinerja model. (5) Satu *seed*.
+
+### D3. RMSE dan *learning curve* per horizon
+Fitur F1 (29 fitur, hanya info sampai jam *t*), target PM2.5 pada t+h. *Naive* = PM2.5 jam *t*. *Skill* = 1 dikurangi (RMSE model / RMSE tebakan rata-rata latih) kuadrat, rata-rata per *fold*: fraksi varians yang dijelaskan dibanding tebakan konstan.
+
+| Horizon (jam) | *Naive* | Tebakan rata-rata latih | Ridge latih | Ridge validasi (sd) | Rasio ke *naive* | *Skill* | RF latih | RF validasi (sd) | Rasio ke *naive* | *Skill* |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 19,67 | 81,28 | 21,05 | 19,42 (3,49) | 0,988 | 0,94 | 22,09 | 22,60 (7,33) | 1,149 | 0,92 |
+| 3 | 38,38 | 81,17 | 37,02 | 36,79 (7,84) | 0,959 | 0,79 | 36,59 | 37,96 (10,44) | 0,989 | 0,78 |
+| 6 | 54,48 | 81,07 | 48,92 | 50,36 (11,72) | 0,924 | 0,61 | 46,85 | 50,85 (13,81) | 0,933 | 0,61 |
+| 12 | 71,72 | 81,09 | 59,81 | 63,48 (15,82) | 0,885 | 0,39 | 54,79 | 63,65 (17,64) | 0,888 | 0,39 |
+| 24 | 86,82 | 81,12 | 66,97 | 72,83 (19,38) | 0,839 | 0,20 | 58,56 | 72,91 (19,40) | 0,840 | 0,20 |
+| 48 | 105,03 | 81,31 | 71,89 | 79,38 (20,99) | 0,756 | 0,05 | 60,09 | 81,02 (21,54) | 0,771 | 0,01 |
+
+![RMSE dan rasio terhadap naive menurut horizon](../Hasil/Gambar/x6d_01_rmse_per_horizon.png)
+
+*Gambar 7. RMSE validasi, RMSE latih, dan rasio terhadap* naive *menurut horizon (rata-rata 5* fold*, fitur F1).*
+
+![Learning curve Ridge dan RF per horizon](../Hasil/Gambar/x6d_02_learning_curve_per_horizon.png)
+
+*Gambar 8.* Learning curve *per horizon (rata-rata dan sd antar* fold*, validasi berurutan waktu,* gap *sama dengan horizon).*
+
+Yang tampak: (a) RMSE naik hampir lurus dengan horizon, sedangkan *skill* turun dari 0,94 (h=1) ke 0,20 (h=24) dan 0,05 (h=48, RF 0,01). Pada h=24 model hanya menjelaskan sekitar seperlima varians dibanding tebakan konstan. (b) *Naive* pada h=24 (86,82) bahkan lebih buruk daripada tebakan rata-rata latih (81,12), dan Ridge mengalahkan *naive* di 5 dari 5 *fold* untuk h=3 sampai 48 (4 dari 5 di h=1), sedangkan RF di 5 dari 5 *fold* untuk h=6 sampai 48 (3 dari 5 di h=3 dan 2 dari 5 di h=1). (c) **Kurva mendatar di semua horizon, termasuk h=1 yang sehat**: pada h=1 Ridge sudah mendekati *persistence* dengan RMSE latih dan validasi berdekatan (21,05 lawan 19,42), jadi "mendatar" saja tidak membedakan *underfitting* dari model yang sudah selesai belajar. Aturan 1 (penurunan 50 ke 100 persen melebihi sd selisih) tidak terpenuhi di 11 dari 12 kombinasi, hanya RF h=48 (2,30 lawan sd 1,01). (d) Celah latih-validasi melebar dengan horizon, terutama pada RF (0,51 di h=1, 14,35 di h=24, 20,93 di h=48; celah relatif RF 0,197 di h=24 dan 0,258 di h=48), sedangkan Ridge tetap kecil (5,86 di h=24, 7,49 di h=48). RMSE latih sendiri tinggi di h=24 (66,97 Ridge, 58,56 RF), jadi bukan model yang menghafal.
+
+### D4. Batas atas: cuaca aktual pada jam target (bocor secara desain)
+Ditambahkan kolom CSV pada jam t+h (bukan prakiraan): U1 angin (`WSPM`, sin dan cos arah angin), U2 `TEMP`, `DEWP`, `PRES`, U3 semua itu, U4 U3 ditambah `RAIN`. Ridge dan RF beku, plus satu pemeriksaan *gradient boosting* ringan (`HistGradientBoostingRegressor`, 150 iterasi, tidak disetel). U0 = F1 saja (sama dengan D3, dicek `assert`). Penurunan = RMSE U0 dikurangi RMSE varian, h=24.
+
+| Himpunan | Ridge RMSE (penurunan; sd selisih) | RF RMSE (penurunan; sd selisih) | *Gradient boosting* RMSE (penurunan; sd selisih) |
+|---|---|---|---|
+| U0 F1 saja | 72,83 | 72,91 | 74,26 |
+| U1 + angin t+24 | 69,24 (3,59; 2,74) | 67,90 (5,01; 4,51) | 67,80 (6,47; 3,88) |
+| U2 + `TEMP`, `DEWP`, `PRES` t+24 | 60,60 (12,24; 4,71) | 62,43 (10,49; 6,67) | 59,37 (14,89; 8,45) |
+| U3 + semua cuaca t+24 | 60,36 (12,47; 4,94) | 61,51 (11,40; 7,31) | 59,02 (15,24; 8,89) |
+| U4 + `RAIN` | 60,35 (12,49; 4,94) | 61,55 (11,36; 7,15) | 58,75 (15,51; 8,96) |
+
+Semua varian membaik di 5 dari 5 *fold* untuk ketiga model. Hampir seluruh penurunan datang dari `TEMP`, `DEWP`, `PRES` (U2), angin menambah sedikit, `RAIN` tidak menambah apa pun. *Gradient boosting* tanpa cuaca lebih buruk (74,26) daripada Ridge, jadi model yang lebih lentur dengan F1 saja tidak menurunkan galat.
+
+Penurunan U3 menurut horizon (RMSE F1 dikurangi RMSE F1 ditambah cuaca t+h, Ridge; RF dalam kurung):
+
+| Horizon | 1 | 3 | 6 | 12 | 24 | 48 |
+|---|---|---|---|---|---|---|
+| Penurunan RMSE | 0,09 (0,02) | 1,33 (0,76) | 4,13 (3,10) | 8,61 (7,61) | 12,47 (11,40) | 14,85 (15,30) |
+| Penurunan relatif (%, Ridge) | 0,5 | 3,6 | 8,2 | 13,6 | 17,1 | 18,7 |
+
+![Batas atas cuaca aktual pada h=24 dan learning curve dengan cuaca](../Hasil/Gambar/x6d_03_batas_atas_cuaca.png)
+
+*Gambar 9. Kiri: RMSE validasi h=24 untuk U0 sampai U4 (bocor, bukan model). Kanan:* learning curve *h=24 tanpa (U0) dan dengan (U3) cuaca aktual.*
+
+*Learning curve* h=24 dengan U3: Ridge latih 54,34 dan validasi 60,36 (celah 6,03), RF latih 49,30 dan validasi 61,51 (celah 12,22). Berbeda dari U0, kurva validasi **terus turun** dari 50 ke 100 persen data (Ridge 67,04 ke 60,36, turun 6,68 dengan sd selisih 12,64 sehingga aturan 1 tidak terpenuhi karena satu-dua *fold* tidak stabil; RF 69,14 ke 61,51, turun 7,63 lawan sd 6,78, aturan 1 terpenuhi tipis). Pada U0 penurunannya hanya 1,39 dan 2,62.
+
+### D5. Taksiran galat lantai dari variasi lokal (bocor secara desain)
+Satu-satunya metode yang bisa dipertahankan: untuk tiap stasiun, regresi Ridge (`alpha=1`, satu model per stasiun, dilatih per *fold*) dari PM2.5 **aktual** 8 stasiun latih lain pada jam t+h yang sama, tanpa riwayat PM2.5 stasiun itu sendiri. Bila prakiraan regional sempurna, yang tersisa adalah variasi yang tidak dibagi antar stasiun (sumber lokal, derau sensor). Hasil (rata-rata ± sd antar 5 *fold*; tidak bergantung pada *h* karena memakai nilai jam target): 23,30 ± 5,40 pada h=24, 23,32 pada h=1, 23,39 pada h=6, 23,47 pada h=48. Per stasiun (h=24): terendah 15,89 (Guanyuan), tertinggi 32,34 (Changping) dan 31,45 (Huairou). Menambahkan statistik PM2.5 tetangga (rata-rata, median, minimum, maksimum) pada jam t+24 ke F1 (V1) memberi RMSE 26,94 (Ridge) dan 28,22 (RF); menambah cuaca aktual juga (V3) hampir tidak mengubahnya (26,77 dan 28,14).
+
+![Taksiran galat lantai dibanding model sah](../Hasil/Gambar/x6d_04_taksiran_lantai.png)
+
+*Gambar 10. RMSE validasi* naive*, Ridge F1 yang sah, dan taksiran D5 menurut horizon.*
+
+**Ini bukan lantai galat yang ketat.** Pada h=1 taksiran itu (23,32) justru lebih buruk daripada Ridge F1 yang sah (19,42), karena ia tidak memakai riwayat stasiun sendiri. Jadi 23 paling tepat dibaca sebagai taksiran atas untuk komponen variasi lokal saja. Metode lain (mengacak data latih, kapasitas sangat tinggi) tidak dipakai karena tidak valid sebagai taksiran derau.
+
+### Pembacaan dan keyakinan
+* **Kurva 24 jam dengan F1 terbatas informasi, bukan terbatas kapasitas model** (keyakinan sedang sampai tinggi). Dasarnya empat hal yang searah: model yang lebih lentur dengan F1 tidak membantu (*gradient boosting* tanpa penyetelan 74,26 di sini, yang disetel dengan validasi bersarang pada Percobaan 6A juga tidak mengalahkan Ridge, dan RF Tahap 5 dengan `min_samples_leaf` lebih kecil lebih buruk, 74,32 pada `leaf=10`); celah Ridge kecil (5,86) sehingga bukan *overfitting*; *skill* menurun mulus dengan horizon sampai hampir nol di h=48; dan begitu informasi meteorologi jam target diberikan, RMSE turun 12 sampai 15 µg/m³ di semua model dan kurva validasi kembali turun terhadap jumlah data (pada Ridge penurunan itu tidak stabil antar *fold*). Penurunan terbesar tumbuh dengan horizon (0,09 di h=1 sampai 12,47 di h=24 dan 14,85 di h=48), jadi informasi yang hilang di horizon panjang sebagian besar adalah meteorologi masa depan.
+* **Kurva tidak akan "seimbang pada galat rendah" hanya dengan data CSV.** Kurva Ridge sebenarnya sudah seimbang dalam arti celah kecil (5,86), tetapi pada galat tinggi. Bahkan dengan cuaca aktual yang tidak mungkin diketahui, RMSE hanya turun ke sekitar 59 sampai 62, masih jauh di atas taksiran variasi lokal sekitar 23. Selisih sekitar 36 sampai 39 µg/m³ itu adalah keadaan regional yang tidak tertangkap cuaca jam target maupun model ini (emisi, pengangkutan antar wilayah, proses kimia), atau keterbatasan model yang tidak diuji di sini. Keyakinan sedang, karena hanya tiga keluarga model dan tanpa penyetelan.
+* **Batas atas 12 sampai 15 µg/m³ bersifat optimistis.** Cuaca aktual pada jam yang sama berpasangan langsung dengan PM2.5 jam itu (kelembapan dan titik embun, pelapisan atmosfer), yang tidak sepenuhnya bisa diperoleh dari prakiraan, dan prakiraan nyata punya galat sendiri. Jadi perbaikan yang realistis dari prakiraan cuaca eksternal lebih kecil dari angka ini. Seberapa kecil tidak diuji di sini (butuh data prakiraan di luar CSV, dan itu keputusan penulis, bukan percobaan ini).
+* **Tidak ada klaim bahwa model final boleh memakai fitur t+h.** D4 dan D5 hanya alat ukur. Model final (Ridge 29 fitur, `alpha=1000`) tidak berubah, dan data uji tidak dibuka.
 
 ## 7. Ringkasan perbandingan
 Selisih RMSE validasi terhadap S0 (T0 pada Percobaan 3, nilainya sama dengan S0), dihitung sebagai RMSE S0 dikurangi RMSE himpunan. Tanda positif berarti membaik, negatif berarti memburuk. Angka disalin dari `Hasil/Tabel/x1_tabel_lag_rolling_ringkas.csv`, `x2_tabel_siklik_kalender_ringkas.csv`, `xd_tabel_temp_dewp_ringkas.csv`, `x_musim_tabel_ringkas.csv`, dan `xn_tabel_tetangga_ringkas.csv` (Ridge `alpha=1000`, RF konfigurasi beku 6.2, seed 42, rata-rata 5 *fold*, `gap=24`).
@@ -179,4 +246,7 @@ Catatan tentang dua aturan yang berbeda. Aturan baca perbaikan RMSE (rata-rata s
 * **Keterbatasan:** validasi yang sama sudah dipakai berkali-kali, hiperparameter RF tidak ditala ulang untuk fitur yang lebih banyak, dan hanya satu *seed*. Pada Percobaan 2, hanya tiga kejadian Tahun Baru Imlek ada di data latih, dan kalender hari target (t+24) tidak diuji karena aturan "hanya informasi sampai jam *t*".
 * **Belum diuji:** kalender hari target (t+24) dan `hari_tahun` saja. *Gradient boosting* yang disetel sudah diuji di Percobaan 6A (tidak membaik). TEMP dikurangi DEWP sudah diuji di Percobaan 3. Interaksi musim sudah diuji di Percobaan 4 (hanya dengan `PM2.5`, `TEMP`, `WSPM`, dan batas musim kalender). Fitur stasiun tetangga sudah diuji di Percobaan 5 (hanya PM2.5 tetangga, dan hanya di 9 stasiun latih, belum di stasiun uji).
 * **Status:** semua percobaan ini eksplorasi pada validasi berurutan, bukan hasil final. Data uji tidak dibuka dan tidak dipakai untuk memilih apa pun. Karena validasi yang sama sudah dipakai berkali-kali, selisih kecil tidak boleh dibaca sebagai bukti. Penyebab pasti *underfitting* (dugaan batas informasi fitur pada horizon 24 jam) belum terbukti.
+* **Belum diuji:** kalender hari target (t+24), `hari_tahun` saja, dan *gradient boosting* yang disetel. TEMP dikurangi DEWP sudah diuji di Percobaan 3. Interaksi musim sudah diuji di Percobaan 4 (hanya dengan `PM2.5`, `TEMP`, `WSPM`, dan batas musim kalender). Fitur stasiun tetangga sudah diuji di Percobaan 5 (hanya PM2.5 tetangga, dan hanya di 9 stasiun latih, belum di stasiun uji).
+* **Status:** semua percobaan ini eksplorasi pada validasi berurutan, bukan hasil final. Data uji tidak dibuka dan tidak dipakai untuk memilih apa pun. Karena validasi yang sama sudah dipakai berkali-kali, selisih kecil tidak boleh dibaca sebagai bukti. Penyebab pasti *underfitting* (dugaan batas informasi fitur pada horizon 24 jam) belum terbukti, meskipun bagian 6D memberi dukungan yang searah.
+* **Diagnosis per horizon dan batas atas (bagian 6D):** *skill* model turun dari 0,94 (h=1) ke 0,20 (h=24) dan 0,05 (h=48), dan kurva mendatar di semua horizon termasuk yang sehat, jadi "mendatar" saja bukan bukti *underfitting*. Cuaca aktual pada jam target (bocor secara desain, hanya alat ukur) menurunkan RMSE h=24 dari 72,83 ke 60,36 (Ridge) dan dari 72,91 ke 61,51 (RF), sedangkan model lebih lentur dengan F1 saja tidak membantu. Dugaan batas informasi pada 24 jam kini **didukung** oleh empat bukti yang searah (keyakinan sedang sampai tinggi), tetapi bukan bukti pasti: konfigurasi tidak disetel per horizon dan hanya tiga keluarga model.
 * Model final (Ridge 29 fitur, `alpha=1000`) tidak berubah.

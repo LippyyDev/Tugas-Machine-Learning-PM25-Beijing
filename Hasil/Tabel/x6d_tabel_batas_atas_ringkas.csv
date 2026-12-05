@@ -1,0 +1,16 @@
+model,himpunan,uraian,RMSE validasi,sd antar fold,penurunan vs U0,sd selisih,fold membaik,penurunan relatif (%),per fold
+Ridge,U0,U0 F1 saja,72.8337,19.3816,0.0,0.0,0 dari 5,0.0,+0.0 +0.0 +0.0 +0.0 +0.0
+Ridge,U1,U1 + angin t+h,69.2444,16.9579,3.5892,2.7394,5 dari 5,4.928,+3.4 +0.3 +5.9 +1.6 +6.7
+Ridge,U2,"U2 + TEMP, DEWP, PRES t+h",60.5951,15.2449,12.2386,4.7124,5 dari 5,16.8035,+11.7 +8.4 +16.7 +7.0 +17.4
+Ridge,U3,U3 + semua cuaca t+h,60.3638,14.9968,12.4698,4.9424,5 dari 5,17.121,+12.0 +8.1 +17.0 +7.2 +18.0
+Ridge,U4,U4 + semua cuaca dan RAIN t+h,60.3464,15.0015,12.4873,4.9435,5 dari 5,17.1449,+12.0 +8.1 +17.1 +7.3 +18.0
+Random forest,U0,U0 F1 saja,72.9125,19.3952,0.0,0.0,0 dari 5,0.0,+0.0 +0.0 +0.0 +0.0 +0.0
+Random forest,U1,U1 + angin t+h,67.9027,16.8538,5.0098,4.5133,5 dari 5,6.871,+1.4 +1.7 +7.5 +2.6 +11.8
+Random forest,U2,"U2 + TEMP, DEWP, PRES t+h",62.4264,15.779,10.4861,6.6693,5 dari 5,14.3818,+5.3 +5.4 +15.5 +6.6 +19.7
+Random forest,U3,U3 + semua cuaca t+h,61.5141,15.4995,11.3985,7.3054,5 dari 5,15.6331,+5.8 +5.6 +16.7 +7.3 +21.6
+Random forest,U4,U4 + semua cuaca dan RAIN t+h,61.5547,15.5472,11.3578,7.1513,5 dari 5,15.5774,+5.9 +5.8 +17.0 +7.1 +21.0
+Gradient boosting,U0,U0 F1 saja,74.2629,20.2013,0.0,0.0,0 dari 5,0.0,+0.0 +0.0 +0.0 +0.0 +0.0
+Gradient boosting,U1,U1 + angin t+h,67.797,17.0513,6.4659,3.8832,5 dari 5,8.7068,+6.4 +2.2 +8.6 +3.4 +11.8
+Gradient boosting,U2,"U2 + TEMP, DEWP, PRES t+h",59.368,18.4506,14.8949,8.4536,5 dari 5,20.0569,+6.0 +9.4 +20.6 +11.9 +26.5
+Gradient boosting,U3,U3 + semua cuaca t+h,59.0195,18.5109,15.2434,8.8887,5 dari 5,20.5263,+5.9 +9.3 +21.4 +12.3 +27.4
+Gradient boosting,U4,U4 + semua cuaca dan RAIN t+h,58.7484,18.5257,15.5145,8.9628,5 dari 5,20.8913,+6.1 +9.4 +21.4 +12.8 +27.9

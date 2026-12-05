@@ -3,6 +3,7 @@
 | Berkas | Isi |
 |---|---|
 | `Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb` | *Notebook* utama, tujuh tahap dengan urutan dan judul yang sama seperti presentasi (Slide 2 sampai 8). Tahap 1 sampai 5 hanya memakai data latih, data uji dibuka satu kali di Tahap 6. |
+| `Eksplorasi Diagnosis Horizon.ipynb` | *Notebook* terpisah (27 sel) untuk Percobaan 6D: RMSE dan *learning curve* per horizon (1, 3, 6, 12, 24, 48 jam), batas atas dengan cuaca aktual jam target, dan taksiran variasi lokal. Hanya validasi, data uji dan stasiun uji dibuang dari memori sebelum fitur dibuat. Berdiri sendiri, tidak memakai variabel *notebook* utama. D4 dan D5 bocor secara desain dan hanya alat ukur. |
 
 | Tahap | Slide | Isi singkat |
 |---|---|---|
@@ -33,3 +34,5 @@ Cara menjalankan ada di `README.md` utama. *Notebook* mencari data di folder Goo
 Keluarannya ditulis ke struktur yang sama dengan repo: grafik ke `Hasil/Gambar`, tabel ke `Hasil/Tabel`, fitur ke `Data/Data Olahan`. Di Google Drive, ketiga folder itu dibuat di bawah folder `Dataset PM25 Beijing`. Nama grafik dan tabel diawali `t2_` sampai `t7_`. Awalan itu mengikuti penomoran kerja sebelumnya, jadi `t6_` memuat diagnosis (6.1) dan `t7_` memuat evaluasi final di data uji (6.4) serta analisis kesalahan (Tahap 7).
 
 Berkas fitur yang dibuat: `fitur_latih.csv` (sekitar 77 MB) dan `fitur_uji.csv` (sekitar 27 MB). Keduanya tidak di-*commit* (lihat `.gitignore`). Menjalankan seluruh *notebook* memakan beberapa menit pada 2 inti CPU (eksekusi 1 Des 2026 sekitar 14 menit sebelum penyederhanaan, kini lebih singkat). *Notebook* ini disimpan beserta keluaran selnya dari eksekusi penuh 1 Des 2026 (*Restart & Run All*, tanpa galat), supaya bisa dibaca tanpa menjalankan ulang.
+
+**Tambahan 5 Des 2026 (6D):** `Eksplorasi Diagnosis Horizon.ipynb` dijalankan bersih dari awal (tanpa menyunting *notebook* utama). Lihat bagian 6D di `Laporan/Percobaan Mengatasi Underfitting.md`.

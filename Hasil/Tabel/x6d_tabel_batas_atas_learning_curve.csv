@@ -1,0 +1,5 @@
+model,himpunan,RMSE latih 100%,RMSE validasi 100%,celah,celah relatif,RMSE valid 50%,penurunan 50 ke 100%,sd selisih,aturan 1 (data tambahan membantu),"aturan 2 (celah > 0,2)"
+Ridge,U0,66.9707,72.8337,5.863,0.0805,74.2207,1.3871,1.6017,False,False
+Ridge,U3,54.3363,60.3638,6.0276,0.0999,67.0416,6.6777,12.6398,False,False
+Random forest,U0,58.5614,72.9125,14.3511,0.1968,75.5363,2.6238,2.685,False,False
+Random forest,U3,49.2977,61.5141,12.2164,0.1986,69.1438,7.6298,6.7831,True,False

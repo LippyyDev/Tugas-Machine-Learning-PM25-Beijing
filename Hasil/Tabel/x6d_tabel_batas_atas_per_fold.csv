@@ -1,0 +1,76 @@
+himpunan,model,fold,rmse_valid,jumlah_fitur
+U0 F1 saja,Ridge,1,84.3139,29
+U0 F1 saja,Ridge,2,53.959,29
+U0 F1 saja,Ridge,3,82.4424,29
+U0 F1 saja,Ridge,4,50.2818,29
+U0 F1 saja,Ridge,5,93.1712,29
+U0 F1 saja,Random forest,1,85.5213,29
+U0 F1 saja,Random forest,2,55.3061,29
+U0 F1 saja,Random forest,3,82.2071,29
+U0 F1 saja,Random forest,4,49.0832,29
+U0 F1 saja,Random forest,5,92.4448,29
+U0 F1 saja,Gradient boosting,1,91.1326,29
+U0 F1 saja,Gradient boosting,2,56.783,29
+U0 F1 saja,Gradient boosting,3,81.902,29
+U0 F1 saja,Gradient boosting,4,48.8489,29
+U0 F1 saja,Gradient boosting,5,92.648,29
+U1 + angin t+h,Ridge,1,80.9019,32
+U1 + angin t+h,Ridge,2,53.6513,32
+U1 + angin t+h,Ridge,3,76.5589,32
+U1 + angin t+h,Ridge,4,48.6867,32
+U1 + angin t+h,Ridge,5,86.4234,32
+U1 + angin t+h,Random forest,1,84.1075,32
+U1 + angin t+h,Random forest,2,53.5734,32
+U1 + angin t+h,Random forest,3,74.6883,32
+U1 + angin t+h,Random forest,4,46.4735,32
+U1 + angin t+h,Random forest,5,80.671,32
+U1 + angin t+h,Gradient boosting,1,84.7599,32
+U1 + angin t+h,Gradient boosting,2,54.5938,32
+U1 + angin t+h,Gradient boosting,3,73.2864,32
+U1 + angin t+h,Gradient boosting,4,45.4522,32
+U1 + angin t+h,Gradient boosting,5,80.8927,32
+"U2 + TEMP, DEWP, PRES t+h",Ridge,1,72.6576,32
+"U2 + TEMP, DEWP, PRES t+h",Ridge,2,45.5359,32
+"U2 + TEMP, DEWP, PRES t+h",Ridge,3,65.7059,32
+"U2 + TEMP, DEWP, PRES t+h",Ridge,4,43.2746,32
+"U2 + TEMP, DEWP, PRES t+h",Ridge,5,75.8013,32
+"U2 + TEMP, DEWP, PRES t+h",Random forest,1,80.2446,32
+"U2 + TEMP, DEWP, PRES t+h",Random forest,2,49.87,32
+"U2 + TEMP, DEWP, PRES t+h",Random forest,3,66.7528,32
+"U2 + TEMP, DEWP, PRES t+h",Random forest,4,42.5314,32
+"U2 + TEMP, DEWP, PRES t+h",Random forest,5,72.7329,32
+"U2 + TEMP, DEWP, PRES t+h",Gradient boosting,1,85.1407,32
+"U2 + TEMP, DEWP, PRES t+h",Gradient boosting,2,47.3439,32
+"U2 + TEMP, DEWP, PRES t+h",Gradient boosting,3,61.3306,32
+"U2 + TEMP, DEWP, PRES t+h",Gradient boosting,4,36.9245,32
+"U2 + TEMP, DEWP, PRES t+h",Gradient boosting,5,66.1006,32
+U3 + semua cuaca t+h,Ridge,1,72.3337,35
+U3 + semua cuaca t+h,Ridge,2,45.8157,35
+U3 + semua cuaca t+h,Ridge,3,65.405,35
+U3 + semua cuaca t+h,Ridge,4,43.0663,35
+U3 + semua cuaca t+h,Ridge,5,75.1984,35
+U3 + semua cuaca t+h,Random forest,1,79.6757,35
+U3 + semua cuaca t+h,Random forest,2,49.7166,35
+U3 + semua cuaca t+h,Random forest,3,65.5529,35
+U3 + semua cuaca t+h,Random forest,4,41.7954,35
+U3 + semua cuaca t+h,Random forest,5,70.8297,35
+U3 + semua cuaca t+h,Gradient boosting,1,85.2825,35
+U3 + semua cuaca t+h,Gradient boosting,2,47.4548,35
+U3 + semua cuaca t+h,Gradient boosting,3,60.5275,35
+U3 + semua cuaca t+h,Gradient boosting,4,36.5369,35
+U3 + semua cuaca t+h,Gradient boosting,5,65.2956,35
+U4 + semua cuaca dan RAIN t+h,Ridge,1,72.3399,36
+U4 + semua cuaca dan RAIN t+h,Ridge,2,45.8103,36
+U4 + semua cuaca dan RAIN t+h,Ridge,3,65.3892,36
+U4 + semua cuaca dan RAIN t+h,Ridge,4,43.0264,36
+U4 + semua cuaca dan RAIN t+h,Ridge,5,75.1662,36
+U4 + semua cuaca dan RAIN t+h,Random forest,1,79.6502,36
+U4 + semua cuaca dan RAIN t+h,Random forest,2,49.548,36
+U4 + semua cuaca dan RAIN t+h,Random forest,3,65.2383,36
+U4 + semua cuaca dan RAIN t+h,Random forest,4,41.9386,36
+U4 + semua cuaca dan RAIN t+h,Random forest,5,71.3984,36
+U4 + semua cuaca dan RAIN t+h,Gradient boosting,1,85.0178,36
+U4 + semua cuaca dan RAIN t+h,Gradient boosting,2,47.3974,36
+U4 + semua cuaca dan RAIN t+h,Gradient boosting,3,60.535,36
+U4 + semua cuaca dan RAIN t+h,Gradient boosting,4,36.0578,36
+U4 + semua cuaca dan RAIN t+h,Gradient boosting,5,64.7341,36

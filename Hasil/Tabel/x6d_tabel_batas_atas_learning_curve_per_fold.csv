@@ -1,0 +1,101 @@
+himpunan,model,fold,fraksi,baris_latih,rmse_latih,rmse_valid
+U0 F1 saja,Ridge,1,0.1,4180,30.26,94.9985
+U0 F1 saja,Ridge,1,0.25,10354,41.7533,132.6137
+U0 F1 saja,Ridge,1,0.5,20598,53.5891,87.888
+U0 F1 saja,Ridge,1,0.75,30708,54.5589,102.0942
+U0 F1 saja,Ridge,1,1.0,41123,59.5809,84.3139
+U0 F1 saja,Ridge,2,0.1,8276,88.1834,94.8509
+U0 F1 saja,Ridge,2,0.25,20686,86.7348,89.9049
+U0 F1 saja,Ridge,2,0.5,41525,80.8531,56.4561
+U0 F1 saja,Ridge,2,0.75,62132,73.7872,55.073
+U0 F1 saja,Ridge,2,1.0,82657,71.9159,53.959
+U0 F1 saja,Ridge,3,0.1,12337,38.3305,88.3891
+U0 F1 saja,Ridge,3,0.25,30658,45.9082,88.8199
+U0 F1 saja,Ridge,3,0.5,61519,66.1439,83.3742
+U0 F1 saja,Ridge,3,0.75,92772,66.5137,81.884
+U0 F1 saja,Ridge,3,1.0,123589,66.1751,82.4424
+U0 F1 saja,Ridge,4,0.1,16589,68.6213,53.3458
+U0 F1 saja,Ridge,4,0.25,40866,79.3962,61.1253
+U0 F1 saja,Ridge,4,0.5,81673,67.5857,50.2193
+U0 F1 saja,Ridge,4,0.75,123269,73.0684,50.1695
+U0 F1 saja,Ridge,4,1.0,164464,70.4065,50.2818
+U0 F1 saja,Ridge,5,0.1,20340,50.7914,93.9469
+U0 F1 saja,Ridge,5,0.25,51162,50.6504,93.7308
+U0 F1 saja,Ridge,5,0.5,102196,63.7258,93.1661
+U0 F1 saja,Ridge,5,0.75,153719,67.5423,93.0504
+U0 F1 saja,Ridge,5,1.0,205363,66.7749,93.1712
+U0 F1 saja,Random forest,1,0.1,4180,29.6839,99.9647
+U0 F1 saja,Random forest,1,0.25,10354,38.074,98.8701
+U0 F1 saja,Random forest,1,0.5,20598,46.6983,92.6243
+U0 F1 saja,Random forest,1,0.75,30708,47.0462,86.937
+U0 F1 saja,Random forest,1,1.0,41123,51.1497,85.5213
+U0 F1 saja,Random forest,2,0.1,8276,75.8982,63.884
+U0 F1 saja,Random forest,2,0.25,20686,76.0813,53.8638
+U0 F1 saja,Random forest,2,0.5,41525,69.9679,55.8267
+U0 F1 saja,Random forest,2,0.75,62132,63.7602,54.9505
+U0 F1 saja,Random forest,2,1.0,82657,62.033,55.3061
+U0 F1 saja,Random forest,3,0.1,12337,34.1275,91.4007
+U0 F1 saja,Random forest,3,0.25,30658,40.2713,88.4297
+U0 F1 saja,Random forest,3,0.5,61519,56.8479,84.4237
+U0 F1 saja,Random forest,3,0.75,92772,57.7302,82.8397
+U0 F1 saja,Random forest,3,1.0,123589,58.4217,82.2071
+U0 F1 saja,Random forest,4,0.1,16589,58.3707,53.835
+U0 F1 saja,Random forest,4,0.25,40866,69.9088,58.0536
+U0 F1 saja,Random forest,4,0.5,81673,59.7117,49.6629
+U0 F1 saja,Random forest,4,0.75,123269,64.1547,49.4281
+U0 F1 saja,Random forest,4,1.0,164464,62.3349,49.0832
+U0 F1 saja,Random forest,5,0.1,20340,43.7625,91.3698
+U0 F1 saja,Random forest,5,0.25,51162,43.2715,91.9105
+U0 F1 saja,Random forest,5,0.5,102196,55.1597,95.1442
+U0 F1 saja,Random forest,5,0.75,153719,58.8978,92.6328
+U0 F1 saja,Random forest,5,1.0,205363,58.8677,92.4448
+U3 + semua cuaca t+h,Ridge,1,0.1,4180,28.2183,99.2064
+U3 + semua cuaca t+h,Ridge,1,0.25,10354,35.6,168.5772
+U3 + semua cuaca t+h,Ridge,1,0.5,20598,46.9425,101.4323
+U3 + semua cuaca t+h,Ridge,1,0.75,30708,47.1613,89.1492
+U3 + semua cuaca t+h,Ridge,1,1.0,41123,49.1061,72.3337
+U3 + semua cuaca t+h,Ridge,2,0.1,8276,71.5606,77.4077
+U3 + semua cuaca t+h,Ridge,2,0.25,20686,67.8775,55.7548
+U3 + semua cuaca t+h,Ridge,2,0.5,41525,63.5036,49.5804
+U3 + semua cuaca t+h,Ridge,2,0.75,62132,59.1664,47.0686
+U3 + semua cuaca t+h,Ridge,2,1.0,82657,57.873,45.8157
+U3 + semua cuaca t+h,Ridge,3,0.1,12337,33.8413,103.2285
+U3 + semua cuaca t+h,Ridge,3,0.25,30658,39.7209,89.5967
+U3 + semua cuaca t+h,Ridge,3,0.5,61519,54.3652,66.3629
+U3 + semua cuaca t+h,Ridge,3,0.75,92772,54.0125,64.7903
+U3 + semua cuaca t+h,Ridge,3,1.0,123589,53.8845,65.405
+U3 + semua cuaca t+h,Ridge,4,0.1,16589,55.2653,52.1828
+U3 + semua cuaca t+h,Ridge,4,0.25,40866,61.3162,61.0437
+U3 + semua cuaca t+h,Ridge,4,0.5,81673,54.6625,42.6181
+U3 + semua cuaca t+h,Ridge,4,0.75,123269,58.3285,43.9022
+U3 + semua cuaca t+h,Ridge,4,1.0,164464,56.6369,43.0663
+U3 + semua cuaca t+h,Ridge,5,0.1,20340,42.2885,79.3474
+U3 + semua cuaca t+h,Ridge,5,0.25,51162,40.7492,78.7833
+U3 + semua cuaca t+h,Ridge,5,0.5,102196,51.5761,75.2142
+U3 + semua cuaca t+h,Ridge,5,0.75,153719,54.6403,74.6866
+U3 + semua cuaca t+h,Ridge,5,1.0,205363,54.181,75.1984
+U3 + semua cuaca t+h,Random forest,1,0.1,4180,26.0166,104.8574
+U3 + semua cuaca t+h,Random forest,1,0.25,10354,31.9688,104.1688
+U3 + semua cuaca t+h,Random forest,1,0.5,20598,40.1346,98.8599
+U3 + semua cuaca t+h,Random forest,1,0.75,30708,42.5176,90.0589
+U3 + semua cuaca t+h,Random forest,1,1.0,41123,45.2475,79.6757
+U3 + semua cuaca t+h,Random forest,2,0.1,8276,61.2214,77.3207
+U3 + semua cuaca t+h,Random forest,2,0.25,20686,60.7588,68.851
+U3 + semua cuaca t+h,Random forest,2,0.5,41525,57.4378,54.7296
+U3 + semua cuaca t+h,Random forest,2,0.75,62132,54.1193,49.8992
+U3 + semua cuaca t+h,Random forest,2,1.0,82657,52.5346,49.7166
+U3 + semua cuaca t+h,Random forest,3,0.1,12337,29.8852,98.0691
+U3 + semua cuaca t+h,Random forest,3,0.25,30658,34.2552,96.0784
+U3 + semua cuaca t+h,Random forest,3,0.5,61519,48.7777,72.1307
+U3 + semua cuaca t+h,Random forest,3,0.75,92772,49.388,66.0483
+U3 + semua cuaca t+h,Random forest,3,1.0,123589,49.5284,65.5529
+U3 + semua cuaca t+h,Random forest,4,0.1,16589,48.0815,59.9119
+U3 + semua cuaca t+h,Random forest,4,0.25,40866,53.475,83.091
+U3 + semua cuaca t+h,Random forest,4,0.5,81673,48.8747,43.0855
+U3 + semua cuaca t+h,Random forest,4,0.75,123269,51.5394,43.1765
+U3 + semua cuaca t+h,Random forest,4,1.0,164464,50.7892,41.7954
+U3 + semua cuaca t+h,Random forest,5,0.1,20340,35.4997,95.847
+U3 + semua cuaca t+h,Random forest,5,0.25,51162,37.3022,87.8001
+U3 + semua cuaca t+h,Random forest,5,0.5,102196,45.0195,76.9136
+U3 + semua cuaca t+h,Random forest,5,0.75,153719,48.1156,71.8153
+U3 + semua cuaca t+h,Random forest,5,1.0,205363,48.3887,70.8297

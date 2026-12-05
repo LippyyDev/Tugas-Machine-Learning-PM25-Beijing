@@ -1,0 +1,5 @@
+model,himpunan,RMSE validasi,sd antar fold,RMSE F1,penurunan,sd selisih,fold membaik,penurunan relatif (%)
+Ridge,V1 F1 + statistik tetangga t+24,26.9377,7.267,72.8337,45.896,12.1707,5 dari 5,63.0148
+Random forest,V1 F1 + statistik tetangga t+24,28.2154,8.6647,72.9125,44.6971,10.9926,5 dari 5,61.3024
+Ridge,V3 F1 + tetangga + cuaca t+24,26.7661,7.2222,72.8337,46.0676,12.2182,5 dari 5,63.2504
+Random forest,V3 F1 + tetangga + cuaca t+24,28.1408,8.6362,72.9125,44.7717,11.002,5 dari 5,61.4047
