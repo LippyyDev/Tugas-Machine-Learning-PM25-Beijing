@@ -1,6 +1,6 @@
 # Penelitian Terkait: Peramalan PM2.5 dengan Dataset Beijing Multi-Site
 
-Dicek 5 Des 2026 lewat pencarian web. Hanya penelitian yang memakai *dataset* UCI Beijing Multi-Site Air Quality (12 stasiun, 2013 sampai 2017) yang dimasukkan ke tabel. Angka diambil dari makalah atau halaman sumber, bukan hasil proyek ini. Pembanding proyek: Ridge RMSE 72,83 dan *random forest* 72,91 pada horizon 24 jam dengan validasi berurutan lima *fold*, sedangkan *naive* (*persistence*, nilai jam t dipakai sebagai tebakan t+24) 86,82. RMSE antarpenelitian hanya sebanding bila horizon, pembagian data, dan stasiunnya sama.
+Dicek 5 Des 2026 lewat pencarian web. Hanya penelitian yang memakai *dataset* UCI Beijing Multi-Site Air Quality (12 stasiun, 2013 sampai 2017) yang dimasukkan ke tabel. Angka pada baris [1] sampai [6] diambil dari makalah atau halaman sumber, sedangkan baris terakhir adalah hasil proyek ini sendiri. Pembanding proyek: Ridge RMSE 72,83 dan *random forest* 72,91 pada horizon 24 jam dengan validasi berurutan lima *fold*, sedangkan *naive* (*persistence*, nilai jam t dipakai sebagai tebakan t+24) 86,82. RMSE antarpenelitian hanya sebanding bila horizon, pembagian data, dan stasiunnya sama.
 
 | Rujukan | Horizon | RMSE | Underfitting disebut? | Catatan |
 |---|---|---|---|---|
@@ -10,6 +10,7 @@ Dicek 5 Des 2026 lewat pencarian web. Hanya penelitian yang memakai *dataset* UC
 | [4] Shukla dan Goel 2026 | 1 sampai 24 jam | 24 jam tidak terbaca. Pada 1 jam LSTM 23,81 dan STGNN 27,69 | Tidak | Hanya abstrak. Perbaikan sekitar 17% di 24 jam. Pada 1 jam kedua model justru kalah dari *persistence* (19,61), jadi graf stasiun tidak terbukti membantu |
 | [5] Li dkk. 2022 | 1 sampai 48 jam | 1 langkah 18,90; 13 sampai 18 jam 37,33 | Tidak | Pembagian 80/20 berurutan. Tidak ada angka 24 jam yang terbaca, jadi tidak sebanding |
 | [6] Badouch dan Belhoucine 2026 | 1 jam | Rata-rata 12 stasiun: XGBoost 11,67; GCN+Transformer 15,07 | Tidak | Pembagian berurutan 70/15/15, hanya 1 jam, tanpa *persistence*. Tidak sebanding dengan horizon 24 jam |
+| Penelitian ini (Alif, 2026) | 24 jam | Ridge 72,83; *random forest* 72,91; *naive* 86,82 | Ya, diduga; belum terbukti (lebih mungkin batas informasi) | *Dataset* sama (UCI Beijing Multi-Site). Validasi berurutan `TimeSeriesSplit` 5 *fold* dengan `gap`=24 di 9 stasiun latih. Periode uji dan stasiun berbeda dengan makalah lain, sehingga RMSE tidak sebanding langsung. Ridge 16,1% lebih baik dari *naive* |
 
 ## Daftar pustaka
 
