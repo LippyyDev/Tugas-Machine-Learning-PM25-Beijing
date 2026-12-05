@@ -1,0 +1,5 @@
+varian,RMSE rata-rata,sd antar fold,fold 1,fold 2,fold 3,fold 4,fold 5
+"imputasi median, seed 42",72.888,19.907,85.2,55.394,82.829,47.955,93.064
+"imputasi median, seed 7",73.101,19.924,85.252,55.722,83.045,48.068,93.416
+"imputasi median, seed 123",72.974,19.968,85.198,55.47,82.831,47.975,93.393
+"native NaN (tanpa imputer), early stopping dalam",73.076,20.089,85.812,55.345,82.831,47.988,93.403

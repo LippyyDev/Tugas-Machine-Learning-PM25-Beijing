@@ -1,0 +1,4 @@
+model,RMSE latih 100%,RMSE validasi 100%,celah relatif,turun 50 ke 100%,sd selisih,fold turun,aturan 1,"aturan 2 (celah>0,2)"
+Ridge (alpha=1000),66.971,72.834,0.08,1.387,1.602,3,False,False
+"Random forest (leaf=200, mf=0.33)",58.562,72.912,0.197,2.624,2.685,5,False,False
+LightGBM terpilih,60.369,72.888,0.172,2.578,2.885,5,False,False

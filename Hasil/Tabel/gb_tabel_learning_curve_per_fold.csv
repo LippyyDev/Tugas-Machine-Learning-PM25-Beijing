@@ -1,0 +1,76 @@
+model,fold,fraksi,baris_latih,RMSE latih,RMSE validasi
+LightGBM terpilih,1,0.1,4180,36.475,102.652
+Ridge (alpha=1000),1,0.1,4180,30.26,94.998
+LightGBM terpilih,1,0.25,10354,42.944,100.049
+Ridge (alpha=1000),1,0.25,10354,41.753,132.614
+LightGBM terpilih,1,0.5,20598,50.786,92.23
+Ridge (alpha=1000),1,0.5,20598,53.589,87.888
+LightGBM terpilih,1,0.75,30708,50.683,87.773
+Ridge (alpha=1000),1,0.75,30708,54.559,102.094
+LightGBM terpilih,1,1.0,41123,54.791,85.2
+Ridge (alpha=1000),1,1.0,41123,59.581,84.314
+LightGBM terpilih,2,0.1,8276,98.516,59.913
+Ridge (alpha=1000),2,0.1,8276,88.183,94.851
+LightGBM terpilih,2,0.25,20686,85.339,51.972
+Ridge (alpha=1000),2,0.25,20686,86.735,89.905
+LightGBM terpilih,2,0.5,41525,75.667,55.502
+Ridge (alpha=1000),2,0.5,41525,80.853,56.456
+LightGBM terpilih,2,0.75,62132,67.779,55.326
+Ridge (alpha=1000),2,0.75,62132,73.787,55.073
+LightGBM terpilih,2,1.0,82657,65.368,55.394
+Ridge (alpha=1000),2,1.0,82657,71.916,53.959
+LightGBM terpilih,3,0.1,12337,40.025,90.798
+Ridge (alpha=1000),3,0.1,12337,38.33,88.389
+LightGBM terpilih,3,0.25,30658,45.22,88.324
+Ridge (alpha=1000),3,0.25,30658,45.908,88.82
+LightGBM terpilih,3,0.5,61519,64.205,83.64
+Ridge (alpha=1000),3,0.5,61519,66.144,83.374
+LightGBM terpilih,3,0.75,92772,63.835,82.994
+Ridge (alpha=1000),3,0.75,92772,66.514,81.884
+LightGBM terpilih,3,1.0,123589,63.719,82.829
+Ridge (alpha=1000),3,1.0,123589,66.175,82.442
+LightGBM terpilih,4,0.1,16589,63.413,53.979
+Ridge (alpha=1000),4,0.1,16589,68.621,53.346
+LightGBM terpilih,4,0.25,40866,69.428,61.462
+Ridge (alpha=1000),4,0.25,40866,79.396,61.125
+LightGBM terpilih,4,0.5,81673,58.159,48.972
+Ridge (alpha=1000),4,0.5,81673,67.586,50.219
+LightGBM terpilih,4,0.75,123269,62.085,49.311
+Ridge (alpha=1000),4,0.75,123269,73.068,50.17
+LightGBM terpilih,4,1.0,164464,59.808,47.955
+Ridge (alpha=1000),4,1.0,164464,70.407,50.282
+LightGBM terpilih,5,0.1,20340,47.33,92.234
+Ridge (alpha=1000),5,0.1,20340,50.791,93.947
+LightGBM terpilih,5,0.25,51162,44.507,91.91
+Ridge (alpha=1000),5,0.25,51162,50.65,93.731
+LightGBM terpilih,5,0.5,102196,55.218,96.988
+Ridge (alpha=1000),5,0.5,102196,63.726,93.166
+LightGBM terpilih,5,0.75,153719,58.236,92.628
+Ridge (alpha=1000),5,0.75,153719,67.542,93.05
+LightGBM terpilih,5,1.0,205363,58.157,93.064
+Ridge (alpha=1000),5,1.0,205363,66.775,93.171
+"Random forest (leaf=200, mf=0.33)",1,0.1,4180,29.684,99.965
+"Random forest (leaf=200, mf=0.33)",1,0.25,10354,38.074,98.87
+"Random forest (leaf=200, mf=0.33)",1,0.5,20598,46.698,92.624
+"Random forest (leaf=200, mf=0.33)",1,0.75,30708,47.046,86.937
+"Random forest (leaf=200, mf=0.33)",1,1.0,41123,51.15,85.521
+"Random forest (leaf=200, mf=0.33)",2,0.1,8276,75.898,63.884
+"Random forest (leaf=200, mf=0.33)",2,0.25,20686,76.081,53.864
+"Random forest (leaf=200, mf=0.33)",2,0.5,41525,69.968,55.827
+"Random forest (leaf=200, mf=0.33)",2,0.75,62132,63.76,54.95
+"Random forest (leaf=200, mf=0.33)",2,1.0,82657,62.033,55.306
+"Random forest (leaf=200, mf=0.33)",3,0.1,12337,34.127,91.401
+"Random forest (leaf=200, mf=0.33)",3,0.25,30658,40.271,88.43
+"Random forest (leaf=200, mf=0.33)",3,0.5,61519,56.848,84.424
+"Random forest (leaf=200, mf=0.33)",3,0.75,92772,57.73,82.84
+"Random forest (leaf=200, mf=0.33)",3,1.0,123589,58.422,82.207
+"Random forest (leaf=200, mf=0.33)",4,0.1,16589,58.371,53.835
+"Random forest (leaf=200, mf=0.33)",4,0.25,40866,69.909,58.054
+"Random forest (leaf=200, mf=0.33)",4,0.5,81673,59.712,49.663
+"Random forest (leaf=200, mf=0.33)",4,0.75,123269,64.155,49.428
+"Random forest (leaf=200, mf=0.33)",4,1.0,164464,62.335,49.083
+"Random forest (leaf=200, mf=0.33)",5,0.1,20340,43.762,91.37
+"Random forest (leaf=200, mf=0.33)",5,0.25,51162,43.272,91.911
+"Random forest (leaf=200, mf=0.33)",5,0.5,102196,55.16,95.144
+"Random forest (leaf=200, mf=0.33)",5,0.75,153719,58.898,92.633
+"Random forest (leaf=200, mf=0.33)",5,1.0,205363,58.868,92.445

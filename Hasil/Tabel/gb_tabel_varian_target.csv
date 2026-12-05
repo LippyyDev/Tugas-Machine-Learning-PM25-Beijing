@@ -1,0 +1,5 @@
+varian,RMSE rata-rata,sd antar fold,selisih vs acuan,fold 1,fold 2,fold 3,fold 4,fold 5
+"MSE, target asli (acuan)",72.888,19.907,0.0,85.2,55.394,82.829,47.955,93.064
+"MSE, target log1p",78.691,23.889,-5.803,90.152,59.268,89.35,48.561,106.125
+"MSE, target akar kuadrat",74.38,21.721,-1.492,85.804,56.262,83.862,47.154,98.818
+"Huber (alpha=50), target asli",74.596,21.874,-1.708,87.241,55.474,84.513,47.538,98.214

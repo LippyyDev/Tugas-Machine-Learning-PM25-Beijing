@@ -1,0 +1,6 @@
+fold,konfigurasi,iterasi,RMSE_latih,RMSE_validasi
+1,"nl=4, mc=200, lambda=10",488,49.6258,88.7053
+2,"nl=16, mc=2000, lambda=100",155,65.3718,55.4014
+3,"nl=2, mc=2000, lambda=10",346,66.6865,82.8506
+4,"nl=32, mc=2000, lambda=10",217,62.2652,48.0294
+5,"nl=8, mc=200, lambda=10",843,56.2253,96.6451
