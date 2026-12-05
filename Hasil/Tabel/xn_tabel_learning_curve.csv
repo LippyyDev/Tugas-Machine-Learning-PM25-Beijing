@@ -1,0 +1,43 @@
+,,,RMSE latih,RMSE latih,RMSE validasi,RMSE validasi
+,,,mean,std,mean,std
+model,himpunan,fraksi,,,,
+Random forest,N1 F1 + rata-rata 8 tetangga,0.1,47.12,18.55,79.87,20.27
+Random forest,N1 F1 + rata-rata 8 tetangga,0.25,52.2,17.53,78.42,20.61
+Random forest,N1 F1 + rata-rata 8 tetangga,0.5,56.16,8.18,75.28,21.07
+Random forest,N1 F1 + rata-rata 8 tetangga,0.75,56.9,6.6,73.38,19.73
+Random forest,N1 F1 + rata-rata 8 tetangga,1.0,57.25,4.36,72.94,19.45
+Random forest,N2 F1 + tetangga terdekat,0.1,47.71,18.32,80.59,19.59
+Random forest,N2 F1 + tetangga terdekat,0.25,53.08,17.85,78.26,20.64
+Random forest,N2 F1 + tetangga terdekat,0.5,57.17,8.32,75.53,21.01
+Random forest,N2 F1 + tetangga terdekat,0.75,57.94,6.81,73.6,19.72
+Random forest,N2 F1 + tetangga terdekat,1.0,58.08,4.52,73.08,19.45
+Random forest,N3 F1 + tetangga berkorelasi tertinggi,0.1,47.75,18.36,80.44,19.61
+Random forest,N3 F1 + tetangga berkorelasi tertinggi,0.25,53.05,17.87,78.59,20.86
+Random forest,N3 F1 + tetangga berkorelasi tertinggi,0.5,57.22,8.26,75.56,21.21
+Random forest,N3 F1 + tetangga berkorelasi tertinggi,0.75,57.84,6.72,73.53,19.78
+Random forest,N3 F1 + tetangga berkorelasi tertinggi,1.0,58.11,4.49,72.89,19.29
+Random forest,S0 F1 (29 fitur awal),0.1,48.37,18.91,80.09,20.01
+Random forest,S0 F1 (29 fitur awal),0.25,53.52,18.01,78.23,20.72
+Random forest,S0 F1 (29 fitur awal),0.5,57.68,8.41,75.54,21.29
+Random forest,S0 F1 (29 fitur awal),0.75,58.32,6.92,73.36,19.73
+Random forest,S0 F1 (29 fitur awal),1.0,58.56,4.51,72.91,19.4
+Ridge,N1 F1 + rata-rata 8 tetangga,0.1,55.05,23.4,85.1,18.15
+Ridge,N1 F1 + rata-rata 8 tetangga,0.25,60.63,20.54,93.15,26.75
+Ridge,N1 F1 + rata-rata 8 tetangga,0.5,66.12,9.71,73.88,19.47
+Ridge,N1 F1 + rata-rata 8 tetangga,0.75,66.89,7.65,76.1,22.94
+Ridge,N1 F1 + rata-rata 8 tetangga,1.0,66.79,4.73,72.48,19.29
+Ridge,N2 F1 + tetangga terdekat,0.1,55.12,23.38,85.2,18.03
+Ridge,N2 F1 + tetangga terdekat,0.25,60.8,20.59,93.05,25.9
+Ridge,N2 F1 + tetangga terdekat,0.5,66.28,9.72,74.16,19.48
+Ridge,N2 F1 + tetangga terdekat,0.75,67.01,7.69,76.29,22.86
+Ridge,N2 F1 + tetangga terdekat,1.0,66.9,4.76,72.72,19.31
+Ridge,N3 F1 + tetangga berkorelasi tertinggi,0.1,55.14,23.42,85.19,18.04
+Ridge,N3 F1 + tetangga berkorelasi tertinggi,0.25,60.79,20.59,93.0,25.88
+Ridge,N3 F1 + tetangga berkorelasi tertinggi,0.5,66.29,9.75,74.08,19.44
+Ridge,N3 F1 + tetangga berkorelasi tertinggi,0.75,67.01,7.69,76.3,22.9
+Ridge,N3 F1 + tetangga berkorelasi tertinggi,1.0,66.9,4.76,72.71,19.31
+Ridge,S0 F1 (29 fitur awal),0.1,55.24,23.42,85.11,17.96
+Ridge,S0 F1 (29 fitur awal),0.25,60.89,20.65,93.24,25.56
+Ridge,S0 F1 (29 fitur awal),0.5,66.38,9.77,74.22,19.5
+Ridge,S0 F1 (29 fitur awal),0.75,67.09,7.72,76.45,22.97
+Ridge,S0 F1 (29 fitur awal),1.0,66.97,4.78,72.83,19.38

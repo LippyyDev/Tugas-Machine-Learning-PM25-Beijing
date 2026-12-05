@@ -22,6 +22,8 @@
 
 **Tambahan 5 Des 2026 (3):** bagian "Eksplorasi pasca-tahap 6, percobaan interaksi musim" (XM.1 sampai XM.6, sel 112 sampai 118). Menguji indikator musim, interaksi musim dengan PM2.5, TEMP, WSPM, dan model terpisah per musim pada validasi saja, tanpa membuka data uji dan tanpa mengubah model final. Hasilnya: RMSE validasi tidak membaik di himpunan mana pun, termasuk di musim dingin.
 
+**Tambahan 5 Des 2026 (5):** bagian "Eksplorasi pasca-tahap 6, percobaan fitur stasiun tetangga" (XN.0 sampai XN.6, sel 119 sampai 125). Menguji fitur PM2.5 stasiun tetangga sampai jam *t* (rata-rata 8 tetangga, tetangga terdekat, tetangga berkorelasi tertinggi) pada validasi saja di 9 stasiun latih, tanpa membuka data uji dan stasiun uji, dan tanpa mengubah model final. Hasilnya: hanya Ridge membaik sangat kecil (terbesar 0,35), RF tidak membaik. Catatan desain: fitur ini membutuhkan data tetangga saat inferensi sehingga mengubah makna "stasiun uji tidak pernah terlihat".
+
 Susunan ini menggantikan penomoran lama 00 sampai 09 (keputusan penulis, 1 Des 2026). Penyederhanaan 1 Des 2026: bagian yang tidak punya padanan di slide dibuang (statistik deskriptif, nilai ekstrem, keterbatasan skema, catatan penutup, pola harian dan musiman, korelasi, perbandingan antarstasiun, kepekaan *seed*, galat menurut rentang di validasi, dan percobaan memperbaiki *underestimation*). Tabel hasilnya tetap ada di `Hasil/Tabel` tetapi tidak lagi dibuat *notebook* ini. Kode model dan angka yang dipakai bagian lain tidak diubah.
 
 Cara menjalankan ada di `README.md` utama. *Notebook* mencari data di folder Google Drive, lalu `Data/Data Mentah` (dari akar repo atau dari folder ini), dan bila keduanya tidak ada mengunduh repo ini.

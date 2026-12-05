@@ -1,0 +1,17 @@
+Himpunan,Model,RMSE,RMSE sd antar fold,MAE,RMSE latih,Penurunan RMSE vs S0,sd selisih,Fold lebih baik,Aturan baca terpenuhi,Selisih per fold
+S0 F1 (29 fitur awal),Ridge alpha=1000 (beku),72.834,19.382,54.515,66.971,0.0,0.0,-,-,+0.00 +0.00 +0.00 +0.00 +0.00
+S0 F1 (29 fitur awal),Ridge terbaik grid 5.1 [Ridge (alpha=1000)],72.834,19.382,54.515,66.971,0.0,0.0,-,-,+0.00 +0.00 +0.00 +0.00 +0.00
+S0 F1 (29 fitur awal),Ridge sensitivitas alpha diperluas [Ridge (alpha=10000)],72.521,19.437,54.378,67.188,0.313,0.0,-,-,+0.24 +0.81 +0.05 +0.04 +0.44
+S0 F1 (29 fitur awal),Random forest (beku),72.913,19.395,54.378,58.561,0.0,0.0,-,-,+0.00 +0.00 +0.00 +0.00 +0.00
+N1 F1 + rata-rata 8 tetangga,Ridge alpha=1000 (beku),72.485,19.289,54.271,66.788,0.349,0.191,5 dari 5,True,+0.23 +0.23 +0.27 +0.34 +0.68
+N1 F1 + rata-rata 8 tetangga,Ridge terbaik grid 5.1 [Ridge (alpha=1000)],72.485,19.289,54.271,66.788,0.349,0.191,5 dari 5,True,+0.23 +0.23 +0.27 +0.34 +0.68
+N1 F1 + rata-rata 8 tetangga,Ridge sensitivitas alpha diperluas [Ridge (alpha=10000)],72.225,19.371,54.164,67.032,0.609,0.363,5 dari 5,True,+0.39 +1.01 +0.30 +0.34 +1.00
+N1 F1 + rata-rata 8 tetangga,Random forest (beku),72.944,19.445,54.307,57.245,-0.031,0.271,3 dari 5,False,-0.25 +0.05 -0.36 +0.10 +0.31
+N2 F1 + tetangga terdekat,Ridge alpha=1000 (beku),72.719,19.309,54.439,66.896,0.115,0.117,5 dari 5,False,+0.11 +0.08 +0.03 +0.04 +0.32
+N2 F1 + tetangga terdekat,Ridge terbaik grid 5.1 [Ridge (alpha=1000)],72.719,19.309,54.439,66.896,0.115,0.117,5 dari 5,False,+0.11 +0.08 +0.03 +0.04 +0.32
+N2 F1 + tetangga terdekat,Ridge sensitivitas alpha diperluas [Ridge (alpha=10000)],72.4,19.375,54.294,67.122,0.434,0.373,5 dari 5,True,+0.33 +0.90 +0.10 +0.10 +0.75
+N2 F1 + tetangga terdekat,Random forest (beku),73.08,19.453,54.514,58.077,-0.168,0.298,1 dari 5,False,-0.45 -0.05 -0.50 -0.04 +0.20
+N3 F1 + tetangga berkorelasi tertinggi,Ridge alpha=1000 (beku),72.705,19.314,54.424,66.896,0.128,0.107,5 dari 5,True,+0.09 +0.06 +0.08 +0.09 +0.32
+N3 F1 + tetangga berkorelasi tertinggi,Ridge terbaik grid 5.1 [Ridge (alpha=1000)],72.705,19.314,54.424,66.896,0.128,0.107,5 dari 5,True,+0.09 +0.06 +0.08 +0.09 +0.32
+N3 F1 + tetangga berkorelasi tertinggi,Ridge sensitivitas alpha diperluas [Ridge (alpha=10000)],72.395,19.381,54.286,67.115,0.439,0.344,5 dari 5,True,+0.33 +0.87 +0.13 +0.13 +0.73
+N3 F1 + tetangga berkorelasi tertinggi,Random forest (beku),72.89,19.29,54.38,58.108,0.023,0.224,3 dari 5,False,+0.08 +0.07 -0.22 -0.16 +0.35

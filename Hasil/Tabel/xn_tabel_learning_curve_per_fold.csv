@@ -1,0 +1,201 @@
+himpunan,model,fold,fraksi,baris_latih,RMSE latih,RMSE validasi
+S0 F1 (29 fitur awal),Ridge,1,0.1,4180,30.26,94.998
+S0 F1 (29 fitur awal),Ridge,1,0.25,10354,41.753,132.614
+S0 F1 (29 fitur awal),Ridge,1,0.5,20598,53.589,87.888
+S0 F1 (29 fitur awal),Ridge,1,0.75,30708,54.559,102.094
+S0 F1 (29 fitur awal),Ridge,1,1.0,41123,59.581,84.314
+S0 F1 (29 fitur awal),Random forest,1,0.1,4180,29.684,99.965
+S0 F1 (29 fitur awal),Random forest,1,0.25,10354,38.074,98.87
+S0 F1 (29 fitur awal),Random forest,1,0.5,20598,46.698,92.624
+S0 F1 (29 fitur awal),Random forest,1,0.75,30708,47.046,86.937
+S0 F1 (29 fitur awal),Random forest,1,1.0,41123,51.15,85.521
+S0 F1 (29 fitur awal),Ridge,2,0.1,8276,88.183,94.851
+S0 F1 (29 fitur awal),Ridge,2,0.25,20686,86.735,89.905
+S0 F1 (29 fitur awal),Ridge,2,0.5,41525,80.853,56.456
+S0 F1 (29 fitur awal),Ridge,2,0.75,62132,73.787,55.073
+S0 F1 (29 fitur awal),Ridge,2,1.0,82657,71.916,53.959
+S0 F1 (29 fitur awal),Random forest,2,0.1,8276,75.898,63.884
+S0 F1 (29 fitur awal),Random forest,2,0.25,20686,76.081,53.864
+S0 F1 (29 fitur awal),Random forest,2,0.5,41525,69.968,55.827
+S0 F1 (29 fitur awal),Random forest,2,0.75,62132,63.76,54.95
+S0 F1 (29 fitur awal),Random forest,2,1.0,82657,62.033,55.306
+S0 F1 (29 fitur awal),Ridge,3,0.1,12337,38.33,88.389
+S0 F1 (29 fitur awal),Ridge,3,0.25,30658,45.908,88.82
+S0 F1 (29 fitur awal),Ridge,3,0.5,61519,66.144,83.374
+S0 F1 (29 fitur awal),Ridge,3,0.75,92772,66.514,81.884
+S0 F1 (29 fitur awal),Ridge,3,1.0,123589,66.175,82.442
+S0 F1 (29 fitur awal),Random forest,3,0.1,12337,34.127,91.401
+S0 F1 (29 fitur awal),Random forest,3,0.25,30658,40.271,88.43
+S0 F1 (29 fitur awal),Random forest,3,0.5,61519,56.848,84.424
+S0 F1 (29 fitur awal),Random forest,3,0.75,92772,57.73,82.84
+S0 F1 (29 fitur awal),Random forest,3,1.0,123589,58.422,82.207
+S0 F1 (29 fitur awal),Ridge,4,0.1,16589,68.621,53.346
+S0 F1 (29 fitur awal),Ridge,4,0.25,40866,79.396,61.125
+S0 F1 (29 fitur awal),Ridge,4,0.5,81673,67.586,50.219
+S0 F1 (29 fitur awal),Ridge,4,0.75,123269,73.068,50.17
+S0 F1 (29 fitur awal),Ridge,4,1.0,164464,70.407,50.282
+S0 F1 (29 fitur awal),Random forest,4,0.1,16589,58.371,53.835
+S0 F1 (29 fitur awal),Random forest,4,0.25,40866,69.909,58.054
+S0 F1 (29 fitur awal),Random forest,4,0.5,81673,59.712,49.663
+S0 F1 (29 fitur awal),Random forest,4,0.75,123269,64.155,49.428
+S0 F1 (29 fitur awal),Random forest,4,1.0,164464,62.335,49.083
+S0 F1 (29 fitur awal),Ridge,5,0.1,20340,50.791,93.947
+S0 F1 (29 fitur awal),Ridge,5,0.25,51162,50.65,93.731
+S0 F1 (29 fitur awal),Ridge,5,0.5,102196,63.726,93.166
+S0 F1 (29 fitur awal),Ridge,5,0.75,153719,67.542,93.05
+S0 F1 (29 fitur awal),Ridge,5,1.0,205363,66.775,93.171
+S0 F1 (29 fitur awal),Random forest,5,0.1,20340,43.762,91.37
+S0 F1 (29 fitur awal),Random forest,5,0.25,51162,43.272,91.911
+S0 F1 (29 fitur awal),Random forest,5,0.5,102196,55.16,95.144
+S0 F1 (29 fitur awal),Random forest,5,0.75,153719,58.898,92.633
+S0 F1 (29 fitur awal),Random forest,5,1.0,205363,58.868,92.445
+N1 F1 + rata-rata 8 tetangga,Ridge,1,0.1,4180,30.138,95.872
+N1 F1 + rata-rata 8 tetangga,Ridge,1,0.25,10354,41.604,134.676
+N1 F1 + rata-rata 8 tetangga,Ridge,1,0.5,20598,53.539,87.858
+N1 F1 + rata-rata 8 tetangga,Ridge,1,0.75,30708,54.507,101.891
+N1 F1 + rata-rata 8 tetangga,Ridge,1,1.0,41123,59.513,84.085
+N1 F1 + rata-rata 8 tetangga,Random forest,1,0.1,4180,29.374,100.479
+N1 F1 + rata-rata 8 tetangga,Random forest,1,0.25,10354,37.434,99.637
+N1 F1 + rata-rata 8 tetangga,Random forest,1,0.5,20598,45.556,92.14
+N1 F1 + rata-rata 8 tetangga,Random forest,1,0.75,30708,46.185,86.681
+N1 F1 + rata-rata 8 tetangga,Random forest,1,1.0,41123,50.12,85.771
+N1 F1 + rata-rata 8 tetangga,Ridge,2,0.1,8276,88.056,94.793
+N1 F1 + rata-rata 8 tetangga,Ridge,2,0.25,20686,86.347,89.874
+N1 F1 + rata-rata 8 tetangga,Ridge,2,0.5,41525,80.605,56.19
+N1 F1 + rata-rata 8 tetangga,Ridge,2,0.75,62132,73.629,54.849
+N1 F1 + rata-rata 8 tetangga,Ridge,2,1.0,82657,71.75,53.733
+N1 F1 + rata-rata 8 tetangga,Random forest,2,0.1,8276,74.635,62.674
+N1 F1 + rata-rata 8 tetangga,Random forest,2,0.25,20686,74.442,53.765
+N1 F1 + rata-rata 8 tetangga,Random forest,2,0.5,41525,68.144,56.238
+N1 F1 + rata-rata 8 tetangga,Random forest,2,0.75,62132,62.28,55.454
+N1 F1 + rata-rata 8 tetangga,Random forest,2,1.0,82657,60.718,55.26
+N1 F1 + rata-rata 8 tetangga,Ridge,3,0.1,12337,38.311,88.199
+N1 F1 + rata-rata 8 tetangga,Ridge,3,0.25,30658,45.812,88.248
+N1 F1 + rata-rata 8 tetangga,Ridge,3,0.5,61519,65.879,83.076
+N1 F1 + rata-rata 8 tetangga,Ridge,3,0.75,92772,66.304,81.615
+N1 F1 + rata-rata 8 tetangga,Ridge,3,1.0,123589,65.997,82.17
+N1 F1 + rata-rata 8 tetangga,Random forest,3,0.1,12337,33.372,91.285
+N1 F1 + rata-rata 8 tetangga,Random forest,3,0.25,30658,39.315,88.283
+N1 F1 + rata-rata 8 tetangga,Random forest,3,0.5,61519,55.168,84.342
+N1 F1 + rata-rata 8 tetangga,Random forest,3,0.75,92772,56.357,83.209
+N1 F1 + rata-rata 8 tetangga,Random forest,3,1.0,123589,56.959,82.568
+N1 F1 + rata-rata 8 tetangga,Ridge,4,0.1,16589,68.398,53.059
+N1 F1 + rata-rata 8 tetangga,Ridge,4,0.25,40866,79.059,59.933
+N1 F1 + rata-rata 8 tetangga,Ridge,4,0.5,81673,67.24,49.817
+N1 F1 + rata-rata 8 tetangga,Ridge,4,0.75,123269,72.772,49.773
+N1 F1 + rata-rata 8 tetangga,Ridge,4,1.0,164464,70.166,49.943
+N1 F1 + rata-rata 8 tetangga,Random forest,4,0.1,16589,56.459,53.983
+N1 F1 + rata-rata 8 tetangga,Random forest,4,0.25,40866,67.869,59.048
+N1 F1 + rata-rata 8 tetangga,Random forest,4,0.5,81673,58.24,49.212
+N1 F1 + rata-rata 8 tetangga,Random forest,4,0.75,123269,62.4,49.014
+N1 F1 + rata-rata 8 tetangga,Random forest,4,1.0,164464,60.847,48.982
+N1 F1 + rata-rata 8 tetangga,Ridge,5,0.1,20340,50.354,93.57
+N1 F1 + rata-rata 8 tetangga,Ridge,5,0.25,51162,50.351,93.015
+N1 F1 + rata-rata 8 tetangga,Ridge,5,0.5,102196,63.319,92.452
+N1 F1 + rata-rata 8 tetangga,Ridge,5,0.75,153719,67.223,92.349
+N1 F1 + rata-rata 8 tetangga,Ridge,5,1.0,205363,66.513,92.49
+N1 F1 + rata-rata 8 tetangga,Random forest,5,0.1,20340,41.781,90.925
+N1 F1 + rata-rata 8 tetangga,Random forest,5,0.25,51162,41.946,91.378
+N1 F1 + rata-rata 8 tetangga,Random forest,5,0.5,102196,53.681,94.458
+N1 F1 + rata-rata 8 tetangga,Random forest,5,0.75,153719,57.256,92.561
+N1 F1 + rata-rata 8 tetangga,Random forest,5,1.0,205363,57.582,92.139
+N2 F1 + tetangga terdekat,Ridge,1,0.1,4180,30.141,95.55
+N2 F1 + tetangga terdekat,Ridge,1,0.25,10354,41.692,133.16
+N2 F1 + tetangga terdekat,Ridge,1,0.5,20598,53.566,88.016
+N2 F1 + tetangga terdekat,Ridge,1,0.75,30708,54.529,101.812
+N2 F1 + tetangga terdekat,Ridge,1,1.0,41123,59.553,84.201
+N2 F1 + tetangga terdekat,Random forest,1,0.1,4180,29.555,100.035
+N2 F1 + tetangga terdekat,Random forest,1,0.25,10354,37.838,99.342
+N2 F1 + tetangga terdekat,Random forest,1,0.5,20598,46.142,92.352
+N2 F1 + tetangga terdekat,Random forest,1,0.75,30708,46.765,87.271
+N2 F1 + tetangga terdekat,Random forest,1,1.0,41123,50.644,85.968
+N2 F1 + tetangga terdekat,Ridge,2,0.1,8276,88.041,94.856
+N2 F1 + tetangga terdekat,Ridge,2,0.25,20686,86.497,89.089
+N2 F1 + tetangga terdekat,Ridge,2,0.5,41525,80.703,56.367
+N2 F1 + tetangga terdekat,Ridge,2,0.75,62132,73.702,54.986
+N2 F1 + tetangga terdekat,Ridge,2,1.0,82657,71.825,53.884
+N2 F1 + tetangga terdekat,Random forest,2,0.1,8276,74.348,66.012
+N2 F1 + tetangga terdekat,Random forest,2,0.25,20686,75.532,54.037
+N2 F1 + tetangga terdekat,Random forest,2,0.5,41525,69.179,56.44
+N2 F1 + tetangga terdekat,Random forest,2,0.75,62132,63.236,55.534
+N2 F1 + tetangga terdekat,Random forest,2,1.0,82657,61.503,55.359
+N2 F1 + tetangga terdekat,Ridge,3,0.1,12337,38.314,88.347
+N2 F1 + tetangga terdekat,Ridge,3,0.25,30658,45.88,88.679
+N2 F1 + tetangga terdekat,Ridge,3,0.5,61519,66.007,83.367
+N2 F1 + tetangga terdekat,Ridge,3,0.75,92772,66.408,81.863
+N2 F1 + tetangga terdekat,Ridge,3,1.0,123589,66.089,82.413
+N2 F1 + tetangga terdekat,Random forest,3,0.1,12337,33.758,91.695
+N2 F1 + tetangga terdekat,Random forest,3,0.25,30658,40.151,88.145
+N2 F1 + tetangga terdekat,Random forest,3,0.5,61519,56.242,84.381
+N2 F1 + tetangga terdekat,Random forest,3,0.75,92772,57.433,83.171
+N2 F1 + tetangga terdekat,Random forest,3,1.0,123589,57.932,82.706
+N2 F1 + tetangga terdekat,Ridge,4,0.1,16589,68.386,53.339
+N2 F1 + tetangga terdekat,Ridge,4,0.25,40866,79.326,60.806
+N2 F1 + tetangga terdekat,Ridge,4,0.5,81673,67.494,50.168
+N2 F1 + tetangga terdekat,Ridge,4,0.75,123269,72.966,50.117
+N2 F1 + tetangga terdekat,Ridge,4,1.0,164464,70.32,50.241
+N2 F1 + tetangga terdekat,Random forest,4,0.1,16589,57.266,53.981
+N2 F1 + tetangga terdekat,Random forest,4,0.25,40866,69.252,58.269
+N2 F1 + tetangga terdekat,Random forest,4,0.5,81673,59.403,49.664
+N2 F1 + tetangga terdekat,Random forest,4,0.75,123269,63.603,49.38
+N2 F1 + tetangga terdekat,Random forest,4,1.0,164464,61.877,49.127
+N2 F1 + tetangga terdekat,Ridge,5,0.1,20340,50.711,93.895
+N2 F1 + tetangga terdekat,Ridge,5,0.25,51162,50.6,93.525
+N2 F1 + tetangga terdekat,Ridge,5,0.5,102196,63.648,92.858
+N2 F1 + tetangga terdekat,Ridge,5,0.75,153719,67.441,92.693
+N2 F1 + tetangga terdekat,Ridge,5,1.0,205363,66.694,92.856
+N2 F1 + tetangga terdekat,Random forest,5,0.1,20340,43.628,91.221
+N2 F1 + tetangga terdekat,Random forest,5,0.25,51162,42.606,91.5
+N2 F1 + tetangga terdekat,Random forest,5,0.5,102196,54.897,94.8
+N2 F1 + tetangga terdekat,Random forest,5,0.75,153719,58.654,92.66
+N2 F1 + tetangga terdekat,Random forest,5,1.0,205363,58.43,92.241
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,1,0.1,4180,30.143,95.417
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,1,0.25,10354,41.703,132.875
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,1,0.5,20598,53.571,87.859
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,1,0.75,30708,54.524,101.914
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,1,1.0,41123,59.548,84.221
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,1,0.1,4180,29.524,100.023
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,1,0.25,10354,37.637,99.922
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,1,0.5,20598,46.305,92.357
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,1,0.75,30708,46.81,87.245
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,1,1.0,41123,50.658,85.443
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,2,0.1,8276,88.174,95.069
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,2,0.25,20686,86.604,89.633
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,2,0.5,41525,80.769,56.354
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,2,0.75,62132,73.718,54.997
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,2,1.0,82657,71.838,53.902
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,2,0.1,8276,74.483,65.741
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,2,0.25,20686,75.465,54.148
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,2,0.5,41525,69.18,56.187
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,2,0.75,62132,63.025,55.403
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,2,1.0,82657,61.446,55.238
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,3,0.1,12337,38.307,88.43
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,3,0.25,30658,45.88,88.535
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,3,0.5,61519,66.073,83.262
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,3,0.75,92772,66.444,81.803
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,3,1.0,123589,66.114,82.358
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,3,0.1,12337,33.85,91.295
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,3,0.25,30658,40.153,88.205
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,3,0.5,61519,56.464,84.311
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,3,0.75,92772,57.388,83.279
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,3,1.0,123589,58.013,82.427
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,4,0.1,16589,68.363,53.308
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,4,0.25,40866,79.207,60.489
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,4,0.5,81673,67.444,50.121
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,4,0.75,123269,72.937,50.06
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,4,1.0,164464,70.295,50.192
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,4,0.1,16589,57.292,53.904
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,4,0.25,40866,69.278,58.382
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,4,0.5,81673,59.311,49.604
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,4,0.75,123269,63.463,49.2
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,4,1.0,164464,61.831,49.242
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,5,0.1,20340,50.717,93.733
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,5,0.25,51162,50.578,93.48
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,5,0.5,102196,63.596,92.78
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,5,0.75,153719,67.433,92.703
+N3 F1 + tetangga berkorelasi tertinggi,Ridge,5,1.0,205363,66.686,92.853
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,5,0.1,20340,43.589,91.23
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,5,0.25,51162,42.703,92.269
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,5,0.5,102196,54.843,95.351
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,5,0.75,153719,58.495,92.532
+N3 F1 + tetangga berkorelasi tertinggi,Random forest,5,1.0,205363,58.594,92.099

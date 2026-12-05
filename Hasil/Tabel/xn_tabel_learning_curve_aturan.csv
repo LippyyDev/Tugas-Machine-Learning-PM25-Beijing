@@ -1,0 +1,9 @@
+Model,Himpunan,RMSE latih 100%,RMSE validasi 100%,Celah (validasi - latih),Celah relatif,Celah terkecil-terbesar antar fold,RMSE valid. 50%,Penurunan 50 ke 100%,sd selisih,Fold turun,Aturan 1 (data tambahan membantu),"Aturan 2 (celah > 0,2)"
+Ridge,S0,66.971,72.834,5.863,0.08,-20.1 sampai 26.4,74.221,1.387,1.602,3 dari 5,False,False
+Ridge,N1,66.788,72.485,5.697,0.079,-20.2 sampai 26.0,73.879,1.394,1.687,3 dari 5,False,False
+Ridge,N2,66.896,72.719,5.823,0.08,-20.1 sampai 26.2,74.155,1.436,1.682,4 dari 5,False,False
+Ridge,N3,66.896,72.705,5.809,0.08,-20.1 sampai 26.2,74.075,1.37,1.635,3 dari 5,False,False
+Random forest,S0,58.561,72.913,14.351,0.197,-13.3 sampai 34.4,75.536,2.624,2.685,5 dari 5,False,False
+Random forest,N1,57.245,72.944,15.699,0.215,-11.9 sampai 35.7,75.278,2.334,2.391,5 dari 5,False,True
+Random forest,N2,58.077,73.08,15.003,0.205,-12.8 sampai 35.3,75.527,2.447,2.325,5 dari 5,True,True
+Random forest,N3,58.108,72.89,14.781,0.203,-12.6 sampai 34.8,75.562,2.672,2.61,5 dari 5,True,True
