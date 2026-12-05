@@ -1,0 +1,11 @@
+Himpunan,Model,fold,selisih per fold (positif = lebih baik),rata-rata
+M1,Ridge,3 5,-0.58 -2.54,-1.562
+M1,Random forest,3 5,-0.87 -0.10,-0.483
+M2,Ridge,3 5,-1.01 -2.75,-1.882
+M2,Random forest,3 5,-1.53 -0.56,-1.043
+M3,Ridge,3 5,-0.36 -2.28,-1.317
+M3,Random forest,3 5,-1.01 -0.31,-0.662
+M4,Ridge,3 5,-0.76 -2.42,-1.59
+M4,Random forest,3 5,-1.26 -0.24,-0.747
+P,Ridge,3 5,-3.43 -3.56,-3.496
+P,Random forest,3 5,-3.17 -1.62,-2.397

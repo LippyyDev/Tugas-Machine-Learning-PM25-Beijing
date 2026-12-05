@@ -1,0 +1,201 @@
+himpunan,model,fold,fraksi,baris_latih,RMSE latih,RMSE validasi
+S0 F1 (29 fitur awal),Ridge,1,0.1,4180,30.26,94.998
+S0 F1 (29 fitur awal),Ridge,1,0.25,10354,41.753,132.614
+S0 F1 (29 fitur awal),Ridge,1,0.5,20598,53.589,87.888
+S0 F1 (29 fitur awal),Ridge,1,0.75,30708,54.559,102.094
+S0 F1 (29 fitur awal),Ridge,1,1.0,41123,59.581,84.314
+S0 F1 (29 fitur awal),Random forest,1,0.1,4180,29.684,99.965
+S0 F1 (29 fitur awal),Random forest,1,0.25,10354,38.074,98.87
+S0 F1 (29 fitur awal),Random forest,1,0.5,20598,46.698,92.624
+S0 F1 (29 fitur awal),Random forest,1,0.75,30708,47.046,86.937
+S0 F1 (29 fitur awal),Random forest,1,1.0,41123,51.15,85.521
+M2 M1 + musim x PM2.5,Ridge,1,0.1,4180,29.603,98.345
+M2 M1 + musim x PM2.5,Ridge,1,0.25,10354,41.633,136.289
+M2 M1 + musim x PM2.5,Ridge,1,0.5,20598,53.401,96.04
+M2 M1 + musim x PM2.5,Ridge,1,0.75,30708,54.11,99.531
+M2 M1 + musim x PM2.5,Ridge,1,1.0,41123,58.624,86.242
+M2 M1 + musim x PM2.5,Random forest,1,0.1,4180,29.75,101.508
+M2 M1 + musim x PM2.5,Random forest,1,0.25,10354,37.684,98.647
+M2 M1 + musim x PM2.5,Random forest,1,0.5,20598,46.428,93.531
+M2 M1 + musim x PM2.5,Random forest,1,0.75,30708,46.816,89.23
+M2 M1 + musim x PM2.5,Random forest,1,1.0,41123,50.649,85.741
+"M3 M1 + musim x TEMP, WSPM",Ridge,1,0.1,4180,30.191,97.046
+"M3 M1 + musim x TEMP, WSPM",Ridge,1,0.25,10354,41.651,128.298
+"M3 M1 + musim x TEMP, WSPM",Ridge,1,0.5,20598,53.564,87.485
+"M3 M1 + musim x TEMP, WSPM",Ridge,1,0.75,30708,54.237,93.795
+"M3 M1 + musim x TEMP, WSPM",Ridge,1,1.0,41123,58.765,84.052
+"M3 M1 + musim x TEMP, WSPM",Random forest,1,0.1,4180,29.706,99.868
+"M3 M1 + musim x TEMP, WSPM",Random forest,1,0.25,10354,37.74,99.233
+"M3 M1 + musim x TEMP, WSPM",Random forest,1,0.5,20598,46.565,92.582
+"M3 M1 + musim x TEMP, WSPM",Random forest,1,0.75,30708,47.053,87.611
+"M3 M1 + musim x TEMP, WSPM",Random forest,1,1.0,41123,50.879,85.898
+M4 M1 + semua interaksi,Ridge,1,0.1,4180,29.569,98.501
+M4 M1 + semua interaksi,Ridge,1,0.25,10354,41.526,130.833
+M4 M1 + semua interaksi,Ridge,1,0.5,20598,53.373,93.367
+M4 M1 + semua interaksi,Ridge,1,0.75,30708,54.053,99.633
+M4 M1 + semua interaksi,Ridge,1,1.0,41123,58.608,86.29
+M4 M1 + semua interaksi,Random forest,1,0.1,4180,29.621,101.524
+M4 M1 + semua interaksi,Random forest,1,0.25,10354,37.588,98.769
+M4 M1 + semua interaksi,Random forest,1,0.5,20598,46.432,92.935
+M4 M1 + semua interaksi,Random forest,1,0.75,30708,46.902,88.8
+M4 M1 + semua interaksi,Random forest,1,1.0,41123,50.494,86.015
+S0 F1 (29 fitur awal),Ridge,2,0.1,8276,88.183,94.851
+S0 F1 (29 fitur awal),Ridge,2,0.25,20686,86.735,89.905
+S0 F1 (29 fitur awal),Ridge,2,0.5,41525,80.853,56.456
+S0 F1 (29 fitur awal),Ridge,2,0.75,62132,73.787,55.073
+S0 F1 (29 fitur awal),Ridge,2,1.0,82657,71.916,53.959
+S0 F1 (29 fitur awal),Random forest,2,0.1,8276,75.898,63.884
+S0 F1 (29 fitur awal),Random forest,2,0.25,20686,76.081,53.864
+S0 F1 (29 fitur awal),Random forest,2,0.5,41525,69.968,55.827
+S0 F1 (29 fitur awal),Random forest,2,0.75,62132,63.76,54.95
+S0 F1 (29 fitur awal),Random forest,2,1.0,82657,62.033,55.306
+M2 M1 + musim x PM2.5,Ridge,2,0.1,8276,82.841,80.218
+M2 M1 + musim x PM2.5,Ridge,2,0.25,20686,85.663,63.736
+M2 M1 + musim x PM2.5,Ridge,2,0.5,41525,79.793,58.238
+M2 M1 + musim x PM2.5,Ridge,2,0.75,62132,72.735,54.281
+M2 M1 + musim x PM2.5,Ridge,2,1.0,82657,70.842,54.158
+M2 M1 + musim x PM2.5,Random forest,2,0.1,8276,71.629,63.664
+M2 M1 + musim x PM2.5,Random forest,2,0.25,20686,74.088,55.463
+M2 M1 + musim x PM2.5,Random forest,2,0.5,41525,68.213,56.273
+M2 M1 + musim x PM2.5,Random forest,2,0.75,62132,62.464,55.789
+M2 M1 + musim x PM2.5,Random forest,2,1.0,82657,61.3,55.417
+"M3 M1 + musim x TEMP, WSPM",Ridge,2,0.1,8276,82.384,72.803
+"M3 M1 + musim x TEMP, WSPM",Ridge,2,0.25,20686,85.721,63.116
+"M3 M1 + musim x TEMP, WSPM",Ridge,2,0.5,41525,80.023,60.258
+"M3 M1 + musim x TEMP, WSPM",Ridge,2,0.75,62132,73.004,55.615
+"M3 M1 + musim x TEMP, WSPM",Ridge,2,1.0,82657,71.126,54.607
+"M3 M1 + musim x TEMP, WSPM",Random forest,2,0.1,8276,73.457,61.279
+"M3 M1 + musim x TEMP, WSPM",Random forest,2,0.25,20686,74.887,54.207
+"M3 M1 + musim x TEMP, WSPM",Random forest,2,0.5,41525,69.428,56.12
+"M3 M1 + musim x TEMP, WSPM",Random forest,2,0.75,62132,62.971,55.738
+"M3 M1 + musim x TEMP, WSPM",Random forest,2,1.0,82657,61.726,55.476
+M4 M1 + semua interaksi,Ridge,2,0.1,8276,81.494,76.836
+M4 M1 + semua interaksi,Ridge,2,0.25,20686,85.597,64.504
+M4 M1 + semua interaksi,Ridge,2,0.5,41525,79.743,59.098
+M4 M1 + semua interaksi,Ridge,2,0.75,62132,72.628,54.856
+M4 M1 + semua interaksi,Ridge,2,1.0,82657,70.766,54.179
+M4 M1 + semua interaksi,Random forest,2,0.1,8276,71.59,64.281
+M4 M1 + semua interaksi,Random forest,2,0.25,20686,73.3,55.799
+M4 M1 + semua interaksi,Random forest,2,0.5,41525,67.92,56.786
+M4 M1 + semua interaksi,Random forest,2,0.75,62132,62.327,55.668
+M4 M1 + semua interaksi,Random forest,2,1.0,82657,61.183,55.454
+S0 F1 (29 fitur awal),Ridge,3,0.1,12337,38.33,88.389
+S0 F1 (29 fitur awal),Ridge,3,0.25,30658,45.908,88.82
+S0 F1 (29 fitur awal),Ridge,3,0.5,61519,66.144,83.374
+S0 F1 (29 fitur awal),Ridge,3,0.75,92772,66.514,81.884
+S0 F1 (29 fitur awal),Ridge,3,1.0,123589,66.175,82.442
+S0 F1 (29 fitur awal),Random forest,3,0.1,12337,34.127,91.401
+S0 F1 (29 fitur awal),Random forest,3,0.25,30658,40.271,88.43
+S0 F1 (29 fitur awal),Random forest,3,0.5,61519,56.848,84.424
+S0 F1 (29 fitur awal),Random forest,3,0.75,92772,57.73,82.84
+S0 F1 (29 fitur awal),Random forest,3,1.0,123589,58.422,82.207
+M2 M1 + musim x PM2.5,Ridge,3,0.1,12337,37.337,90.01
+M2 M1 + musim x PM2.5,Ridge,3,0.25,30658,45.051,96.891
+M2 M1 + musim x PM2.5,Ridge,3,0.5,61519,65.209,85.168
+M2 M1 + musim x PM2.5,Ridge,3,0.75,92772,65.788,82.509
+M2 M1 + musim x PM2.5,Ridge,3,1.0,123589,65.333,82.692
+M2 M1 + musim x PM2.5,Random forest,3,0.1,12337,33.443,90.946
+M2 M1 + musim x PM2.5,Random forest,3,0.25,30658,39.534,88.72
+M2 M1 + musim x PM2.5,Random forest,3,0.5,61519,56.067,84.77
+M2 M1 + musim x PM2.5,Random forest,3,0.75,92772,57.113,83.65
+M2 M1 + musim x PM2.5,Random forest,3,1.0,123589,57.854,83.224
+"M3 M1 + musim x TEMP, WSPM",Ridge,3,0.1,12337,38.135,89.0
+"M3 M1 + musim x TEMP, WSPM",Ridge,3,0.25,30658,45.778,94.458
+"M3 M1 + musim x TEMP, WSPM",Ridge,3,0.5,61519,65.606,84.303
+"M3 M1 + musim x TEMP, WSPM",Ridge,3,0.75,92772,66.171,82.069
+"M3 M1 + musim x TEMP, WSPM",Ridge,3,1.0,123589,65.743,82.474
+"M3 M1 + musim x TEMP, WSPM",Random forest,3,0.1,12337,33.816,91.063
+"M3 M1 + musim x TEMP, WSPM",Random forest,3,0.25,30658,39.943,88.701
+"M3 M1 + musim x TEMP, WSPM",Random forest,3,0.5,61519,56.375,84.951
+"M3 M1 + musim x TEMP, WSPM",Random forest,3,0.75,92772,57.55,83.384
+"M3 M1 + musim x TEMP, WSPM",Random forest,3,1.0,123589,58.121,82.72
+M4 M1 + semua interaksi,Ridge,3,0.1,12337,37.196,89.703
+M4 M1 + semua interaksi,Ridge,3,0.25,30658,45.019,98.128
+M4 M1 + semua interaksi,Ridge,3,0.5,61519,65.089,85.743
+M4 M1 + semua interaksi,Ridge,3,0.75,92772,65.724,82.375
+M4 M1 + semua interaksi,Ridge,3,1.0,123589,65.281,82.546
+M4 M1 + semua interaksi,Random forest,3,0.1,12337,33.361,91.121
+M4 M1 + semua interaksi,Random forest,3,0.25,30658,39.551,88.861
+M4 M1 + semua interaksi,Random forest,3,0.5,61519,55.979,84.893
+M4 M1 + semua interaksi,Random forest,3,0.75,92772,57.009,83.786
+M4 M1 + semua interaksi,Random forest,3,1.0,123589,57.622,83.117
+S0 F1 (29 fitur awal),Ridge,4,0.1,16589,68.621,53.346
+S0 F1 (29 fitur awal),Ridge,4,0.25,40866,79.396,61.125
+S0 F1 (29 fitur awal),Ridge,4,0.5,81673,67.586,50.219
+S0 F1 (29 fitur awal),Ridge,4,0.75,123269,73.068,50.17
+S0 F1 (29 fitur awal),Ridge,4,1.0,164464,70.407,50.282
+S0 F1 (29 fitur awal),Random forest,4,0.1,16589,58.371,53.835
+S0 F1 (29 fitur awal),Random forest,4,0.25,40866,69.909,58.054
+S0 F1 (29 fitur awal),Random forest,4,0.5,81673,59.712,49.663
+S0 F1 (29 fitur awal),Random forest,4,0.75,123269,64.155,49.428
+S0 F1 (29 fitur awal),Random forest,4,1.0,164464,62.335,49.083
+M2 M1 + musim x PM2.5,Ridge,4,0.1,16589,68.411,53.228
+M2 M1 + musim x PM2.5,Ridge,4,0.25,40866,78.963,61.679
+M2 M1 + musim x PM2.5,Ridge,4,0.5,81673,66.742,49.922
+M2 M1 + musim x PM2.5,Ridge,4,0.75,123269,72.506,50.24
+M2 M1 + musim x PM2.5,Ridge,4,1.0,164464,69.747,49.913
+M2 M1 + musim x PM2.5,Random forest,4,0.1,16589,57.001,53.947
+M2 M1 + musim x PM2.5,Random forest,4,0.25,40866,69.085,55.898
+M2 M1 + musim x PM2.5,Random forest,4,0.5,81673,59.185,49.384
+M2 M1 + musim x PM2.5,Random forest,4,0.75,123269,63.339,49.27
+M2 M1 + musim x PM2.5,Random forest,4,1.0,164464,61.916,49.138
+"M3 M1 + musim x TEMP, WSPM",Ridge,4,0.1,16589,68.387,52.858
+"M3 M1 + musim x TEMP, WSPM",Ridge,4,0.25,40866,78.833,60.313
+"M3 M1 + musim x TEMP, WSPM",Ridge,4,0.5,81673,67.3,50.038
+"M3 M1 + musim x TEMP, WSPM",Ridge,4,0.75,123269,72.805,49.847
+"M3 M1 + musim x TEMP, WSPM",Ridge,4,1.0,164464,70.022,49.999
+"M3 M1 + musim x TEMP, WSPM",Random forest,4,0.1,16589,57.771,54.321
+"M3 M1 + musim x TEMP, WSPM",Random forest,4,0.25,40866,69.383,56.153
+"M3 M1 + musim x TEMP, WSPM",Random forest,4,0.5,81673,59.393,49.252
+"M3 M1 + musim x TEMP, WSPM",Random forest,4,0.75,123269,63.743,49.098
+"M3 M1 + musim x TEMP, WSPM",Random forest,4,1.0,164464,61.991,49.155
+M4 M1 + semua interaksi,Ridge,4,0.1,16589,68.171,52.622
+M4 M1 + semua interaksi,Ridge,4,0.25,40866,78.664,60.109
+M4 M1 + semua interaksi,Ridge,4,0.5,81673,66.635,50.012
+M4 M1 + semua interaksi,Ridge,4,0.75,123269,72.417,50.24
+M4 M1 + semua interaksi,Ridge,4,1.0,164464,69.663,49.952
+M4 M1 + semua interaksi,Random forest,4,0.1,16589,57.161,53.691
+M4 M1 + semua interaksi,Random forest,4,0.25,40866,68.905,55.163
+M4 M1 + semua interaksi,Random forest,4,0.5,81673,58.948,49.402
+M4 M1 + semua interaksi,Random forest,4,0.75,123269,63.351,49.206
+M4 M1 + semua interaksi,Random forest,4,1.0,164464,61.671,49.214
+S0 F1 (29 fitur awal),Ridge,5,0.1,20340,50.791,93.947
+S0 F1 (29 fitur awal),Ridge,5,0.25,51162,50.65,93.731
+S0 F1 (29 fitur awal),Ridge,5,0.5,102196,63.726,93.166
+S0 F1 (29 fitur awal),Ridge,5,0.75,153719,67.542,93.05
+S0 F1 (29 fitur awal),Ridge,5,1.0,205363,66.775,93.171
+S0 F1 (29 fitur awal),Random forest,5,0.1,20340,43.762,91.37
+S0 F1 (29 fitur awal),Random forest,5,0.25,51162,43.272,91.911
+S0 F1 (29 fitur awal),Random forest,5,0.5,102196,55.16,95.144
+S0 F1 (29 fitur awal),Random forest,5,0.75,153719,58.898,92.633
+S0 F1 (29 fitur awal),Random forest,5,1.0,205363,58.868,92.445
+M2 M1 + musim x PM2.5,Ridge,5,0.1,20340,50.478,93.568
+M2 M1 + musim x PM2.5,Ridge,5,0.25,51162,49.824,94.564
+M2 M1 + musim x PM2.5,Ridge,5,0.5,102196,62.792,95.015
+M2 M1 + musim x PM2.5,Ridge,5,0.75,153719,67.078,94.21
+M2 M1 + musim x PM2.5,Ridge,5,1.0,205363,66.149,94.524
+M2 M1 + musim x PM2.5,Random forest,5,0.1,20340,42.736,93.302
+M2 M1 + musim x PM2.5,Random forest,5,0.25,51162,42.95,92.324
+M2 M1 + musim x PM2.5,Random forest,5,0.5,102196,54.614,95.06
+M2 M1 + musim x PM2.5,Random forest,5,0.75,153719,58.453,93.003
+M2 M1 + musim x PM2.5,Random forest,5,1.0,205363,58.366,92.968
+"M3 M1 + musim x TEMP, WSPM",Ridge,5,0.1,20340,50.663,96.255
+"M3 M1 + musim x TEMP, WSPM",Ridge,5,0.25,51162,50.304,96.226
+"M3 M1 + musim x TEMP, WSPM",Ridge,5,0.5,102196,63.34,93.942
+"M3 M1 + musim x TEMP, WSPM",Ridge,5,0.75,153719,67.223,93.961
+"M3 M1 + musim x TEMP, WSPM",Ridge,5,1.0,205363,66.394,94.313
+"M3 M1 + musim x TEMP, WSPM",Random forest,5,0.1,20340,43.165,91.617
+"M3 M1 + musim x TEMP, WSPM",Random forest,5,0.25,51162,42.968,92.002
+"M3 M1 + musim x TEMP, WSPM",Random forest,5,0.5,102196,54.959,94.766
+"M3 M1 + musim x TEMP, WSPM",Random forest,5,0.75,153719,58.71,92.665
+"M3 M1 + musim x TEMP, WSPM",Random forest,5,1.0,205363,58.668,92.437
+M4 M1 + semua interaksi,Ridge,5,0.1,20340,50.394,95.505
+M4 M1 + semua interaksi,Ridge,5,0.25,51162,49.74,95.984
+M4 M1 + semua interaksi,Ridge,5,0.5,102196,62.707,94.899
+M4 M1 + semua interaksi,Ridge,5,0.75,153719,66.985,94.07
+M4 M1 + semua interaksi,Ridge,5,1.0,205363,66.076,94.4
+M4 M1 + semua interaksi,Random forest,5,0.1,20340,42.591,93.901
+M4 M1 + semua interaksi,Random forest,5,0.25,51162,42.788,92.234
+M4 M1 + semua interaksi,Random forest,5,0.5,102196,54.585,94.815
+M4 M1 + semua interaksi,Random forest,5,0.75,153719,58.216,93.025
+M4 M1 + semua interaksi,Random forest,5,1.0,205363,58.428,92.691

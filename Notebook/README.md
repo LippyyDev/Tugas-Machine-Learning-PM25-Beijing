@@ -20,6 +20,8 @@
 
 **Tambahan 5 Des 2026 (2):** bagian "Percobaan fitur TEMP dikurangi DEWP" (XD.0 sampai XD.5, sel 104 sampai 111). Menguji satu fitur baru, selisih suhu dan titik embun pada jam *t*, pada validasi saja (Ridge `alpha=1000` dan RF beku, tiga *seed* RF sebagai ukuran derau), tanpa membuka data uji dan tanpa mengubah model final. Sel bagian ini hanya bergantung pada sel 1 sampai 66. Hasilnya: RMSE validasi tidak membaik.
 
+**Tambahan 5 Des 2026 (3):** bagian "Eksplorasi pasca-tahap 6, percobaan interaksi musim" (XM.1 sampai XM.6, sel 112 sampai 118). Menguji indikator musim, interaksi musim dengan PM2.5, TEMP, WSPM, dan model terpisah per musim pada validasi saja, tanpa membuka data uji dan tanpa mengubah model final. Hasilnya: RMSE validasi tidak membaik di himpunan mana pun, termasuk di musim dingin.
+
 Susunan ini menggantikan penomoran lama 00 sampai 09 (keputusan penulis, 1 Des 2026). Penyederhanaan 1 Des 2026: bagian yang tidak punya padanan di slide dibuang (statistik deskriptif, nilai ekstrem, keterbatasan skema, catatan penutup, pola harian dan musiman, korelasi, perbandingan antarstasiun, kepekaan *seed*, galat menurut rentang di validasi, dan percobaan memperbaiki *underestimation*). Tabel hasilnya tetap ada di `Hasil/Tabel` tetapi tidak lagi dibuat *notebook* ini. Kode model dan angka yang dipakai bagian lain tidak diubah.
 
 Cara menjalankan ada di `README.md` utama. *Notebook* mencari data di folder Google Drive, lalu `Data/Data Mentah` (dari akar repo atau dari folder ini), dan bila keduanya tidak ada mengunduh repo ini.

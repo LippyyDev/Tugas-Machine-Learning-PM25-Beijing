@@ -1,0 +1,21 @@
+model,fold,musim,baris_latih,baris_valid,pakai model musim
+Ridge (alpha=1000),1,dingin,0,18629,False
+Ridge (alpha=1000),1,semi,19528,5194,True
+Ridge (alpha=1000),1,panas,19510,0,True
+Ridge (alpha=1000),1,gugur,2085,17219,False
+Ridge (alpha=1000),2,dingin,19028,0,True
+Ridge (alpha=1000),2,semi,24533,13805,True
+Ridge (alpha=1000),2,panas,19510,19017,True
+Ridge (alpha=1000),2,gugur,19586,7328,True
+Ridge (alpha=1000),3,dingin,19028,18375,True
+Ridge (alpha=1000),3,semi,38874,10090,True
+Ridge (alpha=1000),3,panas,38882,0,True
+Ridge (alpha=1000),3,gugur,26805,11681,True
+Ridge (alpha=1000),4,dingin,37719,0,True
+Ridge (alpha=1000),4,semi,48949,8872,True
+Ridge (alpha=1000),4,panas,38882,19102,True
+Ridge (alpha=1000),4,gugur,38914,12070,True
+Ridge (alpha=1000),5,dingin,37719,19234,True
+Ridge (alpha=1000),5,semi,58277,14683,True
+Ridge (alpha=1000),5,panas,58333,0,True
+Ridge (alpha=1000),5,gugur,51034,6535,True

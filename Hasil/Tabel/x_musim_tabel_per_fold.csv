@@ -1,0 +1,61 @@
+himpunan,model,fold,RMSE,MAE,RMSE latih
+S0 F1 (29 fitur awal),Ridge (alpha=1000),1,84.3139,62.6986,59.5809
+S0 F1 (29 fitur awal),"Random forest (leaf=200, mf=0.33)",1,85.5213,65.8902,51.1497
+M1 S0 + indikator musim,Ridge (alpha=1000),1,83.8406,63.7302,58.7751
+M1 S0 + indikator musim,"Random forest (leaf=200, mf=0.33)",1,85.6397,65.8958,51.0233
+M2 M1 + musim x PM2.5,Ridge (alpha=1000),1,86.2424,64.5212,58.624
+M2 M1 + musim x PM2.5,"Random forest (leaf=200, mf=0.33)",1,85.7411,65.9414,50.649
+"M3 M1 + musim x TEMP, WSPM",Ridge (alpha=1000),1,84.0517,64.7322,58.7652
+"M3 M1 + musim x TEMP, WSPM","Random forest (leaf=200, mf=0.33)",1,85.8983,66.3222,50.8792
+M4 M1 + semua interaksi,Ridge (alpha=1000),1,86.2899,65.7446,58.6085
+M4 M1 + semua interaksi,"Random forest (leaf=200, mf=0.33)",1,86.0151,66.0548,50.494
+P model per musim,Ridge (alpha=1000),1,84.5241,63.0644,57.8496
+P model per musim,"Random forest (leaf=200, mf=0.33)",1,85.5769,65.948,49.7593
+S0 F1 (29 fitur awal),Ridge (alpha=1000),2,53.959,41.6904,71.9159
+S0 F1 (29 fitur awal),"Random forest (leaf=200, mf=0.33)",2,55.3061,42.2593,62.033
+M1 S0 + indikator musim,Ridge (alpha=1000),2,54.54,42.2276,71.2572
+M1 S0 + indikator musim,"Random forest (leaf=200, mf=0.33)",2,55.4294,42.3749,61.8646
+M2 M1 + musim x PM2.5,Ridge (alpha=1000),2,54.1583,42.073,70.8422
+M2 M1 + musim x PM2.5,"Random forest (leaf=200, mf=0.33)",2,55.4169,42.1919,61.2995
+"M3 M1 + musim x TEMP, WSPM",Ridge (alpha=1000),2,54.6067,42.3507,71.126
+"M3 M1 + musim x TEMP, WSPM","Random forest (leaf=200, mf=0.33)",2,55.4763,42.337,61.7259
+M4 M1 + semua interaksi,Ridge (alpha=1000),2,54.1788,42.1195,70.7665
+M4 M1 + semua interaksi,"Random forest (leaf=200, mf=0.33)",2,55.4541,42.3299,61.1835
+P model per musim,Ridge (alpha=1000),2,53.7846,41.4805,69.4188
+P model per musim,"Random forest (leaf=200, mf=0.33)",2,57.5955,44.0373,59.7767
+S0 F1 (29 fitur awal),Ridge (alpha=1000),3,82.4424,63.8719,66.1751
+S0 F1 (29 fitur awal),"Random forest (leaf=200, mf=0.33)",3,82.2071,62.7057,58.4217
+M1 S0 + indikator musim,Ridge (alpha=1000),3,82.6442,64.3344,65.8274
+M1 S0 + indikator musim,"Random forest (leaf=200, mf=0.33)",3,82.7594,63.0605,58.2672
+M2 M1 + musim x PM2.5,Ridge (alpha=1000),3,82.6922,64.1589,65.3326
+M2 M1 + musim x PM2.5,"Random forest (leaf=200, mf=0.33)",3,83.2236,63.3261,57.854
+"M3 M1 + musim x TEMP, WSPM",Ridge (alpha=1000),3,82.4744,64.0318,65.7429
+"M3 M1 + musim x TEMP, WSPM","Random forest (leaf=200, mf=0.33)",3,82.7204,62.9433,58.1205
+M4 M1 + semua interaksi,Ridge (alpha=1000),3,82.546,63.936,65.2813
+M4 M1 + semua interaksi,"Random forest (leaf=200, mf=0.33)",3,83.1173,63.1623,57.6217
+P model per musim,Ridge (alpha=1000),3,83.3401,64.6117,63.9193
+P model per musim,"Random forest (leaf=200, mf=0.33)",3,84.2548,63.8967,56.2482
+S0 F1 (29 fitur awal),Ridge (alpha=1000),4,50.2818,39.0147,70.4065
+S0 F1 (29 fitur awal),"Random forest (leaf=200, mf=0.33)",4,49.0832,37.6497,62.3349
+M1 S0 + indikator musim,Ridge (alpha=1000),4,50.0227,38.9171,70.1347
+M1 S0 + indikator musim,"Random forest (leaf=200, mf=0.33)",4,49.1084,37.6406,62.2332
+M2 M1 + musim x PM2.5,Ridge (alpha=1000),4,49.9135,38.6416,69.7475
+M2 M1 + musim x PM2.5,"Random forest (leaf=200, mf=0.33)",4,49.1375,37.5805,61.9162
+"M3 M1 + musim x TEMP, WSPM",Ridge (alpha=1000),4,49.9987,38.9388,70.0219
+"M3 M1 + musim x TEMP, WSPM","Random forest (leaf=200, mf=0.33)",4,49.1553,37.6791,61.9906
+M4 M1 + semua interaksi,Ridge (alpha=1000),4,49.9523,38.6626,69.6628
+M4 M1 + semua interaksi,"Random forest (leaf=200, mf=0.33)",4,49.2136,37.6141,61.6713
+P model per musim,Ridge (alpha=1000),4,50.4242,39.0252,68.5776
+P model per musim,"Random forest (leaf=200, mf=0.33)",4,48.6212,37.6988,60.6576
+S0 F1 (29 fitur awal),Ridge (alpha=1000),5,93.1712,65.2992,66.7749
+S0 F1 (29 fitur awal),"Random forest (leaf=200, mf=0.33)",5,92.4448,63.3836,58.8677
+M1 S0 + indikator musim,Ridge (alpha=1000),5,94.4283,66.4776,66.5013
+M1 S0 + indikator musim,"Random forest (leaf=200, mf=0.33)",5,92.4961,63.5287,58.9004
+M2 M1 + musim x PM2.5,Ridge (alpha=1000),5,94.5241,66.3386,66.1491
+M2 M1 + musim x PM2.5,"Random forest (leaf=200, mf=0.33)",5,92.9682,63.6564,58.3662
+"M3 M1 + musim x TEMP, WSPM",Ridge (alpha=1000),5,94.3133,66.3185,66.3942
+"M3 M1 + musim x TEMP, WSPM","Random forest (leaf=200, mf=0.33)",5,92.437,63.4672,58.6677
+M4 M1 + semua interaksi,Ridge (alpha=1000),5,94.3999,66.1771,66.0761
+M4 M1 + semua interaksi,"Random forest (leaf=200, mf=0.33)",5,92.691,63.5909,58.4281
+P model per musim,Ridge (alpha=1000),5,96.0067,67.3739,65.0877
+P model per musim,"Random forest (leaf=200, mf=0.33)",5,93.8552,64.0105,57.3856

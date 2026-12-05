@@ -1,0 +1,13 @@
+Himpunan,Model,RMSE,RMSE sd antar fold,MAE,RMSE latih,Penurunan RMSE vs S0,sd selisih,Fold lebih baik,Aturan baca terpenuhi,Selisih per fold
+S0 F1 (29 fitur awal),Ridge,72.834,19.382,54.515,66.971,0.0,0.0,-,-,+0.00 +0.00 +0.00 +0.00 +0.00
+S0 F1 (29 fitur awal),Random forest,72.913,19.395,54.378,58.561,0.0,0.0,-,-,+0.00 +0.00 +0.00 +0.00 +0.00
+M1 S0 + indikator musim,Ridge,73.095,19.611,55.137,66.499,-0.262,0.691,2 dari 5,False,+0.47 -0.58 -0.20 +0.26 -1.26
+M1 S0 + indikator musim,Random forest,73.087,19.459,54.5,58.458,-0.174,0.216,0 dari 5,False,-0.12 -0.12 -0.55 -0.03 -0.05
+M2 M1 + musim x PM2.5,Ridge,73.506,20.12,55.147,66.139,-0.672,0.939,1 dari 5,False,-1.93 -0.20 -0.25 +0.37 -1.35
+M2 M1 + musim x PM2.5,Random forest,73.297,19.645,54.539,58.017,-0.385,0.397,0 dari 5,False,-0.22 -0.11 -1.02 -0.05 -0.52
+"M3 M1 + musim x TEMP, WSPM",Ridge,73.089,19.58,55.274,66.41,-0.255,0.622,2 dari 5,False,+0.26 -0.65 -0.03 +0.28 -1.14
+"M3 M1 + musim x TEMP, WSPM",Random forest,73.137,19.456,54.55,58.277,-0.225,0.216,1 dari 5,False,-0.38 -0.17 -0.51 -0.07 +0.01
+M4 M1 + semua interaksi,Ridge,73.473,20.063,55.328,66.079,-0.64,0.94,1 dari 5,False,-1.98 -0.22 -0.10 +0.33 -1.23
+M4 M1 + semua interaksi,Random forest,73.298,19.575,54.55,57.88,-0.386,0.327,0 dari 5,False,-0.49 -0.15 -0.91 -0.13 -0.25
+P model per musim,Ridge,73.616,20.286,55.111,64.971,-0.782,1.213,1 dari 5,False,-0.21 +0.17 -0.90 -0.14 -2.84
+P model per musim,Random forest,73.981,19.663,55.118,56.765,-1.068,1.218,1 dari 5,False,-0.06 -2.29 -2.05 +0.46 -1.41
