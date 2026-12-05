@@ -5,6 +5,7 @@
 | `Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb` | *Notebook* utama, tujuh tahap dengan urutan dan judul yang sama seperti presentasi (Slide 2 sampai 8). Tahap 1 sampai 5 hanya memakai data latih, data uji dibuka satu kali di Tahap 6. |
 | `Eksplorasi Diagnosis Horizon.ipynb` | *Notebook* terpisah (27 sel) untuk Percobaan 6D: RMSE dan *learning curve* per horizon (1, 3, 6, 12, 24, 48 jam), batas atas dengan cuaca aktual jam target, dan taksiran variasi lokal. Hanya validasi, data uji dan stasiun uji dibuang dari memori sebelum fitur dibuat. Berdiri sendiri, tidak memakai variabel *notebook* utama. D4 dan D5 bocor secara desain dan hanya alat ukur. |
 | `Eksplorasi Model dan Ensemble.ipynb` | *Notebook* terpisah (23 sel) untuk Percobaan 6E: 15 model tunggal (*ExtraTrees*, *kNN*, SVR, *Nystroem*+Ridge, *Bayesian Ridge*, MLP, *CatBoost*) dan rata-rata serta *stacking* berurutan pada F1, *learning curve*, dan uji kausalitas. Hanya validasi, berkas stasiun uji tidak dibaca dan baris sesudah batas data uji dibuang saat pemuatan. Berdiri sendiri, tidak memakai variabel *notebook* utama |
+| `Eksplorasi Target dan Bobot.ipynb` | *Notebook* terpisah (30 sel) untuk Percobaan 6C: perlakuan target (selisih, log1p, akar kuadrat dengan koreksi balik), bobot sampel, loss (Huber, median), cakupan pelatihan (per stasiun, ID stasiun), dan *winsorizing* target latih, pada F1 tanpa mengubah fitur. Hanya validasi, berkas stasiun uji tidak dibaca dan baris sesudah batas data uji dibuang saat pemuatan. Berdiri sendiri, tidak memakai variabel *notebook* utama |
 
 | Tahap | Slide | Isi singkat |
 |---|---|---|
@@ -39,3 +40,5 @@ Berkas fitur yang dibuat: `fitur_latih.csv` (sekitar 77 MB) dan `fitur_uji.csv` 
 **Tambahan 5 Des 2026 (6D):** `Eksplorasi Diagnosis Horizon.ipynb` dijalankan bersih dari awal (tanpa menyunting *notebook* utama). Lihat bagian 6D di `Laporan/Percobaan Mengatasi Underfitting.md`.
 
 **Tambahan 5 Des 2026 (6E):** `Eksplorasi Model dan Ensemble.ipynb` dijalankan bersih dari awal (sekitar 45 menit pada 4 inti, tanpa menyunting *notebook* utama). Lihat bagian Percobaan 6E di `Laporan/Percobaan Mengatasi Underfitting.md`.
+
+**Tambahan 5 Des 2026 (6C):** `Eksplorasi Target dan Bobot.ipynb` dijalankan bersih dari awal (sekitar 20 menit pada 4 inti, tanpa menyunting *notebook* utama). Lihat bagian Percobaan 6C di `Laporan/Percobaan Mengatasi Underfitting.md`.

@@ -1,6 +1,6 @@
 # Percobaan Mengatasi *Underfitting*
 
-Catatan singkat eksplorasi pasca-tahap 6. Semua angka berasal dari keluaran *notebook* (Percobaan 1: sel 87 sampai 95, commit `fcaa9ad` dan `3fc1f07`; Percobaan 2: sel 96 sampai 103; Percobaan 3: sel 104 sampai 111; Percobaan 4: sel 112 sampai 118; Percobaan 5: sel 119 sampai 125; Percobaan 6D di *notebook* terpisah `Eksplorasi Diagnosis Horizon.ipynb`). Ini eksplorasi, bukan hasil final. Data uji dan ketiga stasiun uji tidak dibuka.
+Catatan singkat eksplorasi pasca-tahap 6. Semua angka berasal dari keluaran *notebook* (Percobaan 1: sel 87 sampai 95, commit `fcaa9ad` dan `3fc1f07`; Percobaan 2: sel 96 sampai 103; Percobaan 3: sel 104 sampai 111; Percobaan 4: sel 112 sampai 118; Percobaan 5: sel 119 sampai 125; Percobaan 6C di *notebook* terpisah `Eksplorasi Target dan Bobot.ipynb`; Percobaan 6D di *notebook* terpisah `Eksplorasi Diagnosis Horizon.ipynb`). Ini eksplorasi, bukan hasil final. Data uji dan ketiga stasiun uji tidak dibuka.
 
 ## 1. Latar
 *Learning curve* Ridge (`alpha=1000`) dan *random forest* (`min_samples_leaf=200`) mendatar sejak 50 persen data latih, dengan RMSE validasi sekitar 72,8 sampai 72,9. Pembacaan 6.1 menyebutnya cenderung *underfitting* atau keterbatasan informasi fitur pada horizon 24 jam, dan penyetelan hiperparameter tidak mengubah pola itu.
@@ -271,6 +271,75 @@ Selisih = RMSE Ridge dikurangi RMSE model (positif = lebih baik). Angka dari `Ha
 * **Hasil.** Tidak ada model tunggal yang memperbaiki Ridge menurut aturan baca. Rata-rata Ridge+RF memperbaiki RMSE validasi sekitar 0,8 (72,83 menjadi 72,00) dengan celah 0,14, konsisten di 5 dari 5 *fold*, tetapi kecil. *Stacking* berurutan tidak membantu. Keyakinan: tinggi bahwa tidak ada lompatan galat dari keragaman model pada F1 (tidak ada yang mendekati 60-an atau 65), sedang bahwa E1 memang sedikit lebih baik daripada Ridge, rendah bahwa selisihnya bertahan di stasiun uji atau data lain. Catatan sejarah repo: hasil 71,09 (Ridge+RF pada fitur lintas stasiun F3) berasal dari sekitar 85 konfigurasi pada validasi yang sama, memakai F3 yang dibuang penulis, dan tidak diulang di sini. Rata-rata yang setara pada F1 saja memberi 72,00.
 * **Konsekuensi.** Model final (Ridge 29 fitur, `alpha=1000`) tidak berubah. Percobaan ini tidak menyarankan mengganti model final: E1 hanya temuan eksplorasi pada validasi, dan memilihnya berdasarkan skor data uji tidak boleh dilakukan. Keputusan memakai E1 pada pelaporan ada pada penulis. Berkas: `Notebook/Eksplorasi Model dan Ensemble.ipynb`, `Hasil/Tabel/x6e_tabel_*.csv`, `Hasil/Gambar/x6e_01_*.png`, `x6e_02_*.png`.
 
+## Percobaan 6C: target, bobot sampel, dan loss
+**Pertanyaan.** Tanpa mengubah satu pun kolom F1 (29 fitur), apakah cara memperlakukan **target**, **bobot sampel**, **loss**, atau **cakupan pelatihan** menurunkan RMSE validasi dan membuat kurva belajar seimbang pada galat yang lebih rendah dari Ridge `alpha=1000` (72,83) dan RF beku (72,91)? Pencarian literatur tidak menemukan bukti untuk teknik ini pada PM2.5 24 jam (tidak ditemukan, bukan terbukti gagal), jadi ini uji murni.
+
+**Rancangan.** *Notebook* terpisah `Notebook/Eksplorasi Target dan Bobot.ipynb` (30 sel, dijalankan bersih dari awal, *notebook* utama tidak disunting). Hanya 9 berkas stasiun latih yang dibaca dan baris sesudah batas data uji dibuang saat pemuatan; data uji dan tiga stasiun uji tidak dibuka. F1, `TimeSeriesSplit(5, gap=24)`, imputer median dan *scaler* per *fold* sama dengan Tahap 5, dan `assert` memastikan *naive* 86,82, Ridge 72,83, dan RF 72,91 tereproduksi. Uji kausalitas F1: 36 titik potong, 0 ketidakcocokan. Daftar 24 teknik dikunci di kode sebelum dijalankan:
+
+| Kelompok | Teknik |
+|---|---|
+| (a) target selisih | a1 terhadap PM2.5 jam *t*, a2 terhadap rata-rata 24 jam, a3 terhadap rata-rata 72 jam, a0 kontrol (S0 pada baris yang sama) |
+| (b) transformasi | log1p dan akar kuadrat, masing-masing dengan balik naif dan koreksi *smearing* (Duan), b5 log-rasio terhadap PM2.5 jam *t* |
+| (c) bobot sampel | *recency* (setengah-umur 180 dan 365 hari), 1/(PM2.5 jam *t* + median) (c3), 1/(target + median), searah skala, 1/varians target per stasiun |
+| (d) loss | Huber (c=1,35 dan 3) dan median pada Ridge lewat IRLS, HGB dengan kerugian mutlak (RF tidak diuji) |
+| (e) cakupan | satu model per stasiun, gabungan dengan ID stasiun |
+| (f) target ekstrem | *winsorizing* di persentil 99, 99,5, 99,9, pemangkasan di atas persentil 99,5 |
+
+Model: Ridge `alpha=1000` dan RF konfigurasi beku 6.2, tanpa penyetelan. Dua kombinasi (k1 = c3 + per stasiun, k2 = k1 + a1) ditambahkan **setelah** melihat hasil tunggal, jadi pasca-hoc. **Penjagaan kebocoran:** ambang winsor, median bobot, faktor *smearing*, dan skala Huber dihitung hanya dari data latih tiap *fold* di dalam satu fungsi yang tidak menerima target validasi, dan diuji dengan menyembunyikan seluruh target validasi lalu menjalankan ulang semua teknik Ridge: 0 dari 135 prediksi berubah. Aturan baca sama dengan Percobaan 1 sampai 5 (selisih rata-rata positif, melebihi sd selisih berpasangan, membaik di minimal 4 dari 5 *fold*).
+
+**Kelemahan dulu.** (1) Validasi yang sama sudah dipakai berkali-kali, dan 50 perbandingan di sini menaikkan peluang selisih positif karena kebetulan. (2) k1 dan k2 dipilih setelah melihat skor. (3) `alpha` dan konfigurasi RF dipilih untuk S0 dan tidak ditala ulang untuk teknik lain; konstanta bobot dan skala Huber tidak divariasikan. (4) Satu *seed* RF. (5) HGB untuk uji loss adalah model berbeda dengan hiperparameter terkunci yang belum disetel. (6) Per stasiun dan ID stasiun tidak dapat dipakai untuk stasiun yang belum pernah dilihat (3 stasiun uji).
+
+**Hasil** (RMSE validasi rata-rata 5 *fold*; penurunan terhadap S0 positif = lebih baik; sd RMSE antar *fold* sekitar 19). Dari 50 perbandingan (Ridge 26, RF 23, HGB 1), **13 selisihnya positif dan tidak satu pun memenuhi aturan baca**.
+
+| Teknik | Ridge | Penurunan (sd selisih, *fold* membaik) | RF | Penurunan (sd selisih, *fold* membaik) |
+|---|---|---|---|---|
+| S0 (acuan) | 72,83 | acuan | 72,91 | acuan |
+| a1 selisih terhadap PM2.5 jam *t* | 72,79 | +0,04 (0,10; 3 dari 5) | 72,92 | 0,00 (0,71; 2 dari 5) |
+| a2 selisih terhadap rata-rata 24 jam | 73,58 | −0,75 (0,71; 0 dari 5) | 74,92 | −2,01 (2,97; 1 dari 5) |
+| b1 log1p, balik naif | 78,97 | −6,14 (4,92; 1 dari 5) | 79,01 | −6,10 (4,90; 0 dari 5) |
+| b2 log1p, *smearing* | 77,29 | −4,46 (2,49; 0 dari 5) | 75,65 | −2,74 (3,66; 0 dari 5) |
+| b4 akar kuadrat, *smearing* | 74,14 | −1,30 (0,87; 0 dari 5) | 74,06 | −1,14 (1,88; 1 dari 5) |
+| c2 *recency* 365 hari | 72,99 | −0,15 (0,28; 2 dari 5) | 72,90 | +0,02 (0,36; 3 dari 5) |
+| **c3 bobot 1/(PM2.5 jam *t* + median)** | 72,35 | **+0,49** (0,72; 3 dari 5) | 72,55 | **+0,37** (0,64; 3 dari 5) |
+| c4 bobot 1/(target + median) | 78,20 | −5,37 (4,60; 0 dari 5) | 77,21 | −4,29 (4,07; 0 dari 5) |
+| d1 Huber c=1,35 | 73,26 | −0,43 (1,18; 2 dari 5) | tidak diuji | |
+| d3 median | 72,86 | −0,03 (1,56; 2 dari 5) | tidak diuji | |
+| e1 per stasiun | 72,66 | +0,18 (0,26; 3 dari 5) | 72,60 | +0,31 (1,84; 2 dari 5) |
+| e2 ID stasiun | 72,85 | −0,02 (0,03; 2 dari 5) | 72,99 | −0,08 (0,23; 2 dari 5) |
+| f3 *winsor* persentil 99,9 | 72,83 | +0,01 (0,01; 4 dari 5) | 72,80 | +0,12 (0,18; 4 dari 5) |
+| f4 pangkas di atas persentil 99,5 | 73,09 | −0,26 (0,46; 1 dari 5) | 73,28 | −0,37 (1,14; 3 dari 5) |
+| k1 c3 + per stasiun (pasca-hoc) | 72,22 | +0,62 (0,75; 3 dari 5) | 72,71 | +0,20 (1,89; 2 dari 5) |
+| k2 k1 + a1 (pasca-hoc) | 72,31 | +0,53 (0,67; 4 dari 5) | 75,60 | −2,69 (2,70; 1 dari 5) |
+
+Baris lain (a3, a0, b3, b5, c1, c5, c6, d2, f1, f2) ada di `Hasil/Tabel/x6c_tabel_target_bobot_loss_ringkas.csv`. HGB dengan kerugian mutlak 76,44 lawan 75,45 untuk HGB kuadrat (−0,99; sd selisih 2,92; 3 dari 5 *fold*).
+
+![Selisih RMSE validasi tiap teknik terhadap S0](../Hasil/Gambar/x6c_01_selisih_rmse_per_teknik.png)
+
+*Gambar 6C-1. Penurunan RMSE validasi tiap teknik terhadap S0 pada Ridge dan RF (batang galat = sd selisih antar fold). Biru = positif.*
+
+**Mengapa log1p dan akar kuadrat memburuk** (diagnosis di *notebook*, 6C.8; keyakinan sedang). Balik naif menurunkan rata-rata prediksi (bias −24,5 pada log1p dan −11,1 pada akar kuadrat di Ridge). *Smearing* mengembalikan bias rata-rata (+1,53 dan +1,31), tetapi RMSE tetap lebih buruk dari S0 (77,29 dan 74,14). Pengelompokan menurut PM2.5 jam *t* menunjukkan bias bersyarat tidak hilang: dengan *smearing* kelompok 0 sampai 35 diprediksi terlalu tinggi (+15,6; S0 +11,0) dan kelompok di atas 150 terlalu rendah (−27,4; S0 −10,6), dan RMSE kelompok di atas 150 (yang menentukan RMSE) naik dari 122,8 menjadi 128,2. Satu faktor koreksi tunggal tidak bisa memperbaiki bias yang berbeda di tiap tingkat polusi. Kode percobaan lama 05.5 tidak dibuka ulang, jadi tidak dapat dipastikan penyebabnya sama di sana. Satu-satunya perlakuan yang positif di kedua model, bobot c3, memperbaiki kelompok 0 sampai 35 (RMSE 44,3 lawan 45,9; bias +8,3 lawan +11,0) dan tidak mengubah kelompok di atas 150 (122,8), sehingga bersihnya hanya sekitar 0,4 sampai 0,5.
+
+**Kurva belajar** (model beku, 5 *fold*; S0 mereproduksi kurva 6.1):
+
+| Model | Teknik | RMSE latih | RMSE validasi | Celah relatif | Aturan 1 (data tambahan membantu) |
+|---|---|---|---|---|---|
+| Ridge | S0 | 66,97 | 72,83 | 0,08 | tidak |
+| Ridge | c3 | 67,20 | 72,35 | 0,07 | tidak |
+| Ridge | k1 | 67,18 | 72,22 | 0,07 | tidak |
+| RF | S0 | 58,56 | 72,91 | 0,197 | tidak |
+| RF | c3 | 60,86 | 72,55 | 0,16 | tidak |
+| RF | k1 | 67,32 | 72,71 | 0,07 | tidak |
+
+![Learning curve S0, c3, dan k1](../Hasil/Gambar/x6c_02_learning_curve_bobot_dan_stasiun.png)
+
+*Gambar 6C-2. Learning curve S0 dibanding bobot c3 dan kombinasi pasca-hoc k1 (RMSE latih putus-putus dan validasi, rata-rata 5 fold, data uji tidak dibuka).*
+
+Yang tampak pada Gambar 6C-2: kurva validasi ketiganya berimpit dari 50 persen data ke atas dan mendatar pada sekitar 72 sampai 73. Kurva Ridge sudah berdekatan sejak S0 (celah 0,08), jadi tidak ada yang diperbaiki di sana. Pada RF, k1 menyempitkan celah (0,197 menjadi 0,074) **dengan menaikkan RMSE latih** (58,56 menjadi 67,32), bukan dengan menurunkan RMSE validasi (72,91 menjadi 72,71): kurva lebih berdekatan karena model per stasiun lebih tidak lentur, dan model itu tidak dapat dipakai untuk stasiun yang belum pernah dilihat. Pada data kecil, Ridge k1 lebih tenang (RMSE validasi 77,14 dan 77,36 pada 10 dan 25 persen data lawan 85,11 dan 93,24 pada S0), tetapi selisihnya mengecil menjadi 2,9 pada 75 persen data (76,45 lawan 73,55) dan 0,6 pada 100 persen.
+
+* **Kesimpulan 6C:** tidak ada perlakuan target, bobot sampel, loss, atau cakupan pelatihan yang menurunkan RMSE validasi secara berarti dan memenuhi aturan baca. Selisih positif terbesar (k1 Ridge +0,62, c3 Ridge +0,49) berada di bawah sd selisihnya dan jauh di bawah sd RMSE antar *fold* (sekitar 19). Keyakinan tinggi bahwa tidak ada perbaikan besar (di atas 1 µg/m³), sedang untuk efek kecil di bawah 1 µg/m³. Hasil ini searah dengan bagian 6D (galat 24 jam sebagian besar terbatas informasi, bukan perlakuan target).
+* **Kurva "seimbang pada galat lebih rendah" tidak tercapai.** Yang tercapai hanya kurva yang lebih berdekatan pada galat yang sama (RF per stasiun), dengan harga tidak berlaku untuk stasiun baru.
+* Model final (Ridge 29 fitur, `alpha=1000`) tidak berubah.
+
 ## 7. Ringkasan perbandingan
 Selisih RMSE validasi terhadap S0 (T0 pada Percobaan 3, nilainya sama dengan S0), dihitung sebagai RMSE S0 dikurangi RMSE himpunan. Tanda positif berarti membaik, negatif berarti memburuk. Angka disalin dari `Hasil/Tabel/x1_tabel_lag_rolling_ringkas.csv`, `x2_tabel_siklik_kalender_ringkas.csv`, `xd_tabel_temp_dewp_ringkas.csv`, `x_musim_tabel_ringkas.csv`, dan `xn_tabel_tetangga_ringkas.csv` (Ridge `alpha=1000`, RF konfigurasi beku 6.2, seed 42, rata-rata 5 *fold*, `gap=24`).
 
@@ -305,4 +374,5 @@ Catatan tentang dua aturan yang berbeda. Aturan baca perbaikan RMSE (rata-rata s
 * **Belum diuji:** kalender hari target (t+24), `hari_tahun` saja, dan *gradient boosting* yang disetel. TEMP dikurangi DEWP sudah diuji di Percobaan 3. Interaksi musim sudah diuji di Percobaan 4 (hanya dengan `PM2.5`, `TEMP`, `WSPM`, dan batas musim kalender). Fitur stasiun tetangga sudah diuji di Percobaan 5 (hanya PM2.5 tetangga, dan hanya di 9 stasiun latih, belum di stasiun uji).
 * **Status:** semua percobaan ini eksplorasi pada validasi berurutan, bukan hasil final. Data uji tidak dibuka dan tidak dipakai untuk memilih apa pun. Karena validasi yang sama sudah dipakai berkali-kali, selisih kecil tidak boleh dibaca sebagai bukti. Penyebab pasti *underfitting* (dugaan batas informasi fitur pada horizon 24 jam) belum terbukti, meskipun bagian 6D memberi dukungan yang searah.
 * **Diagnosis per horizon dan batas atas (bagian 6D):** *skill* model turun dari 0,94 (h=1) ke 0,20 (h=24) dan 0,05 (h=48), dan kurva mendatar di semua horizon termasuk yang sehat, jadi "mendatar" saja bukan bukti *underfitting*. Cuaca aktual pada jam target (bocor secara desain, hanya alat ukur) menurunkan RMSE h=24 dari 72,83 ke 60,36 (Ridge) dan dari 72,91 ke 61,51 (RF), sedangkan model lebih lentur dengan F1 saja tidak membantu. Dugaan batas informasi pada 24 jam kini **didukung** oleh empat bukti yang searah (keyakinan sedang sampai tinggi), tetapi bukan bukti pasti: konfigurasi tidak disetel per horizon dan hanya tiga keluarga model.
+* **Perlakuan target, bobot, dan loss (bagian 6C):** dari 50 perbandingan pada Ridge, RF beku, dan HGB, 13 selisihnya positif (terbesar +0,62, pasca-hoc, dan +0,49 untuk bobot 1/(PM2.5 jam *t* + median)) dan tidak ada yang memenuhi aturan baca. Transformasi log1p dan akar kuadrat memburuk (−1,14 sampai −6,14) walaupun bias rata-rata dikoreksi dengan *smearing*, karena bias bersyarat di tingkat PM2.5 tinggi tidak hilang. Kurva yang lebih berdekatan (RF per stasiun) dicapai dengan menaikkan RMSE latih, bukan menurunkan RMSE validasi.
 * Model final (Ridge 29 fitur, `alpha=1000`) tidak berubah.
