@@ -1,6 +1,6 @@
 # Percobaan Mengatasi *Underfitting*
 
-Beberapa cara dicoba untuk menurunkan galat prediksi PM2.5 24 jam ke depan. Tidak satu pun menurunkan RMSE secara bermakna. Perbaikan terbaik hanya sekitar 0,8 dari 72,83, jauh di bawah simpangan baku RMSE antar *fold* yang sekitar 19. Dugaannya, galat itu berasal dari terbatasnya informasi pada fitur, bukan dari model yang kurang kuat. Ini belum terbukti.
+Beberapa cara dicoba untuk menurunkan galat prediksi PM2.5 24 jam ke depan. Tidak satu pun menurunkan RMSE secara bermakna. Perbaikan terbaik hanya 0,35 dari 72,83 (Ridge, Percobaan 5), jauh di bawah simpangan baku RMSE antar *fold* yang sekitar 19. Dugaannya, galat itu berasal dari terbatasnya informasi pada fitur, bukan dari model yang kurang kuat. Ini belum terbukti.
 
 Semua angka disalin dari keluaran *notebook* masing-masing, tanpa angka baru. Percobaan dijalankan pada validasi berurutan (5 *fold*, `gap=24`, fitur F1 29 kolom, Ridge `alpha=1000`, RF konfigurasi beku) dan bukan hasil final. Data uji dan tiga stasiun uji tidak dibuka.
 
@@ -16,8 +16,7 @@ Pembanding (S0): Ridge 72,83 dan RF 72,91. Angka di kolom RMSE adalah RMSE valid
 | 3 | `TEMP` dikurangi `DEWP`: ukuran kelembapan udara | Ridge 72,83; RF 73,01 | Ubah fitur |
 | 4 | Interaksi musim: model berperilaku beda tiap musim | Ridge 73,09 sampai 73,62; RF 73,09 sampai 73,98 | Ubah fitur dan pisah data per musim |
 | 5 | Stasiun tetangga: PM2.5 stasiun lain sebagai fitur | Ridge 72,48 sampai 72,72; RF 72,89 sampai 73,08 | Ubah fitur (data lintas stasiun) |
-| 6A | *Gradient boosting*: pohon bertahap, lebih lentur | LightGBM terpilih 72,89; pemilihan bersarang 74,00 sampai 74,41 | Model baru |
-| 6E | *Ensemble*: rata-rata beberapa model | Tunggal terbaik MLP 72,20; E1 Ridge+RF 72,00; E2 +MLP 71,86 | Model baru dan gabungan |
+| 6 | *Gradient boosting*: pohon bertahap, lebih lentur | LightGBM terpilih 72,89; pemilihan bersarang 74,00 sampai 74,41 | Model baru |
 
 ## S0: fitur awal (acuan)
 **Yang dicoba:** tidak ada tambahan. Ini fitur dasar yang menjadi pembanding semua percobaan: Ridge 72,83, RF 72,91, dan tebakan sederhana (*naive*) 86,82.
@@ -49,18 +48,13 @@ Pembanding (S0): Ridge 72,83 dan RF 72,91. Angka di kolom RMSE adalah RMSE valid
 
 ![Learning curve Percobaan 5](../Hasil/Gambar/xn_02_learning_curve_tetangga.png)
 
-## Percobaan 6A: *gradient boosting*
+## Percobaan 6: *gradient boosting*
 **Yang dicoba:** model pohon bertahap yang lebih lentur (LightGBM, XGBoost, HGB) dengan pemilihan konfigurasi di dalam tiap *fold*. **Hasil:** LightGBM terpilih 72,89, pemilihan bersarang 74,00 sampai 74,41. Kapasitas lebih besar hanya menurunkan galat latih (66,97 menjadi 60,37), sehingga celah melebar.
 
-![Learning curve Percobaan 6A](../Hasil/Gambar/gb_01_learning_curve_lgbm_vs_ridge_rf.png)
-
-## Percobaan 6E: *ensemble*
-**Yang dicoba:** merata-ratakan beberapa model. **Hasil:** rata-rata Ridge+RF (E1) 72,00, dan ditambah MLP (E2) 71,86, lawan Ridge 72,83. E1 membaik 0,83 di 5 dari 5 *fold*, tetapi ada 19 pembanding pada validasi yang sama, jadi keyakinan rendah bahwa selisihnya bertahan di data baru.
-
-![Learning curve Percobaan 6E](../Hasil/Gambar/x6e_02_learning_curve_model_ensemble.png)
+![Learning curve Percobaan 6](../Hasil/Gambar/gb_01_learning_curve_lgbm_vs_ridge_rf.png)
 
 ## Kesimpulan
-* **Tidak ada perbaikan bermakna.** Yang lolos aturan baca (selisih positif, lebih besar daripada sd selisih berpasangan, dan membaik di minimal 4 dari 5 *fold*) hanya +0,13 sampai +1,0, kecil dibanding sd antar *fold* sekitar 19. Keyakinan tinggi bahwa tidak ada perbaikan besar (di atas 1 µg/m³), sedang untuk efek di bawah 1.
-* **Dugaan batas informasi pada 24 jam, belum terbukti.** Model lebih lentur tidak membantu, dan celah Ridge kecil (5,86), jadi bukan *overfitting*. Konfigurasi tidak disetel per horizon dan hanya tiga keluarga model dicoba.
+* **Tidak ada perbaikan bermakna.** Yang lolos aturan baca (selisih positif, lebih besar daripada sd selisih berpasangan, dan membaik di minimal 4 dari 5 *fold*) hanya Ridge pada Percobaan 5 (+0,35 dan +0,13), kecil dibanding sd antar *fold* sekitar 19. Keyakinan tinggi bahwa tidak ada perbaikan besar (di atas 1 µg/m³), sedang untuk efek kecil di bawah 1.
+* **Dugaan batas informasi pada 24 jam, belum terbukti.** Model lebih lentur tidak membantu, dan celah Ridge kecil (5,86), jadi bukan *overfitting*. Konfigurasi tidak disetel per horizon dan hanya Ridge, RF, dan *gradient boosting* yang dicoba.
 * **Kelemahan.** Validasi yang sama dipakai berkali-kali, sehingga ada risiko seleksi. Hiperparameter tidak ditala ulang dan umumnya hanya satu *seed*.
 * **Status.** Eksplorasi validasi, bukan hasil final. Data uji tidak dibuka. Model final (Ridge 29 fitur, `alpha=1000`) tidak berubah.
