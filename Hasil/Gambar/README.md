@@ -1,6 +1,6 @@
 # Gambar
 
-Sembilan belas grafik dari *notebook* (`Notebook/Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb`). Awalan `t2_` sampai `t7_` menandai tahap, nomor mengikuti urutan kerja sebelumnya, bukan tahap pada presentasi (misalnya `t7_01` memuat evaluasi final yang kini ada di Tahap 6, bagian 6.4). Gambar dibuat dari eksekusi *notebook* 9/3 pada 16 Nov 2026 dan ditimpa setiap *notebook* dijalankan.
+Tujuh belas grafik dari *notebook* (`Notebook/Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb`). Awalan `t2_` sampai `t7_` menandai tahap, nomor mengikuti urutan kerja sebelumnya, bukan tahap pada presentasi (misalnya `t7_01` memuat evaluasi final yang kini ada di Tahap 6, bagian 6.4). Gambar dibuat dari eksekusi *notebook* 9/3 pada 16 Nov 2026 dan ditimpa setiap *notebook* dijalankan.
 
 **Data uji tidak divisualisasikan nilainya.** Grafik yang menyebut data uji (`t2_02`, `t3_01`) hanya memakai waktu dan jumlah baris. Nilai PM2.5 data uji dibuka satu kali di akhir proyek.
 
@@ -22,9 +22,7 @@ Sembilan belas grafik dari *notebook* (`Notebook/Peramalan PM2.5 Beijing 24 Jam 
 | `t6_02_learning_curve.png` | Diagnosis | *Learning curve* RMSE latih dan validasi untuk Ridge dan RF (rata-rata ± sd antar *fold*), dengan garis *naive* |
 | `t7_02_residual.png` | Analisis kesalahan | Aktual dan residual terhadap prediksi Ridge pada data uji (hexbin dan rata-rata per kelompok prediksi) |
 | `t7_01_rmse_uji_per_stasiun.png` | Evaluasi final | RMSE data uji per stasiun untuk *naive*, Ridge, dan RF |
-| `t6_03_hasil_uji_kelompok.png` | Evaluasi final (6.3) | RMSE dan MAE data uji per kelompok (9 stasiun latih, 3 stasiun uji, semua) untuk *naive*, Ridge final, dan RF pembanding. Dibuat 1 Des 2026 dari tabel yang sudah ada |
 | `t7_03_rmse_menurut_rentang.png` | Analisis kesalahan (7.2) | RMSE Ridge dan *naive* menurut rentang PM2.5 aktual pada data uji |
-| `t7_04_kepentingan_fitur.png` | Kepentingan fitur (7.1) | Kenaikan RMSE uji bila satu kelompok fitur diacak, 10 pengulangan |
 | `x1_01_lag_rolling_per_fold.png` | Eksplorasi pasca-tahap 6 (X1.3) | RMSE validasi per *fold* untuk empat himpunan fitur (F1 sampai semua fitur *lag* dan *rolling*) pada Ridge dan RF. Data uji tidak dibuka |
 | `x1_02_learning_curve_lag_rolling.png` | Eksplorasi pasca-tahap 6 (X1.4) | *Learning curve* Ridge dan RF untuk F1 (S0) dibanding fitur *lag* dan *rolling* tambahan (S1, S3): RMSE latih (putus-putus) dan validasi, rata-rata 5 *fold*. Data uji tidak dibuka |
 | `x2_01_siklik_kalender_per_fold.png` | Eksplorasi 2 pasca-tahap 6 (X2.3) | RMSE validasi per *fold* untuk empat himpunan fitur (F1, F1 + siklik tambahan, F1 + kalender, semuanya) pada Ridge dan RF. Data uji tidak dibuka |
