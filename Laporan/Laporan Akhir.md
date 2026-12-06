@@ -4,7 +4,7 @@
 
 **Nama:** Muhammad Alif Qadri | **NIM:** D082261018 | **Program:** Magister Teknik Informatika, Universitas Hasanuddin | **Mata kuliah:** Pembelajaran Mesin
 
-> **Status berkas:** draf bertahap. Bagian 1 (Abstrak), 2 (Pendahuluan), 3 (Tinjauan pustaka), 4 (Data dan metodologi), 5 (Hasil), dan 6 (Pembahasan) sudah ditulis. Bagian 7 sampai 9 baru kerangka judul dan ditandai belum diisi. Bagian 10 (Daftar pustaka) sudah memuat rujukan yang dikutip dan diletakkan paling akhir atas permintaan penulis.
+> **Status berkas:** draf bertahap. Bagian 1 (Abstrak), 2 (Pendahuluan), 3 (Tinjauan pustaka), 4 (Data dan metodologi), 5 (Hasil), 6 (Pembahasan), dan 7 (Etika dan keterbatasan) sudah ditulis. Bagian 8 dan 9 baru kerangka judul dan ditandai belum diisi. Bagian 10 (Daftar pustaka) sudah memuat rujukan yang dikutip dan diletakkan paling akhir atas permintaan penulis.
 
 ## 1. Abstrak
 
@@ -184,7 +184,19 @@ Penurunan ini cenderung terlalu optimistis, karena cuaca pada jam yang sama berp
 
 ## 7. Etika dan keterbatasan
 
-*[Belum diisi]*
+### 7.1 Keterbatasan
+
+Penelitian ini memakai satu *dataset* dari satu kota, yaitu 12 stasiun di Beijing pada Maret 2013 sampai Februari 2017, sehingga hasilnya belum dapat digeneralisasi ke kota atau periode lain. Fitur hanya mencakup data sampai jam t tanpa prakiraan cuaca, dan kinerja pada horizon 24 jam dibatasi oleh informasi itu (Bagian 6.3). Tiga stasiun uji hanya merupakan tiga contoh, bukan perkiraan umum untuk stasiun lain. Periode uji sekitar 9,5 bulan dan tidak mencakup Maret sampai awal Mei, sedangkan validasi hanya memakai satu skema, yaitu lima *fold* berurutan dengan jeda 24 jam. Galat terbesar muncul pada musim dingin dan polusi tinggi, tempat model cenderung memprediksi terlalu rendah (Bagian 6.2). Protokol data uji juga memiliki satu pengecualian, yaitu berkas uji dibuka kedua kalinya pada 30 November 2026 untuk menghitung kepentingan fitur Ridge, tanpa melatih ulang model dan tanpa dipakai untuk memilih fitur atau pengaturan.
+
+### 7.2 Upaya mengatasi *underfitting*
+
+Karena kurva validasi mendatar pada galat yang tinggi, beberapa upaya dilakukan untuk menurunkan galat, seluruhnya hanya pada validasi dan tanpa membuka data uji. Enam di antaranya, yaitu lima perubahan fitur dan *gradient boosting*, dirangkum pada Tabel 6. Tiga kelompok lain dijalankan pada *notebook* terpisah: jaringan saraf (MLP, GRU, dan TCN kausal), teknik target, bobot sampel, dan fungsi kerugian, serta rata-rata beberapa model (*ensemble*). RMSE validasi terbaik pada jaringan saraf adalah 72,66 untuk MLP, 74,82 untuk GRU, dan 79,47 untuk TCN, dan model yang lebih lentur memperlebar jarak antara galat latih dan validasi.
+
+Dari 50 perbandingan teknik target, bobot, dan kerugian, tidak ada yang memenuhi kriteria perbaikan yang ditetapkan sebelumnya. Kriteria itu mensyaratkan agar selisihnya positif yang lebih besar daripada simpangan baku selisih berpasangan dan perbaikan pada minimal 4 dari 5 *fold*. Dua upaya lain memenuhi kriteria itu secara teknis: rata-rata Ridge dan *random forest* dengan RMSE 72,00 (selisih 0,83) dan MLP dengan horizon bantu dengan RMSE 72,11 (selisih 0,73). Selisih itu sekitar 1% dan jauh di bawah simpangan baku RMSE pada kelima *fold* yang sekitar 19. Keduanya juga dipilih dari validasi yang telah dipakai berulang kali dan belum diuji pada stasiun uji. Karena itu model final tetap Ridge, dan tidak ada penyetelan ulang berdasarkan skor uji. Prakiraan cuaca eksternal, yang menurut Bagian 6.3 merupakan jalan lanjutan yang paling mungkin, belum diuji.
+
+### 7.3 Etika
+
+Data berasal dari UCI *Machine Learning Repository* [12] dengan lisensi CC BY 4.0 dan berisi pengukuran polutan serta cuaca per stasiun, tanpa data pribadi. Model memakai 29 fitur tanpa nama stasiun, koordinat, atau atribut demografi. Risiko yang paling relevan adalah prediksi yang terlalu rendah saat polusi tinggi: Ridge hanya mendeteksi 1,2% jam dengan PM2.5 di atas 250 µg/m³ (Bagian 6.2), sehingga jika model dipakai sebagai dasar peringatan kesehatan, kelompok rentan dapat tidak mendapat peringatan yang semestinya. Model ini karenanya tidak layak dipakai sebagai peringatan otomatis atau dasar keputusan operasional tanpa verifikasi oleh ahli dan sumber informasi lain, dan kelayakan pemakaian semacam itu belum diuji. Hasil dilaporkan apa adanya, termasuk eksplorasi yang tidak membaik dan pengecualian protokol di atas. Pemakaian alat AI selama penyusunan dideklarasikan pada Bagian 9.
 
 ## 8. Kesimpulan dan saran
 
