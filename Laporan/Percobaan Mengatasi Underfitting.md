@@ -17,12 +17,7 @@ Pembanding (S0): Ridge 72,83 dan RF 72,91. Angka di kolom RMSE adalah RMSE valid
 | 4 | Interaksi musim: model berperilaku beda tiap musim | Ridge 73,09 sampai 73,62; RF 73,09 sampai 73,98 | Ubah fitur dan pisah data per musim |
 | 5 | Stasiun tetangga: PM2.5 stasiun lain sebagai fitur | Ridge 72,48 sampai 72,72; RF 72,89 sampai 73,08 | Ubah fitur (data lintas stasiun) |
 | 6A | *Gradient boosting*: pohon bertahap, lebih lentur | LightGBM terpilih 72,89; pemilihan bersarang 74,00 sampai 74,41 | Model baru |
-| 6B | Jaringan saraf (MLP, GRU, TCN) | MLP 72,66 sampai 75,45; GRU 74,82 sampai 76,04; TCN 79,47 sampai 84,17; MLP horizon bantu 72,11 sampai 73,07 | Model baru |
-| 6C | Target, bobot, *loss*: mengubah cara belajar | Terbaik c3 Ridge 72,35 dan RF 72,55; k1 pasca-hoc Ridge 72,22; log1p sekitar 79 | Ubah cara belajar |
-| 6D | Diagnosis per jam ke depan dan batas atas bila cuaca t+24 diketahui (bocor secara desain, hanya alat ukur) | Lihat keterangan di bawah | Diagnosis, bukan perbaikan |
 | 6E | *Ensemble*: rata-rata beberapa model | Tunggal terbaik MLP 72,20; E1 Ridge+RF 72,00; E2 +MLP 71,86 | Model baru dan gabungan |
-
-Pada 6D, *skill* Ridge turun dari 0,94 (h=1) ke 0,20 (h=24) dan 0,05 (h=48). Dengan cuaca aktual t+24 (bocor, bukan kinerja model), RMSE h=24 turun dari 72,83 ke 60,36 (Ridge) dan dari 72,91 ke 61,51 (RF).
 
 ## S0: fitur awal (acuan)
 **Yang dicoba:** tidak ada tambahan. Ini fitur dasar yang menjadi pembanding semua percobaan: Ridge 72,83, RF 72,91, dan tebakan sederhana (*naive*) 86,82.
