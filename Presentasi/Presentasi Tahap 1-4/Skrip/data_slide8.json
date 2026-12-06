@@ -372,6 +372,148 @@
   "rata_ridge": 147,
   "n_jam": 80704
  },
+ "upaya": {
+  "acuan_kurva": [
+   85.11,
+   93.24,
+   74.22,
+   76.45,
+   72.83
+  ],
+  "acuan_rmse": 72.83,
+  "sd_fold": 19.38,
+  "e2_delta": 0.98,
+  "daftar": [
+   {
+    "k": "ensemble",
+    "nama": "Rata-rata Ridge dan random forest",
+    "varian": "E1",
+    "kurva": [
+     78.45,
+     82.38,
+     73.73,
+     73.55,
+     72.0
+    ],
+    "rmse": 72.0,
+    "delta": 0.83,
+    "sd_sel": 0.36,
+    "fold_baik": 5
+   },
+   {
+    "k": "saraf",
+    "nama": "Jaringan saraf (MLP, horizon bantu)",
+    "varian": "MH-MLP",
+    "kurva": [
+     83.71,
+     81.49,
+     75.06,
+     73.93,
+     72.11
+    ],
+    "rmse": 72.11,
+    "delta": 0.72,
+    "sd_sel": 0.7,
+    "fold_baik": 4
+   },
+   {
+    "k": "bobot",
+    "nama": "Bobot sampel 1/(PM2.5 + median)",
+    "varian": "c3",
+    "kurva": [
+     81.86,
+     85.68,
+     73.34,
+     75.24,
+     72.35
+    ],
+    "rmse": 72.35,
+    "delta": 0.49,
+    "sd_sel": 0.72,
+    "fold_baik": 3
+   },
+   {
+    "k": "tetangga",
+    "nama": "PM2.5 stasiun tetangga",
+    "varian": "N1",
+    "kurva": [
+     85.1,
+     93.15,
+     73.88,
+     76.1,
+     72.48
+    ],
+    "rmse": 72.48,
+    "delta": 0.35,
+    "sd_sel": 0.19,
+    "fold_baik": 5
+   },
+   {
+    "k": "boosting",
+    "nama": "Gradient boosting (LightGBM)",
+    "varian": "LightGBM",
+    "kurva": [
+     79.92,
+     78.74,
+     75.47,
+     73.61,
+     72.89
+    ],
+    "rmse": 72.89,
+    "delta": -0.05,
+    "sd_sel": 1.45,
+    "fold_baik": 2
+   },
+   {
+    "k": "siklik",
+    "nama": "Fitur siklik dan kalender",
+    "varian": "K1",
+    "kurva": [
+     87.7,
+     100.39,
+     75.31,
+     77.03,
+     73.06
+    ],
+    "rmse": 73.06,
+    "delta": -0.23,
+    "sd_sel": 0.17,
+    "fold_baik": 0
+   },
+   {
+    "k": "musim",
+    "nama": "Interaksi musim",
+    "varian": "M3",
+    "kurva": [
+     81.59,
+     88.48,
+     75.21,
+     75.06,
+     73.09
+    ],
+    "rmse": 73.09,
+    "delta": -0.26,
+    "sd_sel": 0.62,
+    "fold_baik": 2
+   },
+   {
+    "k": "lag",
+    "nama": "Fitur lag dan rolling PM2.5",
+    "varian": "S1",
+    "kurva": [
+     86.63,
+     91.63,
+     74.77,
+     76.78,
+     73.1
+    ],
+    "rmse": 73.1,
+    "delta": -0.27,
+    "sd_sel": 1.02,
+    "fold_baik": 2
+   }
+  ]
+ },
  "log": {
   "waktu": "2026-11-29T21:24:40",
   "sha": "6179f60e9024",

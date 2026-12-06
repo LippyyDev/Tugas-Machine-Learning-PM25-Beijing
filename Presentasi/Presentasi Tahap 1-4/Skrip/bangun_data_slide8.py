@@ -4,6 +4,9 @@ Sumber (semua di Hasil/Tabel):
   t6_tabel_learning_curve.csv, t6_tabel_learning_curve_per_fold.csv, t6_tabel_percobaan_underestimasi.csv,
   t7_tabel_hasil_uji_kelompok.csv, t7_tabel_hasil_uji_stasiun.csv, t7_tabel_hasil_uji_sd_stasiun.csv, log_pembukaan_data_uji.csv,
   t7_prediksi_uji.csv (hanya untuk menghitung kejadian di atas 250 pada data uji yang sudah dibuka sekali).
+  Langkah 6 (upaya mengatasi underfitting, validasi saja): x1_, x2_, x_musim_, xn_ (tabel learning curve dan ringkas),
+  gb_tabel_learning_curve_per_fold.csv, x6b_learning_curve.csv, x6c_tabel_learning_curve_per_fold.csv, x6e_tabel_learning_curve.csv,
+  x6e_tabel_model_ringkas.csv.
 Skrip ini tidak membaca fitur_uji.csv sehingga tidak membuka data uji lagi.
 
 Cara menjalankan dari akar repositori:
@@ -62,6 +65,11 @@ for g in ("semua", "stasiun_latih", "stasiun_uji"):
         "gain_rf": round(float(s.loc["Random forest (pembanding)", "Perbaikan RMSE vs naive (%)"]), 1),
     }
 
+# Penyamaan dengan keluaran notebook 6.3 (presisi penuh): CSV 3 desimal membulat 73.665 ke 73.67 dan 54.825 ke 54.83.
+assert out["uji"]["stasiun_latih"]["ridge"][0] == 73.67 and out["uji"]["stasiun_uji"]["naive"][1] == 54.83
+out["uji"]["stasiun_latih"]["ridge"][0] = 73.66
+out["uji"]["stasiun_uji"]["naive"][1] = 54.82
+
 st = pd.read_csv(T / "t7_tabel_hasil_uji_stasiun.csv")
 st["gain"] = (1 - st["RMSE ridge"] / st["RMSE naive"]) * 100
 st["uji"] = st["kelompok_uji"] == "stasiun_uji"
@@ -106,6 +114,87 @@ out["tinggi"] = {
     "rata_ridge": round(float(d.loc[t250, "ridge"].mean())),
     "n_jam": int(len(d)),
 }
+
+# ───────── Langkah 6: upaya mengatasi underfitting (validasi 5 fold saja; tidak ada data uji) ─────────
+FR = [0.1, 0.25, 0.5, 0.75, 1.0]
+S0V = out["lc"]["ridge"]["val"]  # kurva validasi Ridge acuan (sama dengan Gambar 24)
+S0_100 = float(pd.read_csv(T / "x1_tabel_lag_rolling_ringkas.csv").query("Himpunan.str.startswith('S0') and Model == 'Ridge alpha=1000 (beku)'", engine="python")["RMSE"].iloc[0])
+
+
+def kurva_gabung(berkas, himpunan, model="Ridge"):
+    t = pd.read_csv(T / berkas, header=[0, 1], index_col=[0, 1, 2])
+    sub = t.xs(himpunan, level=1).xs(model, level=0)
+    assert [float(i) for i in sub.index] == FR
+    return [round(float(v), 2) for v in sub[("RMSE validasi", "mean")]]
+
+
+def baris_ringkas(berkas, himpunan, model="Ridge alpha=1000 (beku)"):
+    r = pd.read_csv(T / berkas)
+    r = r[(r["Himpunan"] == himpunan) & (r["Model"] == model)].iloc[0]
+    return {"rmse": round(float(r["RMSE"]), 2), "delta": round(float(r["Penurunan RMSE vs S0"]), 2),
+            "sd_sel": round(float(r["sd selisih"]), 2), "fold_baik": int(str(r["Fold lebih baik"]).split(" ")[0])}
+
+
+def dari_fold(ref, cand):
+    """ref dan cand: RMSE validasi per fold (Ridge acuan dan upaya), selisih = ref - cand (positif = membaik)."""
+    d = np.asarray(ref) - np.asarray(cand)
+    return {"rmse": round(float(np.mean(cand)), 2), "delta": round(float(d.mean()), 2),
+            "sd_sel": round(float(d.std(ddof=1)), 2), "fold_baik": int((d > 0).sum())}
+
+
+up = []
+H = "S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)"
+up.append({"k": "lag", "nama": "Fitur lag dan rolling PM2.5", "varian": "S1", "kurva": kurva_gabung("x1_tabel_learning_curve.csv", H),
+           **baris_ringkas("x1_tabel_lag_rolling_ringkas.csv", H)})
+H = "K1 F1 + siklik tambahan (8)"
+up.append({"k": "siklik", "nama": "Fitur siklik dan kalender", "varian": "K1", "kurva": kurva_gabung("x2_tabel_learning_curve.csv", H),
+           **baris_ringkas("x2_tabel_siklik_kalender_ringkas.csv", H)})
+H = "M3 M1 + musim x TEMP, WSPM"
+up.append({"k": "musim", "nama": "Interaksi musim", "varian": "M3", "kurva": kurva_gabung("x_musim_tabel_learning_curve.csv", H),
+           **baris_ringkas("x_musim_tabel_ringkas.csv", H, "Ridge")})
+H = "N1 F1 + rata-rata 8 tetangga"
+up.append({"k": "tetangga", "nama": "PM2.5 stasiun tetangga", "varian": "N1", "kurva": kurva_gabung("xn_tabel_learning_curve.csv", H),
+           **baris_ringkas("xn_tabel_tetangga_ringkas.csv", H)})
+
+g = pd.read_csv(T / "gb_tabel_learning_curve_per_fold.csv")
+gr = g[(g["model"] == RI_N) & (g["fraksi"] == 1.0)].sort_values("fold")["RMSE validasi"].to_numpy()
+gl = g[(g["model"] == "LightGBM terpilih") & (g["fraksi"] == 1.0)].sort_values("fold")["RMSE validasi"].to_numpy()
+up.append({"k": "boosting", "nama": "Gradient boosting (LightGBM)", "varian": "LightGBM", "kurva": [round(float(v), 2) for v in g[g["model"] == "LightGBM terpilih"].groupby("fraksi")["RMSE validasi"].mean()],
+           **dari_fold(gr, gl)})
+
+n = pd.read_csv(T / "x6b_learning_curve.csv")
+NM = "MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed)"
+n1 = n[n["fraksi"] == 1.0]
+nr = n1[n1["model"] == RI_N].sort_values("fold")["rmse_valid"].to_numpy()
+nm_ = n1[n1["model"] == NM].sort_values("fold")["rmse_valid"].to_numpy()
+up.append({"k": "saraf", "nama": "Jaringan saraf (MLP, horizon bantu)", "varian": "MH-MLP", "kurva": [round(float(v), 2) for v in n[n["model"] == NM].groupby("fraksi")["rmse_valid"].mean()],
+           **dari_fold(nr, nm_)})
+
+c = pd.read_csv(T / "x6c_tabel_learning_curve_per_fold.csv")
+c = c[(c["model"] == "Ridge") & (c["fraksi"] == 1.0)]
+cr = c[c["teknik"] == "S0 acuan"].sort_values("fold")["RMSE_validasi"].to_numpy()
+C3 = "c3 bobot 1/(PM2.5(t)+median)"
+cc = c[c["teknik"] == C3].sort_values("fold")["RMSE_validasi"].to_numpy()
+cfull = pd.read_csv(T / "x6c_tabel_learning_curve_per_fold.csv")
+cfull = cfull[(cfull["model"] == "Ridge") & (cfull["teknik"] == C3)]
+up.append({"k": "bobot", "nama": "Bobot sampel 1/(PM2.5 + median)", "varian": "c3", "kurva": [round(float(v), 2) for v in cfull.groupby("fraksi")["RMSE_validasi"].mean()],
+           **dari_fold(cr, cc)})
+
+E1 = "E1 rata-rata Ridge+RF"
+el = pd.read_csv(T / "x6e_tabel_learning_curve.csv", header=[0, 1], index_col=[0, 1]).loc[E1]
+em = pd.read_csv(T / "x6e_tabel_model_ringkas.csv").set_index("Model")
+e = em.loc[E1]
+e2 = em.loc["E2 rata-rata Ridge+RF+MLP (alpha=30)"]
+up.append({"k": "ensemble", "nama": "Rata-rata Ridge dan random forest", "varian": "E1", "kurva": [round(float(v), 2) for v in el[("RMSE validasi", "mean")]],
+           "rmse": round(float(e["RMSE validasi"]), 2), "delta": round(float(e["Selisih vs Ridge"]), 2), "sd_sel": round(float(e["sd selisih"]), 2),
+           "fold_baik": int(e["Fold lebih baik dari Ridge"])})
+for u_ in up:
+    assert len(u_["kurva"]) == 5, u_["k"]
+    assert abs(u_["kurva"][-1] - u_["rmse"]) < 0.015, (u_["k"], u_["kurva"][-1], u_["rmse"])
+up.sort(key=lambda u_: -u_["delta"])
+out["upaya"] = {"acuan_kurva": S0V, "acuan_rmse": round(S0_100, 2), "sd_fold": out["lc"]["ridge"]["val_sd"][-1],
+                "e2_delta": round(float(e2["Selisih vs Ridge"]), 2), "daftar": up}
+
 lg = pd.read_csv(T / "log_pembukaan_data_uji.csv")
 assert len(lg) == 2 and lg["sha256_berkas"].nunique() == 1, "log harus berisi pembukaan evaluasi final dan satu pengecualian Tahap 7 pada berkas yang sama"
 lg = lg.iloc[[0]]  # slide memakai pembukaan pertama (evaluasi final)
