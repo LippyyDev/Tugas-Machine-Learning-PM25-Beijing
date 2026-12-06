@@ -36,71 +36,75 @@ html,body{width:100%;height:100%;background:#050507;overflow:hidden;font-family:
     radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.2px) 0 0/32px 32px,
     var(--bg);
 }
+/* kanvas 3D memenuhi panggung (seperti slide 1); tepi bawah memudar sebelum progres */
+#w{position:absolute;left:0;top:0;width:1920px;height:1080px;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 80%,transparent 91%);mask-image:linear-gradient(to bottom,#000 0,#000 80%,transparent 91%);touch-action:none}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,7,.92) 0%,rgba(5,5,7,.7) 36%,rgba(5,5,7,0) 56%);pointer-events:none}
 
 /* ───────── Header ───────── */
-.header{position:absolute;left:96px;right:96px;top:52px;height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line2)}
+.header{position:absolute;left:96px;right:96px;top:52px;height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line2);pointer-events:none}
 .brand{display:flex;align-items:center;gap:20px}
 .brand img{height:60px;width:auto;display:block}
 .brand b{display:block;font-size:28px;font-weight:600;letter-spacing:-.01em}
 .brand span{display:block;font-size:19px;color:var(--mute);margin-top:2px}
 .tag{font-family:var(--mono);font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.kicker{position:absolute;left:96px;top:152px}
+.kicker{position:absolute;left:96px;top:152px;pointer-events:none}
 .kicker h1{font-size:56px;line-height:1.1;font-weight:700;letter-spacing:-.03em;color:var(--text)}
 
-/* ───────── Kolom teks ───────── */
-.copy{position:absolute;left:96px;top:322px;width:740px;height:620px;display:flex;flex-direction:column;justify-content:flex-start;gap:18px}
+/* ───────── Kolom teks bertahap ───────── */
+.copy{position:absolute;left:96px;top:236px;width:740px;height:716px;display:flex;flex-direction:column;justify-content:flex-start;gap:18px;pointer-events:none}
 .blk{opacity:0;transform:translateY(14px);max-height:0;overflow:hidden;margin-top:0;transition:opacity .6s ease,transform .6s ease,max-height .7s ease,margin-top .7s ease;position:relative}
 .blk.show{opacity:1;transform:none;max-height:460px;margin-top:26px}
 .blk.show:first-child{margin-top:0}
 .blk .lbl{font-family:var(--mono);font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;display:block;transition:color .4s}
-.blk p{font-size:30px;line-height:1.45;color:var(--body);font-weight:400;transition:font-size .5s ease,color .5s ease}
+.blk p{font-size:28px;line-height:1.42;color:var(--body);font-weight:400;transition:font-size .5s ease,color .5s ease}
 .blk b{color:var(--text);font-weight:600}
 .blk em{font-style:italic;color:var(--text)}
 .blk.active .lbl{color:var(--accent)}
 .blk.active p{color:#e4e6ee}
 .blk.seen{opacity:.5}
-.blk.seen p{font-size:23px}
-.blk .more{display:inline;opacity:0;transition:opacity .7s ease .15s}
-.blk .more.show{opacity:1}
+.blk.seen p{font-size:21px}
+.blk.old{opacity:0;max-height:0;margin-top:0;transform:translateY(-10px)}
 
-/* ───────── Panel grafik ───────── */
-.panel{position:absolute;left:880px;top:236px;width:944px;height:716px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.005));}
-.panel::before,.panel::after,.panel .c1,.panel .c2{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--accent);opacity:.9}
-.panel::before{left:-2px;top:-2px;border-right:0;border-bottom:0}
-.panel::after{right:-2px;top:-2px;border-left:0;border-bottom:0}
-.panel .c1{left:-2px;bottom:-2px;border-right:0;border-top:0}
-.panel .c2{right:-2px;bottom:-2px;border-left:0;border-top:0}
-.phead{height:76px;border-bottom:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
-.fig{font-family:var(--mono);font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.fig b{color:var(--text);font-weight:500}
-.readout{text-align:right;transition:opacity .25s ease}
+/* ───────── HUD kanan atas, keterangan, legenda, kartu rumus ───────── */
+#hud{position:absolute;right:96px;top:176px;text-align:right;pointer-events:none}
+#fig{font-family:var(--mono);font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-shadow:0 0 8px #050507,0 0 3px #050507}
+#fig b{color:var(--text);font-weight:500}
+.readout{margin-top:10px;transition:opacity .25s ease}
 .readout.swap{opacity:0}
-.readout small{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.readout strong{display:block;font-family:var(--mono);font-size:32px;font-weight:500;color:var(--text);line-height:1.1;margin-top:2px;font-variant-numeric:tabular-nums}
+.readout small{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-shadow:0 0 8px #050507}
+.readout strong{display:block;font-family:var(--mono);font-size:32px;font-weight:500;color:var(--text);line-height:1.1;margin-top:2px;font-variant-numeric:tabular-nums;text-shadow:0 0 10px #050507,0 0 4px #050507}
 .readout strong .u{font-size:17px;color:var(--mute);margin-left:6px}
-.readout strong .ok{font-size:16px;letter-spacing:.14em;color:#06121f;background:var(--accent);padding:3px 9px;border-radius:3px;margin-left:12px;vertical-align:middle}
-.readout strong .q{font-size:16px;letter-spacing:.1em;color:var(--amber);margin-left:12px}
-
-svg#g{display:block;width:100%;height:auto;aspect-ratio:960/520;margin-top:0}
-.pfoot{position:absolute;left:0;right:0;bottom:0;height:112px;border-top:1px solid var(--line2);padding:0 28px;display:flex;align-items:center}
-.pf{position:absolute;left:28px;right:28px;top:50%;transform:translateY(-50%);opacity:0;transition:opacity .45s ease;pointer-events:none}
-.pf.show{opacity:1}
-.legend{display:flex;gap:34px;align-items:center;font-size:21px;color:var(--body)}
-.legend span{display:flex;align-items:center;gap:12px}
-.legend .d{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
-.legend .l{width:30px;height:0;border-top:2px solid rgba(255,255,255,.5)}
-.legend .n{font-family:var(--mono);font-size:15px;border:1px solid var(--line);border-radius:3px;padding:2px 8px;background:#07080b}
-.cap{font-size:23px;line-height:1.45;color:var(--body)}
-.cap b{color:var(--text);font-weight:600}
-.cay{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
-.cay div{border:1px solid var(--line);background:#07080b;padding:7px 16px 8px;border-radius:3px}
-.cay small{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.cay strong{display:block;font-family:var(--mono);font-weight:500;font-size:24px;color:var(--amber);margin-top:2px}
-.cay-note{font-size:13px;font-family:var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase;margin-bottom:8px}
+#cap{position:absolute;left:880px;right:96px;bottom:128px;font-size:23px;line-height:1.45;color:var(--body);background:linear-gradient(90deg,rgba(5,5,7,.78),rgba(5,5,7,.55));border-left:3px solid var(--accent);padding:12px 20px 13px;opacity:0;transition:opacity .45s ease;pointer-events:none;min-height:0}
+#cap.show{opacity:1}
+#cap b{color:var(--text);font-weight:600}
+#leg{position:absolute;right:96px;bottom:236px;text-align:right;font-family:var(--mono);font-size:15px;letter-spacing:.06em;color:var(--body);opacity:0;transition:opacity .6s ease;text-shadow:0 0 8px #050507,0 0 3px #050507;pointer-events:none}
+#leg.on{opacity:1}
+#leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:9px;vertical-align:-1px}
+#leg div{margin-top:7px}
+#leg small{display:block;margin-top:12px;font-size:12px;color:var(--mute);letter-spacing:.05em}
+#fc{position:absolute;right:96px;top:324px;width:330px;display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity .6s ease;pointer-events:none}
+#fc.on{opacity:1}
+.fcard{border:1px solid var(--line);background:rgba(7,8,11,.82);padding:12px 16px 14px;border-radius:4px;position:relative}
+.fcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+.fcard.a::before{background:var(--accent-bright)}
+.fcard.r::before{background:var(--amber)}
+.fcard h4{font-family:var(--mono);font-size:15px;letter-spacing:.16em;font-weight:500}
+.fcard.a h4{color:var(--accent-bright)} .fcard.r h4{color:var(--amber)}
+.fcard p{font-size:15px;line-height:1.3;color:var(--body);margin-top:3px}
+.fx{display:flex;align-items:center;gap:8px;margin-top:8px;font-family:var(--mono);font-size:15px;color:var(--text);flex-wrap:wrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center}
+.fr i{font-style:normal;padding:0 4px}
+.fr i:first-child{border-bottom:1.8px solid currentColor;padding-bottom:2px}
+.fcard.a .fr i:first-child{border-color:var(--accent-bright)} .fcard.r .fr i:first-child{border-color:var(--amber)}
+.fx .rad{font-size:24px;line-height:1;color:var(--amber)}
+.fx .ov{border-top:1.8px solid var(--amber);padding-top:2px}
+.fv{font-family:var(--mono);font-size:34px;font-weight:500;color:var(--text);margin-top:6px;font-variant-numeric:tabular-nums}
+.fv small{font-size:15px;color:var(--mute);margin-right:6px}
+.fs{font-family:var(--mono);font-size:14px;color:var(--body);margin-top:6px}
 
 /* ───────── Footer ───────── */
 .footer{position:absolute;left:96px;right:96px;bottom:44px;height:62px;display:flex;align-items:flex-end;justify-content:space-between}
-.prog{display:flex;gap:8px;width:1000px}
+.prog{display:flex;gap:8px;width:100%}
 .seg{position:relative}
 .seg .bar{height:3px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
 .seg .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);transition:width .6s ease}
@@ -116,14 +120,12 @@ svg#g{display:block;width:100%;height:auto;aspect-ratio:960/520;margin-top:0}
 .hint{position:absolute;right:96px;bottom:12px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:#4b4e60;text-transform:uppercase}
 
 /* ───────── Dock navigasi (pop up, muncul saat kursor di bawah) ───────── */
-.prog{width:100%}
 #dock{position:absolute;left:50%;bottom:78px;transform:translate(-50%,28px);opacity:0;pointer-events:none;z-index:10;
   display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 16px 9px;
   background:#0a0b0f;border:1px solid rgba(255,255,255,.2);border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.6);
   transition:opacity .35s ease,transform .35s ease}
 #dock.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #dock .hint{position:static}
-
 #dock .btn{font-size:14px;height:36px;padding:0 16px;letter-spacing:.08em}
 #dock .cnt{font-size:14px;min-width:54px;margin-right:6px}
 #dock .ctrl{gap:8px}
@@ -132,89 +134,6 @@ svg#g{display:block;width:100%;height:auto;aspect-ratio:960/520;margin-top:0}
 .edge-hint.l{left:0;background:linear-gradient(90deg,rgba(125,180,255,.14),transparent)}
 .edge-hint.r{right:0;background:linear-gradient(270deg,rgba(125,180,255,.14),transparent)}
 .edge-hint.on{opacity:1}
-
-
-
-.blk.old{opacity:0;max-height:0;margin-top:0;transform:translateY(-10px)}
-.prog{width:100%}
-.src{position:absolute;right:96px;top:176px;font-family:var(--mono);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.blk code,.cap code{font-family:var(--mono);font-size:.82em;color:var(--accent-bright);background:rgba(125,180,255,.1);padding:1px 7px;border-radius:3px}
-svg.vz{display:block;width:100%;height:526px}
-.vwrap{position:absolute;left:0;right:0;top:76px;height:526px}
-.view{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s ease}
-.view.on{opacity:1;pointer-events:auto}
-.tt{position:absolute;pointer-events:none;font-family:var(--mono);font-size:15px;background:#07080b;border:1px solid var(--accent);color:var(--text);padding:7px 12px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .15s ease;z-index:6}
-.tt.on{opacity:1}
-.tt small{display:block;font-size:12px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
-.sw{display:flex;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
-.sw button{font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:rgba(255,255,255,.02);border:0;border-right:1px solid var(--line);padding:9px 16px;cursor:pointer;transition:background .2s,color .2s}
-.sw button:last-child{border-right:0}
-.sw button:hover{color:var(--text)}
-.sw button.on{background:rgba(125,180,255,.16);color:var(--accent-bright)}
-
-.kicker{top:152px}
-.copy{top:236px;height:716px}
-.copy .blk p{font-size:28px;line-height:1.42}
-.copy .blk.seen p{font-size:21px}
-.sent{position:absolute;left:44px;right:70px;top:44px;font-size:27px;line-height:2.6;color:var(--body)}
-.sent .t{position:relative;display:inline;padding:2px 8px 3px;border-radius:3px;color:var(--text);font-weight:500;border-bottom:2px solid var(--accent);background:rgba(125,180,255,.1);box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.sent .t i{position:absolute;left:0;top:-23px;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
-.sent .t.am{border-bottom-color:var(--amber);background:rgba(255,194,102,.1)} .sent .t.am i{color:var(--amber)}
-.sent .t.br{border-bottom-color:var(--accent-bright);background:rgba(196,220,255,.12)} .sent .t.br i{color:var(--accent-bright)}
-.sent .w{opacity:0;transition:opacity .6s ease var(--d,0ms)}
-.sent.go .w{opacity:1}
-.bob{animation:bob 3.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(-8px)}50%{transform:translateY(-16px)}}
-.wave{transform-box:fill-box;transform-origin:center;animation:wave 2.4s ease-out infinite;opacity:0}
-@keyframes wave{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
-.cloud{animation:cloud 16s ease-in-out infinite alternate}
-@keyframes cloud{from{translate:-18px 0}to{translate:18px 0}}
-.win{animation:win 4s ease-in-out infinite}
-@keyframes win{0%,100%{opacity:.25}50%{opacity:1}}
-.blinkl{animation:blinkl 1.4s ease-in-out infinite}
-@keyframes blinkl{0%,100%{opacity:.3}50%{opacity:1}}
-.pv{transform-box:fill-box;transform-origin:50% 6%}
-html[data-tema="light"] .keep{filter:invert(1) hue-rotate(180deg)}
-.idle{animation:idle 3s ease-in-out infinite}
-@keyframes idle{0%,100%{translate:0 0}50%{translate:0 -1.4px}}
-.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
-@keyframes blink{0%,94%,100%{scale:1 1}97%{scale:1 .12}}
-.a-lean{transform-box:fill-box;transform-origin:50% 100%;animation:lean 6s ease-in-out infinite}
-@keyframes lean{0%,46%{rotate:8deg}54%,100%{rotate:0deg}}
-.a-runon{animation:runon 6s linear infinite}
-@keyframes runon{0%,46%{opacity:1}52%,100%{opacity:0}}
-.a-speed{animation:speed .45s linear infinite}
-@keyframes speed{0%{translate:8px 0;opacity:0}30%{opacity:.9}100%{translate:-10px 0;opacity:0}}
-
-.a-wave{animation:aWave .9s ease-in-out infinite alternate}
-@keyframes aWave{from{rotate:-135deg}to{rotate:-170deg}}
-.a-nod{animation:aNod 2s ease-in-out infinite}
-@keyframes aNod{0%,100%{translate:0 0}50%{translate:0 1.6px}}
-.chk{opacity:0;animation:chk 2.4s ease-in-out infinite}
-@keyframes chk{0%,10%{opacity:0}25%,80%{opacity:1}95%,100%{opacity:0}}
-.a-runA{animation:runA 6s linear infinite}.a-runB{animation:runB 6s linear infinite}
-.a-armA{animation:armA 6s linear infinite}.a-armB{animation:armB 6s linear infinite}
-@keyframes runA{0%{rotate:-30deg}6%{rotate:30deg}12%{rotate:-30deg}18%{rotate:30deg}24%{rotate:-30deg}30%{rotate:30deg}36%{rotate:-30deg}42%{rotate:30deg}48%,100%{rotate:0deg}}
-@keyframes runB{0%{rotate:30deg}6%{rotate:-30deg}12%{rotate:30deg}18%{rotate:-30deg}24%{rotate:30deg}30%{rotate:-30deg}36%{rotate:30deg}42%{rotate:-30deg}48%,100%{rotate:0deg}}
-@keyframes armA{0%{rotate:35deg}6%{rotate:-35deg}12%{rotate:35deg}18%{rotate:-35deg}24%{rotate:35deg}30%{rotate:-35deg}36%{rotate:35deg}42%{rotate:-35deg}48%,100%{rotate:0deg}}
-@keyframes armB{0%{rotate:-35deg}6%{rotate:35deg}12%{rotate:-35deg}18%{rotate:35deg}24%{rotate:-35deg}30%{rotate:35deg}36%{rotate:-35deg}42%{rotate:35deg}48%,100%{rotate:0deg}}
-.a-stop{opacity:0;animation:aStop 6s ease-in-out infinite}
-@keyframes aStop{0%,48%{opacity:0;scale:.6}56%,92%{opacity:1;scale:1}100%{opacity:0;scale:1}}
-.a-stop{transform-box:fill-box;transform-origin:center}
-.smog{animation:smog 6s linear infinite}
-@keyframes smog{0%{translate:0 0;opacity:0}20%{opacity:.8}100%{translate:-14px -10px;opacity:0}}
-.a-mask{animation:aMask 4.5s ease-in-out infinite}
-@keyframes aMask{0%,10%{translate:0 30px;opacity:0}35%,85%{translate:0 0;opacity:1}95%,100%{translate:0 0;opacity:0}}
-.a-mask-arm{animation:aMArm 4.5s ease-in-out infinite}
-@keyframes aMArm{0%,8%{rotate:0deg}28%,40%{rotate:-150deg}55%,100%{rotate:0deg}}
-.ringp{animation:ringp 2.4s ease-in-out infinite}
-@keyframes ringp{0%,100%{opacity:.35}50%{opacity:1}}
-.hubring{transform-box:fill-box;transform-origin:center;animation:hub 2.4s ease-out infinite}
-@keyframes hub{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
-.spin{animation:spin 6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.tcard{fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.13)}
-
 </style>
 <link rel="stylesheet" href="ASET/tema.css">
 <script src="ASET/tema.js"></script>
@@ -222,6 +141,9 @@ html[data-tema="light"] .keep{filter:invert(1) hue-rotate(180deg)}
 <body>
 <div class="edge-hint l" id="eh-l"></div><div class="edge-hint r" id="eh-r"></div>
 <div id="stage">
+  <canvas id="w" width="1920" height="1080"></canvas>
+  <div class="veil"></div>
+
   <div class="header">
     <div class="brand"><img src="ASET/LOGO-UNHAS.png" alt="Logo Universitas Hasanuddin">
       <div><b>Universitas Hasanuddin</b><span>Magister Teknik Informatika</span></div></div>
@@ -245,49 +167,534 @@ html[data-tema="light"] .keep{filter:invert(1) hue-rotate(180deg)}
       <p><b>RMSE</b> (<em>Root Mean Square Error</em>) sebagai metrik utama: akar dari rata-rata kuadrat selisih antara prediksi dan kenyataan, sehingga galat besar dihukum lebih berat. <b>MAE</b> (<em>Mean Absolute Error</em>) sebagai pendamping: rata-rata selisih mutlak. <b>Semakin kecil, semakin akurat.</b></p></div>
   </div>
 
-  <div class="panel">
-    <i class="c1"></i><i class="c2"></i>
-    <div class="phead">
-      <div class="fig" id="fig"></div>
-      <div class="readout" id="readout"><small id="ro-l"></small><strong id="ro-v"></strong></div>
-    </div>
-    <div class="vwrap">
-      <div class="view" id="v-time"><svg class="vz" id="svg-time" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-met"><svg class="vz" id="svg-met" viewBox="0 0 942 526"></svg>
-      </div>
-      <div class="view" id="v-sta"><svg class="vz" id="svg-sta" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-guna"><svg class="vz" id="svg-guna" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-risk"><svg class="vz" id="svg-risk" viewBox="0 0 942 526"></svg></div>
-    </div>
-    <div class="pfoot"><div class="pf" id="pf-cap"><div class="cap" id="cap"></div></div></div>
+  <div id="hud">
+    <div id="fig"></div>
+    <div class="readout" id="readout"><small id="ro-l"></small><strong id="ro-v"></strong></div>
   </div>
+  <div id="leg"><div><i style="background:#7db4ff"></i>9 stasiun latih</div><div><i style="background:#ffc266"></i>3 stasiun uji</div><small>Posisi stasiun perkiraan, bukan dari dataset</small></div>
+  <div id="fc">
+    <div class="fcard a"><h4>MAE</h4><p>rata-rata dari galat</p>
+      <div class="fx"><span class="fr"><i id="fa-n"></i><i id="fa-d"></i></span></div>
+      <div class="fv"><small>=</small><span id="fa-v"></span></div></div>
+    <div class="fcard r"><h4>RMSE</h4><p>akar dari rata-rata galat kuadrat</p>
+      <div class="fx"><span class="rad">√</span><span class="fr ov"><i id="fr-n"></i><i id="fr-d"></i></span></div>
+      <div class="fs" id="fr-s"></div>
+      <div class="fv"><small>=</small><span id="fr-v"></span></div></div>
+  </div>
+  <div id="cap"></div>
+
   <div class="footer"><div class="prog" id="prog"></div></div>
   <div id="dock"><div class="ctrl">
       <span class="cnt" id="cnt"></span>
       <button class="btn" id="prev">Sebelumnya</button><button class="btn" id="reset">Reset</button><button class="btn pri" id="next">Berikutnya</button>
     </div><div class="hint">← → navigasi · R reset · F layar penuh · I indeks</div></div>
 </div>
-
 <script>
 const PREV_SLIDE="SLIDE1.html", NEXT_SLIDE="SLIDE3.html", SLIDE_NO=2;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lerp=(a,b,u)=>a+(b-a)*u;
+const E=t=>{t=clamp(t);return t*t*(3-2*t)}, EO=t=>1-Math.pow(1-clamp(t),3), E5=t=>{t=clamp(t);return t*t*t*(t*(t*6-15)+10)};
+const RAD=Math.PI/180, KX=Math.cos(36*RAD);
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const fd=(v,n=1)=>v.toFixed(n).replace('.',',');
+const MONO='"JetBrains Mono","Cascadia Mono",Consolas,monospace', SANS='"Space Grotesk","Segoe UI",system-ui,sans-serif';
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const QS=new URLSearchParams(location.search);
+const FIXOV=QS.has('ov')?+QS.get('ov'):null, FIXT=QS.has('t')?+QS.get('t'):null, FIXP=QS.has('p')?+QS.get('p'):null;
 
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const SVGNS = 'http://www.w3.org/2000/svg';
-const mk = (tag,attrs={},parent)=>{const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
-const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-const fd = (v,n=1) => v.toFixed(n).replace('.',',');
-let timers=[], ticker=null, runId=0;
-const later=(fn,ms)=>{timers.push(setTimeout(fn,ms));};
-function clearRuns(){timers.forEach(clearTimeout);timers=[];if(ticker){clearInterval(ticker);ticker=null;}runId++;}
-function readout(label,html){
-  const r=$('#readout'); if(!r)return; r.classList.add('swap');
-  setTimeout(()=>{ $('#ro-l').textContent=label; $('#ro-v').innerHTML=html; r.classList.remove('swap'); },200);
+/* ═════════ Data: deret waktu nyata, 14 hari (336 jam) PM2.5 Tiantan, 11 sampai 24 Nov 2013, data latih ═════════ */
+const EX=[24, 12, 15, 11, 16, 5, 12, 16, 16, 13, 10, 12, 22, 24, 34, 34, 34, 46, 56, 68, 83, 79, 79, 75, 87, 98, 97, 101, 107, 104, 94, 92, 72, 65, 50, 36, 18, 11, 27, 24, 24, 23, 22, 22, 33, 69, 88, 81, 89, 99, 93, 91, 97, 108, 113, 109, 114, 122, 122, 157, 86, 215, 228, 230, 220, 226, 221, 225, 232, 248, 239, 241, 222, 203, 169, 69, 52, 30, 17, 13, 16, 16, 21, 18, 22, 22, 20, 21, 53, 69, 55, 56, 70, 91, 85, 83, 73, 85, 81, 97, 115, 133, 141, 146, 136, 132, 157, 91, 63, 63, 99, 118, 88, 87, 73, 80, 81, 97, 113, 112, 129, 139, 138, 137, 135, 87, 46, 42, 32, 24, 15, 12, 5, 5, 12, 9, 6, 3, 6, 7, 11, 5, 10, 10, 8, 16, 15, 14, 4, 7, 27, 26, 7, 6, 7, 5, 3, 3, 9, 11, 4, 4, 7, 7, 11, 9, 6, 13, 18, 19, 6, 14, 6, 8, 3, 3, 9, 10, 13, 10, 7, 9, 8, 7, 6, 6, 9, 14, 11, 9, 6, 9, 6, 8, 8, 6, 8, 9, 7, 6, 13, 15, 18, 13, 19, 18, 25, 26, 48, 74, 62, 71, 73, 79, 73, 81, 91, 92, 107, 127, 119, 80, 65, 42, 48, 72, 52, 21, 28, 25, 18, 14, 17, 55, 25, 70, 81, 90, 102, 104, 108, 105, 109, 130, 148, 123, 80, 62, 67, 78, 56, 54, 43, 54, 54, 34, 51, 90, 137, 132, 150, 191, 214, 219, 213, 213, 194, 157, 156, 126, 98, 68, 46, 48, 47, 55, 65, 64, 100, 197, 159, 177, 168, 177, 267, 303, 316, 321, 331, 338, 347, 331, 277, 285, 277, 225, 183, 146, 140, 120, 121, 132, 177, 188, 206, 229, 229, 233, 233, 234, 256, 239, 226, 228, 222, 217, 149, 99, 46, 31, 31, 32, 35, 39, 44, 50, 47, 55, 59, 53, 52, 47, 45, 25, 23, 17];
+const EX_START=new Date(2013,10,11,0,0);
+const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const jamStr=i=>{const d=new Date(EX_START.getTime()+i*3600e3);return d.getDate()+' '+MON[d.getMonth()]+', '+String(d.getHours()).padStart(2,'0')+'.00';};
+const dayStr=i=>{const d=new Date(EX_START.getTime()+i*3600e3);return d.getDate()+' '+MON[d.getMonth()];};
+const T_MIN=0, T_MAX=EX.length-25;           // jam t harus punya jam t+24
+let tIdx=82;                                  // 14 Nov, 10.00: PM2.5 21, besoknya 157
+const RISK_T=82, R_PRED=EX[RISK_T], R_REAL=EX[RISK_T+24];
+/* contoh hipotetis RMSE dan MAE (bukan data): galat 10, 10, 10, dan satu galat yang bisa digeser */
+const GAL=[10,10,10,100]; let g3User=false;
+
+/* geometri peta: 16 distrik Beijing dan 12 posisi stasiun perkiraan, sama dengan SLIDE1 (Skrip/bangun_geo_slide2.py) */
+const GEO=/*GEO2*/{"dist":[{"n":"Dongcheng","r":[[116.3877,39.9609,116.3896,39.9639,116.4082,39.9629,116.4102,39.9746,116.4131,39.9639,116.4307,39.96,116.4297,39.9502,116.4404,39.9521,116.4414,39.9453,116.4482,39.9453,116.4443,39.9287,116.4346,39.9297,116.4365,39.9023,116.4492,39.9033,116.4473,39.8945,116.4531,39.8926,116.4443,39.8906,116.4443,39.873,116.4141,39.8721,116.417,39.8662,116.4131,39.8594,116.3955,39.8594,116.3887,39.8682,116.3779,39.8672,116.3809,39.8721,116.3994,39.873,116.3984,39.8994,116.3965,39.9082,116.3926,39.9082,116.3926,39.9229,116.4004,39.9238,116.3945,39.9414,116.3945,39.958,116.3877,39.957]]},{"n":"Xicheng","r":[[116.3809,39.8721,116.3506,39.8691,116.3496,39.874,116.3428,39.877,116.3223,39.875,116.3262,39.8975,116.3379,39.8975,116.334,39.9395,116.3281,39.9424,116.3506,39.9434,116.3516,39.9512,116.3555,39.9521,116.3564,39.9453,116.3721,39.9492,116.3711,39.9688,116.3809,39.9688,116.3818,39.9736,116.3945,39.9736,116.3877,39.957,116.3945,39.958,116.3945,39.9414,116.4004,39.9238,116.3926,39.9229,116.3926,39.9082,116.3965,39.9082,116.3984,39.8994,116.3994,39.873]]},{"n":"Chaoyang","r":[[116.5918,40.0479,116.5869,40.0752,116.582,40.0742,116.582,40.0684,116.5791,40.0732,116.5742,40.1084,116.5791,40.1035,116.5811,40.0889,116.5967,40.0908,116.5986,40.1045,116.6055,40.0889,116.6094,40.0557,116.5986,40.0527,116.6025,40.0479,116.5986,40.042],[116.3818,39.9736,116.377,39.9932,116.3516,40.0273,116.3955,40.0332,116.3906,40.0371,116.3916,40.042,116.3955,40.0371,116.4082,40.041,116.4062,40.0498,116.4102,40.0557,116.4336,40.0625,116.46,40.0605,116.4629,40.0684,116.459,40.0762,116.4668,40.083,116.4678,40.0908,116.4873,40.0811,116.5,40.0811,116.5127,40.0713,116.5283,40.0713,116.5439,40.0596,116.5488,40.0645,116.5537,40.0596,116.5518,40.0527,116.5469,40.0508,116.5488,40.0469,116.5713,40.0332,116.5781,40.0303,116.5742,40.0332,116.5791,40.0332,116.5781,40.0283,116.6016,40.0146,116.6221,40.0117,116.6289,40.0078,116.626,40.0039,116.6328,40.0,116.6377,40.0029,116.6436,39.9961,116.6445,39.9902,116.6338,39.9854,116.6416,39.9805,116.6455,39.9463,116.6328,39.9512,116.6338,39.9395,116.6299,39.9395,116.6299,39.9316,116.625,39.9307,116.6309,39.9219,116.6211,39.9238,116.623,39.9141,116.6201,39.9092,116.624,39.9043,116.6211,39.8984,116.6143,39.8975,116.6162,39.8906,116.6289,39.8906,116.6299,39.8818,116.625,39.8818,116.6201,39.8691,116.6279,39.8613,116.6143,39.8506,116.6045,39.8506,116.6084,39.8467,116.6025,39.8408,116.5986,39.8252,116.584,39.8252,116.5879,39.8291,116.5781,39.8281,116.5732,39.8359,116.5459,39.8369,116.542,39.8301,116.5332,39.833,116.5391,39.8291,116.5352,39.8252,116.5146,39.8311,116.5117,39.8242,116.5029,39.8193,116.5059,39.8184,116.4961,39.8164,116.4932,39.8213,116.4766,39.8105,116.4697,39.8154,116.4639,39.8145,116.4541,39.8232,116.4443,39.8213,116.4463,39.8271,116.4424,39.8301,116.4375,39.8281,116.4375,39.8311,116.4258,39.833,116.4326,39.833,116.4336,39.8379,116.4375,39.8418,116.4414,39.8398,116.4512,39.8525,116.4609,39.8486,116.4688,39.8564,116.4482,39.8643,116.4473,39.8613,116.4434,39.8662,116.4443,39.8906,116.4531,39.8936,116.4473,39.8945,116.4492,39.9033,116.4365,39.9023,116.4346,39.9297,116.4443,39.9287,116.4482,39.9453,116.4414,39.9453,116.4404,39.9521,116.4297,39.9502,116.4307,39.96,116.4131,39.9639,116.4102,39.9746,116.4082,39.9629,116.3896,39.9639,116.3877,39.9609,116.3945,39.9736]]},{"n":"Fengtai","r":[[116.3262,39.8975,116.3223,39.875,116.3428,39.877,116.3496,39.874,116.3506,39.8691,116.3809,39.8721,116.3779,39.8672,116.3887,39.8682,116.3955,39.8594,116.415,39.8604,116.417,39.8672,116.4141,39.8721,116.4453,39.873,116.4434,39.8662,116.4473,39.8613,116.4482,39.8643,116.4688,39.8564,116.4609,39.8486,116.4512,39.8525,116.4463,39.8486,116.4473,39.8447,116.4414,39.8398,116.4375,39.8418,116.4326,39.833,116.4258,39.833,116.4219,39.8271,116.416,39.8301,116.4199,39.8154,116.4111,39.8174,116.4102,39.8115,116.4229,39.8105,116.4248,39.8037,116.4297,39.8037,116.4297,39.7949,116.4219,39.7949,116.4209,39.7881,116.3965,39.7871,116.3994,39.7666,116.3926,39.7656,116.3916,39.7812,116.3857,39.7793,116.3799,39.7803,116.3789,39.7861,116.3682,39.7852,116.3672,39.8008,116.3574,39.8008,116.3564,39.8057,116.3477,39.8076,116.3232,39.7988,116.3223,39.7842,116.3184,39.7842,116.3115,39.7705,116.3076,39.7705,116.3018,39.7754,116.2969,39.792,116.293,39.791,116.2949,39.7979,116.2744,39.7979,116.2646,39.793,116.2568,39.7979,116.252,39.7939,116.2529,39.8125,116.2432,39.8262,116.2285,39.8281,116.2275,39.8252,116.2148,39.8252,116.2168,39.8174,116.208,39.8115,116.209,39.8066,116.2021,39.7998,116.2012,39.7783,116.1699,39.7852,116.1602,39.7676,116.1475,39.7695,116.1436,39.7646,116.1387,39.7676,116.125,39.7627,116.123,39.7656,116.1221,39.7617,116.1182,39.7705,116.1211,39.7705,116.1182,39.7725,116.1211,39.7793,116.1348,39.7812,116.1211,39.7852,116.1201,39.79,116.1152,39.791,116.1143,39.7881,116.1064,39.7891,116.1074,39.7861,116.1016,39.7861,116.1016,39.7832,116.1006,39.7861,116.0977,39.7822,116.0898,39.7832,116.0869,39.8115,116.0898,39.8301,116.0859,39.833,116.084,39.8291,116.0771,39.8379,116.0547,39.8467,116.0605,39.8535,116.0713,39.8545,116.0674,39.8662,116.0713,39.8691,116.1025,39.8682,116.1055,39.873,116.1514,39.8848,116.1543,39.8896,116.168,39.8896,116.1816,39.8828,116.2002,39.8838,116.2129,39.875,116.2109,39.8789,116.2197,39.877,116.2197,39.8818,116.2285,39.8848,116.2285,39.8906,116.2354,39.8896,116.2344,39.8926,116.2402,39.8955,116.2959,39.8975,116.2969,39.8867,116.3076,39.8955]]},{"n":"Shijingshan","r":[[116.1523,39.9941,116.1582,39.9844,116.167,39.9883,116.1719,39.9775,116.1787,39.9824,116.1797,39.9893,116.1875,39.9844,116.1865,39.9707,116.2188,39.9443,116.2168,39.9346,116.2139,39.9346,116.2168,39.9287,116.208,39.9268,116.207,39.9189,116.2373,39.917,116.2383,39.9199,116.2529,39.9219,116.2539,39.918,116.25,39.916,116.2539,39.916,116.2539,39.8975,116.2607,39.8975,116.2285,39.8906,116.2285,39.8848,116.2197,39.8818,116.2197,39.877,116.2109,39.8789,116.2129,39.875,116.2002,39.8838,116.1797,39.8828,116.1689,39.8877,116.1543,39.9014,116.1396,39.9229,116.1289,39.9258,116.125,39.9355,116.1201,39.9336,116.1123,39.9434,116.1143,39.9492,116.1211,39.9512,116.1162,39.9609,116.1211,39.9619,116.123,39.9678,116.1172,39.9727,116.1143,39.9824,116.1191,39.9863,116.1455,39.9893]]},{"n":"Haidian","r":[[116.3916,40.042,116.3906,40.0371,116.3955,40.0332,116.3516,40.0273,116.377,39.9932,116.3809,39.9805,116.3809,39.9688,116.3711,39.9688,116.3721,39.9492,116.3564,39.9453,116.3555,39.9521,116.3516,39.9512,116.3506,39.9434,116.3281,39.9424,116.334,39.9395,116.3379,39.8975,116.3135,39.8975,116.2969,39.8867,116.2959,39.8975,116.2539,39.8975,116.2539,39.916,116.25,39.916,116.2539,39.918,116.2529,39.9219,116.2383,39.9199,116.2373,39.917,116.207,39.9189,116.208,39.9268,116.2168,39.9287,116.2139,39.9346,116.2168,39.9346,116.2188,39.9443,116.1865,39.9707,116.1875,39.9844,116.1797,39.9893,116.1787,39.9824,116.1719,39.9775,116.167,39.9883,116.1582,39.9844,116.1523,39.9941,116.1729,40.002,116.1738,40.0098,116.1582,40.0215,116.1348,40.0312,116.0791,40.0332,116.0684,40.0527,116.0723,40.0625,116.0498,40.0869,116.0635,40.1035,116.0703,40.1055,116.0742,40.1162,116.0781,40.1152,116.085,40.1211,116.0967,40.1221,116.1025,40.1162,116.1328,40.1152,116.1338,40.1221,116.1699,40.125,116.168,40.1426,116.1807,40.1475,116.1836,40.1582,116.1924,40.1562,116.1943,40.1602,116.2031,40.1611,116.2061,40.1445,116.21,40.1416,116.2168,40.1436,116.2344,40.1367,116.2471,40.1367,116.2412,40.1084,116.2568,40.1045,116.2588,40.1123,116.2637,40.1113,116.2676,40.1016,116.2637,40.0967,116.2734,40.0957,116.2803,40.0801,116.291,40.084,116.3037,40.0615,116.3184,40.0625,116.3262,40.0557,116.3389,40.0596,116.3438,40.0557,116.3467,40.0645,116.3506,40.0625,116.3516,40.0654,116.3633,40.0664,116.3633,40.0693,116.373,40.0693,116.374,40.0664,116.3818,40.0674,116.3838,40.0625,116.3682,40.0537,116.3701,40.0479,116.377,40.043]]},{"n":"Mentougou","r":[[116.168,39.8896,116.1543,39.8896,116.1514,39.8848,116.1055,39.873,116.1025,39.8682,116.0713,39.8691,116.0674,39.8662,116.0713,39.8545,116.0605,39.8535,116.0547,39.8467,116.0332,39.8467,116.0195,39.8408,116.0176,39.8496,116.0107,39.8506,115.9912,39.8408,115.9844,39.8496,115.9873,39.8652,115.998,39.876,115.9902,39.877,115.9775,39.8691,115.9688,39.8682,115.9688,39.8721,115.9551,39.8672,115.9502,39.8721,115.9258,39.8779,115.9219,39.8848,115.9453,39.9023,115.9463,39.9111,115.9414,39.918,115.9189,39.9141,115.8906,39.918,115.8789,39.916,115.8613,39.9014,115.8457,39.8975,115.8359,39.9004,115.8271,39.9111,115.8115,39.9141,115.8076,39.9199,115.7979,39.9229,115.7744,39.9209,115.7695,39.9258,115.7314,39.9082,115.6924,39.9004,115.6787,39.8867,115.6553,39.8828,115.6494,39.876,115.6318,39.8721,115.6172,39.8584,115.6133,39.8438,115.6064,39.8398,115.5889,39.8145,115.5693,39.8135,115.5459,39.8271,115.5312,39.8301,115.5273,39.8359,115.5146,39.8379,115.5117,39.8457,115.5234,39.8594,115.5225,39.8682,115.5283,39.8701,115.5293,39.876,115.5098,39.8848,115.5225,39.9014,115.4873,39.9248,115.4814,39.9365,115.4434,39.9521,115.4268,39.9512,115.4238,39.9561,115.4277,39.9658,115.4238,39.9707,115.4336,39.9893,115.4443,39.9951,115.4512,39.9932,115.4492,40.0029,115.4424,40.0107,115.4551,40.0303,115.4785,40.0361,115.4902,40.0479,115.5059,40.0557,115.5098,40.0654,115.5273,40.0762,115.5439,40.0762,115.5527,40.0801,115.5576,40.0957,115.5762,40.1016,115.5791,40.0967,115.5908,40.0967,115.5947,40.1162,115.5996,40.1201,115.6426,40.1162,115.6455,40.127,115.6553,40.1318,115.6582,40.1289,115.6924,40.1328,115.6973,40.127,115.7129,40.127,115.7002,40.1328,115.7109,40.1348,115.7246,40.1289,115.7354,40.1299,115.7539,40.1436,115.7549,40.1484,115.75,40.1533,115.7549,40.1641,115.7627,40.1631,115.7686,40.166,115.7734,40.1768,115.7871,40.1797,115.7871,40.1709,115.8066,40.1533,115.8223,40.1533,115.8359,40.1455,115.835,40.1504,115.8467,40.1475,115.8652,40.1494,115.8818,40.1396,115.9141,40.1387,115.9229,40.1348,115.9473,40.1113,115.9482,40.1074,115.9434,40.1035,115.9531,40.1016,115.957,40.0967,115.958,40.1016,115.9639,40.1025,115.9609,40.0928,115.9688,40.0762,115.9961,40.084,116.0215,40.0752,116.0312,40.083,116.0342,40.0801,116.0381,40.085,116.0498,40.0859,116.0723,40.0625,116.0684,40.0527,116.0791,40.0332,116.1348,40.0312,116.1641,40.0176,116.1758,40.0068,116.1729,40.002,116.1562,39.998,116.1455,39.9893,116.1191,39.9863,116.1143,39.9824,116.1172,39.9727,116.123,39.9678,116.1211,39.9619,116.1162,39.9609,116.1211,39.9512,116.1143,39.9492,116.1123,39.9434,116.1201,39.9336,116.125,39.9355,116.1289,39.9258,116.1396,39.9229,116.1543,39.9014]]},{"n":"Fangshan","r":[[116.0547,39.8467,116.0771,39.8379,116.084,39.8291,116.0859,39.833,116.0898,39.8301,116.0898,39.8184,116.0869,39.8184,116.0898,39.8164,116.0869,39.8115,116.0898,39.7832,116.0977,39.7822,116.1006,39.7861,116.1016,39.7832,116.1016,39.7861,116.1074,39.7861,116.1064,39.7891,116.1143,39.7881,116.1152,39.791,116.1201,39.79,116.1211,39.7852,116.1348,39.7812,116.1211,39.7793,116.1182,39.7734,116.1211,39.7705,116.1182,39.7705,116.1221,39.7617,116.123,39.7656,116.125,39.7627,116.1387,39.7676,116.1436,39.7646,116.1475,39.7695,116.1602,39.7676,116.1699,39.7852,116.2012,39.7783,116.2021,39.7998,116.209,39.8066,116.208,39.8115,116.2168,39.8174,116.2148,39.8252,116.2422,39.8271,116.2451,39.8184,116.2529,39.8125,116.2539,39.7549,116.2441,39.7422,116.249,39.7285,116.2451,39.7188,116.2324,39.707,116.2354,39.7051,116.2217,39.6787,116.2266,39.6738,116.2217,39.6689,116.2236,39.6631,116.2158,39.6436,116.2197,39.6289,116.2188,39.6084,116.2266,39.5918,116.2256,39.585,116.2217,39.5791,116.209,39.5781,116.2021,39.5898,116.2021,39.5869,116.2021,39.5898,116.2021,39.5869,116.2012,39.5898,116.1973,39.5869,116.1973,39.5898,116.1777,39.5908,116.1777,39.5859,116.166,39.584,116.1553,39.584,116.1543,39.5869,116.1504,39.5732,116.1475,39.5723,116.1465,39.5762,116.1436,39.5713,116.1309,39.5684,116.1221,39.5713,116.1221,39.5752,116.1064,39.5713,116.1016,39.5801,116.0996,39.5752,116.0371,39.5723,116.0254,39.5762,116.0264,39.5879,116.0146,39.5889,116.0098,39.5791,115.9961,39.5771,115.9971,39.584,115.9912,39.5869,115.9912,39.5947,115.9805,39.5967,115.9766,39.5771,115.9795,39.5732,115.9697,39.5713,115.9678,39.5654,115.958,39.5615,115.9512,39.5664,115.9492,39.5742,115.9385,39.5781,115.9307,39.5938,115.9111,39.6016,115.9072,39.5908,115.9092,39.585,115.916,39.584,115.9121,39.5703,115.9062,39.5693,115.9082,39.5674,115.8906,39.5693,115.8936,39.5566,115.8877,39.5566,115.8877,39.5508,115.8672,39.5469,115.8564,39.5557,115.8477,39.5518,115.8467,39.5439,115.8291,39.542,115.8291,39.5361,115.8193,39.5312,115.8203,39.5234,115.8252,39.5195,115.8203,39.5186,115.8242,39.5127,115.8301,39.5137,115.8291,39.5078,115.7871,39.5107,115.7676,39.5166,115.7695,39.5098,115.7656,39.5156,115.7578,39.5166,115.7529,39.5127,115.7383,39.54,115.7393,39.5469,115.7246,39.5488,115.7275,39.5439,115.7217,39.5439,115.7207,39.5518,115.7236,39.5527,115.7188,39.5547,115.7188,39.5615,115.6924,39.5664,115.7002,39.5703,115.7002,39.5771,115.6943,39.5811,115.6895,39.5996,115.668,39.6162,115.666,39.6064,115.6582,39.6006,115.6436,39.5996,115.6377,39.6045,115.6328,39.5986,115.6191,39.6045,115.6006,39.6016,115.5869,39.5898,115.5801,39.5898,115.5723,39.5918,115.5742,39.5967,115.5459,39.6191,115.5342,39.6133,115.5312,39.6035,115.5186,39.5977,115.5195,39.5938,115.5146,39.5918,115.5127,39.6104,115.5234,39.6211,115.5205,39.6289,115.5225,39.6406,115.5117,39.6445,115.5068,39.6523,115.4971,39.6533,115.4951,39.6494,115.4785,39.6523,115.4834,39.6631,115.4922,39.6699,115.4873,39.6738,115.4893,39.6816,115.501,39.6914,115.499,39.6973,115.4902,39.7021,115.4941,39.709,115.4883,39.7305,115.4932,39.7393,115.4824,39.7432,115.4678,39.7402,115.4404,39.7529,115.4346,39.7646,115.4355,39.7705,115.4277,39.7705,115.4258,39.7744,115.4443,39.7861,115.459,39.7832,115.4834,39.7988,115.4932,39.7969,115.5078,39.7842,115.5156,39.7891,115.5557,39.7959,115.5674,39.8057,115.5693,39.8135,115.5889,39.8145,115.6064,39.8398,115.6133,39.8438,115.6172,39.8584,115.6318,39.8721,115.6494,39.876,115.6553,39.8828,115.6787,39.8867,115.6924,39.9004,115.7314,39.9082,115.7695,39.9258,115.7744,39.9209,115.7979,39.9229,115.8076,39.9199,115.8115,39.9141,115.8271,39.9111,115.8359,39.9004,115.8457,39.8975,115.8613,39.9014,115.8789,39.916,115.8906,39.918,115.9189,39.9141,115.9414,39.918,115.9463,39.9111,115.9453,39.9023,115.9219,39.8848,115.9258,39.8779,115.9502,39.8721,115.9551,39.8672,115.9688,39.8721,115.9688,39.8682,115.9775,39.8691,115.9902,39.877,115.998,39.876,115.9873,39.8652,115.9844,39.8496,115.9893,39.8408,116.0107,39.8506,116.0176,39.8496,116.0195,39.8408,116.0332,39.8467]]},{"n":"Tongzhou","r":[[116.5957,40.0176,116.6016,40.0195,116.6035,40.0293,116.6143,40.0322,116.6201,40.0234,116.6338,40.0244,116.6387,40.0205,116.6514,40.0264,116.6562,40.0195,116.6602,40.0225,116.665,40.0195,116.668,40.0137,116.6846,40.0146,116.6865,40.0088,116.6865,40.0166,116.6973,40.0166,116.71,40.0273,116.7207,40.0205,116.7197,40.0234,116.7324,40.0225,116.7373,40.0283,116.7432,40.0283,116.7539,40.0166,116.7725,40.0146,116.7754,39.9932,116.7588,39.9688,116.7578,39.9619,116.7832,39.9482,116.7822,39.9111,116.7871,39.8877,116.8047,39.8789,116.8047,39.8857,116.8125,39.8906,116.8135,39.8818,116.8281,39.8779,116.8369,39.8652,116.8535,39.8594,116.8574,39.8496,116.8721,39.8428,116.8838,39.8457,116.9004,39.832,116.9082,39.833,116.9023,39.8457,116.9111,39.8516,116.9268,39.8359,116.9287,39.8135,116.9434,39.8018,116.9355,39.8018,116.9365,39.7959,116.9512,39.792,116.9541,39.7861,116.9482,39.7861,116.9502,39.7793,116.9463,39.7783,116.9395,39.7822,116.9219,39.7812,116.917,39.7764,116.9219,39.7695,116.9141,39.7656,116.9141,39.7617,116.9092,39.7676,116.9023,39.7637,116.9004,39.7588,116.9082,39.7568,116.915,39.7422,116.9111,39.7383,116.917,39.7363,116.917,39.7314,116.8877,39.7256,116.8828,39.7188,116.8877,39.7148,116.8867,39.7021,116.8945,39.6963,116.8887,39.6914,116.8906,39.6885,116.9033,39.6914,116.9102,39.6836,116.9053,39.6826,116.9072,39.6777,116.8965,39.6738,116.8838,39.6758,116.874,39.6719,116.875,39.6689,116.8721,39.6719,116.8506,39.668,116.8506,39.6514,116.8398,39.6484,116.8408,39.6445,116.835,39.6455,116.8271,39.6387,116.8301,39.6357,116.8271,39.6338,116.8389,39.623,116.835,39.6221,116.8359,39.6172,116.8252,39.6143,116.8203,39.6191,116.79,39.6113,116.791,39.5967,116.7783,39.5938,116.7744,39.6055,116.7627,39.6143,116.749,39.6201,116.7412,39.6162,116.7334,39.6182,116.7217,39.6299,116.7236,39.6396,116.7109,39.6387,116.707,39.6426,116.7031,39.6514,116.7041,39.6748,116.6934,39.6777,116.6689,39.6748,116.667,39.6875,116.6514,39.6885,116.6523,39.6953,116.6475,39.6953,116.6465,39.7012,116.6533,39.7041,116.6533,39.709,116.6455,39.71,116.6377,39.7246,116.6318,39.7236,116.6289,39.7285,116.6221,39.7285,116.6162,39.7227,116.6133,39.7246,116.6025,39.7129,116.5742,39.71,116.5742,39.7148,116.5469,39.7158,116.5361,39.7119,116.5273,39.7178,116.5371,39.7217,116.5381,39.7285,116.5322,39.7305,116.5322,39.7393,116.5381,39.7383,116.54,39.7422,116.5283,39.7441,116.5322,39.749,116.5234,39.75,116.5254,39.7627,116.5215,39.7666,116.5234,39.7695,116.5283,39.7627,116.541,39.7617,116.5371,39.7686,116.5459,39.7695,116.5449,39.7725,116.5361,39.7705,116.5312,39.7793,116.5381,39.7822,116.5312,39.792,116.5381,39.7969,116.5352,39.8008,116.542,39.8037,116.5361,39.8203,116.54,39.8242,116.5352,39.8271,116.5391,39.8291,116.5332,39.833,116.542,39.8301,116.5459,39.8369,116.5732,39.8359,116.5781,39.8281,116.5879,39.8291,116.584,39.8252,116.5986,39.8252,116.6025,39.8408,116.6084,39.8467,116.6045,39.8506,116.6143,39.8506,116.6279,39.8613,116.6201,39.8691,116.625,39.8818,116.6299,39.8818,116.6289,39.8906,116.6162,39.8906,116.6143,39.8975,116.6211,39.8984,116.624,39.9043,116.6201,39.9092,116.623,39.9141,116.6211,39.9238,116.6309,39.9219,116.625,39.9307,116.6299,39.9316,116.6299,39.9395,116.6338,39.9395,116.6328,39.9512,116.6455,39.9463,116.6416,39.9805,116.6338,39.9854,116.6445,39.9932,116.6377,40.0029,116.6328,40.0,116.626,40.0039,116.6289,40.0078,116.6221,40.0117]]},{"n":"Shunyi","r":[[116.6104,40.0312,116.6035,40.0293,116.6016,40.0195,116.5957,40.0176,116.5781,40.0283,116.5791,40.0332,116.5742,40.0332,116.5791,40.0303,116.5713,40.0332,116.5469,40.0508,116.5537,40.0557,116.5527,40.0605,116.5791,40.0771,116.5811,40.0684,116.582,40.0742,116.5869,40.0752,116.5889,40.0508,116.5918,40.0527,116.5928,40.0439,116.5986,40.042,116.6025,40.0479,116.5986,40.0527,116.6045,40.0537],[116.7725,40.0146,116.7539,40.0166,116.7432,40.0283,116.7373,40.0283,116.7324,40.0225,116.7197,40.0234,116.7207,40.0205,116.709,40.0273,116.6973,40.0166,116.6865,40.0166,116.6865,40.0088,116.6846,40.0146,116.668,40.0137,116.665,40.0195,116.6602,40.0225,116.6562,40.0195,116.6514,40.0264,116.6387,40.0205,116.6338,40.0244,116.6201,40.0234,116.6143,40.0322,116.6104,40.0312,116.6045,40.0537,116.6094,40.0557,116.6055,40.0889,116.5986,40.1045,116.5967,40.0908,116.5811,40.0889,116.5791,40.1035,116.5742,40.1084,116.5791,40.0771,116.5508,40.0596,116.5488,40.0645,116.5439,40.0596,116.5283,40.0713,116.5127,40.0713,116.5,40.0811,116.4736,40.0859,116.4648,40.0938,116.4834,40.0977,116.4932,40.1084,116.4854,40.1406,116.4805,40.1455,116.4912,40.1494,116.4932,40.1572,116.4766,40.1621,116.4902,40.1826,116.4883,40.1924,116.4727,40.2061,116.4746,40.2217,116.4775,40.2256,116.4844,40.2256,116.4824,40.2461,116.4932,40.252,116.5,40.251,116.5049,40.2617,116.5215,40.2578,116.5254,40.2617,116.5361,40.2617,116.541,40.2676,116.5371,40.2773,116.5527,40.2744,116.5664,40.2783,116.5654,40.2734,116.5713,40.2734,116.5703,40.2695,116.6006,40.2656,116.6064,40.251,116.6221,40.251,116.627,40.2617,116.6436,40.2578,116.668,40.2627,116.6738,40.2471,116.6689,40.2383,116.6748,40.2363,116.6758,40.2402,116.6787,40.2344,116.6846,40.2344,116.6973,40.2441,116.6973,40.249,116.7051,40.252,116.7051,40.2578,116.7109,40.2568,116.7393,40.2852,116.7393,40.2793,116.7559,40.2754,116.7637,40.2676,116.7695,40.2705,116.7725,40.2666,116.7832,40.2734,116.7891,40.292,116.7939,40.2871,116.8018,40.29,116.8105,40.2861,116.8115,40.29,116.8125,40.2832,116.8223,40.2822,116.8184,40.2842,116.8252,40.2861,116.8311,40.2998,116.8291,40.3047,116.835,40.3096,116.8496,40.3115,116.8604,40.291,116.8721,40.291,116.877,40.2744,116.875,40.2686,116.8809,40.2646,116.8945,40.2402,116.9023,40.2373,116.8945,40.2324,116.9072,40.2295,116.9092,40.2227,116.9141,40.2207,116.9238,40.2207,116.9316,40.2314,116.9414,40.2246,116.9404,40.2129,116.9297,40.2109,116.9365,40.1963,116.9502,40.1904,116.9502,40.1865,116.9463,40.1865,116.9482,40.1777,116.9629,40.1758,116.9785,40.1523,116.9658,40.1279,116.9717,40.125,116.9697,40.1191,116.9766,40.1113,116.9688,40.1016,116.9824,40.0928,116.9785,40.0898,116.9824,40.082,116.9756,40.082,116.9863,40.0791,116.9795,40.0654,116.9629,40.0645,116.9629,40.0518,116.9453,40.042,116.9453,40.0488,116.9453,40.0449,116.9434,40.0488,116.9395,40.0469,116.9365,40.0488,116.9395,40.0518,116.9307,40.0557,116.9189,40.0449,116.915,40.0527,116.9092,40.0537,116.9023,40.0479,116.8809,40.0469,116.8711,40.042,116.8506,40.0557,116.8232,40.0469,116.8203,40.0293,116.8125,40.0332,116.8008,40.0293,116.791,40.0352,116.7812,40.0352]]},{"n":"Changping","r":[[116.4678,40.0908,116.4668,40.083,116.459,40.0762,116.4629,40.0684,116.46,40.0605,116.4336,40.0625,116.4102,40.0557,116.4062,40.0498,116.4082,40.041,116.3955,40.0371,116.3936,40.042,116.377,40.043,116.3701,40.0479,116.3682,40.0537,116.3838,40.0625,116.3818,40.0674,116.3633,40.0693,116.3633,40.0664,116.3516,40.0654,116.3506,40.0625,116.3467,40.0645,116.3438,40.0557,116.3389,40.0596,116.3262,40.0557,116.3184,40.0625,116.3037,40.0615,116.291,40.084,116.2803,40.0801,116.2734,40.0957,116.2637,40.0967,116.2676,40.0996,116.2637,40.1113,116.2588,40.1123,116.2568,40.1045,116.2412,40.1084,116.2471,40.1367,116.2344,40.1367,116.2168,40.1436,116.21,40.1416,116.2061,40.1445,116.2031,40.1611,116.1943,40.1602,116.1924,40.1562,116.1836,40.1582,116.1807,40.1475,116.168,40.1426,116.1699,40.125,116.1338,40.1221,116.1328,40.1152,116.1025,40.1162,116.0967,40.1221,116.085,40.1211,116.0781,40.1152,116.0742,40.1162,116.0703,40.1055,116.0635,40.1035,116.0498,40.0859,116.0381,40.085,116.0342,40.0801,116.0312,40.083,116.0215,40.0752,115.9961,40.084,115.9688,40.0762,115.9609,40.0928,115.9639,40.1025,115.958,40.1016,115.957,40.0967,115.9531,40.1016,115.9434,40.1035,115.9482,40.1074,115.9473,40.1113,115.9277,40.1309,115.9141,40.1387,115.8818,40.1396,115.8652,40.1494,115.8535,40.1494,115.8545,40.1543,115.8486,40.1611,115.8516,40.1631,115.8447,40.168,115.8545,40.1807,115.8486,40.1846,115.8555,40.1895,115.873,40.1885,115.8779,40.2012,115.8867,40.207,115.8838,40.2178,115.8984,40.2373,115.9121,40.2354,115.9219,40.251,115.9346,40.2559,115.9434,40.2539,115.9639,40.2578,115.9697,40.2686,115.9795,40.2725,115.9824,40.2773,115.9795,40.2852,115.9824,40.2852,115.9785,40.2939,115.9912,40.2998,115.9883,40.3047,115.9756,40.3096,115.9736,40.3193,115.9912,40.3291,116.0,40.3262,116.0078,40.334,116.0176,40.335,116.0264,40.3262,116.0312,40.3125,116.0391,40.3125,116.043,40.3174,116.0566,40.3203,116.0537,40.3271,116.0596,40.335,116.0781,40.3398,116.0869,40.3311,116.1113,40.3311,116.123,40.3135,116.1338,40.3125,116.1426,40.3174,116.1387,40.3311,116.1445,40.3369,116.1377,40.3369,116.1416,40.3428,116.1387,40.3457,116.1465,40.3477,116.1465,40.3359,116.1562,40.3418,116.1543,40.3477,116.1465,40.3516,116.1484,40.3623,116.1738,40.3711,116.1807,40.3682,116.1914,40.374,116.209,40.376,116.2139,40.3828,116.2275,40.3818,116.2324,40.375,116.2441,40.3799,116.249,40.374,116.2588,40.3838,116.2617,40.3809,116.2715,40.3828,116.2832,40.376,116.291,40.3818,116.291,40.3936,116.2959,40.3916,116.2959,40.3848,116.3135,40.3896,116.3242,40.3877,116.3438,40.375,116.3555,40.3721,116.3604,40.3672,116.3516,40.3652,116.3496,40.3564,116.3613,40.3604,116.3701,40.3564,116.3652,40.3496,116.3701,40.3428,116.3652,40.3311,116.3848,40.3398,116.3975,40.335,116.4082,40.3359,116.418,40.3301,116.4346,40.3301,116.4385,40.334,116.4443,40.3232,116.4561,40.3164,116.4443,40.3027,116.4492,40.3008,116.4502,40.2861,116.4609,40.2871,116.4795,40.2803,116.4883,40.2656,116.5068,40.2627,116.5,40.251,116.4932,40.252,116.4824,40.2461,116.4844,40.2256,116.4775,40.2256,116.4746,40.2217,116.4727,40.2061,116.4854,40.1973,116.4902,40.1826,116.4766,40.1621,116.4932,40.1572,116.4912,40.1494,116.4805,40.1455,116.4854,40.1406,116.4932,40.1084,116.4814,40.0977,116.4668,40.0957]]},{"n":"Daxing","r":[[116.5352,39.8252,116.54,39.8242,116.5361,39.8203,116.542,39.8037,116.5352,39.8008,116.5381,39.7969,116.5312,39.792,116.5381,39.7822,116.5312,39.7793,116.5361,39.7705,116.5449,39.7725,116.5459,39.7695,116.5371,39.7686,116.541,39.7617,116.5283,39.7627,116.5234,39.7695,116.5215,39.7666,116.5254,39.7627,116.5234,39.75,116.5322,39.749,116.5283,39.7441,116.54,39.7422,116.5381,39.7383,116.5322,39.7393,116.5322,39.7305,116.5381,39.7285,116.5371,39.7217,116.5273,39.7178,116.5361,39.7119,116.5469,39.7158,116.5742,39.7148,116.5742,39.71,116.6025,39.7129,116.6055,39.7188,116.6221,39.7285,116.6377,39.7246,116.6455,39.71,116.6533,39.709,116.6533,39.7041,116.6465,39.7012,116.6475,39.6953,116.6523,39.6953,116.6514,39.6885,116.667,39.6875,116.6689,39.6748,116.6865,39.6777,116.7041,39.6748,116.7031,39.6504,116.7109,39.6387,116.7236,39.6396,116.7217,39.6299,116.7256,39.625,116.7109,39.6182,116.7012,39.6211,116.7031,39.6113,116.7188,39.6035,116.7256,39.5957,116.7266,39.5986,116.7275,39.5938,116.7236,39.5957,116.7217,39.5908,116.7061,39.5889,116.6943,39.6025,116.6836,39.5986,116.6709,39.6055,116.6572,39.6035,116.6543,39.5996,116.6504,39.6045,116.6475,39.5996,116.6426,39.6055,116.6357,39.6055,116.6357,39.6006,116.6289,39.5996,116.6211,39.6025,116.6084,39.625,116.6025,39.625,116.5957,39.6182,116.5859,39.624,116.5801,39.624,116.5801,39.6201,116.5664,39.6201,116.5703,39.6123,116.5664,39.6113,116.5674,39.6045,116.5498,39.5967,116.5449,39.5967,116.5449,39.6045,116.541,39.6016,116.542,39.5938,116.5312,39.5996,116.5225,39.5938,116.5205,39.5781,116.5264,39.5781,116.5283,39.5732,116.5117,39.5664,116.5088,39.5518,116.4941,39.5498,116.4902,39.5537,116.4717,39.5547,116.4785,39.5439,116.4775,39.5352,116.4697,39.5352,116.4648,39.5283,116.4375,39.5264,116.4443,39.5107,116.4248,39.5098,116.4248,39.5234,116.4023,39.5283,116.4033,39.5146,116.4092,39.5088,116.4189,39.5068,116.4238,39.4971,116.418,39.4961,116.4131,39.4824,116.4277,39.4883,116.4307,39.4814,116.4258,39.4795,116.4287,39.4766,116.4365,39.4834,116.4443,39.4824,116.4443,39.4785,116.4492,39.4766,116.4492,39.4658,116.4541,39.458,116.457,39.459,116.4512,39.4492,116.4346,39.4434,116.4092,39.4512,116.3682,39.4521,116.3633,39.4561,116.3457,39.4541,116.3291,39.4609,116.3057,39.4902,116.2861,39.4951,116.2803,39.4912,116.2764,39.4961,116.2588,39.501,116.2559,39.5088,116.2451,39.5176,116.2441,39.5244,116.249,39.5303,116.2461,39.5303,116.2461,39.5508,116.2432,39.5537,116.2471,39.5576,116.2412,39.5645,116.2354,39.5645,116.2373,39.5693,116.2285,39.5664,116.2217,39.5791,116.2266,39.5918,116.2188,39.6084,116.2197,39.6289,116.2158,39.6436,116.2236,39.6631,116.2217,39.6689,116.2266,39.6738,116.2217,39.6787,116.2354,39.7051,116.2324,39.707,116.2451,39.7188,116.249,39.7285,116.2441,39.7422,116.2539,39.7549,116.252,39.7939,116.2568,39.7979,116.2627,39.793,116.2744,39.7979,116.2949,39.7979,116.2969,39.7959,116.292,39.7939,116.2969,39.792,116.3018,39.7754,116.3115,39.7705,116.3184,39.7842,116.3223,39.7842,116.3232,39.7988,116.3477,39.8076,116.3564,39.8057,116.3574,39.8008,116.3672,39.8008,116.3682,39.7852,116.3789,39.7861,116.3799,39.7803,116.3916,39.7812,116.3926,39.7656,116.3994,39.7666,116.3965,39.7871,116.4209,39.7881,116.4219,39.7949,116.4297,39.7949,116.4297,39.8037,116.4248,39.8037,116.4229,39.8105,116.4102,39.8115,116.4111,39.8174,116.4199,39.8154,116.416,39.8301,116.4209,39.8271,116.4258,39.832,116.4375,39.8311,116.4375,39.8281,116.4424,39.8301,116.4463,39.8271,116.4443,39.8213,116.4541,39.8232,116.4746,39.8105,116.4854,39.8135,116.4932,39.8213,116.4961,39.8164,116.5059,39.8184,116.5029,39.8193,116.5098,39.8223,116.5146,39.8311]]},{"n":"Huairou","r":[[116.29,40.3926,116.2842,40.3955,116.292,40.4092,116.2871,40.417,116.2969,40.4209,116.29,40.4414,116.2939,40.4531,116.2979,40.458,116.3018,40.457,116.3076,40.4668,116.2949,40.4766,116.292,40.4854,116.3047,40.4863,116.3232,40.501,116.376,40.499,116.3799,40.4912,116.377,40.4912,116.377,40.4863,116.3896,40.4844,116.3857,40.4775,116.3945,40.4727,116.4082,40.4824,116.417,40.4834,116.4287,40.4785,116.4434,40.4824,116.4521,40.4805,116.4561,40.4814,116.458,40.4893,116.4922,40.4814,116.5088,40.4834,116.5195,40.4912,116.5195,40.4971,116.501,40.5117,116.498,40.5186,116.4775,40.5146,116.4619,40.5244,116.4805,40.542,116.4854,40.5537,116.4971,40.5557,116.5059,40.5635,116.5098,40.5732,116.5225,40.582,116.5205,40.585,116.5254,40.583,116.5322,40.5918,116.5312,40.5967,116.5361,40.5996,116.5332,40.6094,116.54,40.626,116.5615,40.6289,116.5693,40.626,116.5742,40.6318,116.5742,40.6367,116.5518,40.6436,116.54,40.6572,116.5352,40.6533,116.5186,40.6611,116.5205,40.665,116.5166,40.6719,116.5059,40.6758,116.502,40.6719,116.4873,40.6748,116.4834,40.6797,116.4893,40.6924,116.5039,40.7002,116.501,40.7051,116.5068,40.7109,116.5029,40.7188,116.5078,40.7207,116.5098,40.7363,116.5146,40.7422,116.502,40.7471,116.501,40.7617,116.4961,40.7598,116.4805,40.7725,116.4658,40.7734,116.46,40.7969,116.4414,40.8086,116.4375,40.8213,116.4229,40.8232,116.4102,40.8311,116.3906,40.8623,116.3818,40.8643,116.3613,40.8857,116.3457,40.8945,116.335,40.9053,116.335,40.9219,116.3506,40.9365,116.3604,40.9365,116.3652,40.9434,116.3711,40.9443,116.3809,40.9365,116.3857,40.9229,116.3994,40.9062,116.4141,40.9004,116.4316,40.9043,116.4375,40.8994,116.4512,40.9014,116.4746,40.8965,116.4785,40.9033,116.4736,40.9199,116.4678,40.9316,116.4619,40.9326,116.4629,40.9375,116.4551,40.9502,116.4482,40.9541,116.4541,40.9648,116.4521,40.9707,116.4561,40.9814,116.4648,40.9854,116.4756,40.9785,116.4863,40.9834,116.4941,40.9785,116.5166,40.9756,116.5205,40.9824,116.5283,40.9824,116.5361,40.9893,116.5557,40.9883,116.5635,40.9941,116.5889,40.9775,116.5996,40.9756,116.6162,40.9873,116.6182,40.999,116.6152,41.0029,116.623,41.0215,116.6221,41.0303,116.6143,41.0361,116.6162,41.0537,116.6377,41.0615,116.6514,41.0586,116.6572,41.0518,116.6777,41.043,116.6904,41.0449,116.6992,41.0215,116.6836,41.001,116.6826,40.9863,116.6855,40.9834,116.6777,40.9717,116.6875,40.9639,116.6895,40.9512,116.7021,40.9414,116.7031,40.9365,116.7129,40.9355,116.7148,40.9297,116.7227,40.9277,116.7139,40.9111,116.7246,40.9072,116.7305,40.8984,116.7598,40.8906,116.7598,40.8818,116.7695,40.8838,116.7725,40.8789,116.7803,40.8779,116.7969,40.8633,116.8027,40.8428,116.8213,40.8486,116.8262,40.8418,116.8369,40.8428,116.8564,40.8359,116.8613,40.8262,116.8809,40.8174,116.8809,40.8047,116.8877,40.8018,116.8662,40.7949,116.8633,40.793,116.8682,40.7852,116.8516,40.7793,116.8496,40.7744,116.8369,40.7725,116.8408,40.7607,116.8301,40.75,116.8145,40.751,116.8008,40.7471,116.7842,40.7578,116.7812,40.752,116.791,40.7295,116.7861,40.7021,116.7568,40.7061,116.748,40.6973,116.7266,40.6895,116.7139,40.6777,116.7148,40.667,116.71,40.6621,116.7129,40.6416,116.7021,40.6338,116.7061,40.6211,116.6982,40.6191,116.708,40.6094,116.7061,40.6035,116.7119,40.6006,116.709,40.5908,116.7158,40.5713,116.708,40.5645,116.6807,40.5635,116.6826,40.5576,116.6689,40.5576,116.666,40.5537,116.668,40.5508,116.6797,40.5566,116.6777,40.5527,116.6826,40.5498,116.7021,40.5459,116.707,40.5332,116.7178,40.5254,116.7119,40.5166,116.7012,40.5107,116.6992,40.4941,116.6934,40.4883,116.7051,40.4795,116.6943,40.4824,116.6953,40.4688,116.707,40.46,116.7236,40.459,116.7227,40.4551,116.7197,40.4561,116.7197,40.4492,116.7256,40.4463,116.7227,40.4414,116.7266,40.4404,116.7168,40.4424,116.7236,40.4355,116.7227,40.4248,116.7256,40.4189,116.7363,40.4209,116.7334,40.4189,116.7422,40.417,116.7246,40.4102,116.7188,40.4023,116.71,40.4033,116.7139,40.3984,116.707,40.3945,116.7109,40.3926,116.7139,40.3965,116.7119,40.3877,116.7168,40.3848,116.707,40.374,116.7207,40.3691,116.7188,40.3623,116.7275,40.3613,116.7266,40.3564,116.7295,40.3564,116.7236,40.3398,116.7314,40.3398,116.7314,40.3359,116.7441,40.3398,116.7451,40.334,116.7588,40.334,116.7598,40.3271,116.7686,40.3252,116.7656,40.3252,116.7686,40.3164,116.7744,40.3145,116.7549,40.3037,116.7393,40.2842,116.7109,40.2568,116.7051,40.2578,116.7051,40.252,116.6973,40.249,116.6973,40.2441,116.6846,40.2344,116.6787,40.2344,116.6758,40.2402,116.6748,40.2363,116.6689,40.2383,116.6738,40.2471,116.668,40.2627,116.6436,40.2578,116.627,40.2617,116.6221,40.251,116.6064,40.251,116.6006,40.2656,116.5703,40.2695,116.5713,40.2734,116.5654,40.2734,116.5664,40.2783,116.5527,40.2744,116.5371,40.2773,116.541,40.2676,116.5361,40.2617,116.5254,40.2617,116.5244,40.2578,116.5098,40.2588,116.5068,40.2627,116.4883,40.2656,116.4795,40.2803,116.4609,40.2871,116.4502,40.2861,116.4492,40.3008,116.4443,40.3027,116.4561,40.3164,116.4443,40.3232,116.4385,40.334,116.4346,40.3301,116.418,40.3301,116.4082,40.3359,116.3975,40.335,116.3848,40.3398,116.3652,40.3311,116.3701,40.3428,116.3652,40.3496,116.3701,40.3564,116.3613,40.3604,116.3496,40.3564,116.3516,40.3652,116.3604,40.3672,116.3555,40.3721,116.3457,40.374,116.3242,40.3877,116.3135,40.3896,116.2959,40.3848,116.2959,40.3916]]},{"n":"Pinggu","r":[[117.2246,40.376,117.2266,40.3691,117.2432,40.3701,117.25,40.3594,117.2549,40.3584,117.2607,40.3369,117.2754,40.333,117.2715,40.3262,117.2744,40.3086,117.2939,40.2969,117.2959,40.2793,117.3145,40.2803,117.3174,40.2852,117.332,40.29,117.3457,40.2354,117.3525,40.2295,117.3701,40.2344,117.3906,40.2285,117.3945,40.2217,117.3779,40.2178,117.3828,40.207,117.3936,40.2041,117.3828,40.2021,117.3828,40.2051,117.3799,40.1992,117.3857,40.1953,117.3848,40.1885,117.3984,40.1934,117.4082,40.1875,117.3916,40.1787,117.3936,40.1758,117.3809,40.1777,117.3818,40.1729,117.377,40.1768,117.3643,40.1729,117.3672,40.1748,117.3643,40.1777,117.3623,40.1719,117.3525,40.1738,117.3613,40.1572,117.3506,40.1494,117.3555,40.1494,117.3506,40.1455,117.3574,40.1455,117.3555,40.1396,117.3525,40.1416,117.3477,40.1357,117.3311,40.1338,117.3242,40.1416,117.3145,40.1406,117.3076,40.1377,117.2979,40.1191,117.2842,40.1211,117.2764,40.1143,117.2744,40.1064,117.2676,40.1123,117.25,40.1172,117.2383,40.1123,117.2246,40.0947,117.2119,40.0967,117.2158,40.0859,117.2041,40.0801,117.2041,40.0771,117.209,40.0771,117.2061,40.0703,117.1992,40.0674,117.1855,40.0859,117.1816,40.0811,117.1865,40.0762,117.1807,40.0703,117.1572,40.0791,117.1611,40.0762,117.1572,40.0703,117.1396,40.0645,117.1289,40.0664,117.1201,40.0732,117.1025,40.0732,117.1045,40.0762,117.1016,40.0771,117.0859,40.0752,117.083,40.0654,117.0811,40.0693,117.0703,40.0684,117.0713,40.0645,117.0527,40.0605,117.0537,40.0537,117.0391,40.0498,117.0273,40.0391,117.0293,40.0342,117.0244,40.0342,117.0254,40.0303,117.0215,40.0332,117.001,40.0303,117.001,40.0332,116.9863,40.0391,116.9717,40.0371,116.9727,40.0449,116.9629,40.0518,116.9619,40.0625,116.9795,40.0654,116.9863,40.0791,116.9756,40.082,116.9824,40.082,116.9785,40.0898,116.9824,40.0928,116.9688,40.1016,116.9766,40.1113,116.9697,40.1191,116.9717,40.125,116.9658,40.1279,116.9785,40.1523,116.9629,40.1758,116.9482,40.1777,116.9463,40.1865,116.9502,40.1865,116.9502,40.1904,116.9443,40.1943,116.9404,40.1924,116.9297,40.2109,116.9404,40.2129,116.9414,40.2246,116.9355,40.2295,116.9375,40.2324,116.9521,40.2373,116.96,40.2334,116.9756,40.2471,116.9766,40.25,116.9697,40.2549,116.9619,40.2529,116.9512,40.2617,116.9756,40.2852,117.0049,40.2939,117.0029,40.2998,117.0117,40.3076,117.0078,40.3203,117.0225,40.3379,117.0488,40.3418,117.0547,40.3369,117.0605,40.3379,117.0977,40.3604,117.1182,40.3545,117.1426,40.3633,117.1562,40.375,117.168,40.3721,117.1816,40.3779,117.2051,40.374,117.2188,40.3779]]},{"n":"Miyun","r":[[116.8877,40.8018,116.8975,40.7969,116.8955,40.7822,116.8916,40.7842,116.8926,40.7812,116.9258,40.7734,116.9229,40.7695,116.9287,40.7568,116.9238,40.7539,116.9268,40.7451,116.9414,40.7402,116.9434,40.7305,116.9609,40.7217,116.9678,40.7148,116.9658,40.71,117.0068,40.6953,117.0322,40.6924,117.0449,40.7012,117.0771,40.7002,117.1113,40.709,117.1172,40.7002,117.1592,40.6963,117.165,40.7002,117.1777,40.6934,117.1836,40.6982,117.208,40.6953,117.2334,40.6846,117.2422,40.6768,117.2617,40.6816,117.2871,40.6611,117.3184,40.6582,117.3369,40.6641,117.3428,40.6738,117.3604,40.6748,117.3877,40.6846,117.4189,40.6875,117.4336,40.6816,117.4375,40.6846,117.4424,40.6768,117.4668,40.6738,117.4824,40.6797,117.5098,40.665,117.5146,40.6562,117.5029,40.6533,117.5059,40.6475,117.501,40.6367,117.4785,40.6357,117.4717,40.6484,117.4648,40.6494,117.4639,40.6533,117.4541,40.6533,117.4492,40.6523,117.457,40.6494,117.4521,40.6475,117.4541,40.6426,117.4492,40.6279,117.4316,40.626,117.4297,40.6377,117.4219,40.6357,117.4248,40.6201,117.4131,40.6055,117.4219,40.5938,117.4238,40.582,117.4307,40.5801,117.4219,40.5693,117.4043,40.5752,117.3877,40.5615,117.3506,40.583,117.3301,40.5762,117.3154,40.5791,117.2998,40.5674,117.2695,40.5605,117.25,40.5488,117.248,40.541,117.2646,40.5176,117.2637,40.5137,117.248,40.5127,117.2402,40.5176,117.2305,40.5117,117.2188,40.5146,117.2139,40.5127,117.2148,40.5078,117.209,40.501,117.209,40.4971,117.2178,40.4951,117.2285,40.4824,117.2285,40.4736,117.2373,40.4697,117.2334,40.4639,117.2363,40.458,117.2646,40.4424,117.2344,40.418,117.2412,40.3945,117.2285,40.3867,117.2246,40.376,117.2188,40.3779,117.2051,40.374,117.1816,40.3779,117.168,40.3721,117.1562,40.375,117.1426,40.3633,117.126,40.3564,117.1133,40.3545,117.0977,40.3604,117.0605,40.3379,117.0547,40.3369,117.0488,40.3418,117.0225,40.3379,117.0078,40.3203,117.0117,40.3076,117.0029,40.2998,117.0049,40.2939,116.9756,40.2852,116.9512,40.2617,116.9619,40.2529,116.9697,40.2549,116.9746,40.252,116.9746,40.2451,116.96,40.2334,116.9473,40.2363,116.9316,40.2314,116.9238,40.2207,116.9141,40.2207,116.9092,40.2227,116.9072,40.2295,116.8945,40.2324,116.9023,40.2373,116.8945,40.2402,116.8809,40.2646,116.875,40.2686,116.877,40.2744,116.8721,40.291,116.8604,40.291,116.8496,40.3115,116.8379,40.3105,116.8291,40.3047,116.8311,40.2998,116.8252,40.2861,116.8184,40.2842,116.8223,40.2822,116.8125,40.2832,116.8115,40.29,116.8105,40.2861,116.8018,40.29,116.7939,40.2871,116.7891,40.292,116.7832,40.2734,116.7725,40.2666,116.7695,40.2705,116.7637,40.2676,116.7559,40.2754,116.7393,40.2793,116.7393,40.2842,116.7549,40.3037,116.7744,40.3164,116.7686,40.3164,116.7656,40.3232,116.7686,40.3252,116.7598,40.3271,116.7588,40.334,116.7451,40.334,116.7441,40.3398,116.7314,40.3359,116.7314,40.3398,116.7236,40.3398,116.7295,40.3564,116.7266,40.3564,116.7275,40.3613,116.7188,40.3623,116.7207,40.3691,116.707,40.374,116.7168,40.3848,116.7119,40.3877,116.7139,40.3965,116.7109,40.3926,116.707,40.3945,116.7139,40.3984,116.71,40.4033,116.7188,40.4023,116.7246,40.4102,116.7422,40.417,116.7334,40.4189,116.7363,40.4209,116.7256,40.4189,116.7227,40.4248,116.7236,40.4355,116.7168,40.4424,116.7266,40.4404,116.7227,40.4414,116.7256,40.4463,116.7197,40.4492,116.7197,40.4561,116.7227,40.4551,116.7236,40.459,116.707,40.46,116.6953,40.4688,116.6943,40.4824,116.7051,40.4795,116.6934,40.4883,116.6992,40.4941,116.7012,40.5107,116.7119,40.5166,116.7178,40.5254,116.707,40.5332,116.7021,40.5459,116.6826,40.5498,116.6777,40.5527,116.6797,40.5566,116.666,40.5527,116.6689,40.5576,116.6826,40.5576,116.6807,40.5635,116.708,40.5645,116.7158,40.5713,116.709,40.5908,116.7119,40.6006,116.7061,40.6035,116.709,40.6074,116.6982,40.6191,116.7061,40.6211,116.7061,40.627,116.7012,40.6309,116.7129,40.6416,116.71,40.6621,116.7148,40.667,116.7139,40.6777,116.7266,40.6895,116.748,40.6973,116.7568,40.7061,116.7861,40.7021,116.791,40.7295,116.7812,40.752,116.7842,40.7578,116.8008,40.7471,116.8145,40.751,116.8301,40.75,116.8408,40.7607,116.8369,40.7725,116.8496,40.7744,116.8516,40.7793,116.8682,40.7852,116.8633,40.793,116.8662,40.7949]]},{"n":"Yanqing","r":[[116.4658,40.7734,116.4805,40.7725,116.4961,40.7598,116.501,40.7617,116.502,40.7471,116.5146,40.7422,116.5098,40.7363,116.5107,40.7266,116.5029,40.7188,116.5068,40.7109,116.501,40.7051,116.5039,40.7002,116.4893,40.6924,116.4844,40.6777,116.4912,40.6738,116.502,40.6719,116.5059,40.6758,116.5166,40.6719,116.5205,40.665,116.5186,40.6611,116.5352,40.6533,116.54,40.6572,116.5518,40.6436,116.5742,40.6367,116.5693,40.626,116.5615,40.6289,116.54,40.626,116.5332,40.6094,116.5361,40.5996,116.5312,40.5967,116.5322,40.5918,116.5254,40.583,116.5205,40.585,116.5225,40.582,116.5098,40.5732,116.5059,40.5635,116.4971,40.5557,116.4854,40.5537,116.4805,40.542,116.4619,40.5244,116.4775,40.5146,116.498,40.5186,116.501,40.5117,116.5195,40.4971,116.5195,40.4912,116.5088,40.4834,116.4922,40.4814,116.458,40.4893,116.4561,40.4814,116.4521,40.4805,116.4434,40.4824,116.4287,40.4785,116.417,40.4834,116.4082,40.4824,116.3945,40.4727,116.3857,40.4775,116.3896,40.4844,116.377,40.4863,116.377,40.4912,116.3799,40.4912,116.376,40.499,116.3232,40.501,116.3047,40.4863,116.292,40.4854,116.2949,40.4766,116.3076,40.4668,116.3018,40.457,116.2979,40.458,116.2939,40.4531,116.29,40.4414,116.2969,40.4209,116.2871,40.417,116.292,40.4092,116.2842,40.3955,116.29,40.3926,116.291,40.3818,116.2832,40.376,116.2715,40.3828,116.2617,40.3809,116.2588,40.3838,116.249,40.374,116.2441,40.3799,116.2324,40.375,116.2275,40.3818,116.2139,40.3828,116.209,40.376,116.1914,40.374,116.1807,40.3682,116.1738,40.3711,116.1484,40.3623,116.1465,40.3516,116.1543,40.3477,116.1562,40.3418,116.1465,40.3359,116.1465,40.3477,116.1387,40.3457,116.1416,40.3428,116.1377,40.3369,116.1445,40.3369,116.1387,40.3311,116.1426,40.3184,116.1387,40.3145,116.123,40.3135,116.1113,40.3311,116.0869,40.3311,116.0742,40.3398,116.0605,40.335,116.0537,40.3271,116.0576,40.3223,116.0547,40.3184,116.0312,40.3125,116.0264,40.3262,116.0176,40.335,116.0107,40.335,116.0,40.3262,115.9912,40.3291,115.9736,40.3193,115.9756,40.3096,115.9883,40.3047,115.9912,40.2998,115.9795,40.2959,115.9824,40.2773,115.9678,40.2656,115.9521,40.2822,115.9502,40.29,115.9463,40.2891,115.9463,40.2969,115.9404,40.3037,115.9443,40.3115,115.9229,40.3252,115.9277,40.3301,115.9238,40.333,115.9219,40.3389,115.9248,40.3418,115.9189,40.3545,115.9102,40.3584,115.8936,40.3564,115.877,40.3623,115.8652,40.3594,115.8652,40.3643,115.8604,40.3623,115.8613,40.376,115.8418,40.3779,115.7949,40.4277,115.7979,40.4326,115.79,40.4326,115.7793,40.4434,115.7705,40.4443,115.7734,40.4531,115.7764,40.4521,115.7734,40.458,115.7793,40.457,115.7773,40.46,115.7812,40.4629,115.7734,40.4629,115.7705,40.4697,115.7773,40.4775,115.7764,40.4834,115.7822,40.4932,115.7646,40.5,115.7451,40.499,115.7432,40.4951,115.7363,40.5039,115.749,40.5264,115.7559,40.5312,115.7539,40.5391,115.7646,40.541,115.7705,40.5488,115.791,40.5615,115.8115,40.5576,115.8203,40.5596,115.8281,40.5879,115.8467,40.5938,115.8613,40.5918,115.8682,40.5967,115.8857,40.5957,115.9082,40.6182,115.9678,40.6064,115.9658,40.6016,115.9727,40.6025,115.9844,40.5791,115.9961,40.5801,115.9971,40.585,116.0059,40.584,116.0176,40.5977,116.0156,40.5996,116.0264,40.6074,116.0303,40.6055,116.0303,40.5977,116.0732,40.6113,116.0752,40.6182,116.0898,40.6279,116.1221,40.6299,116.1113,40.6475,116.126,40.6543,116.1357,40.668,116.165,40.6641,116.1738,40.6895,116.1719,40.6963,116.1816,40.7129,116.1924,40.7256,116.2061,40.7334,116.2051,40.7402,116.2188,40.7432,116.2236,40.7539,116.2344,40.7598,116.2305,40.7627,116.2314,40.7715,116.2363,40.7754,116.2354,40.7832,116.248,40.792,116.2588,40.7881,116.2705,40.7773,116.2744,40.7637,116.291,40.7646,116.3096,40.752,116.3086,40.7646,116.3213,40.7734,116.3799,40.7725,116.4082,40.7812,116.415,40.7783,116.417,40.7695,116.4258,40.7676,116.4453,40.7695,116.4541,40.7666]]}],"st":[{"n":"Aotizhongxin","la":39.982,"lo":116.397,"t":0},{"n":"Changping","la":40.22,"lo":116.23,"t":0},{"n":"Dingling","la":40.292,"lo":116.22,"t":1},{"n":"Dongsi","la":39.929,"lo":116.417,"t":0},{"n":"Guanyuan","la":39.929,"lo":116.339,"t":0},{"n":"Gucheng","la":39.914,"lo":116.184,"t":0},{"n":"Huairou","la":40.328,"lo":116.628,"t":0},{"n":"Nongzhanguan","la":39.937,"lo":116.461,"t":0},{"n":"Shunyi","la":40.127,"lo":116.655,"t":1},{"n":"Tiantan","la":39.886,"lo":116.407,"t":0},{"n":"Wanliu","la":39.987,"lo":116.287,"t":1},{"n":"Wanshouxigong","la":39.878,"lo":116.352,"t":0}]}/*GEO2END*/;
+
+/* ═════════ Dunia: satu bidang gelap, enam panggung yang dilalui satu kamera ═════════ */
+const MP=(lo,la)=>[(lo-116.4)*KX*100,(la-39.95)*100];
+const CITY=MP(116.42,40.10);
+const RY=-150, RN=EX.length, RDX=.5, RHS=.12;           // pita deret waktu (scene 1)
+const rxw=i=>(i-(RN-1)/2)*RDX;
+const AN=[[0,RY],[-1.5,8.4],[175,12],[275,12],[375,12],[475,12]];   // jangkar panggung
+const PL={hw:30,hd:16};                                   // lantai panggung 3 sampai 6
+const HS6=.12;                                            // tinggi per satuan galat (scene 6)
+const HS5=.085;                                            // tinggi per µg/m³ (scene 5)
+
+function prep(rs){ return rs.map(f=>{ const pts=[]; for(let i=0;i<f.length;i+=2) pts.push(MP(f[i],f[i+1]));
+  let a=0,sx=0,sy=0; pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length]; a+=p[0]*q[1]-q[0]*p[1]; sx+=p[0]; sy+=p[1];});
+  return {p:pts,o:a<0?-1:1,cx:sx/pts.length,cy:sy/pts.length}; }); }
+const DIST=GEO.dist.map((f,i)=>{const r=prep(f.r); let sx=0,sy=0; r.forEach(q=>{sx+=q.cx;sy+=q.cy;}); return {n:f.n,r,c:[sx/r.length,sy/r.length],k:(i*37%11)/11};});
+const ST=GEO.st.map((s,i)=>{const w=MP(s.lo,s.la); return {n:s.n,x:w[0],y:w[1],t:s.t,i}}).sort((a,b)=>a.x-b.x).map((s,i)=>(s.k=i,s));
+const TIANTAN=ST.find(q=>q.n==='Tiantan');
+
+/* ═════════ Kamera (proyeksi sama dengan SLIDE1, ditambah tinggi sasaran tz) ═════════ */
+const cv=$('#w'), cx=cv.getContext('2d');
+const cam={tx:0,ty:0,tz:0,s:10,pitch:55,yaw:0,cx:1360,cy:540,D:4000};
+let sy_=0,cy_=1,sp_=0,cp_=1;
+function camPrep(){ const y=cam.yaw*RAD,p=cam.pitch*RAD; sy_=Math.sin(y); cy_=Math.cos(y); sp_=Math.sin(p); cp_=Math.cos(p); }
+function proj(x,y,z){
+  const dx=x-cam.tx, dy=y-cam.ty, dz=z-cam.tz, rx=dx*cy_-dy*sy_, ry=dx*sy_+dy*cy_;
+  const up=ry*sp_+dz*cp_, dep=ry*cp_-dz*sp_, f=1/(1+clamp(dep*cam.s/cam.D,-.4,.6));
+  return [cam.cx+rx*cam.s*f, cam.cy-up*cam.s*f, f];
 }
-function readoutNow(label,html){ if(!$('#readout'))return; $('#ro-l').textContent=label; $('#ro-v').innerHTML=html; }
-function caption(html){ const c=$('#cap'); if(!c)return; c.innerHTML=html; $$('.pf').forEach(p=>p.classList.toggle('show',p.id==='pf-cap')); }
-function showFoot(id){ $$('.pf').forEach(p=>p.classList.toggle('show',p.id==='pf-'+id)); }
-/* blok teks bertahap: yang aktif terang, dua sebelumnya redup, yang lebih lama disembunyikan */
+const rotY=(x,y)=>(x-cam.tx)*sy_+(y-cam.ty)*cy_;
+
+/* kerangka kunci kamera per scene */
+const KEY=[
+  null, /* scene 1: dihitung dari jam t terpilih, lihat key0() */
+  {tx:-1.5,ty:12,tz:0,s:13.2,pitch:55,yaw:-8,cx:1330,cy:500},
+  {tx:AN[2][0],ty:AN[2][1]-2,tz:3,s:30,pitch:34,yaw:-9,cx:1320,cy:590},
+  {tx:AN[3][0]-4,ty:AN[3][1]-2,tz:3.5,s:25,pitch:33,yaw:-11,cx:1290,cy:590},
+  {tx:AN[4][0],ty:AN[4][1]-2,tz:4,s:21,pitch:32,yaw:-14,cx:1290,cy:575},
+  {tx:AN[5][0]+1,ty:AN[5][1]-2,tz:4,s:18.5,pitch:34,yaw:-16,cx:1115,cy:565}
+];
+let focusX=rxw(94);
+const OVER={tx:0,ty:RY+58,tz:6,s:4.7,pitch:50,yaw:-9,cx:1380,cy:540};
+let ovW=0;
+function key0(){
+  const f={tx:focusX,ty:RY,tz:9,s:27,pitch:46,yaw:-16,cx:1190,cy:505}, o=OVER, w=ovW, r={};
+  for(const k in f) r[k]=(k==='s')?Math.exp(lerp(Math.log(f.s),Math.log(o.s),w)):lerp(f[k],o[k],w);
+  return r;
+}
+const keyOf=k=>k===0?key0():KEY[k];
+function camAt(P,now){
+  const k=Math.min(4,Math.max(0,Math.floor(P))), u=clamp(P-k), a=keyOf(k), b=keyOf(k+1), e=E5(u);
+  const dist=Math.hypot(b.tx-a.tx,b.ty-a.ty), arc=dist>20?.72*Math.log(1+dist/45):0, sw=Math.sin(Math.PI*e);
+  const o={tx:lerp(a.tx,b.tx,e),ty:lerp(a.ty,b.ty,e),tz:lerp(a.tz,b.tz,e),
+    s:Math.exp(lerp(Math.log(a.s),Math.log(b.s),e)-arc*sw),
+    pitch:lerp(a.pitch,b.pitch,e)+(dist>20?8*sw:0), yaw:lerp(a.yaw,b.yaw,e)+(dist>20?5*sw:0), cx:lerp(a.cx,b.cx,e), cy:lerp(a.cy,b.cy,e)};
+  if(!still){ o.yaw+=2.6*Math.sin(now*.23); o.pitch+=1.1*Math.sin(now*.31); }
+  Object.assign(cam,o);
+}
+
+/* ═════════ Gambar dasar ═════════ */
+const ACC=[125,180,255], ACB=[196,220,255], AMB=[255,194,102], WHT=[241,242,246], BODY=[196,199,212], MUT=[128,132,154];
+const rg=(c,a=1,k=1)=>'rgba('+(Math.min(255,c[0]*k)|0)+','+(Math.min(255,c[1]*k)|0)+','+(Math.min(255,c[2]*k)|0)+','+a+')';
+const mixc=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u];
+/* tema terang: filter CSS membalik seluruh halaman (invert lalu hue-rotate 180°). kc() memberi warna kanvas yang setelah dibalik tampil sebagai warna c (sama dengan SLIDE1) */
+let LIGHT=false;
+const kc=c=>{ if(!LIGHT) return c; const r=255-c[0], g=255-c[1], b=255-c[2];
+  return [clamp(-.574*r+1.430*g+.144*b,0,255), clamp(.426*r+.430*g+.144*b,0,255), clamp(.426*r+1.430*g-.856*b,0,255)]; };
+const LT=(()=>{const l=Math.hypot(-.5,-.7);return [-.5/l,-.7/l]})();
+const shd=(nx,ny)=>.45+.55*clamp(nx*LT[0]+ny*LT[1]+.2,0,1);
+function quad(a,b,c,d,fill){ cx.fillStyle=fill; cx.beginPath(); cx.moveTo(a[0],a[1]); cx.lineTo(b[0],b[1]); cx.lineTo(c[0],c[1]); cx.lineTo(d[0],d[1]); cx.closePath(); cx.fill(); }
+function boxP(x,y,hw,hd,z0,h,top,side,sa,al=1){
+  if(al<=.01) return;
+  const x0=x-hw,x1=x+hw,y0=y-hd,y1=y+hd,z1=z0+h;
+  const b0=proj(x0,y0,z0),b1=proj(x1,y0,z0),b2=proj(x1,y1,z0),b3=proj(x0,y1,z0);
+  const t0=proj(x0,y0,z1),t1=proj(x1,y0,z1),t2=proj(x1,y1,z1),t3=proj(x0,y1,z1);
+  cx.globalAlpha=al; cx.lineWidth=1;
+  const F=[[0,-1,b0,b1,t1,t0],[1,0,b1,b2,t2,t1],[0,1,b2,b3,t3,t2],[-1,0,b3,b0,t0,t3]];
+  for(let i=0;i<4;i++){ const f=F[i]; if(f[0]*sy_+f[1]*cy_>.12) continue; quad(f[2],f[3],f[4],f[5],rg(side,1,shd(f[0],f[1]))); }
+  if(top) quad(t0,t1,t2,t3,rg(top));
+  if(sa>0){ cx.strokeStyle=rg(ACC,sa); cx.beginPath(); cx.moveTo(t0[0],t0[1]); cx.lineTo(t1[0],t1[1]); cx.lineTo(t2[0],t2[1]); cx.lineTo(t3[0],t3[1]); cx.closePath(); cx.stroke(); }
+  cx.globalAlpha=1;
+}
+function cylP(x,y,r,z0,h,top,side,sa,al=1,n=14){
+  if(al<=.01||h<=0) return;
+  const B=[],T=[]; for(let i=0;i<n;i++){ const a=i/n*6.2832, px=x+Math.cos(a)*r, py=y+Math.sin(a)*r; B.push(proj(px,py,z0)); T.push(proj(px,py,z0+h)); }
+  cx.globalAlpha=al;
+  for(let i=0;i<n;i++){ const j=(i+1)%n, am=(i+.5)/n*6.2832, nx=Math.cos(am), ny=Math.sin(am); if(nx*sy_+ny*cy_>.2) continue; quad(B[i],B[j],T[j],T[i],rg(side,1,shd(nx,ny))); }
+  cx.fillStyle=rg(top); cx.beginPath(); T.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])); cx.closePath(); cx.fill();
+  if(sa>0){ cx.strokeStyle=rg(ACC,sa); cx.lineWidth=1; cx.stroke(); }
+  cx.globalAlpha=1;
+}
+function ball(x,y,z,r,col,al=1){
+  if(al<=.01) return; const q=proj(x,y,z), R=Math.max(1,r*cam.s*q[2]);
+  const g=cx.createRadialGradient(q[0]-R*.35,q[1]-R*.38,R*.08,q[0],q[1],R);
+  g.addColorStop(0,rg(col,al,1.35)); g.addColorStop(.55,rg(col,al)); g.addColorStop(1,rg(col,al,.62));
+  cx.fillStyle=g; cx.beginPath(); cx.arc(q[0],q[1],R,0,6.2832); cx.fill();
+}
+function pyramid(x,y,hw,hd,z0,h,col,al=1){
+  const a=[proj(x-hw,y-hd,z0),proj(x+hw,y-hd,z0),proj(x+hw,y+hd,z0),proj(x-hw,y+hd,z0)], ap=proj(x,y,z0+h), N=[[0,-1],[1,0],[0,1],[-1,0]];
+  const ord=[0,1,2,3].sort((p,q)=>(N[q][0]*sy_+N[q][1]*cy_)-(N[p][0]*sy_+N[p][1]*cy_)); cx.globalAlpha=al;
+  ord.forEach(i=>{ const n=N[i]; if(n[0]*sy_+n[1]*cy_>.3) return; const j=(i+1)%4; quad(a[i],a[j],ap,ap,rg(col,1,shd(n[0]*.7,n[1]*.7+.3))); });
+  cx.globalAlpha=1;
+}
+let labF=1;
+const keyS=k=>k===0?1:KEY[k].s;
+const lfOf=k=>k===0?1:E((cam.s/keyS(k)-.55)/.35);
+function txt(s,x,y,size,col,al='left',a=1,fam=MONO,wt=500){
+  a*=labF; if(a<=.01) return; cx.font=wt+' '+size+'px '+fam; cx.textAlign=al; cx.lineJoin='round'; cx.lineWidth=5; cx.strokeStyle='rgba(5,5,7,'+(.85*a)+')'; cx.strokeText(s,x,y); cx.fillStyle=rg(col,a); cx.fillText(s,x,y);
+}
+function ring3(x,y,z,r,N=48){ cx.beginPath(); for(let i=0;i<=N;i++){const a=i/N*6.2832, q=proj(x+Math.cos(a)*r,y+Math.sin(a)*r,z); i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]);} }
+function line3(a,b,col,al,w=1.5,dash=null){ const p=proj(a[0],a[1],a[2]), q=proj(b[0],b[1],b[2]); cx.strokeStyle=rg(col,al); cx.lineWidth=w; if(dash)cx.setLineDash(dash); cx.beginPath(); cx.moveTo(p[0],p[1]); cx.lineTo(q[0],q[1]); cx.stroke(); if(dash)cx.setLineDash([]); }
+function arcPt(a,b,t,lift){ return proj(lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)+Math.sin(t*Math.PI)*lift); }
+function arcFlow(a,b,lift,col,al,now,ph,n=2,speed=.34){
+  if(al<=.01) return;
+  cx.strokeStyle=rg(col,.12*al); cx.lineWidth=1; cx.beginPath(); for(let i=0;i<=24;i++){const q=arcPt(a,b,i/24,lift); i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]);} cx.stroke();
+  for(let k=0;k<n;k++){ const t=((now*speed+ph+k/n)%1), q=arcPt(a,b,t,lift), q2=arcPt(a,b,Math.max(0,t-.07),lift);
+    cx.strokeStyle=rg(col,.85*al); cx.lineWidth=2; cx.beginPath(); cx.moveTo(q2[0],q2[1]); cx.lineTo(q[0],q[1]); cx.stroke();
+    cx.fillStyle='rgba(240,248,255,'+al+')'; cx.beginPath(); cx.arc(q[0],q[1],2.6,0,6.283); cx.fill(); }
+}
+
+/* lantai, grid, jejak penghubung */
+function grid(){
+  const ls=Math.log(cam.s); cx.lineWidth=1;
+  [[20,.07*(1-E((ls-Math.log(34))/.8)),Math.log(5)],[4,.075*E((ls-Math.log(15))/.7),0]].forEach(([sp,al])=>{
+    if(al<=.004) return; const W=1250/cam.s*1.5+sp*2, x0=Math.floor((cam.tx-W)/sp)*sp, y0=Math.floor((cam.ty-W)/sp)*sp;
+    cx.strokeStyle=rg(ACC,al); cx.beginPath();
+    for(let x=x0;x<=cam.tx+W;x+=sp){ for(let i=0;i<=10;i++){ const q=proj(x,cam.ty-W+2*W*i/10,0); i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]); } }
+    for(let y=y0;y<=cam.ty+W;y+=sp){ for(let i=0;i<=10;i++){ const q=proj(cam.tx-W+2*W*i/10,y,0); i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]); } }
+    cx.stroke();
+  });
+}
+function platform(ax,ay,hw,hd,al,glow=1){
+  if(al<=.01) return;
+  boxP(ax,ay,hw,hd,-1.2,1.2,[10,18,34],[17,34,66],.4*al,al);
+  cx.globalAlpha=al; cx.strokeStyle=rg(ACC,.05); cx.lineWidth=1; cx.beginPath();
+  for(let x=-hw+8;x<hw;x+=8){ const a=proj(ax+x,ay-hd,0),b=proj(ax+x,ay+hd,0); cx.moveTo(a[0],a[1]); cx.lineTo(b[0],b[1]); }
+  for(let y=-hd+8;y<hd;y+=8){ const a=proj(ax-hw,ay+y,0),b=proj(ax+hw,ay+y,0); cx.moveTo(a[0],a[1]); cx.lineTo(b[0],b[1]); }
+  cx.stroke(); cx.globalAlpha=1;
+}
+const LEGS=[[[0,RY+7],[CITY[0],CITY[1]]],[[CITY[0],CITY[1]],[AN[2][0]-PL.hw,AN[2][1]]],[[AN[2][0]+PL.hw,12],[AN[3][0]-PL.hw,12]],[[AN[3][0]+PL.hw,12],[AN[4][0]-PL.hw,12]],[[AN[4][0]+PL.hw,12],[AN[5][0]-PL.hw,12]]];
+function trails(now,P){
+  LEGS.forEach((l,k)=>{
+    const a=l[0], b=l[1]; cx.lineWidth=1.6;
+    cx.strokeStyle=rg(ACC,.22); cx.setLineDash([2,6]); const p=proj(a[0],a[1],.1), q=proj(b[0],b[1],.1); cx.beginPath(); cx.moveTo(p[0],p[1]); cx.lineTo(q[0],q[1]); cx.stroke(); cx.setLineDash([]);
+    const fl=clamp(1-Math.abs(P-(k+.5))/.5);   // terang selama kamera melintas di jalur ini
+    const n=3;
+    for(let i=0;i<n;i++){ const t=(now*.16+i/n)%1, c=proj(lerp(a[0],b[0],t),lerp(a[1],b[1],t),.4); cx.fillStyle=rg(ACB,.35+.5*fl); cx.beginPath(); cx.arc(c[0],c[1],2.2+1.4*fl,0,6.283); cx.fill(); }
+    if(fl>.02){ const u=clamp(E5(clamp(P-k))+.06), t0=Math.max(0,u-.2); cx.strokeStyle=rg(AMB,.8*fl); cx.lineWidth=3;
+      const c1=proj(lerp(a[0],b[0],t0),lerp(a[1],b[1],t0),.4), c2=proj(lerp(a[0],b[0],u),lerp(a[1],b[1],u),.4); cx.beginPath(); cx.moveTo(c1[0],c1[1]); cx.lineTo(c2[0],c2[1]); cx.stroke();
+      cx.fillStyle='rgba(255,226,170,'+fl+')'; cx.shadowColor=rg(AMB,1); cx.shadowBlur=18; cx.beginPath(); cx.arc(c2[0],c2[1],5,0,6.283); cx.fill(); cx.shadowBlur=0; }
+  });
+}
+
+/* ═════════ Status: langkah, kepala putar (P), jam tiap scene ═════════ */
+const NS=6;
+let step=0, P=0, tw=null;
+const inside=new Array(NS).fill(0), tIn=new Array(NS).fill(0), C=new Array(NS).fill(0), A=new Array(NS).fill(0);
+const t00=performance.now();
+const clockNow=()=>FIXT!==null?FIXT:(performance.now()-t00)/1000;
+function goTo(k,instant){
+  step=k;
+  if(instant||still||FIXP!==null){ P=k; tw=null; }
+  else { const d=Math.abs(k-P); if(d<.001){ P=k; tw=null; } else tw={a:P,b:k,t0:clockNow(),d:2.7*Math.min(d,1)+.9*Math.max(0,d-1)+.3}; }
+}
+function updP(now){
+  if(FIXP!==null){ P=FIXP; return; }
+  if(tw){ const u=clamp((now-tw.t0)/tw.d); P=lerp(tw.a,tw.b,E5(u)); if(u>=1){ P=tw.b; tw=null; } }
+}
+function updClocks(now){
+  for(let k=0;k<NS;k++){
+    const d=Math.abs(P-k);
+    if(d<.35&&!inside[k]){ inside[k]=1; tIn[k]=now; }
+    else if(d>.6) inside[k]=0;
+    if(still) C[k]=99; else if(FIXT!==null) C[k]=FIXT; else if(inside[k]) C[k]=now-tIn[k];
+    A[k]=1-E((d-.55)/.9);
+  }
+}
+function hardReset(){
+  inside.fill(0); tIn.fill(0); C.fill(0); tIdx=82; g3User=false; GAL[3]=100; ovW=1; focusX=rxw(94);
+}
+
+/* ═════════ Scene 1: pita deret waktu PM2.5 (data nyata), jam t dan jam t+24 ═════════ */
+function drawS1(Q,L,now){
+  const al=Math.max(A[0],0), c=C[0]; if(al<=.02) return;
+  platform(0,RY,92,5,al);
+  const tgt=rxw(tIdx+12);
+  if(!dragS1) focusX+= (tgt-focusX)*(still?1:.14);
+  ovW=still?0:(1-E((c-1.1)/2.4))*(1-E(P/.4)); if(FIXOV!==null) ovW=FIXOV;
+  // rel referensi 100, 200, 300 di belakang pita
+  const rails=ovW; cx.globalAlpha=al;
+  [100,200,300].forEach(v=>{ const a=proj(-90,RY+3,v*RHS),b=proj(90,RY+3,v*RHS); cx.strokeStyle=rg(ACC,.12); cx.lineWidth=1; cx.beginPath(); cx.moveTo(a[0],a[1]); cx.lineTo(b[0],b[1]); cx.stroke(); });
+  cx.globalAlpha=1;
+  // jendela 24 jam di lantai
+  const xt=rxw(tIdx), xf=rxw(tIdx+24); const wa=E((c-.6)/.6)*al;
+  if(wa>.01){ cx.globalAlpha=wa; const q=[proj(xt,RY-2.6,0),proj(xf,RY-2.6,0),proj(xf,RY+2.6,0),proj(xt,RY+2.6,0)]; quad(q[0],q[1],q[2],q[3],rg(AMB,.22)); cx.globalAlpha=1; }
+  // pita
+  Q.push([rotY(0,RY),()=>{
+    const ord=sy_<0?1:-1, i0=ord>0?0:RN-1, dimk=lerp(1,.42,E((Math.log(cam.s)-Math.log(12))/.7));
+    for(let n=0;n<RN;n++){ const i=i0+ord*n, x=rxw(i), g=EO((c-.15-i/RN*1.9)/.7); if(g<=.002) continue;
+      const b=proj(x,RY,0); if(b[0]<-160||b[0]>2080) continue;
+      const v=EX[i], h=Math.max(.05,v*RHS*g), isT=i===tIdx, isF=i===tIdx+24, inW=i>tIdx&&i<tIdx+24, k=Math.pow(clamp(v/350),.7);
+      let top=mixc([34,70,140],[170,208,255],k), side=mixc([34,70,150],[78,138,226],k);
+      if(inW){ top=mixc(top,[255,226,170],.28); side=mixc(side,[210,150,70],.28); }
+      if(isT){ top=[244,248,255]; side=[196,208,232]; }
+      if(isF){ top=[255,226,170]; side=[236,160,50]; }
+      boxP(x,RY,RDX*.4,1.2,0,h,top,side,cam.s>22?.3:0,(inW||isT||isF)?al:al*dimk);
+    }
+  }]);
+  L.push(()=>{
+    // sumbu hari
+    const la=al*E((Math.log(cam.s)-Math.log(4))/.5)*(1-ovW*.0);
+    for(let i=0;i<RN;i+=48){ const x=rxw(i), p=proj(x,RY-3.4,0), p2=proj(x,RY-4.6,0);
+      cx.strokeStyle=rg(MUT,.6*la); cx.lineWidth=1; cx.beginPath(); cx.moveTo(p[0],p[1]); cx.lineTo(p2[0],p2[1]); cx.stroke();
+      txt(dayStr(i),p2[0],p2[1]+18,cam.s>20?15:13,MUT,'center',.9*la); }
+    [100,200,300].forEach(v=>{ const q=proj(-90,RY+3,v*RHS); txt(v+(v===300?' µg/m³':''),q[0]-8,q[1]+5,13,MUT,'right',.8*al); });
+    // penanda jam t dan t+24
+    const fa=(1-E(ovW*1.6))*al*E((c-.9)/.6)*E((cam.s/27-.45)/.4); if(fa>.01){
+      const ht=EX[tIdx]*RHS, hf=EX[tIdx+24]*RHS, top=Math.max(ht,hf)+3, zt=ht+7, zf=hf+5.5;
+      const pt=proj(xt,RY,ht), pt2=proj(xt,RY,zt), pf=proj(xf,RY,hf+1.3), pf2=proj(xf,RY,zf);
+      cx.strokeStyle='rgba(241,242,246,'+(.8*fa)+')'; cx.lineWidth=1.5; cx.setLineDash([5,6]); cx.beginPath(); cx.moveTo(pt[0],pt[1]); cx.lineTo(pt2[0],pt2[1]); cx.stroke(); cx.setLineDash([]);
+      cx.fillStyle='rgba(10,11,16,'+fa+')'; cx.strokeStyle='rgba(241,242,246,'+fa+')'; cx.lineWidth=2.5; cx.beginPath(); cx.arc(pt[0],pt[1],7,0,6.283); cx.fill(); cx.stroke();
+      txt('JAM T',pt2[0],pt2[1]-34,17,WHT,'center',fa); txt(jamStr(tIdx),pt2[0],pt2[1]-14,14,MUT,'center',fa);
+      cx.strokeStyle=rg(AMB,.85*fa); cx.lineWidth=1.5; cx.setLineDash([5,6]); cx.beginPath(); cx.moveTo(pf[0],pf[1]); cx.lineTo(pf2[0],pf2[1]); cx.stroke(); cx.setLineDash([]);
+      cx.fillStyle=rg(AMB,.16*fa); cx.strokeStyle=rg(AMB,fa); cx.lineWidth=2.5; cx.beginPath(); cx.arc(pf[0],pf[1],11,0,6.283); cx.fill(); cx.stroke();
+      txt('JAM T+24',pf2[0],pf2[1]-34,17,AMB,'center',fa); txt(jamStr(tIdx+24),pf2[0],pf2[1]-14,14,AMB,'center',fa*.8);
+      // kurung 24 jam di lantai
+      const by=RY-6.4, a=proj(xt,by-.8,0), b=proj(xt,by,0), d=proj(xf,by,0), e=proj(xf,by-.8,0), m=proj((xt+xf)/2,by,0);
+      cx.strokeStyle=rg(AMB,fa); cx.lineWidth=2; cx.beginPath(); cx.moveTo(a[0],a[1]-0); cx.lineTo(b[0],b[1]); cx.lineTo(d[0],d[1]); cx.lineTo(e[0],e[1]); cx.stroke();
+      txt('24 JAM',m[0],m[1]+26,16,AMB,'center',fa);
+    }
+    // Beijing, stasiun Tiantan (tampak saat gambaran luas)
+    const ba=al*E((ovW-.15)/.5); if(ba>.01){
+      const a=[TIANTAN.x,TIANTAN.y,2], b=[0,RY,RHS*350+4];
+      arcFlow(a,b,60,AMB,.9*ba,now,.2,3,.22);
+      const q=proj(TIANTAN.x,TIANTAN.y,26), q0=proj(TIANTAN.x,TIANTAN.y,2);
+      cx.strokeStyle=rg(AMB,.7*ba); cx.lineWidth=1.5; cx.beginPath(); cx.moveTo(q0[0],q0[1]); cx.lineTo(q[0],q[1]); cx.stroke();
+      cx.fillStyle=rg(AMB,ba); cx.beginPath(); cx.arc(q0[0],q0[1],5,0,6.283); cx.fill();
+      txt('BEIJING',q[0]-14,q[1]-26,21,WHT,'right',ba); txt('stasiun Tiantan (contoh)',q[0]-14,q[1]-6,14,BODY,'right',ba*.9);
+      const q2=proj(0,RY,RHS*350+8); txt('11 sampai 24 Nov 2013 · 336 jam',q2[0],q2[1]-30,15,BODY,'center',ba*.9);
+    }
+  });
+}
+
+/* ═════════ Scene 2: 12 stasiun di peta Beijing, 9 latih dan 3 uji ═════════ */
+const HUBZ=9;
+function sensor(s,u,now){
+  const test=s.t, col=test?AMB:ACC, bs=test?[176,116,44]:[44,90,178], topC=test?[74,54,28]:[24,48,98], shC=test?[255,228,176]:[214,232,255];
+  const h=2.6*u, hs=.9*u, z1=h+hs;
+  ring3(s.x,s.y,.05,1.6+.4*Math.sin(now*2+s.k),24); cx.fillStyle=rg(col,.12*u); cx.fill();
+  boxP(s.x,s.y,.85,.7,0,h,topC,bs,.9*u,1);
+  boxP(s.x+.2,s.y,.5,.4,h,hs,shC,mixc(bs,[255,255,255],.35),.8*u,1);
+  const t1=proj(s.x+.7,s.y,z1), t2=proj(s.x+.7,s.y,z1+2.4*u);
+  cx.strokeStyle=rg(col,.95*u); cx.lineWidth=2; cx.beginPath(); cx.moveTo(t1[0],t1[1]); cx.lineTo(t2[0],t2[1]); cx.stroke();
+  cx.shadowColor=rg(col,.9); cx.shadowBlur=12; cx.fillStyle='rgba(235,244,255,'+u+')';
+  cx.beginPath(); cx.moveTo(t2[0],t2[1]-5.5); cx.lineTo(t2[0]+4.5,t2[1]); cx.lineTo(t2[0],t2[1]+5.5); cx.lineTo(t2[0]-4.5,t2[1]); cx.closePath(); cx.fill(); cx.shadowBlur=0;
+  for(let k=0;k<2;k++){ const ph=(now*.8+k*.5+s.k*.19)%1, r=6+ph*17; cx.strokeStyle=rg(col,.7*(1-ph)*u); cx.lineWidth=1.4; cx.beginPath(); cx.arc(t2[0],t2[1],r,-2.3,-.84); cx.stroke(); }
+  s.top=t2;
+}
+function drawS2(Q,L,now){
+  const mapA=Math.max(A[1],.4*A[0]*(1-ovW*0)), c=C[1];
+  if(mapA<=.02&&A[1]<=.02) return;
+  // distrik (dasar peta)
+  const order=DIST.slice().sort((a,b)=>rotY(b.c[0],b.c[1])-rotY(a.c[0],a.c[1]));
+  order.forEach(d=>{ const hz=.5+1.1*d.k+.15*Math.sin(now*.9+d.k*6); cx.lineWidth=1.2;
+    const sh=d.k, top=[Math.round(lerp(10,22,sh)),Math.round(lerp(20,48,sh)),Math.round(lerp(40,92,sh))];
+    d.r.forEach(r=>{ const p=r.p,n=p.length; if(n<3) return; const B=p.map(q=>proj(q[0],q[1],0)),T=p.map(q=>proj(q[0],q[1],hz));
+      cx.globalAlpha=mapA;
+      for(let i=0;i<n;i++){ const j=(i+1)%n, dx=p[j][0]-p[i][0], dy=p[j][1]-p[i][1], Ln=Math.hypot(dx,dy)||1, nx=dy/Ln*r.o, ny=-dx/Ln*r.o; if(nx*sy_+ny*cy_>.12) continue; quad(B[i],B[j],T[j],T[i],rg([40,80,150],1,shd(nx,ny))); }
+      cx.fillStyle=rg(top); cx.beginPath(); T.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])); cx.closePath(); cx.fill(); cx.strokeStyle=rg(ACC,.5); cx.stroke(); cx.globalAlpha=1; });
+  });
+  const sa=A[1]; if(sa<=.02) return;
+  const items=[]; const rise=(s)=>{ const t0=s.t?1.9+(s.k%3)*.14:.2+s.k*.13; return EO((c-t0)/.8); };
+  ST.slice().sort((a,b)=>rotY(b.x,b.y)-rotY(a.x,a.y)).forEach(s=>{ const u=rise(s)*sa; if(u<=.01) return; items.push([s,u]);
+    Q.push([rotY(s.x,s.y)+.01,()=>sensor(s,u,now)]); });
+  L.push(()=>{ labF=lfOf(1);
+    const hub=proj(CITY[0],CITY[1],HUBZ), flowTr=E((c-2.6)/.8)*sa, flowTe=E((c-4.9)/.8)*sa;
+    // alur data: latih menuju model, model menuju stasiun uji
+    items.forEach(([s,u])=>{ if(!s.top) return; const a=[s.x,s.y,3.6];
+      if(!s.t) arcFlow(a,[CITY[0],CITY[1],HUBZ],6,ACC,flowTr*u,now,s.k*.137,2);
+      else arcFlow([CITY[0],CITY[1],HUBZ],a,6,AMB,flowTe*u,now,s.k*.211,2); });
+    const fa=Math.max(flowTr,flowTe)*.9;
+    if(fa>.02){ const sp=now*.5; cx.lineWidth=1.6;
+      [[3.4,[10,8],1],[2.1,[3,7],-1.6]].forEach(([r,dash,spd])=>{ cx.setLineDash(dash); cx.lineDashOffset=-now*30*spd; ring3(CITY[0],CITY[1],HUBZ,r,56); cx.strokeStyle=rg(AMB,.9*fa); cx.stroke(); });
+      cx.setLineDash([]);
+      const pulse=.5+.5*Math.sin(now*3); cx.shadowColor=rg(AMB,1); cx.shadowBlur=22; cx.fillStyle='rgba(255,226,170,'+fa+')'; cx.beginPath(); cx.arc(hub[0],hub[1],7+2*pulse,0,6.283); cx.fill(); cx.shadowBlur=0;
+      const g0=proj(CITY[0],CITY[1],.2); cx.strokeStyle=rg(AMB,.4*fa); cx.lineWidth=1; cx.beginPath(); cx.moveTo(g0[0],g0[1]); cx.lineTo(hub[0],hub[1]-10); cx.stroke();
+      txt('MODEL',hub[0],hub[1]-52,21,[255,226,170],'center',fa);
+      txt(flowTe>.3?'diuji pada 3 stasiun berbeda':'dilatih pada 9 stasiun',hub[0],hub[1]-30,14,BODY,'center',fa);
+    }
+    // tanda tanya pada stasiun uji
+    items.forEach(([s,u])=>{ if(s.t&&s.top&&flowTe>.4){ const q=proj(s.x,s.y,7.6); const a=flowTe*u; cx.strokeStyle=rg(AMB,.9*a); cx.lineWidth=2; cx.fillStyle=rg(AMB,.12*a); cx.beginPath(); cx.arc(q[0],q[1],11,0,6.283); cx.fill(); cx.stroke(); txt('?',q[0],q[1]+6,16,AMB,'center',a); } });
+    // label stasiun dengan penghindar tumpang tindih
+    const lA=E((c-1.5)/.8)*sa, cxm=cam.cx, Ls=[],Rs=[]; items.forEach(([s])=>{ if(s.top) (s.top[0]<cxm+10?Ls:Rs).push(s); });
+    const place=(arr,side)=>{ arr.sort((a,b)=>a.top[1]-b.top[1]); let prev=-1e9; arr.forEach(s=>{ let y=s.top[1]-8; y=Math.max(y,prev+27); prev=y; s.ly=y; s.lx=side<0?Math.min(s.top[0]-46,cxm-250):Math.max(s.top[0]+46,cxm+250); s.side=side; }); };
+    place(Ls,-1); place(Rs,1);
+    items.forEach(([s,u])=>{ if(!s.top) return; const col=s.t?AMB:ACC, a=lA*u;
+      cx.strokeStyle=rg(col,.5*a); cx.lineWidth=1; cx.beginPath(); cx.moveTo(s.top[0]+(s.side<0?-7:7),s.top[1]); cx.lineTo(s.lx-(s.side<0?-8:8),s.ly+4); cx.lineTo(s.lx,s.ly+4); cx.stroke();
+      txt(s.n,s.lx+(s.side<0?-6:6),s.ly+8,15,s.t?[255,214,150]:[214,230,255],s.side<0?'right':'left',a); });
+  });
+}
+
+/* ═════════ Tokoh dan benda untuk scene 3 sampai 5 ═════════ */
+function pawn(x,y,z0,o,al=1,k=1){
+  const bob=o.bob?(.18*Math.sin(o.bob)):0, z=z0+bob;
+  cylP(x,y,1.55*k,z0,.4*k,[26,40,72],[20,34,64],.5,al);
+  const cB=kc(o.body), cB2=kc(o.body2||o.body), cH=kc(o.head||[242,200,160]);
+  cylP(x,y,1.3*k,z+.4*k,2.5*k,cB,cB,0,al,16);
+  cylP(x,y,1.0*k,z+2.9*k,1.9*k,cB2,cB2,0,al,16);
+  ball(x,y,z+5.65*k,1.15*k,cH,al);
+  const e1=proj(x-.42*k,y-1.02*k,z+5.8*k), e2=proj(x+.42*k,y-1.02*k,z+5.8*k), er=Math.max(1.2,.13*k*cam.s*e1[2]);
+  cx.globalAlpha=al; cx.fillStyle=rg(kc([27,34,52])); [e1,e2].forEach(e=>{cx.beginPath(); cx.arc(e[0],e[1],er,0,6.283); cx.fill();}); cx.globalAlpha=1;
+  return {headZ:z+5.65*k, topZ:z+6.9*k};
+}
+function pedestal(x,y,al){ cylP(x,y,5.2,0,1,[22,38,72],[20,38,76],.5,al,24); }
+function hubBeacon(ax,ay,z,now,a,label,sub,targets,col=AMB){
+  if(a<=.01) return; const h=proj(ax,ay,z);
+  cx.lineWidth=1.6;
+  [[2.6,[10,8],1],[1.6,[3,7],-1.6]].forEach(([r,dash,spd])=>{ cx.setLineDash(dash); cx.lineDashOffset=-now*30*spd; ring3(ax,ay,z,r,48); cx.strokeStyle=rg(col,.9*a); cx.stroke(); }); cx.setLineDash([]);
+  const pulse=.5+.5*Math.sin(now*3); cx.shadowColor=rg(col,1); cx.shadowBlur=22; cx.fillStyle='rgba(255,226,170,'+a+')'; cx.beginPath(); cx.arc(h[0],h[1],7+2*pulse,0,6.283); cx.fill(); cx.shadowBlur=0;
+  targets.forEach((t,i)=>arcFlow([ax,ay,z-.8],t,3,col,a,now,i*.37,2,.3));
+  txt(label,h[0],h[1]-50,21,[255,226,170],'center',a); if(sub) txt(sub,h[0],h[1]-28,14,BODY,'center',a*.9);
+}
+
+/* ═════════ Scene 3: target pengguna, warga dan otoritas kesehatan lingkungan ═════════ */
+const PM_WARGA={body:[96,150,235],body2:[125,180,255],head:[242,200,160]}, PM_OTO={body:[220,228,244],body2:[238,242,250],head:[236,190,150]};
+function house(x,y,z0,al){ boxP(x,y,1.5,1.2,z0,1.8,kc([196,214,244]),kc([110,140,196]),.4,al); pyramid(x,y,1.9,1.6,z0+1.8,1.5,kc([120,70,70]),al); boxP(x-.2,y-1.21,.38,.02,z0,1.1,kc([60,40,30]),kc([60,40,30]),0,al); }
+function drawS3(Q,L,now){
+  const a=A[2], c=C[2]; if(a<=.02) return; const ax=AN[2][0], ay=AN[2][1];
+  platform(ax,ay,PL.hw,PL.hd,a);
+  const X=[ax-10.5,ax+10.5], U=[EO((c-.2)/.8),EO((c-.55)/.8)];
+  const tops=[0,0];
+  [0,1].forEach(i=>{ const x=X[i], u=U[i]*a;
+    Q.push([rotY(x,ay),()=>{ pedestal(x,ay,u); if(u<=.02) return;
+      if(i===0){ house(x+6.6,ay+2.6,1,u); pawn(x,ay,1,Object.assign({bob:now*2},PM_WARGA),u,1.12); }
+      else { boxP(x-6.2,ay+.8,1.4,.12,1,3.4,kc([240,244,252]),kc([170,180,204]),.5,u); pawn(x,ay,1,Object.assign({bob:now*2+1},PM_OTO),u,1.12); }
+    }]);
+  });
+  L.push(()=>{ labF=lfOf(2);
+    [0,1].forEach(i=>{ const x=X[i], u=U[i]*a; if(u<=.02) return;
+      const lab=proj(x,ay-6.6,1); txt(i?'OTORITAS KESEHATAN':'WARGA',lab[0],lab[1]+10,i?18:22,WHT,'center',u,SANS,600); if(i) txt('LINGKUNGAN',lab[0],lab[1]+32,18,WHT,'center',u,SANS,600);
+      if(i){ // salib medis di dada dan daftar periksa
+        const q=proj(x,ay-1.35*1.12,4.1*1.12), r=cam.s*q[2]*.55; cx.fillStyle=rg(kc([229,72,77]),u); cx.fillRect(q[0]-r*.22,q[1]-r*.62,r*.44,r*1.24); cx.fillRect(q[0]-r*.62,q[1]-r*.22,r*1.24,r*.44);
+        for(let k=0;k<3;k++){ const p=proj(x-6.2,ay+.6,2.4+k*.95), r2=cam.s*p[2]*.3; const on=E(((now+k*.7)%2.4)/.5); cx.strokeStyle=rg(kc([47,158,95]),u*on); cx.lineWidth=2; cx.beginPath(); cx.moveTo(p[0]-r2,p[1]); cx.lineTo(p[0]-r2*.3,p[1]+r2*.8); cx.lineTo(p[0]+r2,p[1]-r2*.7); cx.stroke(); }
+      }
+    });
+    const ha=E((c-1.5)/.8)*a, hz=13.5, h0=1+6.9*1.12;
+    hubBeacon(ax,ay,hz,now,ha,'PM2.5 t+24','prakiraan untuk dipakai',[[X[0],ay,h0+2],[X[1],ay,h0+2]]);
+  });
+}
+
+/* ═════════ Scene 4: pemanfaatan hasil prediksi, jadwal aktivitas dan imbauan masker ═════════ */
+const FLAG=[1,4,5,7,10], MCOL=[[110,170,240],[228,150,50]];
+function drawS4(Q,L,now){
+  const a=A[3], c=C[3]; if(a<=.02) return; const ax=AN[3][0], ay=AN[3][1];
+  platform(ax,ay,PL.hw,PL.hd,a);
+  const bx=ax-13, mx=ax+9, ua=EO((c-.2)/.8)*a, ub=EO((c-.5)/.8)*a;
+  const flagT=E((c-2.4)/.6);
+  Q.push([rotY(bx,ay),()=>{
+    // papan jadwal: tiang, papan, petak jam
+    [-4.4,4.4].forEach(dx=>boxP(bx+dx,ay,.35,.3,0,3,[60,74,104],[44,56,86],0,ua));
+    boxP(bx,ay,5.4,.3,2.6,7.4,[16,26,48],[24,40,78],.55,ua);
+    for(let r=0;r<4;r++)for(let q=0;q<3;q++){ const idx=r*3+q, fl=FLAG.includes(idx), x=bx+(q-1)*3.3, z=3.0+r*1.7, ph=EO((c-.9-idx*.05)/.5), m=fl?flagT:0;
+      boxP(x,ay-.5,1.35,.22,z,1.2*ph,mixc([150,200,255],[255,226,170],m),mixc(MCOL[0],MCOL[1],m),.3,ua); }
+    pawn(bx+8.2,ay+1,0,Object.assign({bob:now*2},PM_WARGA),ua,1.0);
+  }]);
+  Q.push([rotY(mx,ay),()=>{
+    pedestal(mx,ay,ub);
+    pawn(mx,ay,1,Object.assign({bob:now*2+2},PM_WARGA),ub,1.12);
+    // papan imbauan
+    boxP(mx-8.2,ay+1,.22,.22,1,4.2,[60,74,104],[44,56,86],0,ub);
+    boxP(mx-8.2,ay+1,2.4,.2,4.4,2.6,kc([236,244,255]),kc([150,170,210]),.4,ub);
+  }]);
+  L.push(()=>{ labF=lfOf(3);
+    // tanda silang pada petak yang dibatasi dan rambu larangan
+    for(let r=0;r<4;r++)for(let q=0;q<3;q++){ const idx=r*3+q; if(!FLAG.includes(idx)||flagT<=.01) continue; const p=proj(bx+(q-1)*3.3,ay-.75,3.0+r*1.7+.6), s=cam.s*p[2]*.5;
+      cx.strokeStyle=rg(kc([5,5,7]),.85*flagT*ua); cx.lineWidth=3; cx.beginPath(); cx.moveTo(p[0]-s,p[1]-s*.8); cx.lineTo(p[0]+s,p[1]+s*.8); cx.moveTo(p[0]+s,p[1]-s*.8); cx.lineTo(p[0]-s,p[1]+s*.8); cx.stroke(); }
+    if(flagT>.01){ const p=proj(bx+8.2,ay+1,9.4), R=cam.s*p[2]*1.7*(.6+.4*flagT); cx.fillStyle=rg(kc([255,255,255]),.95*flagT*ua); cx.strokeStyle=rg(kc([229,72,77]),flagT*ua); cx.lineWidth=R*.22; cx.beginPath(); cx.arc(p[0],p[1],R,0,6.283); cx.fill(); cx.stroke(); cx.beginPath(); cx.moveTo(p[0]-R*.7,p[1]-R*.7); cx.lineTo(p[0]+R*.7,p[1]+R*.7); cx.stroke(); }
+    const l1=proj(bx,ay-3,0); txt('JADWAL AKTIVITAS',l1[0],l1[1]+16,18,WHT,'center',ua,SANS,600); txt('DI LUAR RUANGAN',l1[0],l1[1]+38,18,WHT,'center',ua,SANS,600);
+    const l2=proj(mx,ay-6.6,1); txt('IMBAUAN',l2[0],l2[1]+10,18,WHT,'center',ub,SANS,600); txt('PEMAKAIAN MASKER',l2[0],l2[1]+32,18,WHT,'center',ub,SANS,600);
+    const sg=proj(mx-8.2,ay+.78,5.7); if(ub>.05){ cx.font='600 '+Math.max(10,Math.min(15,cam.s*.55))+'px '+MONO; cx.textAlign='center'; cx.fillStyle=rg(kc([16,26,48]),ub*.9); cx.fillText('IMBAUAN',sg[0],sg[1]+5); }
+    // masker meluncur dari papan ke wajah
+    const mt=EO((c-1.4)/1.3), hz=1+5.65*1.12, f0=[mx-8.2,ay+.7,5.7], f1=[mx,ay-1.15,hz-.45];
+    const mp=proj(lerp(f0[0],f1[0],mt),lerp(f0[1],f1[1],mt),lerp(f0[2],f1[2],mt)+Math.sin(mt*Math.PI)*2), ms=cam.s*mp[2]*lerp(.6,1,mt);
+    if(ub>.05){ cx.globalAlpha=ub; cx.fillStyle=rg(kc([243,247,255])); cx.strokeStyle=rg(kc([157,180,216])); cx.lineWidth=1.4; cx.beginPath(); const w=ms*1.15,h=ms*.8; cx.roundRect(mp[0]-w/2,mp[1]-h/2,w,h,h*.35); cx.fill(); cx.stroke();
+      cx.strokeStyle=rg(kc([157,180,216]),.9); cx.beginPath(); [-.2,0,.2].forEach(d=>{ cx.moveTo(mp[0]-w*.35,mp[1]+h*d); cx.lineTo(mp[0]+w*.35,mp[1]+h*d); }); cx.stroke();
+      if(mt>.9){ cx.beginPath(); cx.moveTo(mp[0]-w/2,mp[1]-h*.2); cx.quadraticCurveTo(mp[0]-w*.78,mp[1]-h*.5,mp[0]-w*.62,mp[1]-h*.95); cx.moveTo(mp[0]+w/2,mp[1]-h*.2); cx.quadraticCurveTo(mp[0]+w*.78,mp[1]-h*.5,mp[0]+w*.62,mp[1]-h*.95); cx.stroke(); }
+      cx.globalAlpha=1; }
+    // sinyal prediksi dari menara pusat
+    const ha=E((c-1.2)/.8)*a;
+    hubBeacon((bx+mx)/2,ay,15,now,ha,'PM2.5 t+24','',[[bx,ay,10.6],[mx,ay,hz+2.4]]);
+  });
+}
+
+/* ═════════ Scene 5: risiko prediksi terlalu rendah (data nyata Tiantan) ═════════ */
+function drawS5(Q,L,now){
+  const a=A[4], c=C[4]; if(a<=.02) return; const ax=AN[4][0], ay=AN[4][1];
+  platform(ax,ay,PL.hw,PL.hd,a);
+  const bxx=ax-9, fxx=ax+9, gb=EO((c-.3)/.9), gf=EO((c-1.4)/1.3), hb=R_PRED*HS5*gb, hf=R_REAL*HS5*gf;
+  Q.push([rotY(bxx,ay),()=>boxP(bxx,ay,3.4,3.4,0,Math.max(.05,hb),[170,208,255],[60,112,196],.5,a)]);
+  Q.push([rotY(fxx,ay),()=>boxP(fxx,ay,3.4,3.4,0,Math.max(.05,hf),[255,226,170],[226,160,64],.5,a)]);
+  L.push(()=>{ labF=lfOf(4);
+    // asap di atas pilar kenyataan
+    for(let i=0;i<9;i++){ const ph=((now*.18+i*.113)%1), z=hf*.4+ph*(hf*.9+3), x=fxx+Math.sin(i*2.1+now*.4)*3.6, y=ay+Math.cos(i*1.7)*3, q=proj(x,y,z), r=cam.s*q[2]*(1.3+ph*1.4);
+      cx.fillStyle='rgba(170,175,190,'+(.16*gf*(1-ph)*a)+')'; cx.beginPath(); cx.arc(q[0],q[1],r,0,6.283); cx.fill(); }
+    const t1=proj(bxx,ay,hb+1), t2=proj(fxx,ay,hf+1);
+    txt(String(Math.round(R_PRED*gb)),t1[0],t1[1]-12,30,WHT,'center',gb*a,MONO); txt(String(Math.round(R_REAL*gf)),t2[0],t2[1]-12,30,WHT,'center',gf*a,MONO);
+    const n1=proj(bxx,ay-4.6,0), n2=proj(fxx,ay-4.6,0);
+    txt('Prediksi',n1[0],n1[1]+26,19,BODY,'center',a*gb,SANS,500); txt('Kenyataan t+24',n2[0],n2[1]+26,19,BODY,'center',a*gb,SANS,500);
+    // garis acuan dan kurung galat
+    const ba=E((c-2.8)/.7)*a; if(ba>.01){
+      const zb=R_PRED*HS5, zt=R_REAL*HS5, xr=fxx+5.4;
+      line3([bxx+3.4,ay-3.4,zb],[xr,ay-3.4,zb],AMB,.7*ba,1.5,[6,6]); line3([fxx+3.4,ay-3.4,zt],[xr,ay-3.4,zt],AMB,.7*ba,1.5,[6,6]);
+      const p0=proj(xr,ay-3.4,zb), p1=proj(xr,ay-3.4,zt); cx.strokeStyle=rg(AMB,ba); cx.lineWidth=2.4; cx.beginPath(); cx.moveTo(p0[0]-8,p0[1]); cx.lineTo(p0[0],p0[1]); cx.lineTo(p1[0],p1[1]); cx.lineTo(p1[0]-8,p1[1]); cx.stroke();
+      txt('galat '+(R_REAL-R_PRED),p0[0]+12,(p0[1]+p1[1])/2+8,27,AMB,'left',ba);
+    }
+    const hd=proj(ax-PL.hw+3,ay+PL.hd-2,0); txt('CONTOH DATA TIANTAN: '+jamStr(RISK_T).toUpperCase()+' (JAM T)',hd[0],hd[1],14,MUT,'left',a*E((c-.2)/.5));
+    const ft=proj(ax,ay-PL.hd,0), ta=E((c-3.4)/.8)*a;
+    txt('Prediksi di sini memakai nilai jam t sebagai tebakan untuk jam t+24.',ft[0],ft[1]-26,14,BODY,'center',ta);
+    txt('Udara tampak bersih, tetapi esoknya tinggi: warga tidak diperingatkan.',ft[0],ft[1]-6,14,BODY,'center',ta);
+  });
+}
+
+/* ═════════ Scene 6: RMSE dan MAE pada contoh hipotetis (bukan data) ═════════ */
+function s6vals(){ const g=GAL.slice(); const c=C[5]; if(!g3User) g[3]=100*EO((c-1.2)/1.6); for(let i=0;i<3;i++) g[i]=10*EO((c-.3-i*.15)/.7); return g; }
+let lastG=[10,10,10,100];
+function drawS6(Q,L,now){
+  const a=A[5], c=C[5]; if(a<=.02) return; const ax=AN[5][0], ay=AN[5][1];
+  platform(ax,ay,PL.hw,PL.hd,a);
+  const g=s6vals(); lastG=g; const X=[-9,-3,3,9].map(v=>ax+v);
+  const mae=(g[0]+g[1]+g[2]+g[3])/4, rmse=Math.sqrt((g[0]*g[0]+g[1]*g[1]+g[2]*g[2]+g[3]*g[3])/4);
+  Q.push([rotY(ax,ay),()=>{
+    // luas = galat kuadrat (persegi di depan)
+    let xs=ax-7; [0,1,2,3].forEach(i=>{ const sd=g[i]*.1, x=xs+sd/2; xs+=sd+1.5; boxP(x,ay-10,Math.max(.02,sd/2),Math.max(.02,sd/2),0,.35,i===3?[255,214,140]:[150,200,255],i===3?[226,160,64]:[60,112,196],.5,a); });
+    [0,1,2,3].forEach(i=>boxP(X[i],ay,1.7,1.7,0,Math.max(.04,g[i]*HS6),i===3?[255,226,170]:[170,208,255],i===3?[226,160,64]:[60,112,196],.5,a));
+  }]);
+  L.push(()=>{ labF=lfOf(5);
+    const zm=mae*HS6, zr=rmse*HS6, xa=ax-12, xb=ax+12, la=E((c-.9)/.7)*a;
+    // arsiran selisih RMSE dan MAE
+    const gap=zr-zm; if(gap*cam.s*.5>10){ const q=[proj(xa,ay+3.2,zm),proj(xb,ay+3.2,zm),proj(xb,ay+3.2,zr),proj(xa,ay+3.2,zr)]; cx.globalAlpha=la; quad(q[0],q[1],q[2],q[3],rg(AMB,.18)); cx.globalAlpha=1;
+      const m=proj(ax-.5,ay+3.2,(zm+zr)/2); txt('+ PENALTI OUTLIER',m[0],m[1]+5,12,AMB,'center',la); }
+    line3([xa,ay+3.2,zr],[xb,ay+3.2,zr],AMB,.95*la,2,[7,6]); line3([xa,ay+3.2,zm],[xb,ay+3.2,zm],ACB,.95*la,2,[7,6]);
+    const qr=proj(xb,ay+3.2,zr), qm=proj(xb,ay+3.2,zm); txt('RMSE '+fd(rmse),qr[0]+10,qr[1]-4,18,AMB,'left',la); txt('MAE '+fd(mae),qm[0]+10,qm[1]+16,18,ACB,'left',la);
+    // nilai tiap batang
+    [0,1,2,3].forEach(i=>{ const q=proj(X[i],ay,g[i]*HS6+.6); txt(String(Math.round(g[i])),q[0],q[1]-8,i===3?24:17,i===3?AMB:WHT,'center',a*E((c-.5)/.5)); const n=proj(X[i],ay-2.2,0); txt('ke-'+(i+1),n[0],n[1]+20,14,MUT,'center',a); });
+    let xs=ax-7; [0,1,2,3].forEach(i=>{ const sd=g[i]*.1, x=xs+sd/2; xs+=sd+1.5; const q=proj(x,ay-10-sd/2-.8,0); txt(fmt(g[i]*g[i]),q[0],q[1]+(i===3?4:20),i===3?16:13,i===3?AMB:MUT,'center',a); });
+        const lt=proj(ax-4,ay+4.4,15.4); txt('TINGGI BATANG = GALAT',lt[0],lt[1],14,MUT,'center',a); txt('CONTOH HIPOTETIS',lt[0],lt[1]-24,14,AMB,'center',a);
+    const ls=proj(ax-7,ay-17.6,0); txt('LUAS = GALAT KUADRAT',ls[0],ls[1]+4,13,MUT,'left',a);
+  });
+  updCards(g,mae,rmse,a);
+}
+let cardKey='';
+function updCards(g,mae,rmse,a){
+  const r=g.map(v=>Math.round(v)), key=r.join(',')+'|'+Math.round(a*10); if(key===cardKey) return; cardKey=key;
+  const n=r.join(' + '), nr=r.map(v=>v+'²').join(' + '), m=r.reduce((p,q)=>p+q,0)/4, sq=r.reduce((p,q)=>p+q*q,0)/4;
+  $('#fa-n').textContent=n; $('#fa-d').textContent='4'; $('#fa-v').textContent=fd(m);
+  $('#fr-n').textContent=nr; $('#fr-d').textContent='4'; $('#fr-s').textContent='= √'+(Number.isInteger(sq)?fmt(sq):fd(sq,2)); $('#fr-v').textContent=fd(Math.sqrt(sq));
+}
+
+/* ═════════ Render ═════════ */
+function frame(){
+  LIGHT=document.documentElement.getAttribute('data-tema')==='light';
+  const now=clockNow(); updP(now); updClocks(now);
+  camAt(P,now); camPrep();
+  cx.clearRect(0,0,1920,1080);
+  grid();
+  const Q=[], L=[];
+  // lantai dan peta lebih dulu
+  drawS1(Q,L,now);
+  drawS2(Q,L,now);
+  drawS3(Q,L,now); drawS4(Q,L,now); drawS5(Q,L,now); drawS6(Q,L,now);
+  trails(now,P);
+  Q.sort((a,b)=>b[0]-a[0]); Q.forEach(q=>q[1]()); L.forEach(f=>{labF=1;f();}); labF=1;
+  window.__st={P,step,C:C.slice(),cam:Object.assign({},cam)};
+  if(!still) requestAnimationFrame(frame);
+}
+function redrawStill(){ if(still){ frame(); } }
+
+/* ═════════ Teks sisi: blok, keterangan, readout ═════════ */
+function readoutNow(label,html){ $('#ro-l').textContent=label; $('#ro-v').innerHTML=html; }
+function caption(html){ const c=$('#cap'); c.classList.remove('show'); setTimeout(()=>{ c.innerHTML=html; c.classList.add('show'); },160); }
 function blocks(active){
   $$('.copy .blk').forEach((el,i)=>{
     el.classList.toggle('show',i<=active && i>=active-2);
@@ -296,461 +703,21 @@ function blocks(active){
     el.classList.toggle('old',i<active-2);
   });
 }
-/* titik layar ke koordinat SVG */
-function svgPt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
-
-
-/* ═════════ Deret waktu nyata: 14 hari (336 jam) PM2.5 Tiantan, 11 sampai 24 Nov 2013, data latih ═════════ */
-const EX=[24, 12, 15, 11, 16, 5, 12, 16, 16, 13, 10, 12, 22, 24, 34, 34, 34, 46, 56, 68, 83, 79, 79, 75, 87, 98, 97, 101, 107, 104, 94, 92, 72, 65, 50, 36, 18, 11, 27, 24, 24, 23, 22, 22, 33, 69, 88, 81, 89, 99, 93, 91, 97, 108, 113, 109, 114, 122, 122, 157, 86, 215, 228, 230, 220, 226, 221, 225, 232, 248, 239, 241, 222, 203, 169, 69, 52, 30, 17, 13, 16, 16, 21, 18, 22, 22, 20, 21, 53, 69, 55, 56, 70, 91, 85, 83, 73, 85, 81, 97, 115, 133, 141, 146, 136, 132, 157, 91, 63, 63, 99, 118, 88, 87, 73, 80, 81, 97, 113, 112, 129, 139, 138, 137, 135, 87, 46, 42, 32, 24, 15, 12, 5, 5, 12, 9, 6, 3, 6, 7, 11, 5, 10, 10, 8, 16, 15, 14, 4, 7, 27, 26, 7, 6, 7, 5, 3, 3, 9, 11, 4, 4, 7, 7, 11, 9, 6, 13, 18, 19, 6, 14, 6, 8, 3, 3, 9, 10, 13, 10, 7, 9, 8, 7, 6, 6, 9, 14, 11, 9, 6, 9, 6, 8, 8, 6, 8, 9, 7, 6, 13, 15, 18, 13, 19, 18, 25, 26, 48, 74, 62, 71, 73, 79, 73, 81, 91, 92, 107, 127, 119, 80, 65, 42, 48, 72, 52, 21, 28, 25, 18, 14, 17, 55, 25, 70, 81, 90, 102, 104, 108, 105, 109, 130, 148, 123, 80, 62, 67, 78, 56, 54, 43, 54, 54, 34, 51, 90, 137, 132, 150, 191, 214, 219, 213, 213, 194, 157, 156, 126, 98, 68, 46, 48, 47, 55, 65, 64, 100, 197, 159, 177, 168, 177, 267, 303, 316, 321, 331, 338, 347, 331, 277, 285, 277, 225, 183, 146, 140, 120, 121, 132, 177, 188, 206, 229, 229, 233, 233, 234, 256, 239, 226, 228, 222, 217, 149, 99, 46, 31, 31, 32, 35, 39, 44, 50, 47, 55, 59, 53, 52, 47, 45, 25, 23, 17];
-const EX_START=new Date(2013,10,11,0,0);
-const CX0=74, CX1=872, CY0=64, CY1=420, YMAX=360;
-const DXH=(CX1-CX0)/(EX.length-1);
-const xs=i=>CX0+i*DXH, ys=v=>CY1-v/YMAX*(CY1-CY0);
-const T_MIN=0, T_MAX=EX.length-25;           // jam t harus punya jam t+24
-const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const jamStr=i=>{const d=new Date(EX_START.getTime()+i*3600e3);return d.getDate()+' '+MON[d.getMonth()]+', '+String(d.getHours()).padStart(2,'0')+'.00';};
-function drawAxes(g){
-  for(const v of [0,100,200,300]){
-    mk('line',{x1:CX0,x2:CX1,y1:ys(v),y2:ys(v),stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)','stroke-width':1},g);
-    const t=mk('text',{x:CX0-12,y:ys(v)+1,'text-anchor':'end','dominant-baseline':'central',fill:'#80849a','font-size':14,'font-family':'JetBrains Mono,Consolas,monospace'},g);t.textContent=v;
-  }
-  const u=mk('text',{x:CX0-12,y:CY0-26,'text-anchor':'start',fill:'#80849a','font-size':13,'font-family':'JetBrains Mono,Consolas,monospace',},g);u.textContent='µg/m³';
-  for(let i=0;i<EX.length;i+=48){
-    const d=new Date(EX_START.getTime()+i*3600e3);
-    const t=mk('text',{x:xs(i),y:CY1+22,'text-anchor':'middle',fill:'#80849a','font-size':13,'font-family':'JetBrains Mono,Consolas,monospace'},g);t.textContent=d.getDate()+' '+MON[d.getMonth()];
-    mk('line',{x1:xs(i),x2:xs(i),y1:CY1,y2:CY1+6,stroke:'rgba(255,255,255,.28)'},g);
-  }
-}
-const linePath=(a,b)=>{let d='';for(let i=a;i<=b;i++)d+=(i===a?'M':'L')+xs(i).toFixed(1)+' '+ys(EX[i]).toFixed(1);return d;};
-const areaPath=(a,b)=>linePath(a,b)+'L'+xs(b).toFixed(1)+' '+CY1+'L'+xs(a).toFixed(1)+' '+CY1+'Z';
-
-let tIdx = 82;                         // 14 Nov, 10.00: PM2.5 21, besoknya 157
-let futureOn = true;
-let markOn = true;                     // false: kurva utuh tanpa penanda (langkah pertama)
-
-/* ═════════ View 1: deret waktu, jam t dan jam t+24 ═════════ */
-const sv = $('#svg-time');
-const defs = mk('defs',{},sv);
-const gr = mk('linearGradient',{id:'gA',x1:0,y1:0,x2:0,y2:1},defs);
-mk('stop',{offset:'0%','stop-color':'#7db4ff','stop-opacity':.22},gr); mk('stop',{offset:'100%','stop-color':'#7db4ff','stop-opacity':0},gr);
-const clip = mk('clipPath',{id:'clipF'},defs); const clipR = mk('rect',{x:0,y:0,height:526,width:xs(tIdx)},clip); clipR.style.transition='width .9s cubic-bezier(.3,.7,.2,1)';
-const gAx = mk('g',{},sv); drawAxes(gAx);
-const gS = mk('g',{'clip-path':'url(#clipF)'},sv);
-mk('path',{d:areaPath(0,EX.length-1),fill:'url(#gA)'},gS);
-mk('path',{d:linePath(0,EX.length-1),fill:'none',stroke:'#c4dcff','stroke-width':2,'stroke-linejoin':'round'},gS);
-// zona masa depan (belum terjadi)
-const fz = mk('rect',{x:xs(tIdx),y:CY0-6,width:CX1-xs(tIdx),height:CY1-CY0+6,fill:'url(#hatch)',opacity:.0},sv);
-const pat = mk('pattern',{id:'hatch',width:12,height:12,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs); mk('rect',{width:12,height:12,fill:'none'},pat); mk('line',{x1:0,y1:0,x2:0,y2:12,stroke:'rgba(255,194,102,.35)','stroke-width':2},pat);
-fz.style.transition='opacity .5s ease';
-// jam t
-const gT = mk('g',{},sv);
-const tLine = mk('line',{y1:CY0-6,y2:CY1,stroke:'#f1f2f6','stroke-width':1.5,'stroke-dasharray':'5 6'},gT);
-const tDot = mk('circle',{r:7.5,fill:'#0a0b10',stroke:'#f1f2f6','stroke-width':2.5},gT);
-const tLab = mk('text',{'text-anchor':'middle',fill:'#f1f2f6','font-size':14,'font-family':'JetBrains Mono,Consolas,monospace','letter-spacing':'.12em'},gT);
-const tLab2 = mk('text',{'text-anchor':'middle',fill:'#80849a','font-size':13,'font-family':'JetBrains Mono,Consolas,monospace'},gT);
-// jam t+24 (target)
-const gF = mk('g',{},sv);
-const bk = mk('path',{fill:'none',stroke:'#ffc266','stroke-width':2},gF);
-const bkT = mk('text',{'text-anchor':'middle',fill:'#ffc266','font-size':15,'font-family':'JetBrains Mono,Consolas,monospace','letter-spacing':'.1em'},gF); bkT.textContent='24 JAM';
-const fRing = mk('circle',{r:10,fill:'rgba(255,194,102,.14)',stroke:'#ffc266','stroke-width':2.5},gF);
-const fQ = mk('text',{'text-anchor':'middle','dominant-baseline':'central',fill:'#ffc266','font-size':16,'font-family':'JetBrains Mono,Consolas,monospace','font-weight':500},gF);
-const fLab = mk('text',{'text-anchor':'middle',fill:'#ffc266','font-size':14,'font-family':'JetBrains Mono,Consolas,monospace','letter-spacing':'.12em'},gF);
-const fLab2 = mk('text',{'text-anchor':'middle',fill:'#ffc266','font-size':13,'font-family':'JetBrains Mono,Consolas,monospace',opacity:.8},gF);
-const hit = mk('rect',{x:CX0,y:CY0-30,width:CX1-CX0,height:CY1-CY0+60,fill:'transparent',style:'cursor:ew-resize'},sv);
-
-function placeT(){
-  const x=xs(tIdx), y=ys(EX[tIdx]), x2=xs(tIdx+24), y2=ys(EX[tIdx+24]);
-  tLine.setAttribute('x1',x); tLine.setAttribute('x2',x);
-  tDot.setAttribute('cx',x); tDot.setAttribute('cy',y);
-  tLab.setAttribute('x',x); tLab.setAttribute('y',CY0-20); tLab.textContent='JAM T';
-  tLab2.setAttribute('x',x); tLab2.setAttribute('y',CY1+46); tLab2.textContent=jamStr(tIdx);
-  fz.setAttribute('x',x); fz.setAttribute('width',Math.max(0,CX1-x));
-  const by=CY1+68;
-  bk.setAttribute('d','M'+x+' '+(by-7)+'V'+by+'H'+x2+'V'+(by-7));
-  bkT.setAttribute('x',(x+x2)/2); bkT.setAttribute('y',by+22);
-  if(futureOn){
-    fRing.setAttribute('cx',x2); fRing.setAttribute('cy',y2); fRing.style.opacity=1; fQ.textContent='';
-    fLab.setAttribute('x',x2); fLab.setAttribute('y',y2-24); fLab.textContent='JAM T+24';
-    fLab2.setAttribute('x',x2); fLab2.setAttribute('y',y2-42); fLab2.textContent=jamStr(tIdx+24);
-  } else {
-    fRing.setAttribute('cx',x2); fRing.setAttribute('cy',(CY0+CY1)/2); fRing.style.opacity=.9; fQ.setAttribute('x',x2); fQ.setAttribute('y',(CY0+CY1)/2+1); fQ.textContent='?';
-    fLab.setAttribute('x',x2); fLab.setAttribute('y',(CY0+CY1)/2-26); fLab.textContent='JAM T+24';
-    fLab2.setAttribute('x',x2); fLab2.setAttribute('y',(CY0+CY1)/2-44); fLab2.textContent='belum terjadi';
-  }
-  gT.style.display=markOn?'':'none'; gF.style.display=markOn?'':'none'; hit.style.pointerEvents=markOn?'':'none';
-  clipR.style.width=((futureOn||!markOn)?942:xs(tIdx))+'px';
-  fz.style.opacity=(futureOn||!markOn)?0:1;
-  updRead();
-}
-function updRead(){
-  if(!markOn||!$('#v-time').classList.contains('on'))return;
-  if(futureOn) readoutNow('Jam t → jam t+24', EX[tIdx]+' <span class="u">→</span> '+EX[tIdx+24]+'<span class="u">µg/m³</span>');
-  else readoutNow('PM2.5 pada jam t', EX[tIdx]+'<span class="u">µg/m³</span>');
-}
-let drag=false;
-const setFromEv=ev=>{const p=svgPt(sv,ev);tIdx=Math.max(T_MIN,Math.min(T_MAX,Math.round((p.x-CX0)/DXH)));placeT();};
-hit.addEventListener('pointerdown',e=>{drag=true;hit.setPointerCapture(e.pointerId);setFromEv(e);});
-hit.addEventListener('pointermove',e=>{if(drag)setFromEv(e);});
-hit.addEventListener('pointerup',()=>{drag=false;});
-hit.addEventListener('pointercancel',()=>{drag=false;});
-
-/* ═════════ Pembantu teks SVG ═════════ */
-const se = $('#svg-risk');
-const MONO='JetBrains Mono,Consolas,monospace';
-const SANS='Space Grotesk,Segoe UI,sans-serif';
-const tx=(g,t,a,s=14,fill='#80849a',ex={})=>{const e=mk('text',Object.assign({x:a[0],y:a[1],fill,'font-size':s,'font-family':MONO},ex),g);e.textContent=t;return e;};
-
-/* ═════════ Pembantu 3D isometrik ═════════ */
-const K=0.866;
-const isoP=(x,y,z)=>[(x-y)*K,(x+y)*0.5-z];
-const PAL={
-  blue:{t:'#a9d0ff',l:'#4a82c8',r:'#2b4f88'},
-  amber:{t:'#ffe0a8',l:'#e0a040',r:'#9c6b1f'},
-  white:{t:'#eef2fa',l:'#aab3c8',r:'#646d85'},
-  slab:{t:'#1a2234',l:'#111726',r:'#0a0e18'}
-};
-function box(g,x,y,w,d,col,h0=0,op=1){
-  const c=PAL[col], G=mk('g',{opacity:op},g);
-  const L=mk('polygon',{fill:c.l,stroke:'rgba(255,255,255,.18)','stroke-width':1},G);
-  const R=mk('polygon',{fill:c.r,stroke:'rgba(255,255,255,.18)','stroke-width':1},G);
-  const T=mk('polygon',{fill:c.t,stroke:'rgba(255,255,255,.3)','stroke-width':1},G);
-  const pt=a=>a.map(q=>isoP(...q).map(v=>v.toFixed(1)).join(',')).join(' ');
-  const set=h=>{
-    L.setAttribute('points',pt([[x,y+d,0],[x+w,y+d,0],[x+w,y+d,h],[x,y+d,h]]));
-    R.setAttribute('points',pt([[x+w,y,0],[x+w,y+d,0],[x+w,y+d,h],[x+w,y,h]]));
-    T.setAttribute('points',pt([[x,y,h],[x+w,y,h],[x+w,y+d,h],[x,y+d,h]]));
-  };
-  set(h0); return {set,g:G,top:h=>isoP(x+w/2,y+d/2,h)};
-}
-function anim(dur,delay,fn){
-  const id=runId, t0=performance.now()+delay;
-  (function f(now){ if(id!==runId)return; const p=Math.min(1,Math.max(0,(now-t0)/dur)); fn(1-Math.pow(1-p,3)); if(p<1)requestAnimationFrame(f); })(performance.now());
-}
-function glow(g,id,col){
-  let df=g.ownerSVGElement.querySelector('defs')||mk('defs',{},g.ownerSVGElement);
-  const f=mk('filter',{id,x:'-50%',y:'-50%',width:'200%',height:'200%'},df);
-  mk('feGaussianBlur',{stdDeviation:8,result:'b'},f);
-  const m=mk('feMerge',{},f); mk('feMergeNode',{in:'b'},m); mk('feMergeNode',{in:'SourceGraphic'},m);
-}
-const pulse=(g,path,col,dur,begin=0)=>{ const c=mk('circle',{r:5,fill:col},g); const a=mk('animateMotion',{dur:dur+'s',repeatCount:'indefinite',path,begin:begin+'s'},c); return c; };
-
-/* ═════════ View: 9 stasiun latih dan 3 stasiun uji (3D, dengan pemandangan, berulang) ═════════ */
-const ss = $('#svg-sta'); const sg = mk('g',{},ss);
-const TRAIN=['Aotizhongxin','Changping','Dongsi','Guanyuan','Gucheng','Huairou','Nongzhanguan','Tiantan','Wanshouxigong'];
-const TEST=['Dingling','Wanliu','Shunyi'];
-const SY=290, SP=64, SW=30;
-// latar: awan
-[[100,195,.9],[350,185,.8],[545,200,.85],[842,185,.8]].forEach(([x,y,k],i)=>{
-  const c=mk('g',{class:'cloud',transform:'translate('+x+','+y+') scale('+k+')'},sg); c.style.animationDelay=(-i*4)+'s';
-  mk('path',{d:'M-34 8 Q-44 8 -44 -2 Q-44 -12 -32 -12 Q-30 -26 -14 -26 Q-4 -38 12 -30 Q24 -36 32 -24 Q46 -22 46 -8 Q46 8 34 8Z',fill:'rgba(255,255,255,.22)'},c);
-  mk('path',{d:'M-24 -2 Q-12 -10 -2 -2M10 -6 Q20 -12 28 -4',fill:'none',stroke:'rgba(255,255,255,.12)','stroke-width':2,'stroke-linecap':'round'},c);
-});
-const gTr=mk('g',{transform:'translate(225,'+SY+')'},sg), gTe=mk('g',{transform:'translate(717,'+SY+')'},sg);
-box(gTr,-100,-100,200,200,'slab',10); box(gTe,-100,-100,200,200,'slab',10);
-function tree(g,x,y){
-  const [px,py]=isoP(x,y,10), G=mk('g',{transform:'translate('+px+','+py+')'},g);
-  mk('rect',{x:-2,y:-9,width:4,height:9,fill:'#6b4a2b'},G);
-  mk('path',{d:'M-11 -7L0 -28L11 -7Z',fill:'#2f7d4f'},G); mk('path',{d:'M-8 -19L0 -40L8 -19Z',fill:'#3f9c64'},G);
-}
-function windows(g,x,y,w,d,h,seed){
-  const G=mk('g',{opacity:0},g), n=Math.max(1,Math.floor((h-10)/13));
-  const P=a=>a.map(q=>isoP(...q).map(v=>v.toFixed(1)).join(',')).join(' ');
-  let k=seed;
-  for(let c=0;c<2;c++)for(let r=0;r<n;r++){
-    const z=7+r*13, a=x+5+c*13, b=y+5+c*13; k=(k*7+3)%11;
-    [[[a,y+d,z],[a+8,y+d,z],[a+8,y+d,z+7],[a,y+d,z+7]],[[x+w,b,z],[x+w,b+8,z],[x+w,b+8,z+7],[x+w,b,z+7]]].forEach((q,f)=>{
-      const e=mk('polygon',{points:P(q),fill:'#fff2c4',class:'win'},G); e.style.animationDelay=(-(k+f*3)*.7)+'s'; if((k+f)%4===0)e.setAttribute('opacity',.25);
-    });
-  }
-  return G;
-}
-function gedung(g,cx,cy,col,h,seed,op){
-  const b=box(g,cx-SW/2,cy-SW/2,SW,SW,col,0,op);
-  const win=windows(g,cx-SW/2,cy-SW/2,SW,SW,h,seed);
-  const [ax,ay]=isoP(cx,cy,h), ant=mk('g',{opacity:0},g);
-  mk('line',{x1:ax,y1:ay,x2:ax,y2:ay-18,stroke:'#c4c7d4','stroke-width':2},ant);
-  mk('circle',{cx:ax,cy:ay-20,r:6,fill:'none',stroke:'#ff7b6b','stroke-width':1.5,class:'wave'},ant);
-  mk('circle',{cx:ax,cy:ay-20,r:3,fill:'#ff7b6b',class:'blinkl'},ant);
-  return {b,win,ant,h};
-}
-const towers=[];
-// pohon sisi belakang
-[gTr,gTe].forEach(g=>{ tree(g,92,-92); });
-// gedung berurutan dari belakang ke depan
-const order=[...Array(9).keys()].sort((p,q)=>((p%3)+Math.floor(p/3))-((q%3)+Math.floor(q/3)));
-order.forEach(i=>{ const cx=(i%3-1)*SP, cy=(Math.floor(i/3)-1)*SP, h=46+((i*5)%4)*8;
-  towers.push({...gedung(gTr,cx,cy,'blue',h,i+1),i});
-  if(Math.floor(i/3)===1) towers.push({...gedung(gTe,cx,cy,'amber',h,i+4,.95),i:i+9});
-  else { const q=[[cx-SW/2,cy-SW/2],[cx+SW/2,cy-SW/2],[cx+SW/2,cy+SW/2],[cx-SW/2,cy+SW/2]].map(p=>isoP(p[0],p[1],10).join(',')).join(' '); mk('polygon',{points:q,fill:'none',stroke:'rgba(255,194,102,.25)','stroke-width':1.5,'stroke-dasharray':'4 4'},gTe); }
-});
-// pohon sisi depan dan samping
-[gTr,gTe].forEach(g=>{ tree(g,-92,92); });
-tx(sg,'9 STASIUN LATIH',[225,92],15,'#7db4ff',{'text-anchor':'middle','letter-spacing':'.14em'});
-tx(sg,'3 STASIUN UJI',[717,92],15,'#ffc266',{'text-anchor':'middle','letter-spacing':'.14em'});
-[0,1,2].forEach(r=>tx(sg,TRAIN.slice(r*3,r*3+3).join('  ·  '),[225,436+r*20],13,'#9fb9e0',{'text-anchor':'middle'}));
-tx(sg,TEST.join('  ·  '),[717,436],13,'#e0b56a',{'text-anchor':'middle'});
-function playSta(){
-  towers.forEach(w=>{ w.b.set(0); w.win.setAttribute('opacity',0); w.ant.setAttribute('opacity',0); });
-  towers.forEach(w=>anim(700,(w.i%9)*70,p=>{ w.b.set(w.h*p); if(p>=1){ w.win.setAttribute('opacity',1); w.ant.setAttribute('opacity',1);} }));
-}
-
-/* ═════════ View: pengguna dan keputusan (3D, berulang) ═════════ */
-const sgn = $('#svg-guna'); const gu = mk('g',{},sgn);
-glow(gu,'gl');
-const gUs=mk('g',{},gu), gAr=mk('g',{},gu), gDk=mk('g',{},gu);
-const COLB='#7db4ff', COLA='#ffc266', COLW='#eef2fa';
-const YT=149, YB=394, YM=271.5;                       // dua baris sejajar, pusat di tengah
-const sh=(hex,a)=>{ const n=parseInt(hex.slice(1),16); const f=v=>Math.max(0,Math.min(255,Math.round(a>=0?v+(255-v)*a:v*(1+a))));
-  return '#'+[n>>16,(n>>8)&255,n&255].map(f).map(v=>v.toString(16).padStart(2,'0')).join(''); };
-const dfs=sgn.querySelector('defs'); let gid=0;
-function lin(c){ const id='gl'+(gid++), f=mk('linearGradient',{id,x1:0,y1:0,x2:1,y2:0},dfs);
-  mk('stop',{offset:0,'stop-color':sh(c,.3)},f); mk('stop',{offset:.5,'stop-color':c},f); mk('stop',{offset:1,'stop-color':sh(c,-.3)},f); return 'url(#'+id+')'; }
-function rad(c){ const id='gl'+(gid++), f=mk('radialGradient',{id,cx:.38,cy:.3,r:.85},dfs);
-  mk('stop',{offset:0,'stop-color':sh(c,.35)},f); mk('stop',{offset:.55,'stop-color':c},f); mk('stop',{offset:1,'stop-color':sh(c,-.22)},f); return 'url(#'+id+')'; }
-function slab(g,cx,cy,col,label,sub){
-  const G=mk('g',{transform:'translate('+cx+','+cy+')'},g), cc=col==='blue'?COLB:COLA;
-  box(G,-48,-48,96,96,'slab',12);
-  const T=mk('g',{},G);                                   // garis petak di permukaan
-  [-16,16].forEach(k=>[[[k,-48],[k,48]],[[-48,k],[48,k]]].forEach(([u,v])=>{ const m=isoP(u[0],u[1],12), n=isoP(v[0],v[1],12);
-    mk('line',{x1:m[0],y1:m[1],x2:n[0],y2:n[1],stroke:'rgba(255,255,255,.1)','stroke-width':1},T); }));
-  const rg=mk('radialGradient',{id:'sg'+(gid++),cx:.5,cy:.5,r:.5},dfs); mk('stop',{offset:0,'stop-color':cc,'stop-opacity':.38},rg); mk('stop',{offset:1,'stop-color':cc,'stop-opacity':0},rg);
-  mk('ellipse',{cx:0,cy:-12,rx:70,ry:34,fill:'url(#'+rg.id+')',class:'ringp'},G);   // cahaya di bawah tokoh
-  mk('polygon',{points:[[-48,-48,12],[48,-48,12],[48,48,12],[-48,48,12]].map(q=>isoP(...q).join(',')).join(' '),fill:'none',stroke:cc,'stroke-width':2,class:'ringp'},G);
-  tx(G,label,[0,76],20,'#f1f2f6',{'text-anchor':'middle','font-family':SANS,'font-weight':600});
-  tx(G,sub||'',[0,100],20,'#f1f2f6',{'text-anchor':'middle','font-family':SANS,'font-weight':600});
-  return mk('g',{transform:'translate(0,-8) scale(1.25)'},G);
-}
-function person(g,o){
-  const SK=o.skin||'#f2c7a0', PN=o.pants||'#2a3550', HR=o.hair||'#2b2118', G=mk('g',{class:'keep'},g);
-  mk('ellipse',{cx:0,cy:1,rx:23,ry:5.5,fill:'rgba(0,0,0,.32)'},G);
-  const leg=x=>{ const L=mk('g',{class:'pv'},G);
-    mk('rect',{x,y:-35,width:9,height:32,rx:4.5,fill:lin(PN)},L);
-    mk('path',{d:'M'+(x-1.5)+' -4Q'+(x+4.5)+' -10 '+(x+10.5)+' -4L'+(x+12)+' 1Q'+(x+4.5)+' 4 '+(x-3)+' 1Z',fill:o.shoe||'#1b2030'},L);
-    mk('path',{d:'M'+(x-2)+' 0.2H'+(x+11.5),stroke:'rgba(255,255,255,.35)','stroke-width':1.2,fill:'none'},L); return L; };
-  const legL=leg(-10), legR=leg(1);
-  const UB=mk('g',{class:o.ub||'idle'},G);
-  const arm=x=>{ const A=mk('g',{class:'pv'},UB);
-    mk('rect',{x,y:-65,width:9,height:32,rx:4.5,fill:lin(o.arm||o.shirt)},A);
-    mk('circle',{cx:x+4.5,cy:-32.5,r:4.9,fill:rad(SK)},A); return A; };
-  const armL=arm(-25);
-  mk('rect',{x:-4.5,y:-75,width:9,height:11,rx:3,fill:sh(SK,-.16)},UB);
-  mk('rect',{x:-16,y:-69,width:32,height:41,rx:11,fill:lin(o.shirt)},UB);
-  mk('path',{d:'M-14 -34Q0 -31 14 -34',fill:'none',stroke:'rgba(0,0,0,.14)','stroke-width':1.4},UB);
-  if(!o.coat) mk('path',{d:'M-5.5 -69L0 -61L5.5 -69Z',fill:sh(SK,-.1)},UB);
-  const armR=arm(16);
-  const H=mk('g',{},UB);
-  [-1,1].forEach(d=>{ mk('circle',{cx:d*12.2,cy:-82,r:3,fill:sh(SK,-.06)},H); mk('circle',{cx:d*12.2,cy:-82,r:1.2,fill:sh(SK,-.25)},H); });
-  mk('circle',{cx:0,cy:-82,r:12.6,fill:rad(SK)},H);
-  mk('path',{d:'M-13.2 -83Q-14.4 -99.5 0 -98.5Q14.4 -99.5 13.2 -83Q10 -90.5 3 -91.5Q-5 -90.5 -13.2 -83Z',fill:lin(HR)},H);
-  mk('path',{d:'M-8 -95.5Q-2 -98.5 5 -97.5',fill:'none',stroke:sh(HR,.4),'stroke-width':1.6,'stroke-linecap':'round',opacity:.7},H);
-  mk('path',{d:'M-7.5 -86Q-5 -87.4 -2.6 -86.4M2.6 -86.4Q5 -87.4 7.5 -86',fill:'none',stroke:HR,'stroke-width':1.3,'stroke-linecap':'round'},H);
-  const E=mk('g',{class:'blink'},H); E.style.animationDelay=(o.bd||0)+'s';
-  [-1,1].forEach(d=>{ mk('ellipse',{cx:d*5,cy:-82.2,rx:2.6,ry:3,fill:'#fff'},E); mk('circle',{cx:d*5+.3,cy:-82,r:1.7,fill:'#1c1a1a'},E); mk('circle',{cx:d*5+.9,cy:-82.8,r:.6,fill:'#fff'},E); });
-  mk('path',{d:'M-.2 -80.6Q1.6 -78.2 -.4 -77.8',fill:'none',stroke:sh(SK,-.3),'stroke-width':1.1,'stroke-linecap':'round'},H);
-  mk('path',{d:'M-3.6 -75.6Q0 -72.2 3.6 -75.6',fill:'none',stroke:'#a4473a','stroke-width':1.5,'stroke-linecap':'round',class:'smile'},H);
-  [-1,1].forEach(d=>mk('circle',{cx:d*7.6,cy:-77.2,r:2.7,fill:'rgba(255,110,110,.26)'},H));
-  return {G,UB,legL,legR,armL,armR,head:H};
-}
-
-// Warga: melambai
-let ic=slab(gUs,150,YT,'blue','Warga');
-{ const w=person(ic,{shirt:'#4a82c8',pants:'#2a3550',bd:0}); w.armR.classList.add('a-wave'); w.head.classList.add('a-nod');
-  mk('path',{d:'M-16 -62Q-16 -56 -12 -54',fill:'none',stroke:'rgba(255,255,255,.35)','stroke-width':1.4,'stroke-linecap':'round'},w.UB); }
-// Otoritas kesehatan: jas putih, stetoskop, papan catatan
-ic=slab(gUs,150,YB,'blue','Otoritas kesehatan','lingkungan');
-{ const o=person(ic,{shirt:'#eef2fa',arm:'#dde4f2',pants:'#33415f',hair:'#3a2a1c',coat:1,shoe:'#2a3550',bd:1.2});
-  o.head.classList.add('a-nod');
-  mk('rect',{x:-3.5,y:-69,width:7,height:16,fill:'#58b6b0'},o.UB);
-  mk('path',{d:'M-5.5 -69L-1 -50L-10 -58Z M5.5 -69L1 -50L10 -58Z',fill:'#cfd8ea',stroke:'#aab6d0','stroke-width':.8},o.UB);
-  mk('path',{d:'M-7 -69Q-10 -50 -1.5 -46.5M7 -69Q10 -50 1.5 -46.5',fill:'none',stroke:'#3b4357','stroke-width':1.8,'stroke-linecap':'round'},o.UB);
-  mk('circle',{cx:0,cy:-45.5,r:3.3,fill:'#cbd3e2',stroke:'#3b4357','stroke-width':1.3},o.UB);
-  mk('path',{d:'M-11.5 -54h5M-9 -56.5v5',stroke:'#e5484d','stroke-width':2},o.UB);
-  const cb=mk('g',{},o.UB);
-  mk('rect',{x:14,y:-62,width:25,height:32,rx:3,fill:'#b98a52',stroke:'#7a5a30','stroke-width':1.5},cb);
-  mk('rect',{x:16.5,y:-59,width:20,height:26.5,rx:1,fill:'#fffdf4'},cb);
-  mk('rect',{x:21,y:-65,width:10,height:5.5,rx:1.5,fill:'#6b7380'},cb);
-  [0,1,2].forEach(k=>{ const y=-53+k*8;
-    mk('path',{d:'M31 '+y+'h3.5',stroke:'#b9bfcc','stroke-width':1.4,'stroke-linecap':'round'},cb);
-    const c=mk('path',{d:'M19 '+y+'l2.2 2.4 4.4-4.8',fill:'none',stroke:'#2f9e5f','stroke-width':1.9,'stroke-linecap':'round','stroke-linejoin':'round',class:'chk'},cb); c.style.animationDelay=(k*.7)+'s'; });
-  mk('circle',{cx:21.5,cy:-35,r:4.3,fill:'#f2c7a0'},o.UB);
-  mk('path',{d:'M-10.5 -91Q0 -106 10.5 -91L10.5 -87.5Q0 -92.5 -10.5 -87.5Z',fill:'#fff',stroke:'#9db4d8','stroke-width':1.2},o.head);
-  mk('path',{d:'M0 -100.5v7.5M-3.7 -96.7h7.4',stroke:'#e5484d','stroke-width':2.3,'stroke-linecap':'round'},o.head);
-}
-const hub=mk('g',{transform:'translate(471,'+YM+')'},gAr);
-mk('circle',{r:44,fill:'none',stroke:COLB,'stroke-width':2,class:'hubring'},hub);
-mk('circle',{r:56,fill:'none',stroke:COLB,'stroke-width':1,'stroke-dasharray':'2 7',opacity:.45,class:'spin'},hub);
-mk('circle',{r:44,fill:'#0f1c31',stroke:COLB,'stroke-width':3,filter:'url(#gl)'},hub);
-mk('circle',{r:36,fill:'none',stroke:'rgba(125,180,255,.3)','stroke-width':1},hub);
-tx(hub,'PM2.5',[0,-2],17,'#f1f2f6',{'text-anchor':'middle','font-weight':500}); tx(hub,'t+24',[0,20],15,'#ffc266',{'text-anchor':'middle'});
-// Jadwal aktivitas: pelari berhenti saat tanda larangan muncul
-ic=slab(gDk,792,YT,'amber','Jadwal aktivitas','di luar ruangan');
-{ const j=person(ic,{shirt:'#ff9f4a',pants:'#2a3550',shoe:'#e5484d',ub:'a-lean',bd:2.1});
-  j.legL.classList.add('a-runA'); j.legR.classList.add('a-runB'); j.armL.classList.add('a-armA'); j.armR.classList.add('a-armB');
-  mk('path',{d:'M-12.5 -88Q0 -92.5 12.5 -88',fill:'none',stroke:'#e5484d','stroke-width':3,'stroke-linecap':'round'},j.head);
-  const sp=mk('g',{class:'a-runon'},j.G);
-  [-62,-50,-38].forEach((y,i)=>{ const l=mk('line',{x1:-46,y1:y,x2:-32,y2:y,stroke:'rgba(190,196,214,.8)','stroke-width':2,'stroke-linecap':'round',class:'a-speed'},sp); l.style.animationDelay=(i*.15)+'s'; });
-  [[-40,-70],[-48,-48],[-34,-30]].forEach(([x,y],i)=>{ const d=mk('circle',{cx:x,cy:y,r:5,fill:'rgba(170,175,190,.45)',class:'smog'},j.G); d.style.animationDelay=(-i*1.3)+'s'; });
-  const sg2=mk('g',{class:'a-stop'},j.G);
-  mk('circle',{cx:40,cy:-74,r:19,fill:'#fff',stroke:'#e5484d','stroke-width':5.5},sg2);
-  mk('line',{x1:27,y1:-87,x2:53,y2:-61,stroke:'#e5484d','stroke-width':5.5,'stroke-linecap':'round'},sg2);
-}
-// Imbauan masker: tokoh memasang masker
-ic=slab(gDk,792,YB,'amber','Imbauan','pemakaian masker');
-{ const m=person(ic,{shirt:'#7db4ff',pants:'#2a3550',bd:3.3});
-  m.armR.classList.add('a-mask-arm');
-  const mk2=mk('g',{class:'a-mask'},m.head);
-  mk('path',{d:'M-11.5 -84Q-17 -85 -15 -78M11.5 -84Q17 -85 15 -78',fill:'none',stroke:'#9db4d8','stroke-width':1.3,'stroke-linecap':'round'},mk2);
-  mk('path',{d:'M-11.5 -83Q0 -78.5 11.5 -83Q11 -69.5 0 -66.5Q-11 -69.5 -11.5 -83Z',fill:'#f3f7ff',stroke:'#9db4d8','stroke-width':1.2},mk2);
-  [-79.5,-76.5,-73.5].forEach(y=>mk2.appendChild(mk('path',{d:'M-8 '+y+'Q0 '+(y+3)+' 8 '+y,fill:'none',stroke:'#b7c7e2','stroke-width':1},null)));
-}
-const FL=[['M233 '+(YT-12)+' Q340 '+(YT-12)+' 427 '+(YM-14),COLB],['M233 '+(YB-12)+' Q340 '+(YB-12)+' 427 '+(YM+14),COLB],['M515 '+(YM-14)+' Q600 '+(YT-12)+' 709 '+(YT-12),COLA],['M515 '+(YM+14)+' Q600 '+(YB-12)+' 709 '+(YB-12),COLA]];
-FL.forEach(([d,c],i)=>{ mk('path',{d,fill:'none',stroke:c,'stroke-width':2.5,'stroke-dasharray':'4 8',opacity:.7},gAr); [0,1.2].forEach(b=>pulse(gAr,d,c===COLB?'#c4dcff':'#ffc266',2.4,b)); });
-[gUs,gAr,gDk].forEach(g=>g.style.transition='opacity .6s ease');
-function setGuna(k){ gUs.style.opacity=1; gAr.style.opacity=k>=1?1:0; gDk.style.opacity=k>=1?1:0; }
-
-/* ═════════ View: risiko prediksi terlalu rendah (grafik datar, data Tiantan, berulang) ═════════ */
-const rg = mk('g',{},se);
-const RISK_T=82, R_PRED=EX[RISK_T], R_REAL=EX[RISK_T+24];
-const RB={y0:90,y1:420,vmax:180}; const ryv=v=>RB.y1-v/RB.vmax*(RB.y1-RB.y0);
-tx(rg,'CONTOH DATA TIANTAN: '+jamStr(RISK_T).toUpperCase()+' (JAM T)',[120,52],14,'#80849a',{'letter-spacing':'.12em'});
-tx(rg,'µg/m³',[120,RB.y0-14],13,'#80849a');
-mk('line',{x1:120,x2:820,y1:RB.y1,y2:RB.y1,stroke:'rgba(255,255,255,.28)'},rg);
-const RBAR=[[190,R_PRED,'Prediksi','#7db4ff'],[440,R_REAL,'Kenyataan t+24','#ffc266']].map(([x,v,lb,c])=>{
-  const rect=mk('rect',{x,width:150,fill:c,'fill-opacity':.7},rg);
-  const val=tx(rg,'',[x+75,0],28,'#f1f2f6',{'text-anchor':'middle','font-weight':500});
-  tx(rg,lb,[x+75,RB.y1+32],18,'#c4c7d4',{'text-anchor':'middle','font-family':SANS});
-  return {rect,val,v};
-});
-const brk=mk('g',{opacity:0},rg);
-mk('path',{d:'M610 '+ryv(R_PRED)+'H632V'+ryv(R_REAL)+'H610',fill:'none',stroke:'#ffc266','stroke-width':2},brk);
-tx(brk,'galat '+(R_REAL-R_PRED),[648,(ryv(R_PRED)+ryv(R_REAL))/2+8],26,'#ffc266',{'font-weight':500});
-tx(rg,'Prediksi di sini memakai nilai jam t sebagai tebakan untuk jam t+24.',[471,482],14,'#80849a',{'text-anchor':'middle'});
-tx(rg,'Udara tampak bersih, tetapi esoknya tinggi: warga tidak diperingatkan.',[471,506],14,'#80849a',{'text-anchor':'middle'});
-function playRisk(){
-  brk.setAttribute('opacity',0);
-  RBAR.forEach((b,i)=>anim(900,i*500,p=>{ const v=b.v*p, y=ryv(v); b.rect.setAttribute('y',y); b.rect.setAttribute('height',RB.y1-y); b.val.setAttribute('x',+b.rect.getAttribute('x')+75); b.val.setAttribute('y',y-12); b.val.textContent=Math.round(v); }));
-  later(()=>brk.setAttribute('opacity',1),1500);
-  later(playRisk,5500);
-}
-
-/* ═════════ View: RMSE dan MAE pada contoh hipotetis (bukan data) ═════════ */
-const sm = $('#svg-met'); const mg = mk('g',{},sm);
-const MB={x0:70,x1:300,y0:84,y1:450,vmax:160};
-const myv=v=>MB.y1-v/MB.vmax*(MB.y1-MB.y0);
-const GAL=[10,10,10,100];
-const PRESET={awal:[10,10,10,100],stabil:[25,25,25,25],ekstrem:[0,0,0,100]};
-const bx=i=>MB.x0+12+i*56;                  // posisi x batang
-const SQK=0.72;                              // piksel per satuan galat untuk sisi persegi
-const SQW=[36,36,36,110], SQ0=372;           // lebar slot persegi
-const sqc=i=>SQ0+SQW.slice(0,i).reduce((a,b)=>a+b,0)+SQW[i]/2;
-tx(mg,'TINGGI BATANG = GALAT',[MB.x0,46],14,'#80849a',{'letter-spacing':'.12em'});
-tx(mg,'LUAS = GALAT KUADRAT',[SQ0,46],14,'#80849a',{'letter-spacing':'.12em'});
-tx(mg,'CONTOH HIPOTETIS',[606,46],14,'#ffc266',{'letter-spacing':'.12em'});
-for(const v of [0,50,100,150]){
-  mk('line',{x1:MB.x0,x2:MB.x1,y1:myv(v),y2:myv(v),stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)'},mg);
-  tx(mg,v,[MB.x0-12,myv(v)+1],14,'#80849a',{'text-anchor':'end','dominant-baseline':'central'});
-}
-mk('line',{x1:SQ0,x2:SQ0+SQW.reduce((a,b)=>a+b,0),y1:MB.y1,y2:MB.y1,stroke:'rgba(255,255,255,.28)'},mg);
-// arsiran selisih RMSE dan MAE
-const mZone=mk('rect',{x:MB.x0,width:MB.x1-MB.x0,fill:'#ffc266','fill-opacity':.2},mg);
-const mZoneT=mk('text',{x:MB.x0+8,fill:'#ffc266','font-size':12,'font-family':MONO,'letter-spacing':'.06em','dominant-baseline':'central'},mg);
-mZoneT.appendChild(document.createTextNode('+ PENALTI '));
-const mZoneI=document.createElementNS('http://www.w3.org/2000/svg','tspan'); mZoneI.setAttribute('font-style','italic'); mZoneI.textContent='OUTLIER'; mZoneT.appendChild(mZoneI);
-const mBar=[], mVal=[], mSq=[], mSqV=[];
-GAL.forEach((v,i)=>{
-  const x=bx(i), c=i===3?'#ffc266':'#7db4ff';
-  mBar.push(mk('rect',{x:x,width:40,fill:c,'fill-opacity':i===3?.9:.55},mg));
-  mVal.push(tx(mg,'',[x+20,0],18,'#f1f2f6',{'text-anchor':'middle','font-weight':500}));
-  tx(mg,'ke-'+(i+1),[x+20,MB.y1+26],14,'#80849a',{'text-anchor':'middle'});
-  mSq.push(mk('rect',{fill:c,'fill-opacity':i===3?.6:.4,stroke:c,'stroke-width':1.5},mg));
-  mSqV.push(tx(mg,'',[sqc(i),MB.y1+26],14,i===3?'#ffc266':'#80849a',{'text-anchor':'middle'}));
-});
-const mHandle=mk('circle',{r:11,fill:'#0a0b10',stroke:'#ffc266','stroke-width':3,style:'cursor:ns-resize'},mg);
-const mLnR=mk('line',{x1:MB.x0,x2:MB.x1,stroke:'#ffc266','stroke-width':2,'stroke-dasharray':'7 6'},mg);
-const mLnA=mk('line',{x1:MB.x0,x2:MB.x1,stroke:'#c4dcff','stroke-width':2,'stroke-dasharray':'7 6'},mg);
-const mTR=tx(mg,'RMSE',[MB.x1+8,0],15,'#ffc266',{'font-weight':500,'dominant-baseline':'auto'});
-const mTA=tx(mg,'MAE',[MB.x1+8,0],15,'#c4dcff',{'font-weight':500,'dominant-baseline':'hanging'});
-// kartu rumus (diperbarui langsung saat batang diseret)
-const FS=16, CW=FS*0.6, CX=606, CWD=294, IX=CX+24;
-const mAy=66, mRy=242;
-function mCard(y,h,name,rules,col){
-  mk('rect',{x:CX,y:y,width:CWD,height:h,rx:4,class:'tcard'},mg); mk('rect',{x:CX,y:y,width:4,height:h,fill:col},mg);
-  tx(mg,name,[IX,y+34],16,col,{'letter-spacing':'.16em','font-weight':500});
-  rules.forEach((r,k)=>tx(mg,r,[IX,y+58+k*21],16,'#c4c7d4',{'font-family':'Space Grotesk,Segoe UI,sans-serif'}));
-}
-function mFrac(col){
-  const num=tx(mg,'',[0,0],FS,'#f1f2f6',{'text-anchor':'middle'});
-  const den=tx(mg,'',[0,0],FS,'#f1f2f6',{'text-anchor':'middle'});
-  const bar=mk('line',{stroke:col,'stroke-width':1.8},mg);
-  return {set(x,yt,ns,ds){
-    const w=Math.max(ns.length,ds.length)*CW+10;
-    num.textContent=ns; den.textContent=ds;
-    num.setAttribute('x',x+w/2); num.setAttribute('y',yt+14);
-    den.setAttribute('x',x+w/2); den.setAttribute('y',yt+40);
-    bar.setAttribute('x1',x); bar.setAttribute('x2',x+w); bar.setAttribute('y1',yt+22); bar.setAttribute('y2',yt+22);
-    return w;
-  }};
-}
-mCard(mAy,166,'MAE',['rata-rata dari galat'],'#c4dcff');
-mCard(mRy,226,'RMSE',['akar dari rata-rata','galat kuadrat'],'#ffc266');
-const fracA=mFrac('#c4dcff'), fracR=mFrac('#ffc266');
-const mvA=tx(mg,'',[IX,mAy+154],40,'#f1f2f6',{'font-weight':500});
-const mRad=mk('path',{fill:'none',stroke:'#ffc266','stroke-width':1.8,'stroke-linejoin':'round'},mg);
-const mSub=tx(mg,'',[IX,mRy+166],16,'#c4c7d4');
-const mvR=tx(mg,'',[IX,mRy+212],40,'#f1f2f6',{'font-weight':500});
-function updMet(){
-  GAL.forEach((v,i)=>{
-    const x=bx(i), y=myv(v);
-    mBar[i].setAttribute('x',x); mBar[i].setAttribute('y',y); mBar[i].setAttribute('height',Math.max(0,MB.y1-y));
-    mVal[i].setAttribute('x',x+20); mVal[i].setAttribute('y',y-10); mVal[i].textContent=v;
-    if(i===3){ mVal[i].setAttribute('y',y-24); mHandle.setAttribute('cx',x+20); mHandle.setAttribute('cy',y); }
-    const sd=v*SQK;
-    mSq[i].setAttribute('x',sqc(i)-sd/2); mSq[i].setAttribute('y',MB.y1-sd); mSq[i].setAttribute('width',sd); mSq[i].setAttribute('height',sd);
-    mSqV[i].textContent=fmt(v*v);
-  });
-  const mae=GAL.reduce((a,b)=>a+b,0)/GAL.length, rmse=Math.sqrt(GAL.reduce((a,b)=>a+b*b,0)/GAL.length);
-  mLnA.setAttribute('y1',myv(mae)); mLnA.setAttribute('y2',myv(mae)); mLnR.setAttribute('y1',myv(rmse)); mLnR.setAttribute('y2',myv(rmse));
-  mTA.setAttribute('y',myv(mae)+5); mTR.setAttribute('y',myv(rmse)-5);
-  const gap=myv(mae)-myv(rmse);
-  mZone.setAttribute('y',myv(rmse)); mZone.setAttribute('height',Math.max(0,gap));
-  mZoneT.setAttribute('y',myv(rmse)+gap/2); mZoneT.style.opacity=gap>=22?1:0;
-  const nm=GAL.join('+'), nr=GAL.map(v=>v+'²').join('+'), sq=GAL.reduce((a,b)=>a+b*b,0)/GAL.length;
-  fracA.set(IX,mAy+68,nm,String(GAL.length)); mvA.textContent='= '+fd(mae);
-  const yt=mRy+96, w=fracR.set(IX+20,yt,nr,String(GAL.length));
-  mRad.setAttribute('d','M'+IX+' '+(yt+24)+' L'+(IX+4)+' '+(yt+21)+' L'+(IX+10)+' '+(yt+46)+' L'+(IX+18)+' '+(yt-6)+' L'+(IX+20+w+4)+' '+(yt-6));
-  mSub.textContent='= √'+(Number.isInteger(sq)?fmt(sq):fd(sq,2)); mvR.textContent='= '+fd(rmse);
-  $$('#mpre button').forEach(b=>b.classList.toggle('on',PRESET[b.dataset.p].every((v,i)=>v===GAL[i])));
-}
-let mDrag=false;
-const mSet=ev=>{const p=svgPt(sm,ev);GAL[3]=Math.max(0,Math.min(150,Math.round((MB.y1-p.y)/(MB.y1-MB.y0)*MB.vmax)));updMet();};
-const mHit=mk('rect',{x:bx(3)-8,y:MB.y0-30,width:56,height:MB.y1-MB.y0+40,fill:'transparent',style:'cursor:ns-resize'},sm);
-mHit.addEventListener('pointerdown',e=>{mDrag=true;mHit.setPointerCapture(e.pointerId);mSet(e);});
-mHit.addEventListener('pointermove',e=>{if(mDrag)mSet(e);});
-mHit.addEventListener('pointerup',()=>{mDrag=false;}); mHit.addEventListener('pointercancel',()=>{mDrag=false;});
-$$('#mpre button').forEach(b=>b.addEventListener('click',()=>{PRESET[b.dataset.p].forEach((v,i)=>{GAL[i]=v;});updMet();}));
-updMet();
-
-/* ═════════ Langkah ═════════ */
 const FIG=['Gambar 1 · Dari jam t ke jam t+24','Gambar 2 · 9 stasiun latih dan 3 stasiun uji','Gambar 3 · Pengguna dan keputusan','Gambar 3 · Pengguna dan keputusan','Gambar 4 · Risiko prediksi terlalu rendah','Gambar 5 · RMSE dan MAE, contoh sederhana'];
-const VIEWS=['v-time','v-sta','v-guna','v-guna','v-risk','v-met'];
-function setView(i){
-  $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i]));
-  $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>');
-}
+function setView(i){ $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); $('#leg').classList.toggle('on',i===1); $('#fc').classList.toggle('on',i===5); }
+function updRead(){ if(step!==0) return; readoutNow('Jam t → jam t+24', EX[tIdx]+' <span class="u">→</span> '+EX[tIdx+24]+'<span class="u">µg/m³</span>'); }
 const STEPS=[
-  ()=>{ blocks(0); setView(0); markOn=true; futureOn=true; placeT(); caption('Geser garis putih untuk memilih jam <b>t</b>. Cincin kuning adalah PM2.5 pada <b>t+24</b>, yaitu yang diprediksi. Contoh: Tiantan, 11 sampai 24 Nov 2013.'); },
-  ()=>{ blocks(1); setView(1); playSta(); readoutNow('Stasiun','9 + 3'); caption('Stasiun uji tidak dipakai untuk melatih, jadi hasilnya menunjukkan kemampuan model di tempat baru.'); },
-  ()=>{ blocks(2); setView(2); setGuna(0); readoutNow('Target pengguna','2'); caption('Pengguna prediksi ini ada dua kelompok.'); },
-  ()=>{ blocks(3); setView(3); setGuna(1); readoutNow('Pemanfaatan','2'); caption('Prediksi dipakai untuk dua keputusan: jadwal aktivitas di luar ruangan dan imbauan masker.'); },
-  ()=>{ blocks(4); setView(4); playRisk(); readoutNow('Galat terlalu rendah', (R_REAL-R_PRED)+'<span class="u">µg/m³</span>'); caption('Prediksi <b>'+R_PRED+'</b> padahal kenyataannya <b>'+R_REAL+'</b>. Kesalahan jenis ini paling merugikan karena warga tidak diingatkan saat udara buruk.'); },
+  ()=>{ blocks(0); setView(0); updRead(); caption('Geser garis putih untuk memilih jam <b>t</b>. Cincin kuning adalah PM2.5 pada <b>t+24</b>, yaitu yang diprediksi. Contoh: Tiantan, 11 sampai 24 Nov 2013.'); },
+  ()=>{ blocks(1); setView(1); readoutNow('Stasiun','9 + 3'); caption('Stasiun uji tidak dipakai untuk melatih, jadi hasilnya menunjukkan kemampuan model di tempat baru.'); },
+  ()=>{ blocks(2); setView(2); readoutNow('Target pengguna','2'); caption('Pengguna prediksi ini ada dua kelompok.'); },
+  ()=>{ blocks(3); setView(3); readoutNow('Pemanfaatan','2'); caption('Prediksi dipakai untuk dua keputusan: jadwal aktivitas di luar ruangan dan imbauan masker.'); },
+  ()=>{ blocks(4); setView(4); readoutNow('Galat terlalu rendah', (R_REAL-R_PRED)+'<span class="u">µg/m³</span>'); caption('Prediksi <b>'+R_PRED+'</b> padahal kenyataannya <b>'+R_REAL+'</b>. Kesalahan jenis ini paling merugikan karena warga tidak diingatkan saat udara buruk.'); },
   ()=>{ blocks(5); setView(5); readoutNow('Contoh hipotetis','RMSE<span class="u">lawan MAE</span>'); caption('Seret batang kuning: <b>satu galat besar membuat RMSE naik jauh</b>. Contoh hipotetis, bukan data.'); }
 ];
-function RESET_HOOK(){ tIdx=82; futureOn=true; markOn=true; $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); }
-
+const LAST=STEPS.length-1;
+function RESET_HOOK(){ hardReset(); $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); }
 
 /* ═════════ Progres bawah ═════════ */
-const LAST = STEPS.length-1;
-let step = 0;
 const GROUPS=[["Pembuka", 1], ["Tahap 1", 1], ["Tahap 2", 1], ["Tahap 3", 1], ["Tahap 4", 1], ["Tahap 5", 1], ["Tahap 6", 1], ["Tahap 7", 1], ["Kesimpulan", 1]];
 (function(){ const p=$('#prog'); GROUPS.forEach(([n,c])=>{const s=document.createElement('div');s.className='seg';s.style.flex=c;s.innerHTML='<div class="bar"><i></i></div><span>'+n+'</span>';p.appendChild(s);}); })();
 function progress(){
@@ -763,26 +730,23 @@ function progress(){
     start+=c;
   });
 }
+
 /* ═════════ Kontrol ═════════ */
-function render(){
-  clearRuns(); STEPS[step](); progress();
+function render(instant){
+  goTo(step,instant); STEPS[step](); progress();
   $('#cnt').textContent=(step+1)+' / '+(LAST+1);
-  $('#prev').disabled=false;
   $('#prev').textContent = step===0 ? (PREV_SLIDE?('Slide '+(SLIDE_NO-1)):'Sebelumnya') : 'Sebelumnya';
   $('#prev').disabled = (step===0 && !PREV_SLIDE);
   const nx=$('#next');
   if(step<LAST){ nx.disabled=false; nx.textContent='Berikutnya'; }
   else if(NEXT_SLIDE){ nx.disabled=false; nx.textContent='Slide '+(SLIDE_NO+1); }
   else { nx.disabled=true; nx.textContent='Slide terakhir'; }
+  redrawStill();
 }
 function leave(url){if(window.TEMA)TEMA.leave(url);else location.href=url;}
 function next(){ if(step<LAST){step++;render();} else if(NEXT_SLIDE) leave(NEXT_SLIDE); }
 function prev(){ if(step>0){step--;render();} else if(PREV_SLIDE) leave(PREV_SLIDE); }
-function reset(){
-  clearRuns(); step=0;
-  if(typeof RESET_HOOK==='function') RESET_HOOK();
-  setTimeout(render,120);
-}
+function reset(){ step=0; RESET_HOOK(); P=0; tw=null; setTimeout(()=>render(true),120); }
 $('#next').onclick=next; $('#prev').onclick=prev; $('#reset').onclick=reset;
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
@@ -793,14 +757,33 @@ addEventListener('keydown',e=>{
   else if(k==='f'||k==='F'){ if(document.fullscreenElement)document.exitFullscreen(); else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); }
   else if(k==='i'||k==='I'){leave('INDEX.html');}
 });
+let stScale=1;
 function fit(){
-  const s=Math.min(innerWidth/1920,innerHeight/1080), st=$('#stage');
+  const s=Math.min(innerWidth/1920,innerHeight/1080), st=$('#stage'); stScale=s;
   st.style.transform='translate('+((innerWidth-1920*s)/2)+'px,'+((innerHeight-1080*s)/2)+'px) scale('+s+')';
 }
 addEventListener('resize',fit); fit();
-const q=new URLSearchParams(location.search).get('step');
-if(q!==null){ step=Math.max(0,Math.min(LAST,+q||0)); render(); }
-else setTimeout(render,500);
+
+/* ═════════ Interaksi: geser jam t (scene 1) dan batang galat besar (scene 6) ═════════ */
+let dragS1=false, dragS6=false;
+const stagePt=e=>{ const r=$('#stage').getBoundingClientRect(); return [(e.clientX-r.left)/r.width*1920,(e.clientY-r.top)/r.height*1080]; };
+function pickT(px){ let best=tIdx, bd=1e9; for(let i=T_MIN;i<=T_MAX;i++){ const q=proj(rxw(i),RY,0); const d=Math.abs(q[0]-px); if(d<bd){bd=d;best=i;} } if(best!==tIdx){ tIdx=best; updRead(); } }
+function setG3(py){ const x=AN[5][0]+9, y=AN[5][1], b=proj(x,y,0)[1], t=proj(x,y,150*HS6)[1]; g3User=true; GAL[3]=Math.max(0,Math.min(150,Math.round((b-py)/(b-t)*150))); }
+cv.addEventListener('pointerdown',e=>{ const [px,py]=stagePt(e);
+  if(step===0&&Math.abs(P)<.05&&px>860){ dragS1=true; cv.setPointerCapture(e.pointerId); pickT(px); }
+  else if(step===5&&Math.abs(P-5)<.05){ const q=proj(AN[5][0]+9,AN[5][1],0); if(Math.abs(px-q[0])<70&&py<q[1]+30){ dragS6=true; cv.setPointerCapture(e.pointerId); setG3(py); } } });
+cv.addEventListener('pointermove',e=>{ const [px,py]=stagePt(e);
+  if(dragS1) pickT(px); else if(dragS6) setG3(py);
+  else if(step===0&&px>860) cv.style.cursor='ew-resize'; else if(step===5){ const q=proj(AN[5][0]+9,AN[5][1],0); cv.style.cursor=(Math.abs(px-q[0])<70&&py<q[1]+30)?'ns-resize':''; } else cv.style.cursor=''; });
+const endDrag=()=>{ dragS1=false; dragS6=false; };
+cv.addEventListener('pointerup',endDrag); cv.addEventListener('pointercancel',endDrag);
+
+/* ═════════ Mulai ═════════ */
+const q0=QS.get('step');
+hardReset();
+if(q0!==null){ step=Math.max(0,Math.min(LAST,+q0||0)); if(FIXP!==null) step=Math.max(0,Math.min(LAST,Math.round(FIXP))); render(true); }
+else setTimeout(()=>render(true),500);
+frame();
 
 /* ═════════ Dock: muncul saat kursor di bawah, hilang 1 detik setelah dilepas ═════════ */
 (function(){
