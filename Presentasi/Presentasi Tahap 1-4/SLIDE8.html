@@ -182,6 +182,12 @@ svg .fade{transition:opacity .45s ease}
 .copy .blk.seen p.sub{font-size:15px;line-height:1.28}
 .copy .blk .lbl{margin-bottom:8px}
 .blk.show{margin-top:20px}
+/* kolom teks sejajar dengan panel; jarak antarblok lewat margin bawah agar blok tersembunyi tidak menggeser teks */
+.copy{top:236px;height:716px;gap:0}
+.blk{transition:opacity .6s ease,transform .6s ease,max-height .7s ease,margin-bottom .7s ease}
+.blk.show,.blk.show:first-child{margin-top:0;margin-bottom:24px}
+.blk.old{margin-bottom:0}
+.cap{font-size:22px;line-height:1.42}
 </style>
 <link rel="stylesheet" href="ASET/tema.css">
 <script src="ASET/tema.js"></script>
@@ -230,7 +236,8 @@ svg .fade{transition:opacity .45s ease}
       <div class="view" id="v-uji"><svg class="vz" id="svg-uji" viewBox="0 0 942 526"></svg>
         <div class="sw sw-pos" id="sw-uji"><button data-m="0" class="on">RMSE</button><button data-m="1">MAE</button></div></div>
       <div class="view" id="v-up"><svg class="vz" id="svg-up" viewBox="0 0 942 526"></svg>
-        <div class="sw sw-pos" id="sw-up"><button data-m="0" class="on">Kurva</button><button data-m="1">Selisih</button></div></div>
+        <div class="sw sw-pos" id="sw-up"><button data-m="0" class="on">Kurva</button><button data-m="1">Selisih</button></div>
+        <div class="sw sw-pos" id="sw-up-ref" style="left:214px"><button data-r="under">Underfit</button><button data-r="pas">Seimbang</button><button data-r="over">Overfit</button><button data-r="" class="on">Tanpa</button></div></div>
       <div class="view" id="v-sel"><svg class="vz" id="svg-sel" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-st"><svg class="vz" id="svg-st" viewBox="0 0 942 526"></svg></div>
       <div class="view" id="v-bat"><svg class="vz" id="svg-bat" viewBox="0 0 942 526"></svg></div>
@@ -278,7 +285,7 @@ function svgPt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.client
 
 
 /* ═════════ Data: dibangun oleh Skrip/bangun_data_slide8.py dari Hasil/Tabel (jangan diubah tangan) ═════════ */
-const D=/*D8*/{"lc":{"ridge":{"frak":[0.1,0.25,0.5,0.75,1.0],"latih":[55.24,60.89,66.38,67.09,66.97],"latih_sd":[23.42,20.65,9.77,7.72,4.78],"val":[85.11,93.24,74.22,76.45,72.83],"val_sd":[17.96,25.56,19.5,22.97,19.38]},"rf":{"frak":[0.1,0.25,0.5,0.75,1.0],"latih":[48.37,53.52,57.68,58.32,58.56],"latih_sd":[18.91,18.01,8.41,6.92,4.51],"val":[80.09,78.23,75.54,73.36,72.91],"val_sd":[20.01,20.72,21.29,19.73,19.4]}},"lc_cek":{"ridge":{"turun_50_ke_100":1.39,"sd_selisih_berpasangan":1.6,"selisih_relatif":0.08,"selisih_latih_val":5.86},"rf":{"turun_50_ke_100":2.62,"sd_selisih_berpasangan":2.68,"selisih_relatif":0.197,"selisih_latih_val":14.35}},"uji":{"semua":{"baris":80704,"naive":[88.16,57.59],"ridge":[72.27,50.46],"rf":[71.72,49.11],"gain_ridge":18.0,"gain_rf":18.7},"stasiun_latih":{"baris":60630,"naive":[89.66,58.51],"ridge":[73.66,51.23],"rf":[73.12,49.84],"gain_ridge":17.8,"gain_rf":18.4},"stasiun_uji":{"baris":20074,"naive":[83.48,54.82],"ridge":[67.88,48.13],"rf":[67.31,46.91],"gain_ridge":18.7,"gain_rf":19.4}},"stasiun":[{"n":"Huairou","uji":false,"naive":75.31,"ridge":61.79,"rf":60.92,"gain":18.0},{"n":"Changping","uji":false,"naive":78.11,"ridge":63.77,"rf":63.67,"gain":18.4},{"n":"Guanyuan","uji":false,"naive":89.48,"ridge":72.96,"rf":71.88,"gain":18.5},{"n":"Tiantan","uji":false,"naive":88.25,"ridge":73.16,"rf":72.71,"gain":17.1},{"n":"Aotizhongxin","uji":false,"naive":90.51,"ridge":73.34,"rf":72.04,"gain":19.0},{"n":"Nongzhanguan","uji":false,"naive":93.45,"ridge":76.31,"rf":75.62,"gain":18.3},{"n":"Gucheng","uji":false,"naive":94.77,"ridge":79.12,"rf":79.47,"gain":16.5},{"n":"Wanshouxigong","uji":false,"naive":96.93,"ridge":80.05,"rf":80.05,"gain":17.4},{"n":"Dongsi","uji":false,"naive":97.93,"ridge":80.54,"rf":79.62,"gain":17.8},{"n":"Dingling","uji":true,"naive":73.16,"ridge":58.62,"rf":58.24,"gain":19.9},{"n":"Wanliu","uji":true,"naive":86.01,"ridge":71.0,"rf":70.33,"gain":17.5},{"n":"Shunyi","uji":true,"naive":90.23,"ridge":73.02,"rf":72.4,"gain":19.1}],"stasiun_menang":12,"rf_vs_ridge":{"stasiun":[{"n":"Huairou","uji":false,"d_rmse":-0.865,"d_mae":-0.786},{"n":"Changping","uji":false,"d_rmse":-0.095,"d_mae":-0.268},{"n":"Guanyuan","uji":false,"d_rmse":-1.081,"d_mae":-2.14},{"n":"Tiantan","uji":false,"d_rmse":-0.449,"d_mae":-1.433},{"n":"Aotizhongxin","uji":false,"d_rmse":-1.296,"d_mae":-2.173},{"n":"Nongzhanguan","uji":false,"d_rmse":-0.695,"d_mae":-1.542},{"n":"Gucheng","uji":false,"d_rmse":0.349,"d_mae":-1.241},{"n":"Wanshouxigong","uji":false,"d_rmse":-0.009,"d_mae":-1.307},{"n":"Dongsi","uji":false,"d_rmse":-0.917,"d_mae":-1.623},{"n":"Dingling","uji":true,"d_rmse":-0.38,"d_mae":-0.422},{"n":"Wanliu","uji":true,"d_rmse":-0.664,"d_mae":-2.234},{"n":"Shunyi","uji":true,"d_rmse":-0.625,"d_mae":-0.974}],"rmse_rf_lebih_kecil":11,"mae_rf_lebih_kecil":12,"jumlah":12,"mean_d_rmse":-0.561,"sd_d_rmse":0.473,"mean_d_mae":-1.345,"sd_d_mae":0.654},"sd_stasiun":{"ridge_rmse":7.16,"jumlah":12},"under":[{"k":"K0","nama":"K0 Ridge (acuan)","rmse":72.83,"recall150":0.129,"alarm":0.494},{"k":"K1","nama":"K1 Ridge berbobot","rmse":77.67,"recall150":0.446,"alarm":0.565},{"k":"K2","nama":"K2 Ridge log-target","rmse":77.29,"recall150":0.112,"alarm":0.618},{"k":"K3","nama":"K3 HGB galat kuadrat","rmse":75.28,"recall150":0.225,"alarm":0.533},{"k":"K4","nama":"K4 HGB kuantil 0,75","rmse":81.04,"recall150":0.496,"alarm":0.6}],"tinggi":{"n_aktual_250":3660,"n_ridge_250":114,"rata_aktual":349,"rata_ridge":147,"n_jam":80704},"upaya":{"acuan_kurva":[85.11,93.24,74.22,76.45,72.83],"acuan_rmse":72.83,"sd_fold":19.38,"e2_delta":0.98,"daftar":[{"k":"ensemble","nama":"Rata-rata Ridge dan random forest","varian":"E1","kurva":[78.45,82.38,73.73,73.55,72.0],"rmse":72.0,"delta":0.83,"sd_sel":0.36,"fold_baik":5},{"k":"saraf","nama":"Jaringan saraf (MLP, horizon bantu)","varian":"MH-MLP","kurva":[83.71,81.49,75.06,73.93,72.11],"rmse":72.11,"delta":0.72,"sd_sel":0.7,"fold_baik":4},{"k":"bobot","nama":"Bobot sampel 1/(PM2.5 + median)","varian":"c3","kurva":[81.86,85.68,73.34,75.24,72.35],"rmse":72.35,"delta":0.49,"sd_sel":0.72,"fold_baik":3},{"k":"tetangga","nama":"PM2.5 stasiun tetangga","varian":"N1","kurva":[85.1,93.15,73.88,76.1,72.48],"rmse":72.48,"delta":0.35,"sd_sel":0.19,"fold_baik":5},{"k":"boosting","nama":"Gradient boosting (LightGBM)","varian":"LightGBM","kurva":[79.92,78.74,75.47,73.61,72.89],"rmse":72.89,"delta":-0.05,"sd_sel":1.45,"fold_baik":2},{"k":"siklik","nama":"Fitur siklik dan kalender","varian":"K1","kurva":[87.7,100.39,75.31,77.03,73.06],"rmse":73.06,"delta":-0.23,"sd_sel":0.17,"fold_baik":0},{"k":"musim","nama":"Interaksi musim","varian":"M3","kurva":[81.59,88.48,75.21,75.06,73.09],"rmse":73.09,"delta":-0.26,"sd_sel":0.62,"fold_baik":2},{"k":"lag","nama":"Fitur lag dan rolling PM2.5","varian":"S1","kurva":[86.63,91.63,74.77,76.78,73.1],"rmse":73.1,"delta":-0.27,"sd_sel":1.02,"fold_baik":2}]},"log":{"waktu":"2026-11-29T21:24:40","sha":"6179f60e9024","commit":"f3b811f","berkas":"fitur_uji.csv"}}/*D8END*/;
+const D=/*D8*/{"lc":{"ridge":{"frak":[0.1,0.25,0.5,0.75,1.0],"latih":[55.24,60.89,66.38,67.09,66.97],"latih_sd":[23.42,20.65,9.77,7.72,4.78],"val":[85.11,93.24,74.22,76.45,72.83],"val_sd":[17.96,25.56,19.5,22.97,19.38]},"rf":{"frak":[0.1,0.25,0.5,0.75,1.0],"latih":[48.37,53.52,57.68,58.32,58.56],"latih_sd":[18.91,18.01,8.41,6.92,4.51],"val":[80.09,78.23,75.54,73.36,72.91],"val_sd":[20.01,20.72,21.29,19.73,19.4]}},"lc_cek":{"ridge":{"turun_50_ke_100":1.39,"sd_selisih_berpasangan":1.6,"selisih_relatif":0.08,"selisih_latih_val":5.86},"rf":{"turun_50_ke_100":2.62,"sd_selisih_berpasangan":2.68,"selisih_relatif":0.197,"selisih_latih_val":14.35}},"uji":{"semua":{"baris":80704,"naive":[88.16,57.59],"ridge":[72.27,50.46],"rf":[71.72,49.11],"gain_ridge":18.0,"gain_rf":18.7},"stasiun_latih":{"baris":60630,"naive":[89.66,58.51],"ridge":[73.66,51.23],"rf":[73.12,49.84],"gain_ridge":17.8,"gain_rf":18.4},"stasiun_uji":{"baris":20074,"naive":[83.48,54.82],"ridge":[67.88,48.13],"rf":[67.31,46.91],"gain_ridge":18.7,"gain_rf":19.4}},"stasiun":[{"n":"Huairou","uji":false,"naive":75.31,"ridge":61.79,"rf":60.92,"gain":18.0},{"n":"Changping","uji":false,"naive":78.11,"ridge":63.77,"rf":63.67,"gain":18.4},{"n":"Guanyuan","uji":false,"naive":89.48,"ridge":72.96,"rf":71.88,"gain":18.5},{"n":"Tiantan","uji":false,"naive":88.25,"ridge":73.16,"rf":72.71,"gain":17.1},{"n":"Aotizhongxin","uji":false,"naive":90.51,"ridge":73.34,"rf":72.04,"gain":19.0},{"n":"Nongzhanguan","uji":false,"naive":93.45,"ridge":76.31,"rf":75.62,"gain":18.3},{"n":"Gucheng","uji":false,"naive":94.77,"ridge":79.12,"rf":79.47,"gain":16.5},{"n":"Wanshouxigong","uji":false,"naive":96.93,"ridge":80.05,"rf":80.05,"gain":17.4},{"n":"Dongsi","uji":false,"naive":97.93,"ridge":80.54,"rf":79.62,"gain":17.8},{"n":"Dingling","uji":true,"naive":73.16,"ridge":58.62,"rf":58.24,"gain":19.9},{"n":"Wanliu","uji":true,"naive":86.01,"ridge":71.0,"rf":70.33,"gain":17.5},{"n":"Shunyi","uji":true,"naive":90.23,"ridge":73.02,"rf":72.4,"gain":19.1}],"stasiun_menang":12,"rf_vs_ridge":{"stasiun":[{"n":"Huairou","uji":false,"d_rmse":-0.865,"d_mae":-0.786},{"n":"Changping","uji":false,"d_rmse":-0.095,"d_mae":-0.268},{"n":"Guanyuan","uji":false,"d_rmse":-1.081,"d_mae":-2.14},{"n":"Tiantan","uji":false,"d_rmse":-0.449,"d_mae":-1.433},{"n":"Aotizhongxin","uji":false,"d_rmse":-1.296,"d_mae":-2.173},{"n":"Nongzhanguan","uji":false,"d_rmse":-0.695,"d_mae":-1.542},{"n":"Gucheng","uji":false,"d_rmse":0.349,"d_mae":-1.241},{"n":"Wanshouxigong","uji":false,"d_rmse":-0.009,"d_mae":-1.307},{"n":"Dongsi","uji":false,"d_rmse":-0.917,"d_mae":-1.623},{"n":"Dingling","uji":true,"d_rmse":-0.38,"d_mae":-0.422},{"n":"Wanliu","uji":true,"d_rmse":-0.664,"d_mae":-2.234},{"n":"Shunyi","uji":true,"d_rmse":-0.625,"d_mae":-0.974}],"rmse_rf_lebih_kecil":11,"mae_rf_lebih_kecil":12,"jumlah":12,"mean_d_rmse":-0.561,"sd_d_rmse":0.473,"mean_d_mae":-1.345,"sd_d_mae":0.654},"sd_stasiun":{"ridge_rmse":7.16,"jumlah":12},"under":[{"k":"K0","nama":"K0 Ridge (acuan)","rmse":72.83,"recall150":0.129,"alarm":0.494},{"k":"K1","nama":"K1 Ridge berbobot","rmse":77.67,"recall150":0.446,"alarm":0.565},{"k":"K2","nama":"K2 Ridge log-target","rmse":77.29,"recall150":0.112,"alarm":0.618},{"k":"K3","nama":"K3 HGB galat kuadrat","rmse":75.28,"recall150":0.225,"alarm":0.533},{"k":"K4","nama":"K4 HGB kuantil 0,75","rmse":81.04,"recall150":0.496,"alarm":0.6}],"tinggi":{"n_aktual_250":3660,"n_ridge_250":114,"rata_aktual":349,"rata_ridge":147,"n_jam":80704},"upaya":{"acuan_kurva":[85.11,93.24,74.22,76.45,72.83],"acuan_latih":[55.24,60.89,66.38,67.09,66.97],"acuan_val_sd":[17.96,25.56,19.5,22.97,19.38],"acuan_rmse":72.83,"sd_fold":19.38,"e2_delta":0.98,"daftar":[{"k":"ensemble","nama":"Rata-rata Ridge dan random forest","varian":"E1","kurva":[78.45,82.38,73.73,73.55,72.0],"val_sd":[19.68,22.99,20.62,20.76,19.37],"latih":[51.39,56.44,61.17,61.74,61.85],"rmse":72.0,"delta":0.83,"sd_sel":0.36,"fold_baik":5},{"k":"saraf","nama":"Jaringan saraf (MLP, horizon bantu)","varian":"MH-MLP","kurva":[83.71,81.49,75.06,73.93,72.11],"val_sd":[18.6,16.84,20.98,21.38,19.76],"latih":[59.89,63.88,67.68,66.9,67.44],"rmse":72.11,"delta":0.72,"sd_sel":0.7,"fold_baik":4},{"k":"bobot","nama":"Bobot sampel 1/(PM2.5 + median)","varian":"c3","kurva":[81.86,85.68,73.34,75.24,72.35],"val_sd":[17.1,25.37,20.0,22.75,19.6],"latih":[55.97,61.31,66.72,67.34,67.2],"rmse":72.35,"delta":0.49,"sd_sel":0.72,"fold_baik":3},{"k":"tetangga","nama":"PM2.5 stasiun tetangga","varian":"N1","kurva":[85.1,93.15,73.88,76.1,72.48],"val_sd":[18.15,26.75,19.47,22.94,19.29],"latih":[55.05,60.63,66.12,66.89,66.79],"rmse":72.48,"delta":0.35,"sd_sel":0.19,"fold_baik":5},{"k":"boosting","nama":"Gradient boosting (LightGBM)","varian":"LightGBM","kurva":[79.92,78.74,75.47,73.61,72.89],"val_sd":[21.56,20.82,21.86,19.84,19.91],"latih":[57.15,57.49,60.81,60.52,60.37],"rmse":72.89,"delta":-0.05,"sd_sel":1.45,"fold_baik":2},{"k":"siklik","nama":"Fitur siklik dan kalender","varian":"K1","kurva":[87.7,100.39,75.31,77.03,73.06],"val_sd":[18.43,28.99,19.99,23.47,19.37],"latih":[54.47,60.05,66.05,66.87,66.75],"rmse":73.06,"delta":-0.23,"sd_sel":0.17,"fold_baik":0},{"k":"musim","nama":"Interaksi musim","varian":"M3","kurva":[81.59,88.48,75.21,75.06,73.09],"val_sd":[18.79,27.92,18.98,21.04,19.58],"latih":[53.95,60.46,65.97,66.69,66.41],"rmse":73.09,"delta":-0.26,"sd_sel":0.62,"fold_baik":2},{"k":"lag","nama":"Fitur lag dan rolling PM2.5","varian":"S1","kurva":[86.63,91.63,74.77,76.78,73.1],"val_sd":[18.27,18.51,19.9,23.64,19.89],"latih":[52.8,59.64,65.64,66.63,66.36],"rmse":73.1,"delta":-0.27,"sd_sel":1.02,"fold_baik":2}]},"log":{"waktu":"2026-11-29T21:24:40","sha":"6179f60e9024","commit":"f3b811f","berkas":"fitur_uji.csv"}}/*D8END*/;
 
 const MONO='JetBrains Mono,Consolas,monospace', SANS='Space Grotesk,Segoe UI,sans-serif';
 const tx=(g,t,a,s=14,fill='#80849a',ex={})=>{const e=mk('text',Object.assign({x:a[0],y:a[1],fill,'font-size':s,'font-family':MONO},ex),g);e.textContent=t;return e;};
@@ -293,6 +300,10 @@ const fd1=v=>fd(v,1), fd2=v=>fd(v,2);
 const clear=g=>{while(g.firstChild)g.removeChild(g.firstChild);};
 const lbl={ridge:'Ridge',rf:'Random forest'};
 
+/* Pola contoh hipotetis (ilustrasi, bukan hasil model), dipakai Gambar 24 dan Gambar 30 */
+const REFP={under:{t:'underfitting',d:'kedua galat tinggi dan berdekatan',tr:[60,66,70,72,72],va:[90,80,76,74,73]},
+  pas:{t:'seimbang',d:'kedua galat rendah dan berdekatan',tr:[35,38,40,41,42],va:[75,60,50,46,44]},
+  over:{t:'overfitting',d:'galat latih rendah, galat validasi tinggi, selisih lebar',tr:[10,14,16,18,19],va:[105,95,90,87,86]}};
 /* ═════════ Gambar 24: kurva belajar (kurva, lalu diagnosis) ═════════ */
 const sl=$('#svg-lc'); let lcM='ridge', annOn=false, gLeg=null, gAnn=null, gRef=null, refM=null;
 const LX0=110, LX1=730, LY0=64, LY1=384, LMIN=0, LMAX=120;
@@ -308,9 +319,7 @@ function drawLC(){
   F.forEach((f,i)=>{ const a=ly(m.val[i]+m.val_sd[i]), b=ly(m.val[i]-m.val_sd[i]);
     mk('line',{x1:lx(f),x2:lx(f),y1:a,y2:b,stroke:AMB,'stroke-opacity':.38,'stroke-width':2},sl);
     [a,b].forEach(y=>mk('line',{x1:lx(f)-6,x2:lx(f)+6,y1:y,y2:y,stroke:AMB,'stroke-opacity':.38,'stroke-width':2},sl)); });
-  const REF={under:{t:'underfitting',d:'kedua galat tinggi dan berdekatan',tr:[60,66,70,72,72],va:[90,80,76,74,73]},
-    pas:{t:'seimbang',d:'kedua galat rendah dan berdekatan',tr:[35,38,40,41,42],va:[75,60,50,46,44]},
-    over:{t:'overfitting',d:'galat latih rendah, galat validasi tinggi, selisih lebar',tr:[10,14,16,18,19],va:[105,95,90,87,86]}};
+  const REF=REFP;
   gRef=mk('g',{class:'fade'},sl);
   if(refM&&REF[refM]&&F.length===5){ const r=REF[refM], pa=a=>a.map((v,i)=>(i?'L':'M')+lx(F[i]).toFixed(1)+' '+ly(v).toFixed(1)).join('');
     [[r.tr,BLUE],[r.va,AMB]].forEach(([a,c])=>mk('path',{d:pa(a),fill:'none',stroke:c,'stroke-width':2.6,'stroke-opacity':.6,'stroke-dasharray':'9 7'},gRef)); }
@@ -433,11 +442,11 @@ function revealSel(){ selG.forEach(g=>g.style.opacity=0); selG.forEach((g,i)=>la
 /* ═════════ Gambar 28: RMSE uji per stasiun ═════════ */
 const ss=$('#svg-st');
 (function(){
-  const SX=232, SC=5.0, sx=v=>SX+v*SC, RH=34;
+  const SX=232, SC=5.0, sx=v=>SX+v*SC, RH=32;
   let y=40;
   tx(ss,'9 STASIUN LATIH',[26,y-14],12,GREY,{'letter-spacing':'.14em'}); tx(ss,'PERBAIKAN RMSE',[900,y-14],12,GREY,{'text-anchor':'end','letter-spacing':'.1em'});
   const rows=[], first=D.stasiun.findIndex(s=>s.uji);
-  D.stasiun.forEach((s,i)=>{ if(i===first){ y+=22; tx(ss,'3 STASIUN UJI (BELUM PERNAH DILIHAT SAAT MELATIH)',[26,y-12],12,AMB,{'letter-spacing':'.14em'}); }
+  D.stasiun.forEach((s,i)=>{ if(i===first){ y+=34; tx(ss,'3 STASIUN UJI (BELUM PERNAH DILIHAT SAAT MELATIH)',[26,y-8],12,AMB,{'letter-spacing':'.14em'}); }
     rows.push([s,y]); y+=RH; });
   [0,50,100].forEach(v=>{ mk('line',{x1:sx(v),x2:sx(v),y1:30,y2:y-4,stroke:v===0?AX0:AXL},ss); tx(ss,v,[sx(v),y+14],12,GREY,{'text-anchor':'middle'}); });
   rows.forEach(([s,yy],i)=>{ const c=s.uji?AMB:BLUE;
@@ -489,40 +498,48 @@ const sb=$('#svg-bat');
 })();
 
 /* ═════════ Gambar 30: upaya mengatasi underfitting (validasi 5 fold saja, tidak ada data uji) ═════════ */
-const sup=$('#svg-up'); let upM=0, upSel=0;
+const sup=$('#svg-up'); let upM=0, upSel=0, upRef=null;
 const UPO=['lag','siklik','musim','tetangga','boosting','saraf','bobot','ensemble'];
 const UPN={lag:'Lag dan rolling',siklik:'Siklik dan kalender',musim:'Interaksi musim',tetangga:'PM2.5 tetangga',boosting:'Gradient boosting',saraf:'Jaringan saraf',bobot:'Bobot sampel',ensemble:'Rata-rata Ridge + RF'};
 const UP=UPO.map(k=>D.upaya.daftar.find(u=>u.k===k));
 const UPMAX=Math.max(...UP.map(u=>u.delta));
 const sg=v=>(v>0?'+':(v<0?'−':''))+fd(Math.abs(v),2);
 $('#up-max').textContent=fd(UPMAX,2);
-function drawUp(){ sup.classList.remove('go'); clear(sup); if(upM===0) drawUpKurva(); else { drawUpSel(); void sup.getBoundingClientRect(); setTimeout(()=>sup.classList.add('go'),60); } }
+function drawUp(){ sup.classList.remove('go'); clear(sup); $('#sw-up-ref').style.display=upM===0?'':'none'; $$('#sw-up-ref button').forEach(b=>b.classList.toggle('on',(b.dataset.r||null)===upRef)); if(upM===0) drawUpKurva(); else { drawUpSel(); void sup.getBoundingClientRect(); setTimeout(()=>sup.classList.add('go'),60); } }
 function drawUpKurva(){
-  const A=D.upaya, F=D.lc.ridge.frak, X0=96, X1=770, Y0=70, Y1=330, VMIN=60, VMAX=104;
+  const A=D.upaya, F=D.lc.ridge.frak, X0=96, X1=770, Y0=84, Y1=330, VMIN=0, VMAX=120;
   const x=f=>X0+(f-0.1)/0.9*(X1-X0), y=v=>Y1-(v-VMIN)/(VMAX-VMIN)*(Y1-Y0);
-  [60,70,80,90,100].forEach(v=>{ mk('line',{x1:X0-20,x2:X1+34,y1:y(v),y2:y(v),stroke:v===60?AX0:AXL},sup); tx(sup,v,[X0-30,y(v)+1],14,GREY,{'text-anchor':'end','dominant-baseline':'central'}); });
+  [0,20,40,60,80,100,120].forEach(v=>{ mk('line',{x1:X0-20,x2:X1+34,y1:y(v),y2:y(v),stroke:v===0?AX0:AXL},sup); tx(sup,v,[X0-30,y(v)+1],14,GREY,{'text-anchor':'end','dominant-baseline':'central'}); });
   F.forEach(f=>{ mk('line',{x1:x(f),x2:x(f),y1:Y1,y2:Y1+6,stroke:AX0},sup); tx(sup,Math.round(f*100)+'%',[x(f),Y1+24],14,BODY,{'text-anchor':'middle'}); });
   tx(sup,'porsi data latih yang dipakai (jam terbaru)',[(X0+X1)/2,Y1+46],13,GREY,{'text-anchor':'middle','letter-spacing':'.08em'});
-  tx(sup,'RMSE validasi (µg/m³)',[880,36],13,GREY,{'text-anchor':'end','letter-spacing':'.06em'});
+  tx(sup,'RMSE (µg/m³)',[880,36],13,GREY,{'text-anchor':'end','letter-spacing':'.06em'});
   const path=a=>a.map((v,i)=>(i?'L':'M')+x(F[i]).toFixed(1)+' '+y(v).toFixed(1)).join('');
   const sel=UP[upSel], H={stroke:'#0a0b0f','stroke-width':5,'paint-order':'stroke'};
-  UP.forEach((u,i)=>{ if(i!==upSel) mk('path',{d:path(u.kurva),fill:'none',stroke:BODY,'stroke-opacity':.2,'stroke-width':1.6,'stroke-linejoin':'round'},sup); });
-  mk('path',{d:path(A.acuan_kurva),fill:'none',stroke:AMB,'stroke-width':3.2,'stroke-linejoin':'round'},sup);
-  mk('path',{d:path(sel.kurva),fill:'none',stroke:BR,'stroke-width':3.2,'stroke-linejoin':'round'},sup);
-  F.forEach((f,i)=>{ mk('circle',{cx:x(f),cy:y(A.acuan_kurva[i]),r:5.5,fill:'#0a0b10',stroke:AMB,'stroke-width':2.4},sup); mk('circle',{cx:x(f),cy:y(sel.kurva[i]),r:5.5,fill:'#0a0b10',stroke:BR,'stroke-width':2.4},sup); });
-  const e=F.length-1, up_=sel.kurva[e]<=A.acuan_kurva[e];
-  tx(sup,'acuan '+fd2(A.acuan_kurva[e]),[x(1)+16,y(A.acuan_kurva[e])+(up_?-12:22)],16,AMB,Object.assign({'font-weight':500},H));
-  tx(sup,fd2(sel.kurva[e]),[x(1)+16,y(sel.kurva[e])+(up_?22:-12)],16,BR,Object.assign({'font-weight':500},H));
-  tx(sup,'upaya: '+UPN[sel.k]+' ('+sel.varian+')',[880,56],15,BR,{'text-anchor':'end'});
+  /* pola contoh hipotetis (putus-putus), di belakang kurva nyata */
+  if(upRef&&REFP[upRef]){ const r=REFP[upRef];
+    [[r.tr,BLUE],[r.va,AMB]].forEach(([a,c])=>mk('path',{d:path(a),fill:'none',stroke:c,'stroke-width':2.6,'stroke-opacity':.6,'stroke-dasharray':'9 7'},sup)); }
+  /* sd antar fold pada galat validasi upaya terpilih */
+  F.forEach((f,i)=>{ const a=y(sel.kurva[i]+sel.val_sd[i]), b=y(sel.kurva[i]-sel.val_sd[i]);
+    mk('line',{x1:x(f),x2:x(f),y1:a,y2:b,stroke:AMB,'stroke-opacity':.38,'stroke-width':2},sup);
+    [a,b].forEach(yy=>mk('line',{x1:x(f)-6,x2:x(f)+6,y1:yy,y2:yy,stroke:AMB,'stroke-opacity':.38,'stroke-width':2},sup)); });
+  mk('path',{d:path(A.acuan_kurva),fill:'none',stroke:TXT,'stroke-opacity':.6,'stroke-width':2,'stroke-dasharray':'2 5','stroke-linecap':'round'},sup);
+  mk('path',{d:path(sel.latih),fill:'none',stroke:BLUE,'stroke-width':3.2,'stroke-linejoin':'round'},sup);
+  mk('path',{d:path(sel.kurva),fill:'none',stroke:AMB,'stroke-width':3.2,'stroke-linejoin':'round'},sup);
+  F.forEach((f,i)=>{ mk('circle',{cx:x(f),cy:y(sel.latih[i]),r:5.5,fill:'#0a0b10',stroke:BLUE,'stroke-width':2.4},sup); mk('circle',{cx:x(f),cy:y(sel.kurva[i]),r:5.5,fill:'#0a0b10',stroke:AMB,'stroke-width':2.4},sup); });
+  const e=F.length-1;
+  tx(sup,'validasi '+fd2(sel.kurva[e]),[x(1)+16,y(sel.kurva[e])-14],16,AMB,Object.assign({'font-weight':500},H));
+  tx(sup,'latih '+fd2(sel.latih[e]),[x(1)+16,y(sel.latih[e])+26],16,BLUE,Object.assign({'font-weight':500},H));
+  tx(sup,'upaya: '+UPN[sel.k]+' ('+sel.varian+')',[880,66],15,BR,{'text-anchor':'end'});
   F.forEach((f,i)=>{ const h=mk('rect',{x:x(f)-44,y:Y0-10,width:88,height:Y1-Y0+12,fill:'transparent',class:'hov'},sup);
-    h.addEventListener('mousemove',ev=>tip('<small>'+Math.round(f*100)+'% data latih · validasi</small>Ridge acuan '+fd2(A.acuan_kurva[i])+'<br>'+UPN[sel.k]+' '+fd2(sel.kurva[i])+'<span class="hs">RMSE rata-rata 5 fold, µg/m³</span>',ev)); h.addEventListener('mouseleave',tipOff); });
-  UP.forEach((u,i)=>{ const cx=26+(i%4)*226, cy=404+Math.floor(i/4)*44, on=i===upSel, g=mk('g',{class:'hov'},sup);
+    h.addEventListener('mousemove',ev=>tip('<small>'+UPN[sel.k]+' · '+Math.round(f*100)+'% data latih</small>latih '+fd2(sel.latih[i])+'<br>validasi '+fd2(sel.kurva[i])+' ± '+fd2(sel.val_sd[i])+'<br>Ridge acuan, validasi '+fd2(A.acuan_kurva[i])+'<span class="hs">rata-rata ± sd antar 5 fold, µg/m³</span>',ev)); h.addEventListener('mouseleave',tipOff); });
+  UP.forEach((u,i)=>{ const cx=26+(i%4)*226, cy=396+Math.floor(i/4)*42, on=i===upSel, g=mk('g',{class:'hov'},sup);
     mk('rect',{x:cx,y:cy,width:214,height:34,fill:on?'rgba(125,180,255,.16)':'rgba(255,255,255,.025)',stroke:on?BLUE:'rgba(255,255,255,.13)','stroke-width':on?1.6:1},g);
     tx(g,UPN[u.k],[cx+107,cy+22],15,on?BR:BODY,{'text-anchor':'middle','font-family':SANS,'font-weight':on?600:400});
     g.addEventListener('click',ev=>{ ev.stopPropagation(); clearRuns(); upSel=i; drawUp(); upRO(); upCap(); }); });
-  mk('line',{x1:26,x2:56,y1:504,y2:504,stroke:AMB,'stroke-width':3.2},sup); tx(sup,'Ridge acuan',[66,509],14,BODY);
-  mk('line',{x1:210,x2:240,y1:504,y2:504,stroke:BR,'stroke-width':3.2},sup); tx(sup,'upaya terpilih',[250,509],14,BODY);
-  mk('line',{x1:420,x2:450,y1:504,y2:504,stroke:BODY,'stroke-opacity':.3,'stroke-width':1.6},sup); tx(sup,'upaya lain',[460,509],14,BODY);
+  mk('line',{x1:26,x2:56,y1:500,y2:500,stroke:BLUE,'stroke-width':3.2},sup); tx(sup,'galat latih',[64,505],14,BODY);
+  mk('line',{x1:176,x2:206,y1:500,y2:500,stroke:AMB,'stroke-width':3.2},sup); tx(sup,'galat validasi (± sd)',[214,505],14,BODY);
+  mk('line',{x1:418,x2:448,y1:500,y2:500,stroke:TXT,'stroke-opacity':.6,'stroke-width':2,'stroke-dasharray':'2 5','stroke-linecap':'round'},sup); tx(sup,'validasi Ridge acuan',[456,505],14,BODY);
+  if(upRef){ mk('line',{x1:660,x2:690,y1:500,y2:500,stroke:BODY,'stroke-width':2.6,'stroke-dasharray':'9 7','stroke-opacity':.7},sup); tx(sup,'pola contoh (ilustrasi)',[698,505],14,BODY); }
 }
 function drawUpSel(){
   const L=UP.slice().sort((a,b)=>b.delta-a.delta), X0=300, X1=830, V=2, zx=(X0+X1)/2, sc=(X1-X0)/2/V, x=v=>zx+v*sc, RH=44, Y0=84, yE=Y0+L.length*RH-18;
@@ -541,10 +558,13 @@ function drawUpSel(){
   tx(sup,'perubahan RMSE validasi terhadap Ridge acuan (µg/m³)',[(X0+X1)/2,yE+46],13,GREY,{'text-anchor':'middle','letter-spacing':'.06em'});
   tx(sup,'garis tipis = ± sd selisih berpasangan antar fold. Ridge acuan '+fd2(D.upaya.acuan_rmse)+', sd RMSE antar fold '+fd2(D.upaya.sd_fold)+'.',[26,510],12,GREY);
 }
-function upRO(){ if(upM===0){ const u=UP[upSel]; readoutNow('Selisih vs Ridge acuan, '+UPN[u.k],sg(u.delta)+' <span class="u">µg/m³</span><span class="q">'+u.fold_baik+'/5 fold</span>'); }
-  else { const u=UP.reduce((a,b)=>b.delta>a.delta?b:a); readoutNow('Perbaikan terbesar, '+UPN[u.k],sg(u.delta)+' <span class="u">µg/m³</span>'); } }
-function upCap(){ if(upM===0) caption('Kurva validasi <span class="cb">upaya terpilih</span> nyaris menempel pada <span class="ca">Ridge acuan</span> di 100% data. Klik tombol untuk ganti upaya. Titik 10% dan 25% berisik (sd antar <em>fold</em> besar).');
+function upRO(){ if(upM===0){ const u=UP[upSel]; readoutNow('Selisih RMSE vs Ridge acuan',sg(u.delta)+' <span class="u">µg/m³</span><span class="q">'+u.fold_baik+'/5 fold</span>'); }
+  else { const u=UP.reduce((a,b)=>b.delta>a.delta?b:a); readoutNow('Perbaikan terbesar: '+UPN[u.k],sg(u.delta)+' <span class="u">µg/m³</span>'); } }
+function upCap(){ if(upM===0){
+    if(upRef&&REFP[upRef]){ const r=REFP[upRef]; caption('Garis putus = pola contoh <b>'+r.t+'</b>: '+r.d+'. Ilustrasi hipotetis, bukan hasil model.'); }
+    else caption('Galat <span class="cb">latih</span> dan <span class="ca">validasi</span> tiap upaya mendatar dan berdekatan, nyaris sama dengan Ridge acuan (titik putih). Klik tombol untuk ganti upaya, atau pilih pola contoh.'); }
   else caption('Perbaikan terbesar <b>'+fd2(UPMAX)+'</b> µg/m³ ('+fd2(D.upaya.e2_delta)+' dengan MLP tambahan), sekitar 1%, jauh di bawah sd RMSE antar <em>fold</em> (sekitar <b>'+fd(D.upaya.sd_fold,0)+'</b>).'); }
+$$('#sw-up-ref button').forEach(b=>b.addEventListener('click',()=>{ clearRuns(); upRef=b.dataset.r||null; drawUp(); upCap(); }));
 $$('#sw-up button').forEach(b=>b.addEventListener('click',()=>{ clearRuns(); upM=+b.dataset.m; $$('#sw-up button').forEach(x=>x.classList.toggle('on',x===b)); drawUp(); upRO(); upCap(); }));
 
 /* ═════════ Langkah ═════════ */
@@ -561,12 +581,12 @@ const STEPS=[
   ()=>{ blocks(1); setView(1); revealProt(); readoutNow('Stasiun diuji','12'); caption('Alur: <b>pilih model, uji di data baru, bandingkan dengan <em>naive</em></b>. Arahkan kursor ke kartu untuk penjelasan.'); },
   ()=>{ blocks(2); setView(2); ujiReadout(); caption('Ridge lebih baik dari <em>naive</em> di ketiga kelompok. <em>Random forest</em> sedikit lebih rendah. Pilih RMSE atau MAE dengan tombol.'); },
   ()=>{ blocks(3); setView(3); revealSel(); readoutNow('Selisih Ridge dan RF, RMSE',fd2(D.uji.semua.ridge[0]-D.uji.semua.rf[0])+' <span class="u">µg/m³</span>'); caption('Titik Ridge dan <em>random forest</em> nyaris berimpit di setiap stasiun, jauh lebih dekat satu sama lain daripada ke <em>naive</em> (rata-rata '+fd2(SELJARAK.rf)+' lawan '+fd1(SELJARAK.naive)+').'); },
-  ()=>{ blocks(4); setView(4); readoutNow('Ridge mengalahkan naive di',D.stasiun_menang+' <span class="u">dari 12 stasiun</span>'); caption('Stasiun uji (kuning) <b>'+fd1(ST.gain_ridge)+'%</b> lebih baik, stasiun latih <b>'+fd1(SL.gain_ridge)+'%</b>. Baru 3 stasiun dan satu periode, jadi belum cukup membuktikan model tahan terhadap pergeseran distribusi.'); },
-  ()=>{ blocks(5); setView(5); upM=0; upSel=0; $$('#sw-up button').forEach((b,i)=>b.classList.toggle('on',i===0)); drawUp(); upRO(); upCap();
+  ()=>{ blocks(4); setView(4); readoutNow('Ridge mengalahkan naive di',D.stasiun_menang+' <span class="u">dari 12 stasiun</span>'); caption('Stasiun uji (kuning) <b>'+fd1(ST.gain_ridge)+'%</b> lebih baik, stasiun latih <b>'+fd1(SL.gain_ridge)+'%</b>. Baru 3 stasiun dan satu periode, belum cukup membuktikan tahan pergeseran distribusi.'); },
+  ()=>{ blocks(5); setView(5); upM=0; upSel=0; upRef=null; $$('#sw-up button').forEach((b,i)=>b.classList.toggle('on',i===0)); drawUp(); upRO(); upCap();
     UP.forEach((u,i)=>{ if(i>0) later(()=>{ upSel=i; drawUp(); upRO(); },1700*i); }); }
 ];
-function RESET_HOOK(){ refM=null; $('#sw-ref').style.display='none'; lcM='ridge'; ujiM=0; annOn=false; $$('#sw-lc button').forEach((b,i)=>b.classList.toggle('on',i===0)); $$('#sw-uji button').forEach((b,i)=>b.classList.toggle('on',i===0));
-  upM=0; upSel=0; $$('#sw-up button').forEach((b,i)=>b.classList.toggle('on',i===0)); sup.classList.remove('go');
+function RESET_HOOK(){ upRef=null; refM=null; $('#sw-ref').style.display='none'; lcM='ridge'; ujiM=0; annOn=false; $$('#sw-lc button').forEach((b,i)=>b.classList.toggle('on',i===0)); $$('#sw-uji button').forEach((b,i)=>b.classList.toggle('on',i===0));
+  upM=0; upSel=0; upRef=null; $$('#sw-up button').forEach((b,i)=>b.classList.toggle('on',i===0)); sup.classList.remove('go');
   $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); ss.classList.remove('go'); sb.classList.remove('go'); su.classList.remove('go'); protG.forEach(g=>g.style.opacity=0); selG.forEach(g=>g.style.opacity=0); }
 
 /* ═════════ Progres bawah ═════════ */

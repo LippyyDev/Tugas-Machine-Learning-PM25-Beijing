@@ -121,11 +121,23 @@ S0V = out["lc"]["ridge"]["val"]  # kurva validasi Ridge acuan (sama dengan Gamba
 S0_100 = float(pd.read_csv(T / "x1_tabel_lag_rolling_ringkas.csv").query("Himpunan.str.startswith('S0') and Model == 'Ridge alpha=1000 (beku)'", engine="python")["RMSE"].iloc[0])
 
 
+def r2(a):
+    return [round(float(v), 2) for v in a]
+
+
 def kurva_gabung(berkas, himpunan, model="Ridge"):
+    """Kurva belajar (rata-rata 5 fold): validasi, sd validasi, dan latih."""
     t = pd.read_csv(T / berkas, header=[0, 1], index_col=[0, 1, 2])
     sub = t.xs(himpunan, level=1).xs(model, level=0)
     assert [float(i) for i in sub.index] == FR
-    return [round(float(v), 2) for v in sub[("RMSE validasi", "mean")]]
+    return {"kurva": r2(sub[("RMSE validasi", "mean")]), "val_sd": r2(sub[("RMSE validasi", "std")]), "latih": r2(sub[("RMSE latih", "mean")])}
+
+
+def kurva_fold(df, kol_latih, kol_val):
+    """Sama seperti kurva_gabung, dari tabel per fold (rata-rata dan sd antar fold, ddof=1)."""
+    g = df.groupby("fraksi")
+    assert [float(i) for i in g.size().index] == FR
+    return {"kurva": r2(g[kol_val].mean()), "val_sd": r2(g[kol_val].std()), "latih": r2(g[kol_latih].mean())}
 
 
 def baris_ringkas(berkas, himpunan, model="Ridge alpha=1000 (beku)"):
@@ -144,22 +156,22 @@ def dari_fold(ref, cand):
 
 up = []
 H = "S1 F1 + PM2.5 sd dan riwayat panjang (G1,G2)"
-up.append({"k": "lag", "nama": "Fitur lag dan rolling PM2.5", "varian": "S1", "kurva": kurva_gabung("x1_tabel_learning_curve.csv", H),
+up.append({"k": "lag", "nama": "Fitur lag dan rolling PM2.5", "varian": "S1", **kurva_gabung("x1_tabel_learning_curve.csv", H),
            **baris_ringkas("x1_tabel_lag_rolling_ringkas.csv", H)})
 H = "K1 F1 + siklik tambahan (8)"
-up.append({"k": "siklik", "nama": "Fitur siklik dan kalender", "varian": "K1", "kurva": kurva_gabung("x2_tabel_learning_curve.csv", H),
+up.append({"k": "siklik", "nama": "Fitur siklik dan kalender", "varian": "K1", **kurva_gabung("x2_tabel_learning_curve.csv", H),
            **baris_ringkas("x2_tabel_siklik_kalender_ringkas.csv", H)})
 H = "M3 M1 + musim x TEMP, WSPM"
-up.append({"k": "musim", "nama": "Interaksi musim", "varian": "M3", "kurva": kurva_gabung("x_musim_tabel_learning_curve.csv", H),
+up.append({"k": "musim", "nama": "Interaksi musim", "varian": "M3", **kurva_gabung("x_musim_tabel_learning_curve.csv", H),
            **baris_ringkas("x_musim_tabel_ringkas.csv", H, "Ridge")})
 H = "N1 F1 + rata-rata 8 tetangga"
-up.append({"k": "tetangga", "nama": "PM2.5 stasiun tetangga", "varian": "N1", "kurva": kurva_gabung("xn_tabel_learning_curve.csv", H),
+up.append({"k": "tetangga", "nama": "PM2.5 stasiun tetangga", "varian": "N1", **kurva_gabung("xn_tabel_learning_curve.csv", H),
            **baris_ringkas("xn_tabel_tetangga_ringkas.csv", H)})
 
 g = pd.read_csv(T / "gb_tabel_learning_curve_per_fold.csv")
 gr = g[(g["model"] == RI_N) & (g["fraksi"] == 1.0)].sort_values("fold")["RMSE validasi"].to_numpy()
 gl = g[(g["model"] == "LightGBM terpilih") & (g["fraksi"] == 1.0)].sort_values("fold")["RMSE validasi"].to_numpy()
-up.append({"k": "boosting", "nama": "Gradient boosting (LightGBM)", "varian": "LightGBM", "kurva": [round(float(v), 2) for v in g[g["model"] == "LightGBM terpilih"].groupby("fraksi")["RMSE validasi"].mean()],
+up.append({"k": "boosting", "nama": "Gradient boosting (LightGBM)", "varian": "LightGBM", **kurva_fold(g[g["model"] == "LightGBM terpilih"], "RMSE latih", "RMSE validasi"),
            **dari_fold(gr, gl)})
 
 n = pd.read_csv(T / "x6b_learning_curve.csv")
@@ -167,7 +179,7 @@ NM = "MLP multi-horizon (16) wd=1 p=0.3 (rata-rata 3 seed)"
 n1 = n[n["fraksi"] == 1.0]
 nr = n1[n1["model"] == RI_N].sort_values("fold")["rmse_valid"].to_numpy()
 nm_ = n1[n1["model"] == NM].sort_values("fold")["rmse_valid"].to_numpy()
-up.append({"k": "saraf", "nama": "Jaringan saraf (MLP, horizon bantu)", "varian": "MH-MLP", "kurva": [round(float(v), 2) for v in n[n["model"] == NM].groupby("fraksi")["rmse_valid"].mean()],
+up.append({"k": "saraf", "nama": "Jaringan saraf (MLP, horizon bantu)", "varian": "MH-MLP", **kurva_fold(n[n["model"] == NM], "rmse_latih", "rmse_valid"),
            **dari_fold(nr, nm_)})
 
 c = pd.read_csv(T / "x6c_tabel_learning_curve_per_fold.csv")
@@ -177,7 +189,7 @@ C3 = "c3 bobot 1/(PM2.5(t)+median)"
 cc = c[c["teknik"] == C3].sort_values("fold")["RMSE_validasi"].to_numpy()
 cfull = pd.read_csv(T / "x6c_tabel_learning_curve_per_fold.csv")
 cfull = cfull[(cfull["model"] == "Ridge") & (cfull["teknik"] == C3)]
-up.append({"k": "bobot", "nama": "Bobot sampel 1/(PM2.5 + median)", "varian": "c3", "kurva": [round(float(v), 2) for v in cfull.groupby("fraksi")["RMSE_validasi"].mean()],
+up.append({"k": "bobot", "nama": "Bobot sampel 1/(PM2.5 + median)", "varian": "c3", **kurva_fold(cfull, "RMSE_latih", "RMSE_validasi"),
            **dari_fold(cr, cc)})
 
 E1 = "E1 rata-rata Ridge+RF"
@@ -185,14 +197,14 @@ el = pd.read_csv(T / "x6e_tabel_learning_curve.csv", header=[0, 1], index_col=[0
 em = pd.read_csv(T / "x6e_tabel_model_ringkas.csv").set_index("Model")
 e = em.loc[E1]
 e2 = em.loc["E2 rata-rata Ridge+RF+MLP (alpha=30)"]
-up.append({"k": "ensemble", "nama": "Rata-rata Ridge dan random forest", "varian": "E1", "kurva": [round(float(v), 2) for v in el[("RMSE validasi", "mean")]],
+up.append({"k": "ensemble", "nama": "Rata-rata Ridge dan random forest", "varian": "E1", "kurva": r2(el[("RMSE validasi", "mean")]), "val_sd": r2(el[("RMSE validasi", "std")]), "latih": r2(el[("RMSE latih", "mean")]),
            "rmse": round(float(e["RMSE validasi"]), 2), "delta": round(float(e["Selisih vs Ridge"]), 2), "sd_sel": round(float(e["sd selisih"]), 2),
            "fold_baik": int(e["Fold lebih baik dari Ridge"])})
 for u_ in up:
-    assert len(u_["kurva"]) == 5, u_["k"]
+    assert len(u_["kurva"]) == len(u_["latih"]) == len(u_["val_sd"]) == 5, u_["k"]
     assert abs(u_["kurva"][-1] - u_["rmse"]) < 0.015, (u_["k"], u_["kurva"][-1], u_["rmse"])
 up.sort(key=lambda u_: -u_["delta"])
-out["upaya"] = {"acuan_kurva": S0V, "acuan_rmse": round(S0_100, 2), "sd_fold": out["lc"]["ridge"]["val_sd"][-1],
+out["upaya"] = {"acuan_kurva": S0V, "acuan_latih": out["lc"]["ridge"]["latih"], "acuan_val_sd": out["lc"]["ridge"]["val_sd"], "acuan_rmse": round(S0_100, 2), "sd_fold": out["lc"]["ridge"]["val_sd"][-1],
                 "e2_delta": round(float(e2["Selisih vs Ridge"]), 2), "daftar": up}
 
 lg = pd.read_csv(T / "log_pembukaan_data_uji.csv")
