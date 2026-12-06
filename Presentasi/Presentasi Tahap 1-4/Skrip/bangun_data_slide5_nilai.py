@@ -6,6 +6,7 @@ Aturan:
   Data uji tidak dibuka.
 - Fitur dibuat dengan logika yang sama seperti notebook utama: 29 fitur, 246.798 baris latih.
 - Praproses dan model sama dengan latih_final() di notebook (sel 63): SimpleImputer(median), StandardScaler, Ridge(alpha=1000), dilatih pada seluruh data latih 9 stasiun.
+- Random forest (konfigurasi beku notebook) dilatih sekali pada data yang sama hanya untuk menampilkan ramalannya pada kedua contoh (tetap, tidak ikut berubah saat fitur dimatikan).
 - Prediksi hitung tangan (intersep + jumlah bobot x z) dicocokkan dengan Pipeline.predict (selisih harus di bawah 1e-8), supaya rumus yang tampil di slide
   benar-benar sama dengan model.
 - Kedua baris contoh berasal dari data latih, jadi model sudah melihatnya. Prediksinya hanya ilustrasi cara hitung, bukan bukti kinerja.
@@ -18,6 +19,7 @@ import json, pathlib, re
 
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import Pipeline
@@ -26,7 +28,9 @@ from sklearn.preprocessing import StandardScaler
 HERE = pathlib.Path(__file__).resolve().parent
 AKAR = HERE.parents[2]
 DATA = AKAR / "Data" / "Data Mentah"
-HORIZON, ALPHA = 24, 1000.0
+HORIZON, ALPHA, SEED = 24, 1000.0, 42
+RF_TETAP = dict(n_estimators=100, max_depth=None, max_samples=0.5, bootstrap=True, n_jobs=2)   # sama dengan notebook
+LEAF, MAXF = 200, 0.33                                                                   # konfigurasi beku notebook (sel 63)
 STASIUN_LATIH = ["Aotizhongxin", "Changping", "Dongsi", "Guanyuan", "Gucheng", "Huairou", "Nongzhanguan", "Tiantan", "Wanshouxigong"]
 KOLOM_ANGKA = ["PM2.5", "PM10", "SO2", "NO2", "CO", "O3", "TEMP", "PRES", "DEWP", "RAIN", "WSPM"]
 ARAH = {a: i * 22.5 for i, a in enumerate(["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"])}
@@ -75,6 +79,7 @@ ridge = Ridge(alpha=ALPHA).fit(XA, y.to_numpy())
 med = pra.named_steps["isi"].statistics_
 mu, sd = pra.named_steps["skala"].mean_, pra.named_steps["skala"].scale_
 w, b0 = ridge.coef_, float(ridge.intercept_)
+rf = RandomForestRegressor(min_samples_leaf=LEAF, max_features=MAXF, random_state=SEED, **RF_TETAP).fit(XA, y.to_numpy())
 assert abs(b0 - float(y.mean())) < 1e-6          # Ridge dengan fitur terstandar: intersep = rata-rata target latih
 
 
@@ -90,7 +95,7 @@ def contoh(kode, stasiun, waktu, judul):
     assert abs(float(pra.transform(r[KOL].to_frame().T.astype(float))[0] @ w) + b0 - mesin) < 1e-8
     return {"kode": kode, "judul": judul, "stasiun": stasiun, "waktu": str(t), "target": float(r["target"]),
             "mentah": [None if np.isnan(v) else float(v) for v in vec], "isi": [float(v) for v in imp],
-            "z": [float(v) for v in z], "prediksi": mesin, "kosong": [c for c, v in zip(KOL, vec) if np.isnan(v)]}
+            "z": [float(v) for v in z], "prediksi": mesin, "rf": float(rf.predict(z.reshape(1, -1))[0]), "kosong": [c for c, v in zip(KOL, vec) if np.isnan(v)]}
 
 
 A = contoh("A", "Tiantan", "2013-11-14 10:00", "Semua fitur terisi")
@@ -109,5 +114,5 @@ if html.exists():
     if n: html.write_text(s2, encoding="utf-8")
     print("blok DN5 diganti:", n)
 for c in (A, B):
-    print(c["kode"], c["waktu"], "target", c["target"], "prediksi Ridge", round(c["prediksi"], 3), "kosong:", c["kosong"])
+    print(c["kode"], c["waktu"], "target", c["target"], "prediksi Ridge", round(c["prediksi"], 3), "RF", round(c["rf"], 3), "kosong:", c["kosong"])
 print("intersep", round(b0, 4), "| selesai")
