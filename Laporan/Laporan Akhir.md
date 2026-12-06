@@ -4,7 +4,7 @@
 
 **Nama:** Muhammad Alif Qadri | **NIM:** D082261018 | **Program:** Magister Teknik Informatika, Universitas Hasanuddin | **Mata kuliah:** Pembelajaran Mesin
 
-> **Status berkas:** draf bertahap. Bagian 1 (Abstrak), 2 (Pendahuluan), 3 (Tinjauan pustaka), 4 (Data dan metodologi), 5 (Hasil), 6 (Pembahasan), dan 7 (Etika dan keterbatasan) sudah ditulis. Bagian 8 dan 9 baru kerangka judul dan ditandai belum diisi. Bagian 10 (Daftar pustaka) sudah memuat rujukan yang dikutip dan diletakkan paling akhir atas permintaan penulis.
+> **Status berkas:** draf bertahap. Bagian 1 (Abstrak), 2 (Pendahuluan), 3 (Tinjauan pustaka), 4 (Data dan metodologi), 5 (Hasil), 6 (Pembahasan), 7 (Etika dan keterbatasan), dan 8 (Kesimpulan dan saran) sudah ditulis. Bagian 9 baru kerangka judul dan ditandai belum diisi. Bagian 10 (Daftar pustaka) sudah memuat rujukan yang dikutip dan diletakkan paling akhir atas permintaan penulis.
 
 ## 1. Abstrak
 
@@ -203,7 +203,15 @@ Data berasal dari UCI *Machine Learning Repository* [12] dengan lisensi CC BY 4.
 
 ## 8. Kesimpulan dan saran
 
-*[Belum diisi]*
+### 8.1 Kesimpulan
+
+Pada peramalan PM2.5 24 jam ke depan, Ridge menurunkan RMSE terhadap *naive forecast* sebesar 16% pada validasi (72,83 lawan 86,82 µg/m³) dan 18,0% pada data uji (72,27 lawan 88,16), serta lebih rendah di semua 12 stasiun. *Random forest* hampir setara (71,72 pada data uji), dengan selisih yang jauh di bawah simpangan baku RMSE pada kelima *fold*. Kinerja pada tiga stasiun yang tidak dipakai untuk pelatihan tidak lebih rendah daripada pada sembilan stasiun latih (perbaikan 18,7% dan 17,8%), sehingga pada ketiga stasiun itu belum terlihat penurunan akibat pergeseran distribusi. Temuan ini berlaku untuk satu periode uji sekitar 9,5 bulan dan tiga stasiun uji.
+
+Galat terkonsentrasi pada musim dingin (RMSE 106,17 lawan 39,05 pada musim panas) dan pada puncak polusi, ketika Ridge hanya mendeteksi 1,2% jam di atas 250 µg/m³. Diagnosis kurva belajar dan eksplorasi tambahan menunjukkan bahwa galat itu lebih sesuai dengan keterbatasan informasi pada fitur daripada dengan varians tinggi atau kapasitas model yang kurang. Berbagai upaya tambahan hanya menurunkan RMSE validasi sekitar 1 µg/m³ atau kurang dan tidak mengubah model final. Keyakinan atas diagnosis ini sedang sampai tinggi, dan hubungan sebab akibat dengan cuaca masa depan belum terbukti.
+
+### 8.2 Saran
+
+Penelitian lanjutan dapat menguji lima gagasan yang seluruhnya belum diuji pada penelitian ini. Gagasan pertama adalah penambahan data prakiraan cuaca eksternal, misalnya arsip prakiraan numerik seperti GFS atau data reanalisis, karena cuaca pada jam target menurunkan RMSE dalam percobaan diagnostik (Bagian 6.3). Ketersediaan periodenya perlu diperiksa lebih dahulu, sebab data pada penelitian ini dimulai pada Maret 2013. Gagasan kedua adalah perluasan ke kota dan periode lain untuk menilai kemampuan generalisasi model, dan skema validasi tambahan, misalnya pembagian per musim, dapat dipakai untuk memeriksa kestabilan hasil. Selain itu, evaluasi pada horizon lain dan regresi kuantil dapat diuji untuk menurunkan prediksi yang terlalu rendah pada puncak polusi. Terakhir, pergeseran distribusi perlu dipantau apabila model dipakai pada stasiun atau periode baru.
 
 ## 9. Lampiran: deklarasi penggunaan alat AI
 
