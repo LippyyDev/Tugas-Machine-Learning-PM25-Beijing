@@ -149,7 +149,7 @@ html,body{width:100%;height:100%;background:#050507;overflow:hidden;font-family:
 .bx.out h3{font-size:28px}
 .note{position:absolute;font-family:var(--mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);opacity:.14;transition:opacity .6s ease;white-space:nowrap}
 .note.on{opacity:1}
-/* ───────── Mode 2: nilai nyata (diagram yang sama, angka sungguhan, fitur bisa dimatikan) ───────── */
+/* ───────── Mode 2: nilai nyata (diagram alur yang sama, angka sungguhan, kelompok fitur bisa dimatikan) ───────── */
 #modesw{position:absolute;right:96px;top:206px;z-index:6;display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
 #modesw button{font-family:var(--mono);font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:rgba(10,11,15,.9);border:0;border-right:1px solid var(--line);padding:7px 16px;cursor:pointer}
 #modesw button:last-child{border-right:0}
@@ -158,95 +158,107 @@ html,body{width:100%;height:100%;background:#050507;overflow:hidden;font-family:
 #hud2{position:absolute;right:96px;top:150px;text-align:right;z-index:3;pointer-events:none;display:none}
 #hud2 small{display:block;font-family:var(--mono);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 #hud2 strong{display:block;font-family:var(--mono);font-size:30px;font-weight:500;color:var(--text);margin-top:2px}
-#nv{position:absolute;left:140px;top:248px;width:1640px;height:744px;display:none;z-index:4;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.005))}
-body.m2 #nv{display:block}
-body.m2 #flow,body.m2 #hud,body.m2 #road,body.m2 #cap,body.m2 #mt{display:none}
+body.m2 #flow,body.m2 #hud,body.m2 #road,body.m2 #cap{display:none}
 body.m2 #hud2{display:block}
-#nv::before,#nv::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--accent);opacity:.9}
-#nv::before{left:-2px;top:-2px;border-right:0;border-bottom:0}
-#nv::after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+#nv{position:absolute;left:140px;top:252px;width:1640px;height:724px;display:none;z-index:4}
+body.m2 #nv{display:block}
 #nv *{box-sizing:border-box}
 #nv em{font-style:italic;color:var(--text)}
-.nvL{position:absolute;left:14px;top:8px;width:1016px;height:720px}
-.nvR{position:absolute;left:1052px;top:8px;width:576px;display:flex;flex-direction:column;gap:12px}
-.nvcap{height:24px;font-family:var(--mono);font-size:14px;letter-spacing:.06em;color:var(--mute);white-space:nowrap}
+#nv button{font-family:inherit;color:inherit}
+.nvcap{position:absolute;left:0;top:0;font-family:var(--mono);font-size:16px;letter-spacing:.04em;color:var(--mute)}
 .nvcap b{color:var(--text);font-weight:500}
-.nvh .g1{grid-column:3 / 4}.nvh .g2{grid-column:4 / 6}.nvh .g3{grid-column:6 / 8}
-.nvg:hover{color:var(--text)}
-.nvg u{text-decoration:none;color:var(--accent);letter-spacing:.06em}
-.nvr:hover,.nvr.hv{background:rgba(125,180,255,.09)}
-.nvr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.nvr>div{white-space:nowrap;overflow:hidden}
-.nvr .k{display:flex;align-items:center;justify-content:center}
-.nvr .k i{width:13px;height:13px;border:1.5px solid rgba(255,255,255,.45);border-radius:2px;display:block;position:relative}
-.nvr[aria-checked=true] .k i{background:var(--accent);border-color:var(--accent)}
-.nvr[aria-checked=true] .k i::after{content:"";position:absolute;left:3px;top:0px;width:3px;height:7px;border:solid #06121f;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.nvr .nm{color:var(--text);display:flex;align-items:center;gap:7px}
-.nvr .nm::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gc,#80849a);flex:none}
-.nvr .a,.nvr .b,.nvr .c,.nvr .d{text-align:right;padding-right:12px}
-.nvr .a{color:var(--text)}
-.nvr .a.q{color:var(--amber);font-weight:600}
-.nvr .b{color:var(--body)}
-.nvr .b.fill{color:var(--amber);font-weight:600}
-.nvr .d{color:var(--mute)}
-.nvr .bar{position:relative;height:11px;margin-right:6px}
-.nvr .bar::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:rgba(255,255,255,.28)}
-.nvr .bar i{position:absolute;top:0;height:11px;display:block}
-.nvr .bar i.p{background:var(--accent);left:50%}
-.nvr .bar i.n{background:rgba(196,199,212,.62);right:50%}
-.nvr .v{text-align:right;color:var(--text);padding-right:6px}
-.nvr[aria-checked=false] > div:not(.k):not(.nm){opacity:.3}
-.nvr[aria-checked=false] .nm{opacity:.45}
-.nvr .cell-sep{}
-/* kartu kanan */
-.nvc{border:1px solid var(--line);background:#07080b;padding:10px 14px 10px}
-.nvc small{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
-.nvc small b{color:var(--accent);font-weight:500}
-.nvout{border-color:rgba(125,180,255,.55);background:rgba(125,180,255,.07)}
-.nvbig{font-family:var(--mono);font-size:58px;line-height:1.05;font-weight:500;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.nvbig .u{font-size:20px;color:var(--mute);letter-spacing:0;margin-left:8px}
-.nvf{font-family:var(--mono);font-size:15px;color:var(--body);margin-top:4px;line-height:1.35;font-variant-numeric:tabular-nums}
-.nvf b{color:var(--text);font-weight:500}
-.nvref{margin-top:8px;display:grid;grid-template-columns:96px 1fr 70px;gap:3px 8px;align-items:center;font-family:var(--mono);font-size:14px;color:var(--body)}
-.nvref .t{height:9px;background:rgba(255,255,255,.07);position:relative}
-.nvref .t i{position:absolute;left:0;top:0;bottom:0;display:block}
-.nvref .vv{text-align:right;color:var(--text)}
-.nvref .na{grid-column:2 / 4;color:var(--mute);font-size:13px}
-.nvch svg{display:block;width:100%;height:152px}
-.nvch text{font-family:'JetBrains Mono',Consolas,monospace;font-size:11px;fill:#80849a}
-.nvctl .row{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap}
-.nvctl .nvl{font-family:var(--mono);font-size:14px;color:var(--body)}
-.nvctl .nvl b{color:var(--accent-bright);font-weight:500;font-size:18px}
-.nvctl input[type=range]{flex:1;min-width:200px;accent-color:#7db4ff;height:22px;cursor:pointer}
-.nvbtn{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:3px;padding:4px 10px;cursor:pointer}
-.nvbtn:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
-.nvbtn.on{color:var(--accent-bright);background:rgba(125,180,255,.16);border-color:rgba(125,180,255,.5)}
-.nvnote{font-size:15.5px;line-height:1.3;color:var(--mute);margin-top:6px}
-.nvdet{font-family:var(--mono);font-size:14px;line-height:1.38;color:var(--body);min-height:58px}
-.nvdet b{color:var(--text);font-weight:500}
-.nvdet .am{color:var(--amber)}
-.nvfoot{position:absolute;left:14px;bottom:6px;width:1016px;font-size:15px;line-height:1.3;color:var(--mute)}
-
-.nvbx{position:absolute;top:32px;height:656px;border:1.5px solid var(--line);border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
-.nvbx.bl{border-color:rgba(125,180,255,.55);background:rgba(125,180,255,.06)}
-.nvbx .bh{padding:7px 12px 0}
-.nvbx .bh small{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 1px}
-.nvbx.bl .bh small{color:var(--accent)}
-.nvbx .bh b{display:block;font-size:20px;line-height:1.15;font-weight:700;letter-spacing:-.01em;color:var(--text)}
-.nvar{position:absolute;top:356px;width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#nv-rows{position:absolute;left:0;top:84px;width:1016px}
-.nvr,.nvhd{display:grid;grid-template-columns:30px 152px 108px 24px 100px 82px 24px 84px 1fr}
-.nvhd{height:16px;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.nvhd div{text-align:right;padding-right:12px;white-space:nowrap}
-.nvhd div:nth-child(2){text-align:left}
-.nvhd div:last-child{text-align:left;padding-left:10px;text-transform:none;letter-spacing:.04em}
-.nvr{height:18px;align-items:center;font-family:var(--mono);font-size:14px;color:var(--body);cursor:pointer;font-variant-numeric:tabular-nums}
-.nvg{height:13px;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);cursor:pointer;padding-left:30px}
-.nvr .e{display:grid;grid-template-columns:262px 1fr;align-items:center}
-.nvr .a,.nvr .b,.nvr .c,.nvr .d{padding-right:12px}
-.nvr .a{padding-right:14px}
-.nvr:hover,.nvr.hv{background:rgba(125,180,255,.1)}
-.nvnote2{position:absolute;left:0;top:0}
+.nvcol{position:absolute;top:34px;font-family:var(--mono);font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.nvcol.c{color:var(--accent)}
+.nvln{position:absolute;left:0;width:1640px;transition:opacity .3s}
+.nvln.off{opacity:.55}
+.nvcard{position:absolute;left:0;top:0;bottom:0;width:520px;text-align:left;cursor:pointer;border:1.5px solid rgba(125,180,255,.55);border-radius:6px;background:rgba(125,180,255,.07);padding:10px 14px 8px 62px;display:block}
+.nvcard:hover{background:rgba(125,180,255,.13)}
+.nvcard:focus-visible,.nvdet:focus-visible,.nvbtn:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.nvln.off .nvcard{border-color:var(--line);background:rgba(255,255,255,.02);border-style:dashed}
+.nvsw{position:absolute;left:14px;top:14px;width:34px;height:34px;border:2px solid rgba(255,255,255,.45);border-radius:6px}
+.nvln.on .nvsw,.nvln.part .nvsw{border-color:var(--accent);background:var(--accent)}
+.nvln.on .nvsw::after{content:"";position:absolute;left:10px;top:3px;width:9px;height:17px;border:solid #06121f;border-width:0 3.5px 3.5px 0;transform:rotate(45deg)}
+.nvln.part .nvsw::after{content:"";position:absolute;left:7px;top:13px;width:16px;height:4px;background:#06121f}
+.nvcard h4{font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-.01em;color:var(--text);display:inline}
+.nvcard .n{font-family:var(--mono);font-size:15px;color:var(--mute);margin-left:10px}
+.nvchips{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:8px}
+.nvchips i{font-style:normal;font-family:var(--mono);font-size:15px;line-height:1;color:var(--mute);border:1px solid var(--line);background:rgba(255,255,255,.03);padding:4px 7px;border-radius:3px;white-space:nowrap}
+.nvchips i b{color:var(--text);font-weight:500;margin-left:5px}
+.nvchips i.q b{color:var(--amber)}
+.nvchips i.x{opacity:.4}
+.nvdetbtn{position:absolute;right:12px;top:10px;font-family:var(--mono)!important;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-bright)!important;background:rgba(125,180,255,.12);border:1px solid rgba(125,180,255,.5);border-radius:3px;padding:5px 11px;cursor:pointer}
+.nvdetbtn:hover{background:rgba(125,180,255,.25)}
+.nvpra{position:absolute;left:560px;top:0;bottom:0;width:300px;border:1.5px solid var(--line);border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));padding:10px 16px}
+.nvpra .l{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:5px}
+.nvpra .l:first-child{margin-top:0}
+.nvpra .v{font-size:21px;line-height:1.15;color:var(--text);font-weight:500}
+.nvpra .v.am{color:var(--amber)}
+.nvpra .v small{font-size:15px;line-height:1.3;color:var(--mute);font-weight:400;display:block}
+.nvrid{position:absolute;left:900px;top:0;bottom:0;width:360px;border:1.5px solid rgba(125,180,255,.55);border-radius:6px;background:rgba(125,180,255,.05);padding:12px 16px}
+.nvrid .l{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.nvrid .val{font-family:var(--mono);font-size:34px;line-height:1.15;font-weight:500;color:var(--text);font-variant-numeric:tabular-nums;margin-top:2px}
+.nvrid .val small{font-size:16px;color:var(--mute);margin-left:6px}
+.nvbar{position:relative;height:16px;margin-top:8px;background:rgba(255,255,255,.05)}
+.nvbar::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1.5px;background:rgba(255,255,255,.4)}
+.nvbar i{position:absolute;top:0;bottom:0;display:block}
+.nvbar i.p{left:50%;background:var(--accent)}
+.nvbar i.n{right:50%;background:rgba(196,199,212,.7)}
+.nvarr{position:absolute;width:30px;height:30px;fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nvmid{position:absolute;top:50%;margin-top:-15px;width:40px;height:30px;display:flex;align-items:center;justify-content:center}
+.nvstart .nvcard{cursor:default;border-color:var(--line);background:rgba(255,255,255,.02);padding-left:16px}
+.nvstart .nvcard:hover{background:rgba(255,255,255,.02)}
+.nvstart h4{font-size:22px}
+.nvstart p{font-size:16px;color:var(--mute);margin-top:4px}
+#nv-out{position:absolute;left:1300px;top:76px;width:340px;height:548px;border:2px solid var(--accent);border-radius:6px;background:rgba(125,180,255,.1);padding:16px 20px}
+#nv-out .l{font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+#nv-out h4{font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin-top:4px}
+#nv-out .fm{font-family:var(--mono);font-size:17px;color:var(--body);line-height:1.6;margin-top:14px;font-variant-numeric:tabular-nums}
+#nv-out .fm b{color:var(--text);font-weight:500}
+#nv-out .ref{margin-top:18px;display:grid;grid-template-columns:92px 1fr 54px;gap:8px;align-items:center;font-family:var(--mono);font-size:16px;color:var(--body)}
+#nv-out .ref .t{height:12px;background:rgba(255,255,255,.07);position:relative}
+#nv-out .ref .t i{position:absolute;left:0;top:0;bottom:0}
+#nv-out .ref .vv{text-align:right;color:var(--text)}
+#nv-out .ref .na{grid-column:2 / 4;color:var(--mute);font-size:14px}
+.nvbig{font-family:var(--mono);font-size:62px;line-height:1.05;font-weight:500;color:var(--text);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nvu{font-family:var(--mono);font-size:18px;color:var(--mute)}
+#nv-ctl{position:absolute;left:0;top:640px;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:16px;color:var(--body)}
+#nv-ctl b{color:var(--accent-bright);font-weight:500;font-size:20px}
+#nv-ctl input[type=range]{width:300px;accent-color:#7db4ff;height:24px;cursor:pointer}
+.nvbtn{font-family:var(--mono)!important;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)!important;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:3px;padding:7px 13px;cursor:pointer}
+.nvbtn:hover{color:var(--text)!important;border-color:rgba(255,255,255,.3)}
+.nvbtn.on{color:var(--accent-bright)!important;background:rgba(125,180,255,.16);border-color:rgba(125,180,255,.5)}
+.nvsep{width:1px;height:26px;background:var(--line)}
+#nv-foot{position:absolute;left:0;top:690px;font-size:16px;color:var(--mute);white-space:nowrap}
+#nv-foot b{color:var(--body);font-weight:500}
+/* rincian satu kelompok (dibuka hanya saat diklik) */
+#nv-dr{position:absolute;left:0;top:70px;width:1640px;height:540px;background:#07080b;border:1.5px solid var(--accent);border-radius:6px;display:none;z-index:8;padding:16px 22px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#nv-dr.show{display:block}
+#nv-dr h3{font-size:28px;font-weight:700;letter-spacing:-.01em;color:var(--text);display:inline}
+#nv-dr .sub{font-family:var(--mono);font-size:15px;color:var(--mute);margin-left:14px}
+#nv-dr .cl{position:absolute;right:20px;top:14px}
+.nvt{display:grid;grid-template-columns:44px 150px 130px 140px 110px 120px 1fr;align-items:center;font-family:var(--mono);font-size:19px;color:var(--body);font-variant-numeric:tabular-nums}
+.nvt.h>div:last-child{text-transform:none;letter-spacing:.04em}
+.nvt.h{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);height:34px;margin-top:12px;border-bottom:1px solid var(--line)}
+.nvt.r{height:36px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05)}
+.nvt.r:hover{background:rgba(125,180,255,.1)}
+.nvt>div{padding-right:14px;white-space:nowrap}
+.nvt .nm{color:var(--text);font-weight:500}
+.nvt .num{text-align:right}
+.nvt .q{color:var(--amber);font-weight:600}
+.nvt.x>div:not(:first-child){opacity:.35}
+.nvt .ck{width:20px;height:20px;border:2px solid rgba(255,255,255,.45);border-radius:4px;margin-left:10px;position:relative}
+.nvt:not(.x) .ck{background:var(--accent);border-color:var(--accent)}
+.nvt:not(.x) .ck::after{content:"";position:absolute;left:5px;top:0;width:5px;height:10px;border:solid #06121f;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.nvt .bw{position:relative;height:14px;margin-left:6px}
+.nvt .bw::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1.5px;background:rgba(255,255,255,.35)}
+.nvt .bw i{position:absolute;top:0;bottom:0}
+.nvt .bw i.p{left:50%;background:var(--accent)}
+.nvt .bw i.n{right:50%;background:rgba(196,199,212,.7)}
+.nvt .kv{display:flex;align-items:center;gap:10px}
+.nvt .kv .bw{flex:1}
+.nvt .kv span{width:90px;text-align:right;color:var(--text)}
+#nv-dr .rm{font-family:var(--mono);font-size:17px;color:var(--body);margin-top:14px;line-height:1.5}
+#nv-dr .rm b{color:var(--text);font-weight:500}
 </style>
 <link rel="stylesheet" href="ASET/tema.css">
 <script src="ASET/tema.js"></script>
@@ -266,33 +278,22 @@ body.m2 #hud2{display:block}
   <div id="cap"></div>
   <div id="hud2"><small>Mode</small><strong>NILAI NYATA</strong></div>
   <div id="modesw"><button data-m="1" class="on">Animasi alur</button><button data-m="2">Nilai nyata</button></div>
-  <div id="nv" aria-label="Alur data dengan nilai nyata dari input sampai prediksi Ridge">
-    <div class="nvL">
-      <div class="nvcap" id="nv-cap"></div>
-      <div class="nvbx" style="left:0;width:290px"><div class="bh"><small>01 Input</small><b>Nilai mentah jam t</b></div></div>
-      <svg class="nvar" style="left:290px" viewBox="0 0 24 24"><path d="M2 12H20M14 6l6 6-6 6"/></svg>
-      <div class="nvbx" style="left:314px;width:182px"><div class="bh"><small>Praproses</small><b>Isi median, lalu z</b></div></div>
-      <svg class="nvar" style="left:496px" viewBox="0 0 24 24"><path d="M2 12H20M14 6l6 6-6 6"/></svg>
-      <div class="nvbx bl" style="left:520px;width:496px"><div class="bh"><small>03 Model · Ridge (alpha 1000)</small><b>Ramalan = intersep + jumlah bobot × z</b></div></div>
-      <div id="nv-rows"><div class="nvhd"><div></div><div>fitur</div><div>mentah</div><div></div><div>isi median</div><div>z</div><div></div><div>bobot</div><div>bobot × z (µg/m³)</div></div></div>
+  <div id="nv" aria-label="Alur data dengan nilai nyata dari input sampai ramalan Ridge">
+    <div class="nvcap" id="nv-cap"></div>
+    <div class="nvcol c" style="left:0">01 Input · kelompok fitur</div>
+    <div class="nvcol" style="left:560px">Praproses</div>
+    <div class="nvcol" style="left:900px">03 Model · Ridge</div>
+    <div class="nvcol c" style="left:1300px">04 Output</div>
+    <div id="nv-lanes"></div>
+    <div id="nv-out"></div>
+    <div id="nv-ctl">
+      <span>Contoh</span><button class="nvbtn on" data-x="0">A</button><button class="nvbtn" data-x="1">B</button>
+      <span class="nvsep"></span>
+      <span>Fitur aktif <b id="nv-n">29</b> dari 29</span><input type="range" id="nv-sl" min="0" max="29" value="29" aria-label="Jumlah fitur aktif, dari pengaruh terbesar">
+      <button class="nvbtn" id="nv-all">Semua</button><button class="nvbtn" id="nv-none">Kosongkan</button>
     </div>
-    <svg class="nvar" style="left:1030px;top:126px" viewBox="0 0 24 24"><path d="M2 12H20M14 6l6 6-6 6"/></svg>
-    <div class="nvR">
-      <div class="nvc nvout"><small><b>04 Output</b> · ramalan PM2.5 jam t+24</small>
-        <div class="nvbig"><span id="nv-pred">0</span><span class="u">µg/m³</span></div>
-        <div class="nvf" id="nv-form"></div>
-        <div class="nvref" id="nv-ref"></div>
-      </div>
-      <div class="nvc nvch"><small>Ramalan saat fitur ditambah satu per satu</small><svg id="nv-chart" viewBox="0 0 548 152"></svg></div>
-      <div class="nvc nvctl">
-        <small>Atur input yang aktif</small>
-        <div class="row"><span class="nvl">Fitur aktif <b id="nv-n">29</b> dari 29</span><input type="range" id="nv-sl" min="0" max="29" value="29" aria-label="Jumlah fitur aktif"></div>
-        <div class="row"><span class="nvl">Urutan:</span><button class="nvbtn on" data-o="s">pengaruh di contoh ini</button><button class="nvbtn" data-o="b">bobot Ridge terbesar</button></div>
-        <div class="row"><span class="nvl">Contoh:</span><button class="nvbtn on" data-x="0">A</button><button class="nvbtn" data-x="1">B</button><button class="nvbtn" id="nv-all">semua</button><button class="nvbtn" id="nv-none">kosongkan</button></div>
-      </div>
-      <div class="nvc"><small>Rincian baris yang disorot</small><div class="nvdet" id="nv-det"></div></div>
-    </div>
-    <div class="nvfoot" id="nv-foot"></div>
+    <div id="nv-foot"></div>
+    <div id="nv-dr" role="dialog" aria-label="Rincian kelompok fitur"></div>
   </div>
   <div class="footer"><div class="prog" id="prog"></div></div>
   <div id="dock"><div class="ctrl">
@@ -364,101 +365,102 @@ function RESET_HOOK(){}
 /* ═════════ Mode 2: nilai nyata. Semua angka dari Skrip/bangun_data_slide5_nilai.py (data latih saja), jangan diubah tangan ═════════ */
 const DN=/*DN5*/{"kolom":["PM2.5","PM10","SO2","NO2","CO","O3","TEMP","PRES","DEWP","RAIN","WSPM","PM2.5_lag1","PM2.5_lag2","PM2.5_lag3","PM2.5_lag6","PM2.5_lag12","PM2.5_lag24","PM2.5_lag48","PM2.5_rata6j","PM2.5_rata24j","PM2.5_rata72j","angin_sin","angin_cos","jam_sin","jam_cos","hari_sin","hari_cos","bulan_sin","bulan_cos"],"alpha":1000.0,"n_latih":246798,"intersep":81.20022812178382,"median":[57.0,87.0,9.0,46.0,900.0,45.0,14.3,1010.2,2.2,0.0,1.4,57.0,57.0,57.0,57.0,57.0,57.0,57.0,58.666666666666664,62.541666666666664,68.97222222222223,1.2246467991473532e-16,0.38268343236508984,1.2246467991473532e-16,6.123233995736766e-17,0.0,-0.22252093395631434,1.2246467991473532e-16,-1.8369701987210297e-16],"rata":[80.52527532638027,108.12690135252312,17.83749089700889,52.466598570896046,1236.8270245301826,57.136545230512404,13.379035951339208,1010.6090155025983,2.0689085811068164,0.05767874942260472,1.7341477645685943,80.52549088728435,80.52739163202297,80.53968184507167,80.55774520052836,80.50991782753508,80.55113250512564,80.58649138161573,80.73717135741241,80.87029644741176,81.07357048874994,0.04843235593025484,0.0934175013431084,0.0016462954745501395,0.0032067000532330983,-0.0019469954626640462,-0.0006611936070278544,0.04877775448031334,-0.021478928131166312],"skala":[79.41015529401237,91.36934757069182,23.50790251598991,34.1832104809926,1101.55580234912,55.63570341256551,11.223865257952458,10.327333729085135,13.710473928424284,0.7654346832918231,1.2758570258503734,79.39246372443229,79.40981291204216,79.44926122448744,79.47204402919517,79.46335043379898,79.47461787628293,79.70407136620103,76.78138460280023,68.31937429326315,54.102507143641965,0.7273894622610814,0.6770934651061903,0.7075986216377205,0.7066054043399168,0.7073880830209504,0.7068223765781807,0.7175314776051073,0.694483955869411],"bobot":[17.0559302856553,-0.5338958832490405,1.8621511826433839,11.240977700533515,-1.5078852594917207,8.936192947091314,0.9862539185544958,14.838570724325875,6.804465798122588,-0.8060400507713866,-8.3062849879398,0.04195544909173861,-0.0032953664463048656,-0.8583635146186597,0.4040313006174682,-1.1311507298257062,1.205337961205067,2.6996088580407016,6.145366594741009,1.7204223422165972,-5.869101053316681,1.2893499969583186,-5.632641250254643,0.8594541863578212,1.3311667281180044,1.5934002377162366,-2.80794471239893,5.581939754596945,4.633970417773186],"contoh":[{"kode":"A","judul":"Semua fitur terisi","stasiun":"Tiantan","waktu":"2013-11-14 10:00:00","target":157.0,"mentah":[21.0,63.0,16.0,27.0,400.0,49.6944,11.8,1015.3,-10.5,0.0,4.8,16.0,16.0,13.0,52.0,239.0,122.0,50.0,18.833333333333332,149.83333333333334,95.05555555555556,-0.38268343236508956,0.9238795325112868,0.49999999999999994,-0.8660254037844387,0.43388373911755823,-0.900968867902419,-0.5000000000000004,0.8660254037844384],"isi":[21.0,63.0,16.0,27.0,400.0,49.6944,11.8,1015.3,-10.5,0.0,4.8,16.0,16.0,13.0,52.0,239.0,122.0,50.0,18.833333333333332,149.83333333333334,95.05555555555556,-0.38268343236508956,0.9238795325112868,0.49999999999999994,-0.8660254037844387,0.43388373911755823,-0.900968867902419,-0.5000000000000004,0.8660254037844384],"z":[-0.7495927328940578,-0.4938954097008163,-0.0781648169486428,-0.7450031232454488,-0.7596773787997024,-0.13376563562655647,-0.14068557622966932,0.45422997072229404,-0.9167377179463654,-0.07535424077538777,2.40297476387527,-0.8127407547301903,-0.8125871257686551,-0.850098299268451,-0.3593432829038255,1.9945054079302031,0.5215359142638126,-0.3837506774413798,-0.8062349792767535,1.0094213771615572,0.2584350671528678,-0.5926890760215665,1.2265101850273137,0.7042886875217786,-1.230152074267921,0.6161126332790009,-1.2737396326555166,-0.7648134912658606,1.277933528074893],"prediksi":31.234403828219477,"kosong":[]},{"kode":"B","judul":"Ada fitur kosong","stasiun":"Tiantan","waktu":"2014-01-26 15:00:00","target":134.0,"mentah":[null,null,53.0,29.0,700.0,66.0,3.1,1020.3,-9.9,0.0,2.0,null,32.0,22.0,47.0,25.0,12.0,66.0,33.5,26.833333333333332,89.65151515151516,1.2246467991473532e-16,-1.0,-0.7071067811865471,-0.7071067811865479,-0.7818314824680299,0.6234898018587334,0.49999999999999994,0.8660254037844387],"isi":[57.0,87.0,53.0,29.0,700.0,66.0,3.1,1020.3,-9.9,0.0,2.0,57.0,32.0,22.0,47.0,25.0,12.0,66.0,33.5,26.833333333333332,89.65151515151516,1.2246467991473532e-16,-1.0,-0.7071067811865471,-0.7071067811865479,-0.7818314824680299,0.6234898018587334,0.49999999999999994,0.8660254037844387],"z":[-0.29625021181836303,-0.2312252622377257,1.4957739883034573,-0.6864948681149926,-0.4873352973906301,0.1593123520657376,-0.9158196142862809,0.9383820404785344,-0.872975554571685,-0.07535424077538777,0.2083714946462846,-0.2963189424243122,-0.6111006921244616,-0.7368184542291109,-0.42225848863533005,-0.6985599968350248,-0.862553785560042,-0.1830081090161376,-0.6152164564598078,-0.7909463995106717,0.15854985500007987,-0.06658380199749296,-1.6148693757834822,-1.001631511125198,-1.005247733568254,-1.1024846272145474,0.8830379684459873,0.6288535898462928,1.2779335280748936],"prediksi":84.55154478446404,"kosong":["PM2.5","PM10","PM2.5_lag1"]}]}/*DN5END*/;
 let MODE=1;
-const gOf=c=>c.indexOf('_lag')>0?1:c.indexOf('_rata')>0?2:c.indexOf('angin_')===0?3:/^(jam|hari|bulan)_/.test(c)?4:0;
-const sn=c=>c.replace('PM2.5_lag','lag').replace('PM2.5_rata','rata').replace('angin_','angin ').replace('jam_','jam ').replace('hari_','hari ').replace('bulan_','bln ');
 const NV=(function(){
-  const K=DN.kolom, n=K.length, W=DN.bobot, B0=DN.intersep;
-  const GN=['KONDISI JAM t · 11','RIWAYAT PM2.5 (LAG) · 7','RATA-RATA BERGULIR · 3','ARAH ANGIN · 2','KALENDER · 6'];
-  const GCOL=['#7db4ff','#c4dcff','#f1f2f6','#80849a','#80849a'];
-  const st={ex:0,on:K.map(()=>true),ord:'s',hv:-1};
+  const K=DN.kolom, W=DN.bobot, B0=DN.intersep, I=c=>K.indexOf(c);
+  const NS=c=>c.replace('PM2.5_lag','lag').replace('PM2.5_rata','rata').replace('angin_','angin ').replace('jam_','jam ').replace('hari_','hari ').replace('bulan_','bln ');
+  const G=[
+    {id:'pol',nama:'Polutan jam t',idx:['PM2.5','PM10','SO2','NO2','CO','O3'].map(I)},
+    {id:'cua',nama:'Cuaca jam t',idx:['TEMP','PRES','DEWP','RAIN','WSPM','angin_sin','angin_cos'].map(I)},
+    {id:'riw',nama:'Riwayat PM2.5',idx:['PM2.5_lag1','PM2.5_lag2','PM2.5_lag3','PM2.5_lag6','PM2.5_lag12','PM2.5_lag24','PM2.5_lag48','PM2.5_rata6j','PM2.5_rata24j','PM2.5_rata72j'].map(I)},
+    {id:'wkt',nama:'Waktu',idx:['jam_sin','jam_cos','hari_sin','hari_cos','bulan_sin','bulan_cos'].map(I)}];
+  const LH=[138,118,146,118], GAP=10, TOP=76;
+  G.forEach((g,k)=>{ g.h=LH[k]; g.y=TOP+LH.slice(0,k).reduce((a,b)=>a+b+GAP,0); });
+  const st={ex:0,on:K.map(()=>true),open:-1};
   const fn=(v,d)=>{ let t=v.toFixed(d); if(parseFloat(t)===0) t=(0).toFixed(d); return t.replace('.',',').replace('-','−'); };
   const sg=(v,d)=>{ const t=fn(Math.abs(v),d); return parseFloat(Math.abs(v).toFixed(d))===0?t:(v>=0?'+':'−')+t; };
   const fr=(c,v)=>/sin|cos/.test(c)?fn(v,3):(Number.isInteger(v)?String(v):fn(v,1));
-  const fb=v=>Math.abs(v)<.1?fn(v,3):fn(v,2);
   const ex=()=>DN.contoh[st.ex];
-  const zEff=i=>st.on[i]?ex().z[i]:0;
-  const kont=i=>W[i]*zEff(i);
-  const predAll=()=>B0+K.reduce((a,_,i)=>a+kont(i),0);
-  const rank=()=>K.map((_,i)=>i).sort((a,b)=>st.ord==='s'?Math.abs(W[b]*ex().z[b])-Math.abs(W[a]*ex().z[a]):Math.abs(W[b])-Math.abs(W[a]));
-  const maxAbs=()=>Math.max.apply(null,K.map((_,i)=>Math.abs(W[i]*ex().z[i])));
-  const $r=$('#nv-rows');
-  // baris
-  const rows=[]; let gi=-1;
-  K.forEach((c,i)=>{
-    const g=gOf(c);
-    if(g!==gi){ gi=g; const h=document.createElement('div'); h.className='nvg'; h.innerHTML=GN[g]+' <u>klik</u>'; h.title='Klik untuk menyalakan atau mematikan seluruh kelompok ini';
-      h.addEventListener('click',e=>{ e.stopPropagation(); const idx=K.map((q,j)=>j).filter(j=>gOf(K[j])===g), all=idx.every(j=>st.on[j]); idx.forEach(j=>st.on[j]=!all); draw(); }); $r.appendChild(h); }
-    const r=document.createElement('div'); r.className='nvr'; r.setAttribute('role','checkbox'); r.tabIndex=0; r.style.setProperty('--gc',GCOL[g]);
-    r.innerHTML='<div class="k"><i></i></div><div class="nm">'+sn(c)+'</div><div class="a"></div><div></div><div class="b"></div><div class="c"></div><div></div><div class="d"></div><div class="e"><div class="bar"><i></i></div><div class="v"></div></div>';
-    r.addEventListener('click',()=>{ st.on[i]=!st.on[i]; draw(); });
-    r.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); st.on[i]=!st.on[i]; draw(); } });
-    r.addEventListener('mouseenter',()=>{ st.hv=i; det(); $$('.nvr').forEach(x=>x.classList.remove('hv')); r.classList.add('hv'); });
-    r.addEventListener('focus',()=>{ st.hv=i; det(); });
-    $r.appendChild(r); rows.push(r);
-  });
-  $r.addEventListener('mouseleave',()=>{ st.hv=-1; $$('.nvr').forEach(x=>x.classList.remove('hv')); det(); });
-  function det(){
-    const e=ex(); let i=st.hv;
-    if(i<0){ let m=0; K.forEach((_,j)=>{ if(st.on[j]&&Math.abs(kont(j))>Math.abs(kont(m))||!st.on[m]&&st.on[j]) m=j; }); i=m; }
-    const c=K[i], miss=e.mentah[i]===null, x=e.isi[i];
-    let t='<b>'+c+'</b> ('+(st.on[i]?'aktif':'dimatikan')+')<br>';
-    t+= miss? '<span class="am">kosong, diisi median data latih '+fr(c,x)+'</span><br>' : 'nilai mentah '+fr(c,x)+'<br>';
-    t+='z = ('+fr(c,x)+' − '+fn(DN.rata[i],3)+') ÷ '+fn(DN.skala[i],3)+' = <b>'+fn(e.z[i],2)+'</b><br>';
-    t+= st.on[i]? 'kontribusi = '+fn(e.z[i],2)+' × '+fb(W[i])+' = <b>'+sg(W[i]*e.z[i],2)+'</b> µg/m³' : 'dimatikan: z dianggap 0, kontribusi <b>0,00</b>';
-    $('#nv-det').innerHTML=t;
+  const kont=i=>st.on[i]?W[i]*ex().z[i]:0;
+  const gk=g=>g.idx.reduce((a,i)=>a+kont(i),0);
+  const gkAll=g=>g.idx.reduce((a,i)=>a+W[i]*ex().z[i],0);
+  const pred=()=>B0+G.reduce((a,g)=>a+gk(g),0);
+  const rank=()=>K.map((_,i)=>i).sort((a,b)=>Math.abs(W[b]*ex().z[b])-Math.abs(W[a]*ex().z[a]));
+  const gstate=g=>{ const n=g.idx.filter(i=>st.on[i]).length; return n===g.idx.length?'on':(n===0?'off':'part'); };
+  const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const ARR='<svg viewBox="0 0 24 24" class="nvarr" style="position:static"><path d="M2 12H20M14 6l6 6-6 6"/></svg>';
+  function lanes(){
+    const e=ex(), M=Math.max.apply(null,G.map(g=>Math.abs(gkAll(g))))||1;
+    return G.map((g,k)=>{
+      const s=gstate(g), c=gk(g), kos=g.idx.filter(i=>e.mentah[i]===null), act=g.idx.filter(i=>st.on[i]);
+      const zs=act.map(i=>e.z[i]);
+      const chips=g.idx.map(i=>{ const q=e.mentah[i]===null; return '<i class="'+(q?'q ':'')+(st.on[i]?'':'x')+'">'+NS(K[i])+'<b>'+(q?'?':fr(K[i],e.mentah[i]))+'</b></i>'; }).join('');
+      const w=Math.min(1,Math.abs(c)/M)*50;
+      const pra=(kos.length?'<div class="l">Nilai kosong</div><div class="v am">'+kos.length+' diisi median<br><small>'+kos.map(i=>NS(K[i])+' → '+fr(K[i],e.isi[i])).join(', ')+'</small></div>':'<div class="l">Nilai kosong</div><div class="v">tidak ada</div>')+
+        '<div class="l">Standarisasi (z)</div><div class="v">'+(zs.length?fn(Math.min.apply(null,zs),2)+' sampai '+fn(Math.max.apply(null,zs),2):'<small>kelompok dimatikan</small>')+'</div>';
+      return '<div class="nvln '+s+'" style="top:'+g.y+'px;height:'+g.h+'px">'+
+        '<div class="nvcard" role="checkbox" tabindex="0" aria-checked="'+(s==='on'?'true':s==='off'?'false':'mixed')+'" data-g="'+k+'"><span class="nvsw"></span><h4>'+g.nama+'</h4><span class="n">'+g.idx.length+' fitur</span><div class="nvchips">'+chips+'</div></div>'+
+        '<button class="nvdetbtn" data-d="'+k+'" style="left:'+(520-12-92)+'px;right:auto">rincian</button>'+
+        '<div class="nvmid" style="left:520px">'+ARR+'</div>'+
+        '<div class="nvpra">'+pra+'</div>'+
+        '<div class="nvmid" style="left:860px">'+ARR+'</div>'+
+        '<div class="nvrid"><div class="l">Jumlah bobot × z</div><div class="val">'+(s==='off'?'0,00':sg(c,2))+'<small>µg/m³</small></div><div class="nvbar"><i class="'+(c>=0?'p':'n')+'" style="width:'+(s==='off'?0:w)+'%"></i></div></div>'+
+        '<div class="nvmid" style="left:1260px">'+ARR+'</div></div>';
+    }).join('');
   }
-  function chart(){
-    const e=ex(), R=rank(), pts=[B0]; R.forEach((i,k)=>pts.push(pts[k]+W[i]*e.z[i]));
-    const cnt=st.on.filter(Boolean).length, now=predAll();
-    const all=pts.concat([e.target,now]), lo=Math.min.apply(null,all), hi=Math.max.apply(null,all), pad=(hi-lo)*.08+1;
-    const X0=40,X1=538,Y0=10,Y1=118, sx=k=>X0+k/n*(X1-X0), sy=v=>Y1-(v-(lo-pad))/((hi+pad)-(lo-pad))*(Y1-Y0);
-    let h='';
-    [lo,hi].forEach(v=>{ h+='<line x1="'+X0+'" x2="'+X1+'" y1="'+sy(v)+'" y2="'+sy(v)+'" stroke="rgba(255,255,255,.07)"/><text x="'+(X0-6)+'" y="'+(sy(v)+4)+'" text-anchor="end">'+fn(v,0)+'</text>'; });
-    h+='<line x1="'+X0+'" x2="'+X1+'" y1="'+Y1+'" y2="'+Y1+'" stroke="rgba(255,255,255,.25)"/>';
-    [0,10,20,29].forEach(k=>{ h+='<text x="'+sx(k)+'" y="'+(Y1+16)+'" text-anchor="middle">'+k+'</text>'; });
-    h+='<text x="'+X1+'" y="'+(Y1+28)+'" text-anchor="end">jumlah fitur aktif ('+(st.ord==='s'?'urut pengaruh di contoh ini':'urut bobot terbesar')+')</text>';
-    h+='<line x1="'+X0+'" x2="'+X1+'" y1="'+sy(e.target)+'" y2="'+sy(e.target)+'" stroke="#ffc266" stroke-width="1.5" stroke-dasharray="5 4"/><text x="'+(X0+4)+'" y="'+(sy(e.target)-5)+'" style="fill:#ffc266">kenyataan '+fn(e.target,0)+'</text>';
-    h+='<polyline fill="none" stroke="#7db4ff" stroke-width="2.2" stroke-linejoin="round" points="'+pts.map((v,k)=>sx(k)+','+sy(v)).join(' ')+'"/>';
-    h+='<circle cx="'+sx(cnt)+'" cy="'+sy(now)+'" r="6" fill="#050507" stroke="#c4dcff" stroke-width="2.5"/>';
-    $('#nv-chart').innerHTML=h;
+  function outcard(){
+    const e=ex(), p=pred(), sum=p-B0, naive=e.mentah[I('PM2.5')], mx=Math.max(e.target,p,naive||0,1);
+    const bw=(v,c)=>'<div class="t"><i style="width:'+Math.max(0,Math.min(100,v/mx*100))+'%;background:'+c+'"></i></div>';
+    return '<div class="l">04 Output</div><h4>Ramalan PM2.5 jam t+24</h4>'+
+      '<div class="nvbig">'+fn(p,1)+'</div><div class="nvu">µg/m³</div>'+
+      '<div class="fm">intersep <b>'+fn(B0,2)+'</b><br>'+(sum>=0?'+':'−')+' kelompok aktif <b>'+fn(Math.abs(sum),2)+'</b><br>= <b>'+fn(p,2)+'</b></div>'+
+      '<div class="ref"><span>ramalan</span>'+bw(Math.max(p,0),'#c4dcff')+'<span class="vv">'+fn(p,0)+'</span>'+
+      '<span>kenyataan</span>'+bw(e.target,'#ffc266')+'<span class="vv">'+fn(e.target,0)+'</span>'+
+      (naive===null?'<span><em>naive</em></span><span class="na">tidak bisa: PM2.5 jam t kosong</span>':'<span><em>naive</em></span>'+bw(naive,'#80849a')+'<span class="vv">'+fn(naive,0)+'</span>')+'</div><div class="fm" style="font-size:15px;color:var(--mute);margin-top:22px">Model: Ridge, <em>alpha</em> 1000, 29 fitur, dilatih pada '+DN.n_latih.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' baris data latih (9 stasiun).</div>';
+  }
+  function drawer(){
+    const dr=$('#nv-dr'); if(st.open<0){ dr.classList.remove('show'); dr.innerHTML=''; return; }
+    const g=G[st.open], e=ex(), M=Math.max.apply(null,g.idx.map(i=>Math.abs(W[i]*e.z[i])))||1;
+    let h='<h3>'+g.nama+'</h3><span class="sub">'+g.idx.length+' fitur · klik baris untuk menyalakan atau mematikan</span><button class="nvbtn cl" data-cl="1">Tutup</button>'+
+      '<div class="nvt h"><div></div><div>fitur</div><div class="num">mentah</div><div class="num">isi median</div><div class="num">z</div><div class="num">bobot</div><div>bobot × z (µg/m³)</div></div>';
+    g.idx.forEach(i=>{ const c=K[i], q=e.mentah[i]===null, k=kont(i), w=Math.min(1,Math.abs(W[i]*e.z[i])/M)*50;
+      h+='<div class="nvt r'+(st.on[i]?'':' x')+'" data-f="'+i+'" role="checkbox" aria-checked="'+st.on[i]+'" tabindex="0"><div><div class="ck"></div></div><div class="nm">'+NS(c)+'</div><div class="num'+(q?' q':'')+'">'+(q?'?':fr(c,e.mentah[i]))+'</div><div class="num'+(q?' q':'')+'">'+fr(c,e.isi[i])+'</div><div class="num">'+(st.on[i]?fn(e.z[i],2):'0,00')+'</div><div class="num">'+(Math.abs(W[i])<.1?fn(W[i],3):fn(W[i],2))+'</div>'+
+        '<div class="kv"><div class="bw"><i class="'+(k>=0?'p':'n')+'" style="width:'+(st.on[i]?w:0)+'%"></i></div><span>'+(st.on[i]?sg(k,2):'0,00')+'</span></div></div>'; });
+    h+='<div class="rm">Cara hitung: <b>z</b> = (nilai − rata-rata data latih) ÷ simpangan baku. Kontribusi = <b>z</b> × bobot Ridge. Jumlah kelompok ini: <b>'+sg(gk(g),2)+'</b> µg/m³. Nilai kosong diisi median data latih (kuning).</div>';
+    dr.innerHTML=h; dr.classList.add('show');
   }
   function draw(){
-    const e=ex(), M=maxAbs(), cnt=st.on.filter(Boolean).length, pr=predAll();
-    $('#nv-cap').innerHTML='<b>'+e.stasiun+'</b> · '+e.waktu.slice(8,10)+' '+['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][+e.waktu.slice(5,7)-1]+' '+e.waktu.slice(0,4)+', '+e.waktu.slice(11,13)+'.00 · contoh '+e.kode+' ('+e.judul.toLowerCase()+') · baris nyata dari data latih';
-    K.forEach((c,i)=>{ const r=rows[i], on=st.on[i], miss=e.mentah[i]===null;
-      r.setAttribute('aria-checked',on?'true':'false'); r.setAttribute('aria-label',c);
-      const [a,,b,zz,,d,ee]=[...r.children].slice(2);
-      a.className='a'+(miss?' q':''); a.textContent=miss?'?':fr(c,e.mentah[i]);
-      b.className='b'+(miss?' fill':''); b.textContent=fr(c,e.isi[i]);
-      zz.className='c'; zz.textContent=on?fn(e.z[i],2):'0,00';
-      d.className='d'; d.textContent=fb(W[i]);
-      const k=kont(i), bar=ee.firstChild.firstChild, w=Math.min(1,Math.abs(k)/M)*131;
-      bar.className=k>=0?'p':'n'; bar.style.width=(on?w:0)+'px';
-      ee.lastChild.textContent=on?sg(k,2):'0,00';
-    });
-    const sl=$('#nv-sl'); sl.value=cnt; $('#nv-n').textContent=cnt;
-    $('#nv-pred').textContent=fn(pr,2);
-    const sum=pr-B0;
-    $('#nv-form').innerHTML='intersep <b>'+fn(B0,2)+'</b> '+(sum>=0?'+':'−')+' jumlah kontribusi <b>'+fn(Math.abs(sum),2)+'</b> = <b>'+fn(pr,2)+'</b>';
-    const naive=e.mentah[K.indexOf('PM2.5')], mx=Math.max(e.target,pr,naive||0,1);
-    const bw=v=>'<div class="t"><i style="width:'+Math.max(0,Math.min(100,v/mx*100))+'%;background:'+'%C'+'"></i></div>';
-    $('#nv-ref').innerHTML=
-      '<span>prediksi</span>'+bw(Math.max(pr,0)).replace('%C','#c4dcff')+'<span class="vv">'+fn(pr,1)+'</span>'+
-      '<span>kenyataan</span>'+bw(e.target).replace('%C','#ffc266')+'<span class="vv">'+fn(e.target,0)+'</span>'+
-      (naive===null||naive===undefined?'<span><em>naive</em></span><span class="na">tidak bisa: PM2.5 jam t kosong</span>':'<span><em>naive</em></span>'+bw(naive).replace('%C','#80849a')+'<span class="vv">'+fn(naive,0)+'</span>');
+    const ae=document.activeElement, keep=ae&&ae.dataset&&(ae.dataset.g!==undefined?'g'+ae.dataset.g:ae.dataset.d!==undefined?'d'+ae.dataset.d:ae.dataset.f!==undefined?'f'+ae.dataset.f:null);
+    const e=ex(), cnt=st.on.filter(Boolean).length;
+    $('#nv-cap').innerHTML='<b>'+e.stasiun+'</b> · '+e.waktu.slice(8,10)+' '+MON[+e.waktu.slice(5,7)-1]+' '+e.waktu.slice(0,4)+', '+e.waktu.slice(11,13)+'.00 · contoh '+e.kode+' ('+e.judul.toLowerCase()+') · baris nyata dari data latih (pembagian: 9 stasiun latih, 80% awal waktu)';
+    $('#nv-lanes').innerHTML=lanes(); $('#nv-out').innerHTML=outcard();
+    $('#nv-sl').value=cnt; $('#nv-n').textContent=cnt;
     $$('#nv [data-x]').forEach(b=>b.classList.toggle('on',+b.dataset.x===st.ex));
-    $$('#nv [data-o]').forEach(b=>b.classList.toggle('on',b.dataset.o===st.ord));
-    $('#nv-foot').innerHTML='<b style="color:var(--body);font-weight:500">Fitur dimatikan</b> berarti z dianggap 0 (rata-rata data latih) dan bobot tidak dilatih ulang. Contoh berasal dari data latih, jadi model sudah pernah melihatnya: ini memperagakan cara hitung, bukan mengukur kinerja (ukuran kinerja: RMSE di langkah Output).';
-    chart(); det();
+    $('#nv-foot').innerHTML='<b>Dimatikan</b> berarti z dianggap 0 tanpa melatih ulang model. Contoh dari data latih, jadi hanya memperagakan cara hitung, bukan mengukur kinerja.';
+    drawer();
+    if(keep){ const sel=keep[0]==='g'?'.nvcard[data-g="'+keep.slice(1)+'"]':keep[0]==='d'?'.nvdetbtn[data-d="'+keep.slice(1)+'"]':'.nvt.r[data-f="'+keep.slice(1)+'"]'; const el=$(sel); if(el) el.focus({preventScroll:true}); }
   }
-  function setN(v){ const R=rank(); st.on=K.map(()=>false); R.slice(0,v).forEach(i=>st.on[i]=true); draw(); }
-  $('#nv-sl').addEventListener('input',e=>setN(+e.target.value));
-  $$('#nv [data-o]').forEach(b=>b.addEventListener('click',()=>{ const c=st.on.filter(Boolean).length; st.ord=b.dataset.o; setN(c); }));
+  const toggleG=k=>{ const g=G[k], all=g.idx.every(i=>st.on[i]); g.idx.forEach(i=>st.on[i]=!all); draw(); };
+  $('#nv').addEventListener('click',ev=>{
+    const t=ev.target;
+    const d=t.closest('[data-d]'); if(d){ st.open=+d.dataset.d; draw(); return; }
+    if(t.closest('[data-cl]')){ st.open=-1; draw(); return; }
+    const f=t.closest('[data-f]'); if(f){ st.on[+f.dataset.f]=!st.on[+f.dataset.f]; draw(); return; }
+    const g=t.closest('[data-g]'); if(g){ toggleG(+g.dataset.g); return; }
+  });
+  $('#nv').addEventListener('keydown',ev=>{
+    if(ev.key==='Escape'&&st.open>=0){ ev.stopPropagation(); st.open=-1; draw(); return; }
+    if(ev.key!==' '&&ev.key!=='Enter') return;
+    const t=ev.target, f=t.closest&&t.closest('[data-f]'), g=t.closest&&t.closest('[data-g]');
+    if(f){ ev.preventDefault(); ev.stopPropagation(); st.on[+f.dataset.f]=!st.on[+f.dataset.f]; draw(); }
+    else if(g){ ev.preventDefault(); ev.stopPropagation(); toggleG(+g.dataset.g); }
+    else ev.stopPropagation();   // tombol dan penggeser memakai Spasi dan Enter sendiri, jangan pindah slide
+  });
+  $('#nv-sl').addEventListener('input',ev=>{ const n=+ev.target.value, R=rank(); st.on=K.map(()=>false); R.slice(0,n).forEach(i=>st.on[i]=true); draw(); });
   $$('#nv [data-x]').forEach(b=>b.addEventListener('click',()=>{ st.ex=+b.dataset.x; draw(); }));
   $('#nv-all').addEventListener('click',()=>{ st.on=K.map(()=>true); draw(); });
   $('#nv-none').addEventListener('click',()=>{ st.on=K.map(()=>false); draw(); });
   draw();
-  return {reset(){ st.ex=0; st.ord='s'; st.on=K.map(()=>true); st.hv=-1; draw(); }, state:st, pred:predAll, draw};
+  return {reset(){ st.ex=0; st.on=K.map(()=>true); st.open=-1; draw(); }, state:st, pred, draw, groups:G};
 })();
 function setMode(m){
   MODE=m; document.body.classList.toggle('m2',m===2);
@@ -467,7 +469,6 @@ function setMode(m){
   render();
 }
 $$('#modesw button').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); setMode(+b.dataset.m); b.blur(); }));
-
 
 /* ═════════ Progres bawah ═════════ */
 const LAST = STEPS.length-1;
