@@ -7,7 +7,7 @@ Angka tidak berubah dari gambar asli di Hasil/Gambar/:
                                           28.027 jam, lalu dicocokkan dengan keluaran sel 32 notebook (assert)
   docx_03  = t6_02_learning_curve       : dihitung dari Hasil/Tabel/gb_tabel_learning_curve_per_fold.csv
                                           (Ridge dan random forest, 5 fold x 5 fraksi), acuan naive dari t4_tabel_baseline.csv
-  docx_04  = t7_03_rmse_menurut_rentang : RMSE dan jumlah baris dari keluaran sel 74 notebook utama (1 desimal).
+  docx_04  = t7_03_rmse_menurut_rentang : RMSE dan jumlah baris dari keluaran sel 73 notebook utama (1 desimal).
                                           Berkas prediksi uji tidak dibuka lagi.
 Pemakaian: docx_gambar.py <repo_dir> <out_dir> [dpi]
 """
