@@ -4,7 +4,7 @@
 
 **Nama:** Muhammad Alif Qadri | **NIM:** D082261018 | **Program:** Magister Teknik Informatika, Universitas Hasanuddin | **Mata kuliah:** Pembelajaran Mesin
 
-> **Status berkas:** draf bertahap. Bagian 1 (Abstrak), 2 (Pendahuluan), dan 3 (Tinjauan pustaka) sudah ditulis. Bagian 4 sampai 9 baru kerangka judul dan ditandai belum diisi. Bagian 10 (Daftar pustaka) sudah memuat rujukan yang dikutip dan diletakkan paling akhir atas permintaan penulis.
+> **Status berkas:** draf bertahap. Bagian 1 (Abstrak), 2 (Pendahuluan), 3 (Tinjauan pustaka), dan 4 (Data dan metodologi) sudah ditulis. Bagian 5 sampai 9 baru kerangka judul dan ditandai belum diisi. Bagian 10 (Daftar pustaka) sudah memuat rujukan yang dikutip dan diletakkan paling akhir atas permintaan penulis.
 
 ## 1. Abstrak
 
@@ -36,7 +36,122 @@ Di antara penelitian tersebut, belum ada yang pada horizon 24 jam sekaligus mema
 
 ## 4. Data dan metodologi
 
-*[Belum diisi]*
+### 4.1 Dataset
+
+Penelitian ini memakai *dataset* Beijing Multi-Site Air Quality dari UCI Machine Learning Repository [12]. Isinya data per jam dari 12 stasiun pemantau di Beijing, dari 1 Maret 2013 pukul 00.00 sampai 28 Februari 2017 pukul 23.00. Setiap stasiun memiliki 35.064 baris tanpa jam yang terlewat dan tanpa duplikat waktu, sehingga totalnya 420.768 baris dengan 18 kolom. Target penelitian adalah PM2.5, dan sebelas kolom lain berupa polutan serta cuaca (Tabel 1). Nilai yang kosong ditulis `NA` pada berkas asli.
+
+**Tabel 1.** Kolom pada *dataset* dan persentase nilai hilang pada data latih 9 stasiun. Sumber: `Data/Data Mentah/README.md` dan `Hasil/Tabel/t2_tabel_nilai_hilang.csv`.
+
+| Kolom | Arti | Satuan | Nilai hilang (%) |
+|---|---|---|---|
+| `PM2.5` | Partikel halus, **target** | µg/m³ | 2,16 |
+| `PM10` | Partikel kasar | µg/m³ | 1,58 |
+| `SO2`, `NO2`, `O3` | Gas polutan | µg/m³ | 2,12; 2,80; 2,88 |
+| `CO` | Karbon monoksida | µg/m³ | 5,22 |
+| `TEMP` | Suhu udara | °C | 0,04 |
+| `PRES` | Tekanan udara | hPa | 0,04 |
+| `DEWP` | Suhu titik embun | °C | 0,04 |
+| `RAIN` | Curah hujan | mm | 0,04 |
+| `WSPM` | Kecepatan angin | m/s | 0,04 |
+| `wd` | Arah angin (16 arah mata angin) | - | 0,16 |
+| `year`, `month`, `day`, `hour`, `station`, `No` | Waktu, nama stasiun, dan nomor baris | - | tidak ada |
+
+Sebaran PM2.5 pada data latih miring ke kanan (Gambar 1). Mediannya 57 dan rata-ratanya 81,1, dengan *skewness* 1,95. Artinya, sebagian kecil jam bernilai sangat tinggi, dan galat pada jam seperti itu akan mendominasi RMSE. Pada data latih terdapat 531 jam-stasiun di atas 500 µg/m³ dan satu bernilai tepat 999. Nilai ekstrem itu tetap dipakai karena lonjakan tersebut terjadi serempak di banyak stasiun: pada 17 jam dengan PM2.5 di atas 700 di suatu stasiun, median 7 dari 9 stasiun ikut di atas 300.
+
+![Sebaran PM2.5 per jam pada data latih 9 stasiun, dengan median 57 dan rata-rata 81](../Hasil/Gambar/t2_04_sebaran_pm25.png)
+
+**Gambar 1.** Sebaran PM2.5 per jam pada data latih 9 stasiun.
+
+PM2.5 kosong pada 2,16% jam data latih, tersebar dalam 1.730 rentang kosong berturut-turut (Gambar 2). Median rentang itu 1 jam dan yang terpanjang 343 jam. Rentang sampai 3 jam mencakup 87% dari seluruh rentang, tetapi hanya 39% dari jam yang hilang, sedangkan 22 rentang lebih panjang dari 24 jam.
+
+![Jumlah kejadian PM2.5 kosong berturut-turut menurut lamanya](../Hasil/Gambar/t2_06_lama_nilai_hilang.png)
+
+**Gambar 2.** Lama PM2.5 kosong berturut-turut pada data latih 9 stasiun.
+
+### 4.2 Pembagian data dan stasiun uji
+
+Data dibagi menurut waktu dan menurut stasiun, dengan aturan yang ditetapkan sebelum data uji dibuka. Secara waktu, satu stempel waktu batas berlaku untuk semua stasiun: 80% jam awal menjadi periode latih, dan 20% jam akhir (mulai 12 Mei 2016 pukul 19.00, sekitar 9,5 bulan) menjadi periode uji. Secara stasiun, 9 dari 12 stasiun dipakai untuk melatih model dan 3 stasiun lain hanya muncul pada pengujian. Tiga stasiun itu, yaitu Dingling, Wanliu, dan Shunyi, menguji kemampuan model pada lokasi yang belum pernah dilihatnya. Data 80% awal ketiga stasiun itu sengaja tidak dipakai agar model belum mengenal stasiun tersebut sebelum diuji.
+
+Pembagian murni per stasiun pada seluruh periode tidak dipilih karena jam yang sama akan muncul di data latih dan data uji, dan korelasi PM2.5 antarstasiun pada jam yang sama bernilai median 0,88. Dengan korelasi setinggi itu, informasi dapat bocor lewat waktu. Besar kebocorannya belum diukur.
+
+Stasiun uji dipilih dengan aturan yang ditetapkan sebelum data uji dibuka. Setiap stasiun diurutkan menurut jarak Wasserstein terhadap gabungan 11 stasiun lain, yaitu ukuran seberapa jauh sebaran nilai PM2.5 kedua kelompok (dalam µg/m³, makin besar makin berbeda), dan hanya data sebelum batas waktu yang dipakai. Stasiun urutan ke-1, ke-6, dan ke-12 menjadi stasiun uji: Dingling (14,4, paling berbeda), Wanliu (5,0, sedang), dan Shunyi (0,9, paling mirip) (Gambar 3).
+
+![Jarak Wasserstein PM2.5 tiap stasiun terhadap 11 stasiun lain, dengan tiga stasiun uji diberi warna](../Hasil/Gambar/t2_03_jarak_stasiun_uji.png)
+
+**Gambar 3.** Jarak Wasserstein PM2.5 tiap stasiun terhadap 11 stasiun lain. Warna oranye menandai stasiun uji.
+
+**Tabel 2.** Pembagian baris menurut stasiun dan periode (baris data mentah, total 420.768). Sumber: `Hasil/Gambar/t2_02_pembagian_data.png` dan *notebook* utama.
+
+| | 80% waktu awal | 20% waktu akhir |
+|---|---|---|
+| 9 stasiun latih | Latih: 252.459 baris (60%) | Uji: 63.117 baris (15%) |
+| 3 stasiun uji | Tidak dipakai: 84.153 baris (20%) | Uji: 21.039 baris (5%) |
+
+Setelah baris yang targetnya kosong atau jatuh di periode uji dibuang, tersisa 246.798 baris latih. Baris uji yang disimpan berjumlah 82.151, terdiri atas 61.686 dari stasiun latih dan 20.465 dari stasiun uji.
+
+![Diagram pembagian data menjadi latih, uji, dan tidak dipakai](../Hasil/Gambar/t2_02_pembagian_data.png)
+
+**Gambar 4.** Pembagian data menurut stasiun dan periode. Luas kotak sebanding dengan jumlah baris, dan nilai PM2.5 data uji tidak dibuka.
+
+### 4.3 Praproses dan rekayasa fitur
+
+Praproses berjalan dalam lima langkah (Gambar 5). Eksplorasi data itu hanya memakai data latih 9 stasiun, sedangkan data uji disisihkan lebih dulu dan tidak dibuka.
+
+![Alur praproses dari data mentah sampai tabel latih dan uji](../Hasil/Gambar/t2_07_alur_praproses.png)
+
+**Gambar 5.** Alur praproses.
+
+Target adalah PM2.5 pada jam t+24, dan fitur hanya dihitung dari data sampai jam t pada tiap stasiun. Penelitian ini memakai 29 fitur dalam lima kelompok (Tabel 3). *Lag* adalah nilai PM2.5 beberapa jam sebelumnya, dan *rolling mean* adalah rata-rata PM2.5 pada jendela jam terakhir. Jam, hari dalam pekan, bulan, dan arah angin diubah menjadi pasangan sinus dan kosinus agar bersifat siklik (misalnya jam 23 berdekatan dengan jam 0). Nama stasiun tidak dipakai sebagai fitur, dan pemeriksaan otomatis memastikan bahwa nilai fitur sampai suatu waktu identik, dengan atau tanpa data sesudahnya.
+
+**Tabel 3.** Daftar 29 fitur menurut kelompok. Sumber: *notebook* utama (fungsi `buat_fitur`).
+
+| Kelompok | Jumlah | Isi |
+|---|---|---|
+| Polutan dan cuaca jam t | 11 | `PM2.5`, `PM10`, `SO2`, `NO2`, `CO`, `O3`, `TEMP`, `PRES`, `DEWP`, `RAIN`, `WSPM` |
+| *Lag* PM2.5 | 7 | 1, 2, 3, 6, 12, 24, dan 48 jam sebelumnya |
+| *Rolling mean* PM2.5 | 3 | Jendela 6, 24, dan 72 jam |
+| Arah angin | 2 | Sinus dan kosinus `wd` |
+| Kalender | 6 | Sinus dan kosinus jam, hari dalam pekan, dan bulan |
+
+Nilai hilang ditangani tanpa melihat masa depan: baris yang targetnya kosong dibuang, dan fitur yang kosong diisi median data latih di dalam *pipeline* yang pengisinya dihitung ulang pada tiap *fold*. *Forward fill* dan interpolasi tidak dipakai, sebab interpolasi memakai nilai sesudah rentang kosong, dan perbandingan pengisian 0, 1, 3, 6, 12, dan 24 jam pada validasi Ridge menghasilkan RMSE rata-rata 73,16 sampai 73,23, selisih terbesar dari tanpa pengisian hanya 0,07, jauh di bawah simpangan baku antar *fold* sekitar 19,6 sampai 19,8. Fitur kemudian distandardisasi dengan `StandardScaler` yang juga hanya belajar dari data latih pada tiap *fold*.
+
+### 4.4 Skema validasi
+
+Pemilihan model dan *tuning* memakai `TimeSeriesSplit` dengan lima *fold* dan jeda (`gap`) 24 jam pada jam-jam unik data latih 9 stasiun. Memakai jam unik membuat semua stasiun pada jam yang sama berada di sisi yang sama. Pada setiap *fold*, jendela latih melebar dan selalu lebih awal daripada periode validasinya (Tabel 4, Gambar 6). Jeda 24 jam diperlukan karena target sebuah baris adalah PM2.5 24 jam sesudahnya. Tanpa jeda, target baris latih terakhir jatuh di periode validasi, padahal nilai yang sama muncul sebagai fitur *lag* di data validasi.
+
+**Tabel 4.** Periode validasi lima *fold*. Sumber: `Laporan/Ringkasan Hasil Per Tahapan.md` (Tahap 3).
+
+| *Fold* | Periode validasi | Musim dominan |
+|---|---|---|
+| 1 | 11 Sep 2013 sampai 25 Mar 2014 | dingin |
+| 2 | 25 Mar 2014 sampai 5 Okt 2014 | hangat |
+| 3 | 5 Okt 2014 sampai 18 Apr 2015 | dingin |
+| 4 | 18 Apr 2015 sampai 30 Okt 2015 | hangat |
+| 5 | 30 Okt 2015 sampai 11 Mei 2016 | dingin |
+
+![Lima fold TimeSeriesSplit dan posisi data uji pada sumbu waktu](../Hasil/Gambar/t3_01_fold_validasi.png)
+
+**Gambar 6.** Lima *fold* validasi berurutan waktu. Data uji berada sesudah semua periode validasi.
+
+Setiap *fold* diperiksa secara otomatis agar target baris latih terakhir jatuh sebelum validasi dimulai dan tidak ada jam yang dipakai bersama. Baris validasi yang PM2.5 jam t-nya kosong (3.625 dari 205.459) dibuang pada semua model agar dibandingkan pada baris yang sama dengan *naive forecast*. Kandidat dinilai dengan RMSE rata-rata lima *fold*, dan *grid* pengaturan ditulis sebelum hasilnya dilihat serta tidak diperluas sesudahnya.
+
+### 4.5 Model, metrik, dan protokol data uji
+
+Penelitian ini membandingkan tiga model (Tabel 5). *Naive forecast* menebak PM2.5 24 jam lagi sama dengan nilai sekarang, dan menjadi patokan yang harus dikalahkan. Ridge adalah regresi linear yang menjumlahkan fitur berbobot sambil menahan agar bobot tidak terlalu besar, dengan kekuatan penahan diatur oleh `alpha`. *Random forest* adalah kumpulan pohon keputusan yang dilatih pada sampel dan subset fitur acak, lalu hasilnya dirata-ratakan, sehingga dapat menangkap pola nonlinear. Ridge ditetapkan sebagai model final karena lebih sederhana, dengan aturan yang ditulis sebelum data uji dibuka. *Random forest* berperan sebagai pembanding.
+
+**Tabel 5.** Model dan pengaturannya. Praproses (median dan `StandardScaler`) sama untuk semua model berparameter. Sumber: *notebook* utama (Tahap 5 dan 6).
+
+| Model | Peran | Pengaturan yang dicoba | Terpilih |
+|---|---|---|---|
+| *Naive forecast* | Patokan | Tanpa parameter | - |
+| Ridge | Model final | `alpha` = 0,1; 1; 10; 100; 1000 | `alpha` = 1000 |
+| *Random forest* | Pembanding | `min_samples_leaf` = 10; 50; 200 dan `max_features` = 0,33; 0,6 (6 konfigurasi) | `min_samples_leaf` = 200, `max_features` = 0,33 |
+
+Pengaturan tetap pada *random forest* adalah `n_estimators` = 100, `max_depth` = `None`, `max_samples` = 0,5, `bootstrap` = `True`, dan `random_state` = 42.
+
+Metrik utama adalah RMSE (*root mean square error*), yaitu akar dari rata-rata kuadrat selisih antara nilai aktual dan prediksi, dalam µg/m³: RMSE = sqrt(rata-rata((y − ŷ)²)). RMSE dipilih karena menghukum galat besar lebih berat, dan galat besar paling merugikan ketika model memprediksi polusi rendah padahal kondisi sebenarnya tinggi. MAE (*mean absolute error*), yaitu rata-rata selisih mutlak antara nilai aktual dan prediksi, menjadi metrik pendamping. Perbaikan relatif terhadap *naive* dihitung sebagai (RMSE *naive* dikurangi RMSE model) dibagi RMSE *naive*.
+
+Data uji dibuka dengan protokol yang ketat. Konfigurasi dibekukan pada *commit* `f3b811f` sebelum data uji dibuka, lalu evaluasi final dijalankan satu kali pada 29 November 2026. Setiap pembukaan berkas uji dicatat pada `Hasil/Tabel/log_pembukaan_data_uji.csv` beserta *hash* berkas dan konfigurasinya, dan penjaga pada kode mencegah pembukaan ganda yang tidak disengaja. Penjaga itu baru teruji saat data uji dibuka. Terdapat satu pengecualian: pada 30 November 2026 berkas uji dibuka kedua kalinya untuk menghitung kepentingan fitur Ridge tanpa melatih ulang model. Pengecualian itu disetujui penulis dan tercatat pada baris kedua log. Selain itu, statistik ringkas periode uji sempat terlihat pada 7 dan 15 November 2026, tetapi tidak dipakai untuk memilih fitur, model, atau pengaturan.
 
 ## 5. Hasil
 
@@ -81,3 +196,5 @@ Di antara penelitian tersebut, belum ada yang pada horizon 24 jam sekaligus mema
 [10] D. Li, J. Liu, and Y. Zhao, "Prediction of multi-site PM2.5 concentrations in Beijing using CNN-Bi LSTM with CBAM," *Atmosphere*, vol. 13, no. 10, Art. no. 1719, 2022, doi: 10.3390/atmos13101719.
 
 [11] Y. Xie and S. P. Tummala, "Machine learning for sensor analytics: A comprehensive review and benchmark of boosting algorithms in healthcare, environmental, and energy applications," *Sensors*, vol. 25, no. 23, Art. no. 7294, 2025, doi: 10.3390/s25237294.
+
+[12] S. Chen, "Beijing Multi-Site Air Quality," UCI Machine Learning Repository, 2019, doi: 10.24432/C5RK5G.
