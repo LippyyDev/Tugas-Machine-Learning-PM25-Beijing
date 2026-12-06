@@ -118,7 +118,6 @@ html,body{width:100%;height:100%;background:#050507;overflow:hidden;font-family:
 .bx.on{opacity:1;transform:none}
 .bx .tg{display:block;font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
 .bx h3{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--text);margin-bottom:8px}
-.bx.out h3{font-size:26px}
 .bx p{font-size:21px;line-height:1.32;color:var(--body)}
 .bx p+p{margin-top:2px}
 .bx.bl{border-color:rgba(125,180,255,.55);background:rgba(125,180,255,.07)}
@@ -132,15 +131,22 @@ html,body{width:100%;height:100%;background:#050507;overflow:hidden;font-family:
 .bx .res small{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .bx .res span{display:block;font-family:var(--mono);font-size:20px;color:var(--text);margin-top:2px}
 .bx .res.a span{color:var(--amber)}
-.bx.mdl{padding:14px 18px}
-.bx .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
-.bx .hd h3{margin:0;font-size:28px}
-.bx .hd .tg{margin:0;white-space:nowrap}
-.chn{display:flex;align-items:center;gap:7px;margin-bottom:9px}
-.chn span{font-family:var(--mono);font-size:15px;color:var(--text);border:1px solid var(--line);border-radius:3px;padding:4px 8px;background:rgba(255,255,255,.04);white-space:nowrap}
-.chn b{font-weight:400;font-size:17px;color:var(--mute)}
-.bx.fin .chn span{border-color:rgba(125,180,255,.5);background:rgba(125,180,255,.09)}
-.bx.mdl p{font-size:19px;line-height:1.3;color:var(--body)}
+.bx{display:flex;flex-direction:column;padding:14px}
+.bx.mdl{padding:10px 14px 12px}
+.bx.out p,.bx.am p{font-size:19px}
+.ct{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.ct h3{margin:0;font-size:26px}
+.ct .tg{margin:0;white-space:nowrap}
+.rw,.cl{display:flex;flex:1;min-height:0}
+.rw{align-items:stretch}
+.cl{flex-direction:column;justify-content:space-between}
+.rw b,.cl b{flex:none;font-weight:400;color:var(--mute);text-align:center}
+.rw b{width:22px;align-self:center;font-size:18px}
+.cl b{height:20px;line-height:20px;font-size:16px}
+.sb{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.28;color:var(--text);border:1px solid var(--line);border-radius:4px;padding:8px 8px;background:rgba(255,255,255,.04)}
+.bx.fin .sb{border-color:rgba(125,180,255,.5);background:rgba(125,180,255,.09)}
+.sb.am{border-color:rgba(255,194,102,.55);color:var(--amber);background:rgba(255,194,102,.06)}
+.bx.out h3{font-size:28px}
 .note{position:absolute;font-family:var(--mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);opacity:.14;transition:opacity .6s ease;white-space:nowrap}
 .note.on{opacity:1}
 </style>
@@ -178,42 +184,42 @@ function clearRuns(){timers.forEach(clearTimeout);timers=[];}
    validasi 5 fold (t5_tabel_rf_vs_ridge.csv): RMSE naive 86,82, Ridge 72,83.
    uji 3 stasiun baru (t7_tabel_hasil_uji_kelompok.csv): RMSE naive 83,48, Ridge 67,88.
    29 fitur, jeda 24 jam, 9 latih dan 3 uji: keputusan desain di notebook dan slide 3 dan 4. */
-const CW=[260,280,440,250,290], CX=[96,408,740,1232,1534];
+const CX=[96,332,598,1334,1554], CW=[200,230,700,190,270];
 const COLS=['INPUT','PEMBAGIAN','MODEL','OUTPUT','EVALUASI'];
-const chain=(...t)=>'<div class="chn">'+t.map((x,i)=>(i?'<b>→</b>':'')+'<span>'+x+'</span>').join('')+'</div>';
+const sb=(t,k)=>'<div class="sb '+(k||'')+'"><span>'+t+'</span></div>';
+const rw=(...a)=>'<div class="rw">'+a.map(sb).join('<b>→</b>')+'</div>';
+const cl=(...a)=>'<div class="cl">'+a.map(x=>Array.isArray(x)?sb(x[0],x[1]):sb(x)).join('<b>↓</b>')+'</div>';
+const ct=(h,t)=>'<div class="ct"><h3>'+h+'</h3><span class="tg">'+t+'</span></div>';
 const BOXES=[
- {c:0,x:CX[0],y:420,h:260,cls:'bl',tg:'Setelah praproses',h3:'Data siap pakai',p:['29 fitur tiap jam t','polutan, cuaca, waktu','nilai hilang terisi','sudah distandarkan']},
- {c:1,x:CX[1],y:320,h:250,cls:'bl',tg:'Data latih',h3:'9 stasiun',p:['80% awal waktu','Validasi: 5 <i>fold</i> berurutan waktu, jeda 24 jam']},
- {c:1,x:CX[1],y:600,h:190,cls:'am',tg:'Data uji · disegel',h3:'20% akhir waktu',p:['Termasuk 3 stasiun baru: Dingling, Wanliu, Shunyi']},
- {c:2,x:CX[2],y:298,h:160,cls:'mdl',tg:'<i>Baseline</i>',h3:'<i>Naive forecast</i>',raw:chain('PM2.5 jam t','salin')+'<p>Disalin apa adanya, tanpa belajar</p>'},
- {c:2,x:CX[2],y:470,h:160,cls:'mdl bl fin',tg:'Model final',h3:'Ridge',raw:chain('29 fitur','Σ bobot × fitur')+'<p>Bobot dikecilkan, alpha 1000</p>'},
- {c:2,x:CX[2],y:642,h:160,cls:'mdl',tg:'Pembanding',h3:'<i>Random forest</i>',raw:chain('29 fitur','100 pohon','rata-rata')+'<p>Tiap pohon: daun ≥ 200 baris, 33% fitur, 50% sampel</p>'},
- {c:3,x:CX[3],y:465,h:170,cls:'bl out',tg:'Ramalan',h3:'PM2.5 jam t+24',p:['24 jam ke depan','satuan µg/m³']},
- {c:4,x:CX[4],y:360,h:360,cls:'',tg:'Penilaian',h3:'RMSE dan MAE',p:['Ramalan dibanding kenyataan'],res:[['Validasi, 5 fold','<i>naive</i> 86,82<br>Ridge 72,83',''],['Uji, 3 stasiun baru','<i>naive</i> 83,48<br>Ridge 67,88','a']]}
+ {c:0,x:CX[0],y:350,w:CW[0],h:400,cls:'bl',html:'<span class="tg">Hasil praproses</span><h3>Data siap pakai</h3>'+cl('29 fitur tiap jam t: polutan, cuaca, waktu','Nilai hilang diisi median data latih','Semua fitur distandarkan')},
+ {c:1,x:CX[1],y:300,w:CW[1],h:275,cls:'bl',html:'<span class="tg">Data latih</span><h3>9 stasiun</h3>'+cl('80% awal waktu','Validasi: 5 <i>fold</i> berurutan waktu, jeda 24 jam')},
+ {c:1,x:CX[1],y:600,w:CW[1],h:200,cls:'am',html:'<span class="tg">Data uji · disegel</span><h3>20% akhir waktu</h3><p>Termasuk 3 stasiun baru: Dingling, Wanliu, Shunyi</p>'},
+ {c:2,x:CX[2],y:298,w:CW[2],h:160,cls:'mdl',html:ct('<i>Naive forecast</i>','<i>Baseline</i>')+rw('Ambil PM2.5 jam t','Tanpa pelatihan dan tanpa fitur lain','Jadikan ramalan jam t+24')},
+ {c:2,x:CX[2],y:470,w:CW[2],h:160,cls:'mdl bl fin',html:ct('Ridge','Model final')+rw('29 fitur terstandar','Cari bobot: minimalkan galat kuadrat','Penalti L2 (alpha 1000) mengecilkan bobot','Ramalan = jumlah bobot × fitur')},
+ {c:2,x:CX[2],y:642,w:CW[2],h:160,cls:'mdl',html:ct('<i>Random forest</i>','Pembanding')+rw('Sampel <i>bootstrap</i>: 50% baris','Satu pohon: daun ≥ 200 baris, 33% fitur per pemisahan','Ulangi sampai 100 pohon','Rata-rata ramalan 100 pohon')},
+ {c:3,x:CX[3],y:465,w:CW[3],h:170,cls:'bl out',html:'<span class="tg">Ramalan</span><h3>PM2.5<br>jam t+24</h3><p>24 jam ke depan, µg/m³</p>'},
+ {c:4,x:CX[4],y:340,w:CW[4],h:420,cls:'',html:'<span class="tg">Penilaian</span><h3>RMSE dan MAE</h3>'+cl('Ramalan dibandingkan dengan kenyataan','Validasi, 5 <i>fold</i><br><i>naive</i> 86,82<br>Ridge 72,83',['Uji, 3 stasiun baru<br><i>naive</i> 83,48<br>Ridge 67,88','am'])}
 ];
-/* Penghubung: [kolom tujuan, kelas, jalur] */
 const LINKS=[
- [1,'',['M356 550H382V445H408','M356 550H382V695H408']],
- [2,'',['M688 445H714V378H740','M688 445H714V550H740','M688 445H714V722H740']],
- [3,'',['M1180 378H1206V550H1232','M1180 550H1232','M1180 722H1206V550H1232']],
- [4,'',['M1482 550H1534']],
- [4,'am',['M548 790V838H1679V720']]
+ [1,'',['M296 550H314V437H332','M296 550H314V700H332']],
+ [2,'',['M562 437H580V378H598','M562 437H580V550H598','M562 437H580V722H598']],
+ [3,'',['M1298 378H1316V550H1334','M1298 550H1334','M1298 722H1316V550H1334']],
+ [4,'',['M1524 550H1554']],
+ [4,'am',['M447 800V838H1689V760']]
 ];
 const flow=$('#flow'), conn=$('#conn');
 conn.innerHTML='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9z"/></marker></defs>';
 LINKS.forEach(([c,k,ps])=>{ const g=document.createElementNS('http://www.w3.org/2000/svg','g'); g.dataset.c=c; if(k) g.classList.add(k);
   ps.forEach(p=>{ const e=document.createElementNS('http://www.w3.org/2000/svg','path'); e.setAttribute('d',p); e.setAttribute('marker-end','url(#ah)'); g.appendChild(e); }); conn.appendChild(g); });
 COLS.forEach((n,i)=>{ const d=document.createElement('div'); d.className='lab'; d.dataset.c=i; d.style.left=CX[i]+'px'; d.style.top='262px'; d.textContent='0'+(i+1)+' '+n; flow.appendChild(d); });
-BOXES.forEach(b=>{ const d=document.createElement('div'); d.className='bx '+b.cls; d.dataset.c=b.c; d.style.cssText='left:'+b.x+'px;top:'+b.y+'px;width:'+CW[b.c]+'px;height:'+b.h+'px';
-  d.innerHTML=(b.raw?'<div class="hd"><h3>'+b.h3+'</h3><span class="tg">'+b.tg+'</span></div>'+b.raw:'<span class="tg">'+b.tg+'</span><h3>'+b.h3+'</h3>'+b.p.map(t=>'<p>'+t+'</p>').join(''))+(b.res?b.res.map(r=>'<div class="res '+r[2]+'"><small>'+r[0]+'</small><span>'+r[1]+'</span></div>').join(''):'');
-  flow.appendChild(d); });
+BOXES.forEach(b=>{ const d=document.createElement('div'); d.className='bx '+b.cls; d.dataset.c=b.c; d.style.cssText='left:'+b.x+'px;top:'+b.y+'px;width:'+b.w+'px;height:'+b.h+'px'; d.innerHTML=b.html; flow.appendChild(d); });
 { const n=document.createElement('div'); n.className='note'; n.dataset.c=4; n.style.left='760px'; n.style.top='850px'; n.textContent='data uji dibuka satu kali di akhir'; flow.appendChild(n); }
 
 /* ═════════ Langkah ═════════ */
 const CAP=[
  '<b>Input:</b> data yang sudah melalui praproses, jadi sudah siap dipakai: 29 fitur tiap jam t, nilai hilang diisi median data latih, dan semua fitur distandarkan.',
  '<b>Pembagian:</b> 9 stasiun pada 80% waktu awal menjadi data latih, divalidasi lima <em>fold</em> berurutan waktu dengan jeda 24 jam. Data uji disegel.',
- '<b>Model:</b> <em>naive</em> menyalin PM2.5 jam t, Ridge menjumlahkan ke-29 fitur yang diberi bobot, dan <em>random forest</em> merata-ratakan 100 pohon. Ketiganya meramal PM2.5 jam t+24.',
+ '<b>Model:</b> alur tiap model diuraikan langkah demi langkah. <em>Naive</em> hanya menyalin, Ridge belajar bobot dengan penalti L2, dan <em>random forest</em> merata-ratakan 100 pohon.',
  '<b>Output:</b> ramalan PM2.5 untuk jam t+24, yaitu 24 jam setelah jam data terakhir yang diketahui model.',
  '<b>Evaluasi:</b> ramalan dibandingkan dengan kenyataan memakai RMSE dan MAE. Ridge lebih baik dari <em>naive</em> di validasi dan di 3 stasiun uji baru.'];
 const road=$('#road');
