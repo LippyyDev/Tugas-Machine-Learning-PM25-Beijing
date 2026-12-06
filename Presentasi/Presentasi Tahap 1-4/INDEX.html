@@ -67,7 +67,7 @@ a.card:hover{border-color:var(--accent);transform:translateY(-3px)}
   <a class="start" href="SLIDE1.html" id="start">Mulai presentasi ›</a>
 </div>
 
-<div class="meta"><span>Slide jadi: <b id="done">0</b> / 9</span><span>Durasi rencana: <b id="dur">0</b> menit</span></div>
+<div class="meta"><span>Slide jadi: <b id="done">0</b> / 10</span><span>Durasi rencana: <b id="dur">0</b> menit</span></div>
 <div class="grid" id="grid"></div>
 <div class="foot">Di dalam slide: ← → navigasi · R reset · F layar penuh · T mode terang atau gelap · I kembali ke indeks</div>
 
@@ -78,11 +78,12 @@ const SLIDES=[
   {t:'Tahap 1 · Rumusan masalah dan metrik',m:1.5,f:'SLIDE2.html',ready:true},
   {t:'Tahap 2 · Eksplorasi dan praproses',m:2.5,f:'SLIDE3.html',ready:true},
   {t:'Tahap 3 · Skema validasi',m:2.5,f:'SLIDE4.html',ready:true},
-  {t:'Tahap 4 · Baseline',m:1.5,f:'SLIDE5.html',ready:true},
-  {t:'Tahap 5 · Model lanjutan',m:2.5,f:'SLIDE6.html',ready:true},
-  {t:'Tahap 6 · Evaluasi dan diagnosis',m:3,f:'SLIDE7.html',ready:true},
-  {t:'Tahap 7 · Analisis kesalahan dan etika',m:3,f:'SLIDE8.html',ready:true},
-  {t:'Kesimpulan',m:1.5,f:'SLIDE9.html',ready:true}
+  {t:'Alur data · Dari input sampai output',m:1.5,f:'SLIDE5.html',ready:true},
+  {t:'Tahap 4 · Baseline',m:1.5,f:'SLIDE6.html',ready:true},
+  {t:'Tahap 5 · Model lanjutan',m:2.5,f:'SLIDE7.html',ready:true},
+  {t:'Tahap 6 · Evaluasi dan diagnosis',m:3,f:'SLIDE8.html',ready:true},
+  {t:'Tahap 7 · Analisis kesalahan dan etika',m:3,f:'SLIDE9.html',ready:true},
+  {t:'Kesimpulan',m:1.5,f:'SLIDE10.html',ready:true}
 ];
 const grid=document.getElementById('grid');
 const fm=m=>String(m).replace('.',',')+' mnt';

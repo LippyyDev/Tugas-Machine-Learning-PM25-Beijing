@@ -38,6 +38,22 @@
       "destination": "/SLIDE6.html"
     },
     {
+      "source": "/slide7",
+      "destination": "/SLIDE7.html"
+    },
+    {
+      "source": "/slide8",
+      "destination": "/SLIDE8.html"
+    },
+    {
+      "source": "/slide9",
+      "destination": "/SLIDE9.html"
+    },
+    {
+      "source": "/slide10",
+      "destination": "/SLIDE10.html"
+    },
+    {
       "source": "/slide1.html",
       "destination": "/SLIDE1.html"
     },
@@ -62,16 +78,20 @@
       "destination": "/SLIDE6.html"
     },
     {
-      "source": "/slide7",
+      "source": "/slide7.html",
       "destination": "/SLIDE7.html"
     },
     {
-      "source": "/slide8",
+      "source": "/slide8.html",
       "destination": "/SLIDE8.html"
     },
     {
-      "source": "/slide7.html",
-      "destination": "/SLIDE7.html"
+      "source": "/slide9.html",
+      "destination": "/SLIDE9.html"
+    },
+    {
+      "source": "/slide10.html",
+      "destination": "/SLIDE10.html"
     }
   ]
 }

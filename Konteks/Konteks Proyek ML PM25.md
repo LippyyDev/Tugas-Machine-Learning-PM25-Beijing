@@ -557,7 +557,7 @@ Aturan kerja bersama Claude:
 2. **Data uji tidak disentuh** sebelum LIP menyatakan semua keputusan sudah final. Claude tidak boleh menyarankan penyetelan ulang berdasarkan skor uji.
 3. **Pertanyaan kritis lebih dulu daripada persetujuan.** Claude harus menandai potensi kebocoran, klaim tanpa dasar, dan pilihan metodologi yang lemah, serta merujuk pada literatur atau dokumentasi bila relevan.
 4. **Sumber dicantumkan.** Kode dari tutorial, Kaggle, atau GitHub harus ditulis sumbernya di *notebook*.
-5. Menetapkan `SEED = 42` dan mencatat versi pustaka. Struktur *notebook*: awalnya 00 sampai 09 mengikuti susunan yang disarankan di panduan, tetapi sejak 1 Des 2026 **[Keputusan LIP]** memakai tujuh tahap yang sama dengan presentasi (Slide 2 sampai 8) supaya mudah dijelaskan; isi kode dan angka tidak berubah. Berkasnya `Notebook/Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb`.
+5. Menetapkan `SEED = 42` dan mencatat versi pustaka. Struktur *notebook*: awalnya 00 sampai 09 mengikuti susunan yang disarankan di panduan, tetapi sejak 1 Des 2026 **[Keputusan LIP]** memakai tujuh tahap yang sama dengan presentasi (Slide 2 sampai 9, dengan slide 5 sebagai alur lengkap input sampai output) supaya mudah dijelaskan; isi kode dan angka tidak berubah. Berkasnya `Notebook/Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb`.
 6. **Setiap perubahan langsung di-*commit* dan di-*push* ke GitHub** (branch `main`) dengan identitas LIP, sesuai prosedur Git di bawah. Tidak ada perubahan yang dibiarkan hanya di lokal.
 7. **Setiap perubahan pada suatu bagian pekerjaan dicatat di `Laporan/Deklarasi Penggunaan AI.md`** pada *commit* yang sama: tanggal, alat, bagian yang dikerjakan, dan bentuk bantuan. Berkas ini menjadi lampiran deklarasi di laporan akhir.
 

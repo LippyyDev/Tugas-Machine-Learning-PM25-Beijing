@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slide 7 · Tahap 6 · Evaluasi dan diagnosis</title>
+<title>Slide 7 · Tahap 5 · Model lanjutan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -166,22 +166,6 @@ svg .hbar{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);tran
 svg.go .hbar{transform:scaleX(1)}
 svg .fade{transition:opacity .45s ease}
 
-
-/* ───────── Khusus slide 7 ───────── */
-.sw-pos{position:absolute;left:24px;top:10px;z-index:4;background:#0a0b0f}
-.cap .cb{color:var(--accent);font-weight:600}.cap .ca{color:var(--amber);font-weight:600}
-.copy .blk p{font-size:26px}
-.copy .blk.seen p{font-size:19px}
-.blk code{white-space:nowrap}
-.blk p.sub{position:relative;padding-left:24px;margin-top:9px}
-.blk p.sub:first-of-type{margin-top:0}
-.blk p.sub::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--accent);opacity:.75}
-.blk.seen p.sub::before{width:6px;height:6px}
-.blk.seen p.sub{padding-left:18px;margin-top:5px}
-.copy .blk p.sub{font-size:23px;line-height:1.34}
-.copy .blk.seen p.sub{font-size:15px;line-height:1.28}
-.copy .blk .lbl{margin-bottom:8px}
-.blk.show{margin-top:20px}
 </style>
 <link rel="stylesheet" href="ASET/tema.css">
 <script src="ASET/tema.js"></script>
@@ -195,19 +179,22 @@ svg .fade{transition:opacity .45s ease}
     <div class="tag">Proyek Individu Pembelajaran Mesin</div>
   </div>
 
-  <div class="kicker"><h1><em>Evaluasi</em> dan diagnosis</h1></div>
+  <div class="kicker"><h1><em>Model lanjutan</em></h1></div>
 
   <div class="copy">
-    <div class="blk" id="b1"><span class="lbl">01 · Bagaimana Model Belajar?</span>
-      <p>Galat validasi mendatar dekat galat latih (selisih <b>5,86</b> µg/m³), berpola <em>underfitting</em>. <em>Random forest</em> berakhir di galat validasi yang hampir sama, penyebabnya diduga batas informasi fitur.</p></div>
-    <div class="blk" id="b2"><span class="lbl">02 · Bagaimana Cara Mengujinya?</span>
-      <p>Ridge (α = 1000) ditetapkan sebagai model final dari validasi 5 <em>fold</em> berurutan waktu, lalu diuji <b>satu kali</b> pada data uji bersama <em>naive</em> dan <em>random forest</em> sebagai pembanding.</p></div>
-    <div class="blk" id="b3"><span class="lbl">03 · Seberapa Akurat Hasilnya?</span>
-      <p>Ridge mencatat RMSE <b>72,27</b> dan MAE <b>50,46</b> µg/m³, sedangkan <em>random forest</em> 71,72 dan 49,11 µg/m³; perbaikan RMSE terhadap <em>naive</em> masing-masing 18,0% dan 18,7%.</p></div>
-    <div class="blk" id="b4"><span class="lbl">04 · Mengapa Ridge & RF Kembar?</span>
-      <p>Selisih keduanya tipis (0,55 µg/m³ pada RMSE, 1,35 pada MAE), diduga karena batas informasi yang sama, jadi pilihan pada Ridge tetap dipertahankan karena lebih sederhana.</p></div>
-    <div class="blk" id="b5"><span class="lbl">05 · Apakah Stabil di Semua Lokasi?</span>
-      <p>Ridge mengalahkan <em>naive</em> di <b>12 dari 12</b> stasiun, dengan perbaikan 18,7% di stasiun baru dan 17,8% di stasiun latih, tetapi baru mencakup 3 stasiun dan satu periode.</p></div>
+    <div class="blk" id="b1"><span class="lbl">01 · Pemilihan Model Lanjutan</span>
+      <p>Dua model dipilih berdasarkan kecocokannya dengan karakteristik data. <b>Ridge Regression</b>: penalti L2-nya menjaga stabilitas koefisien dan mencegah <em>overfitting</em> pada fitur yang saling berkorelasi. <b><em>Random Forest</em></b>: mampu menangkap pola kompleks dan tahan terhadap nilai ekstrem (<em>outlier</em>).</p></div>
+    <div class="blk" id="b2"><span class="lbl">02 · Mengapa Dua Model Dibandingkan</span>
+      <p>Kedua model dievaluasi pada <em>fold</em> yang sama dengan <em>baseline</em>, <b>bukan untuk mencari model terbaik secara mutlak</b>, melainkan menguji pola hubungan data: apakah PM2.5 jam t+24 lebih akurat diprediksi lewat pendekatan linear (Ridge) atau interaksi cuaca nonlinear (<em>Random Forest</em>).</p></div>
+    <div class="blk" id="b3"><span class="lbl">03 · Pengaturan Hiperparameter</span>
+      <p>Sebelum <em>tuning</em> dijalankan, ditetapkan <b>5 nilai <em>alpha</em></b> untuk Ridge dan <b>6 kombinasi pengaturan</b> untuk <em>Random Forest</em>. Tiap konfigurasi diuji pada 5 <em>fold</em> validasi, lalu dipilih yang rata-rata RMSE-nya terendah.</p></div>
+    <div class="blk" id="b4"><span class="lbl">04 · Hasil <em>Tuning</em></span>
+      <p>Ridge hampir tidak berubah terhadap <em>alpha</em> (RMSE <b>72,94 ke 72,83</b>), sedangkan <em>random forest</em> turun dari <b>75,79 ke 72,91</b>.</p></div>
+    <div class="blk" id="b5"><span class="lbl">05 · RMSE di Lima <em>Fold</em></span>
+      <p>Di <b>setiap <em>fold</em></b>, kedua model lebih rendah dari <em>naive</em>. Rata-rata lima <em>fold</em>: <em>naive</em> <b>86,82</b>, Ridge <b>72,83</b>, <em>random forest</em> <b>72,91</b>. <em>Random forest</em> lebih baik di 3 dari 5 <em>fold</em>, tetapi Ridge sedikit lebih baik pada rata-rata lima <em>fold</em>.</p></div>
+    <div class="blk" id="b6"><span class="lbl">06 · Total RMSE, MAE, dan Selisihnya</span>
+      <p>Dibanding <em>naive</em>, RMSE turun sekitar <b>16%</b> dan MAE sekitar <b>8%</b> pada kedua model. Ridge dan <em>random forest</em> <b>tidak terbedakan</b>. Ini nilai validasi, data uji baru dibuka di Tahap 6.</p></div>
+
   </div>
 
   <div class="panel">
@@ -217,15 +204,12 @@ svg .fade{transition:opacity .45s ease}
       <div class="readout" id="readout"><small id="ro-l"></small><strong id="ro-v"></strong></div>
     </div>
     <div class="vwrap">
-      <div class="view" id="v-lc"><svg class="vz" id="svg-lc" viewBox="0 0 942 526"></svg>
-        <div class="sw sw-pos" id="sw-ref" style="left:300px;display:none"><button data-r="under">Underfit</button><button data-r="pas">Seimbang</button><button data-r="over">Overfit</button><button data-r="">Tanpa</button></div>
-        <div class="sw sw-pos" id="sw-lc"><button data-m="ridge" class="on">Ridge</button><button data-m="rf"><em>Random forest</em></button></div></div>
-      <div class="view" id="v-prot"><svg class="vz" id="svg-prot" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-uji"><svg class="vz" id="svg-uji" viewBox="0 0 942 526"></svg>
-        <div class="sw sw-pos" id="sw-uji"><button data-m="0" class="on">RMSE</button><button data-m="1">MAE</button></div></div>
-      <div class="view" id="v-sel"><svg class="vz" id="svg-sel" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-st"><svg class="vz" id="svg-st" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-bat"><svg class="vz" id="svg-bat" viewBox="0 0 942 526"></svg></div>
+      <div class="view" id="v-banding"><svg class="vz" id="svg-banding" viewBox="0 0 942 526"></svg></div>
+      <div class="view" id="v-alasan"><svg class="vz" id="svg-alasan" viewBox="0 0 942 526"></svg></div>
+      <div class="view" id="v-grid"><svg class="vz" id="svg-grid" viewBox="0 0 942 526"></svg></div>
+      <div class="view" id="v-tuning"><svg class="vz" id="svg-tuning" viewBox="0 0 942 526"></svg></div>
+      <div class="view" id="v-hasil"><svg class="vz" id="svg-hasil" viewBox="0 0 942 526"></svg></div>
+      <div class="view" id="v-total"><svg class="vz" id="svg-total" viewBox="0 0 942 526"></svg></div>
     </div>
     <div class="tt" id="tt"></div>
     <div class="pfoot"><div class="pf" id="pf-cap"><div class="cap" id="cap"></div></div></div>
@@ -269,240 +253,350 @@ function blocks(active){
 function svgPt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
 
 
-/* ═════════ Data: dibangun oleh Skrip/bangun_data_slide7.py dari Hasil/Tabel (jangan diubah tangan) ═════════ */
-const D=/*D7*/{"lc":{"ridge":{"frak":[0.1,0.25,0.5,0.75,1.0],"latih":[55.24,60.89,66.38,67.09,66.97],"latih_sd":[23.42,20.65,9.77,7.72,4.78],"val":[85.11,93.24,74.22,76.45,72.83],"val_sd":[17.96,25.56,19.5,22.97,19.38]},"rf":{"frak":[0.1,0.25,0.5,0.75,1.0],"latih":[48.37,53.52,57.68,58.32,58.56],"latih_sd":[18.91,18.01,8.41,6.92,4.51],"val":[80.09,78.23,75.54,73.36,72.91],"val_sd":[20.01,20.72,21.29,19.73,19.4]}},"lc_cek":{"ridge":{"turun_50_ke_100":1.39,"sd_selisih_berpasangan":1.6,"selisih_relatif":0.08,"selisih_latih_val":5.86},"rf":{"turun_50_ke_100":2.62,"sd_selisih_berpasangan":2.68,"selisih_relatif":0.197,"selisih_latih_val":14.35}},"uji":{"semua":{"baris":80704,"naive":[88.16,57.59],"ridge":[72.27,50.46],"rf":[71.72,49.11],"gain_ridge":18.0,"gain_rf":18.7},"stasiun_latih":{"baris":60630,"naive":[89.66,58.51],"ridge":[73.66,51.23],"rf":[73.12,49.84],"gain_ridge":17.8,"gain_rf":18.4},"stasiun_uji":{"baris":20074,"naive":[83.48,54.82],"ridge":[67.88,48.13],"rf":[67.31,46.91],"gain_ridge":18.7,"gain_rf":19.4}},"stasiun":[{"n":"Huairou","uji":false,"naive":75.31,"ridge":61.79,"rf":60.92,"gain":18.0},{"n":"Changping","uji":false,"naive":78.11,"ridge":63.77,"rf":63.67,"gain":18.4},{"n":"Guanyuan","uji":false,"naive":89.48,"ridge":72.96,"rf":71.88,"gain":18.5},{"n":"Tiantan","uji":false,"naive":88.25,"ridge":73.16,"rf":72.71,"gain":17.1},{"n":"Aotizhongxin","uji":false,"naive":90.51,"ridge":73.34,"rf":72.04,"gain":19.0},{"n":"Nongzhanguan","uji":false,"naive":93.45,"ridge":76.31,"rf":75.62,"gain":18.3},{"n":"Gucheng","uji":false,"naive":94.77,"ridge":79.12,"rf":79.47,"gain":16.5},{"n":"Wanshouxigong","uji":false,"naive":96.93,"ridge":80.05,"rf":80.05,"gain":17.4},{"n":"Dongsi","uji":false,"naive":97.93,"ridge":80.54,"rf":79.62,"gain":17.8},{"n":"Dingling","uji":true,"naive":73.16,"ridge":58.62,"rf":58.24,"gain":19.9},{"n":"Wanliu","uji":true,"naive":86.01,"ridge":71.0,"rf":70.33,"gain":17.5},{"n":"Shunyi","uji":true,"naive":90.23,"ridge":73.02,"rf":72.4,"gain":19.1}],"stasiun_menang":12,"rf_vs_ridge":{"stasiun":[{"n":"Huairou","uji":false,"d_rmse":-0.865,"d_mae":-0.786},{"n":"Changping","uji":false,"d_rmse":-0.095,"d_mae":-0.268},{"n":"Guanyuan","uji":false,"d_rmse":-1.081,"d_mae":-2.14},{"n":"Tiantan","uji":false,"d_rmse":-0.449,"d_mae":-1.433},{"n":"Aotizhongxin","uji":false,"d_rmse":-1.296,"d_mae":-2.173},{"n":"Nongzhanguan","uji":false,"d_rmse":-0.695,"d_mae":-1.542},{"n":"Gucheng","uji":false,"d_rmse":0.349,"d_mae":-1.241},{"n":"Wanshouxigong","uji":false,"d_rmse":-0.009,"d_mae":-1.307},{"n":"Dongsi","uji":false,"d_rmse":-0.917,"d_mae":-1.623},{"n":"Dingling","uji":true,"d_rmse":-0.38,"d_mae":-0.422},{"n":"Wanliu","uji":true,"d_rmse":-0.664,"d_mae":-2.234},{"n":"Shunyi","uji":true,"d_rmse":-0.625,"d_mae":-0.974}],"rmse_rf_lebih_kecil":11,"mae_rf_lebih_kecil":12,"jumlah":12,"mean_d_rmse":-0.561,"sd_d_rmse":0.473,"mean_d_mae":-1.345,"sd_d_mae":0.654},"sd_stasiun":{"ridge_rmse":7.16,"jumlah":12},"under":[{"k":"K0","nama":"K0 Ridge (acuan)","rmse":72.83,"recall150":0.129,"alarm":0.494},{"k":"K1","nama":"K1 Ridge berbobot","rmse":77.67,"recall150":0.446,"alarm":0.565},{"k":"K2","nama":"K2 Ridge log-target","rmse":77.29,"recall150":0.112,"alarm":0.618},{"k":"K3","nama":"K3 HGB galat kuadrat","rmse":75.28,"recall150":0.225,"alarm":0.533},{"k":"K4","nama":"K4 HGB kuantil 0,75","rmse":81.04,"recall150":0.496,"alarm":0.6}],"tinggi":{"n_aktual_250":3660,"n_ridge_250":114,"rata_aktual":349,"rata_ridge":147,"n_jam":80704},"log":{"waktu":"2026-11-29T21:24:40","sha":"6179f60e9024","commit":"f3b811f","berkas":"fitur_uji.csv"}}/*D7END*/;
-
 const MONO='JetBrains Mono,Consolas,monospace', SANS='Space Grotesk,Segoe UI,sans-serif';
 const tx=(g,t,a,s=14,fill='#80849a',ex={})=>{const e=mk('text',Object.assign({x:a[0],y:a[1],fill,'font-size':s,'font-family':MONO},ex),g);e.textContent=t;return e;};
 const tt=$('#tt');
 function tip(html,ev){ const r=$('.panel').getBoundingClientRect(), sc=r.width/944; tt.innerHTML=html; tt.classList.add('on');
-  const x=(ev.clientX-r.left)/sc, flip=x>560;
-  tt.style.left=(flip?x-14-tt.offsetWidth:x+14)+'px'; tt.style.top=((ev.clientY-r.top)/sc-12)+'px'; }
+  tt.style.left=((ev.clientX-r.left)/sc+14)+'px'; tt.style.top=((ev.clientY-r.top)/sc-12)+'px'; }
 const tipOff=()=>tt.classList.remove('on');
-const BLUE='#7db4ff', AMB='#ffc266', GREY='#80849a', BR='#c4dcff', TXT='#f1f2f6', BODY='#c4c7d4';
-const AXL='rgba(255,255,255,.07)', AX0='rgba(255,255,255,.28)';
-const fd1=v=>fd(v,1), fd2=v=>fd(v,2);
-const clear=g=>{while(g.firstChild)g.removeChild(g.firstChild);};
-const lbl={ridge:'Ridge',rf:'Random forest'};
+const BLUE='#7db4ff', AMB='#ffc266', GREY='#80849a';
 
-/* ═════════ Gambar 24: kurva belajar (kurva, lalu diagnosis) ═════════ */
-const sl=$('#svg-lc'); let lcM='ridge', annOn=false, gLeg=null, gAnn=null, gRef=null, refM=null;
-const LX0=110, LX1=730, LY0=64, LY1=384, LMIN=0, LMAX=120;
-const lx=f=>LX0+(f-0.1)/0.9*(LX1-LX0), ly=v=>LY1-(v-LMIN)/(LMAX-LMIN)*(LY1-LY0);
-function setAnn(on){ annOn=on; if(gAnn)gAnn.style.opacity=on?1:0; }
-function drawLC(){
-  clear(sl); const m=D.lc[lcM], ck=D.lc_cek[lcM], F=m.frak, n=F.length;
-  [0,20,40,60,80,100,120].forEach(v=>{ mk('line',{x1:LX0-24,x2:LX1+30,y1:ly(v),y2:ly(v),stroke:v===0?AX0:AXL},sl); tx(sl,v,[LX0-34,ly(v)+1],14,GREY,{'text-anchor':'end','dominant-baseline':'central'}); });
-  tx(sl,'RMSE (µg/m³)',[880,LY0-30],13,GREY,{'text-anchor':'end','letter-spacing':'.06em'});
-  F.forEach(f=>{ mk('line',{x1:lx(f),x2:lx(f),y1:LY1,y2:LY1+6,stroke:AX0},sl); tx(sl,Math.round(f*100)+'%',[lx(f),LY1+24],14,BODY,{'text-anchor':'middle'}); });
-  tx(sl,'porsi data latih yang dipakai (jam terbaru)',[(LX0+LX1)/2,LY1+46],13,GREY,{'text-anchor':'middle','letter-spacing':'.08em'});
-  /* sd antar fold pada galat validasi */
-  F.forEach((f,i)=>{ const a=ly(m.val[i]+m.val_sd[i]), b=ly(m.val[i]-m.val_sd[i]);
-    mk('line',{x1:lx(f),x2:lx(f),y1:a,y2:b,stroke:AMB,'stroke-opacity':.38,'stroke-width':2},sl);
-    [a,b].forEach(y=>mk('line',{x1:lx(f)-6,x2:lx(f)+6,y1:y,y2:y,stroke:AMB,'stroke-opacity':.38,'stroke-width':2},sl)); });
-  const REF={under:{t:'underfitting',d:'kedua galat tinggi dan berdekatan',tr:[60,66,70,72,72],va:[90,80,76,74,73]},
-    pas:{t:'seimbang',d:'kedua galat rendah dan berdekatan',tr:[35,38,40,41,42],va:[75,60,50,46,44]},
-    over:{t:'overfitting',d:'galat latih rendah, galat validasi tinggi, selisih lebar',tr:[10,14,16,18,19],va:[105,95,90,87,86]}};
-  gRef=mk('g',{class:'fade'},sl);
-  if(refM&&REF[refM]&&F.length===5){ const r=REF[refM], pa=a=>a.map((v,i)=>(i?'L':'M')+lx(F[i]).toFixed(1)+' '+ly(v).toFixed(1)).join('');
-    [[r.tr,BLUE],[r.va,AMB]].forEach(([a,c])=>mk('path',{d:pa(a),fill:'none',stroke:c,'stroke-width':2.6,'stroke-opacity':.6,'stroke-dasharray':'9 7'},gRef)); }
-  const path=a=>a.map((v,i)=>(i?'L':'M')+lx(F[i]).toFixed(1)+' '+ly(v).toFixed(1)).join('');
-  mk('path',{d:path(m.latih),fill:'none',stroke:BLUE,'stroke-width':3.2,'stroke-linejoin':'round'},sl);
-  mk('path',{d:path(m.val),fill:'none',stroke:AMB,'stroke-width':3.2,'stroke-linejoin':'round'},sl);
-  F.forEach((f,i)=>{ mk('circle',{cx:lx(f),cy:ly(m.latih[i]),r:6,fill:'#0a0b10',stroke:BLUE,'stroke-width':2.6},sl); mk('circle',{cx:lx(f),cy:ly(m.val[i]),r:6,fill:'#0a0b10',stroke:AMB,'stroke-width':2.6},sl); });
-  const e=n-1, X=lx(F[e]), yl=ly(m.latih[e]), yv=ly(m.val[e]);
-  const H={stroke:'#0a0b0f','stroke-width':5,'paint-order':'stroke'};
-  tx(sl,'validasi '+fd2(m.val[e]),[X+16,yv-14],16,AMB,Object.assign({'font-weight':500},H));
-  tx(sl,'latih '+fd2(m.latih[e]),[X+16,yl+26],16,BLUE,Object.assign({'font-weight':500},H));
-  /* legenda (langkah 1) dan anotasi diagnosis (langkah 2) saling bergantian di jalur bawah */
-  gLeg=mk('g',{class:'fade'},sl);
-  mk('line',{x1:110,x2:140,y1:478,y2:478,stroke:BLUE,'stroke-width':3.2},gLeg); tx(gLeg,'galat latih',[150,483],15,BODY);
-  mk('line',{x1:330,x2:360,y1:478,y2:478,stroke:AMB,'stroke-width':3.2},gLeg); tx(gLeg,'galat validasi',[370,483],15,BODY);
-  mk('line',{x1:560,x2:560,y1:466,y2:490,stroke:AMB,'stroke-opacity':.5,'stroke-width':2},gLeg); tx(gLeg,'garis tipis = ± sd antar fold',[574,483],15,BODY);
-  gAnn=mk('g',{class:'fade'},sl);
-  mk('line',{x1:lx(0.5),x2:lx(0.5),y1:LY0-8,y2:LY1,stroke:TXT,'stroke-opacity':.5,'stroke-width':1.4,'stroke-dasharray':'5 6'},gAnn);
-  tx(gAnn,'datar sejak titik ini',[lx(0.5)+10,LY0+2],13,TXT,{'letter-spacing':'.06em'});
-  mk('line',{x1:X+9,x2:X+9,y1:yv+8,y2:yl-8,stroke:TXT,'stroke-width':2},gAnn);
-  [yv+8,yl-8].forEach(y=>mk('line',{x1:X+4,x2:X+14,y1:y,y2:y,stroke:TXT,'stroke-width':2},gAnn));
-  tx(gAnn,'selisih '+fd2(ck.selisih_latih_val),[X+26,(yv+yl)/2+5],14,TXT,Object.assign({'font-weight':500},H));
-  setAnn(annOn);
-  /* kolom sentuh */
-  F.forEach((f,i)=>{ const h=mk('rect',{x:lx(f)-48,y:LY0-10,width:96,height:LY1-LY0+12,fill:'transparent',class:'hov'},sl);
-    h.addEventListener('mousemove',ev=>tip('<small>'+lbl[lcM]+' · '+Math.round(f*100)+'% data latih</small>latih '+fd2(m.latih[i])+' ± '+fd2(m.latih_sd[i])+'<br>validasi '+fd2(m.val[i])+' ± '+fd2(m.val_sd[i])+'<span class="hs">rata-rata ± sd antar 5 fold</span>',ev));
-    h.addEventListener('mouseleave',tipOff); });
+const fd2=v=>fd(v,2), fd1=v=>fd(v,1);
+const LIGHT='#c4dcff';
+const NAIVE_F=[101.71,62.22,103.6,57.72,108.84], RIDGE_F=[84.31,53.96,82.44,50.28,93.17];
+const NAIVE_M=86.82, RIDGE_M=72.83;
+const RF_F=[85.52,55.31,82.21,49.08,92.44], RF_M=72.91;
+const play=(items,gap=150)=>{ items.forEach((g,k)=>{ g.style.opacity=0; }); items.forEach((g,k)=>later(()=>{g.style.opacity=1;},120+k*gap)); };
+const fade=(parent)=>mk('g',{class:'fade'},parent);
+
+
+/* ═════════ Data nyata dari Skrip/bangun_data_slide7.py (data latih dan tabel tuning) ═════════ */
+const D6={"lag_label": ["PM2.5 t", "lag 1", "lag 2", "lag 3", "lag 6", "lag 12", "lag 24", "lag 48", "rata 6j", "rata 24j", "rata 72j"], "korelasi": [[1.0, 0.968, 0.924, 0.88, 0.76, 0.586, 0.392, 0.13, 0.937, 0.751, 0.464], [0.968, 1.0, 0.968, 0.924, 0.798, 0.609, 0.407, 0.136, 0.967, 0.778, 0.483], [0.924, 0.968, 1.0, 0.968, 0.838, 0.634, 0.421, 0.141, 0.981, 0.803, 0.502], [0.88, 0.924, 0.968, 1.0, 0.88, 0.662, 0.434, 0.145, 0.981, 0.825, 0.519], [0.76, 0.798, 0.838, 0.88, 1.0, 0.76, 0.476, 0.157, 0.896, 0.875, 0.567], [0.586, 0.609, 0.634, 0.662, 0.76, 1.0, 0.587, 0.2, 0.677, 0.908, 0.645], [0.392, 0.407, 0.421, 0.434, 0.476, 0.587, 1.0, 0.395, 0.445, 0.722, 0.742], [0.13, 0.136, 0.141, 0.145, 0.157, 0.2, 0.395, 1.0, 0.149, 0.259, 0.736], [0.937, 0.967, 0.981, 0.981, 0.896, 0.677, 0.445, 0.149, 1.0, 0.841, 0.529], [0.751, 0.778, 0.803, 0.825, 0.875, 0.908, 0.722, 0.259, 0.841, 1.0, 0.734], [0.464, 0.483, 0.502, 0.519, 0.567, 0.645, 0.742, 0.736, 0.529, 0.734, 1.0]], "korelasi_maks_luar_diagonal": 0.981, "korelasi_rata_luar_diagonal": 0.635, "sebar": [[40.0, 39.0], [152.0, 154.0], [51.0, 40.0], [14.0, 14.0], [11.0, 9.0], [132.0, 109.0], [28.0, 43.0], [17.0, 17.0], [67.0, 47.0], [59.0, 51.0], [100.0, 103.0], [97.0, 87.0], [50.0, 57.0], [77.0, 88.0], [42.0, 37.0], [17.0, 18.0], [44.0, 60.0], [102.0, 92.0], [180.0, 174.0], [179.0, 178.0], [91.0, 89.0], [114.0, 118.0], [33.0, 37.0], [12.0, 10.0], [13.0, 11.0], [32.0, 40.0], [24.0, 25.0], [4.0, 10.0], [99.0, 94.0], [27.0, 28.0], [43.0, 39.0], [31.0, 30.0], [252.0, 291.0], [94.0, 80.0], [13.0, 13.0], [10.0, 16.0], [76.0, 75.0], [91.0, 68.0], [78.0, 88.0], [201.0, 191.0], [125.0, 129.0], [111.0, 97.0], [60.0, 57.0], [108.0, 135.0], [118.0, 124.0], [17.0, 15.0], [66.0, 62.0], [69.0, 96.0], [99.0, 92.0], [111.0, 85.0], [15.0, 21.0], [58.0, 54.0], [3.0, 8.0], [117.0, 148.0], [192.0, 173.0], [178.0, 154.0], [53.0, 46.0], [119.0, 122.0], [220.0, 216.0], [8.0, 8.0], [31.0, 40.0], [139.0, 118.0], [109.0, 119.0], [275.0, 270.0], [14.0, 6.0], [111.0, 113.0], [90.0, 84.0], [15.0, 10.0], [24.0, 12.0], [3.0, 11.0], [150.0, 125.0], [80.0, 81.0], [19.0, 19.0], [12.0, 10.0], [66.0, 67.0], [36.0, 17.0], [64.0, 67.0], [39.0, 36.0], [35.0, 40.0], [90.0, 87.0], [237.0, 239.0], [43.0, 32.0], [83.0, 53.0], [36.0, 38.0], [24.0, 26.0], [47.0, 41.0], [50.0, 52.0], [134.0, 136.0], [46.0, 23.0], [54.0, 44.0], [7.0, 8.0], [57.0, 101.0], [32.0, 43.0], [23.0, 28.0], [61.0, 56.0], [60.0, 48.0], [140.0, 115.0], [13.0, 14.0], [26.0, 32.0], [29.0, 27.0], [108.0, 110.0], [55.0, 36.0], [63.0, 56.0], [24.0, 35.0], [108.0, 112.0], [85.0, 83.0], [36.0, 35.0], [3.0, 4.0], [3.0, 3.0], [31.0, 28.0], [16.0, 18.0], [15.0, 11.0], [27.0, 27.0], [32.0, 30.0], [55.0, 48.0], [114.0, 79.0], [26.0, 26.0], [9.0, 8.0], [40.0, 36.0], [3.0, 3.0], [290.0, 284.0], [60.0, 50.0], [67.0, 67.0], [90.0, 107.0], [238.0, 220.0], [34.0, 29.0], [3.0, 7.0], [21.0, 12.0], [51.0, 52.0], [25.0, 25.0], [59.0, 66.0], [207.0, 193.0], [55.0, 57.0], [131.0, 84.0], [48.0, 37.0], [10.0, 9.0], [21.0, 23.0], [8.0, 6.0], [58.0, 57.0], [34.0, 35.0], [43.0, 36.0], [12.0, 13.0], [24.0, 30.0], [48.0, 60.0], [111.0, 99.0], [96.0, 90.0], [93.0, 108.0], [52.0, 11.0], [15.0, 16.0], [57.0, 56.0], [40.0, 70.0], [214.0, 213.0], [9.0, 5.0], [116.0, 118.0], [27.0, 17.0], [196.0, 201.0], [74.0, 66.0], [11.0, 12.0], [250.0, 235.0], [80.0, 66.0], [27.0, 28.0], [24.0, 39.0], [235.0, 258.0], [75.0, 69.0], [66.0, 80.0], [6.0, 6.0], [13.0, 13.0], [172.0, 137.0], [36.0, 47.0], [84.0, 84.0], [98.0, 105.0], [57.0, 57.0], [89.0, 78.0], [104.0, 90.0], [17.0, 13.0], [12.0, 9.0], [133.0, 118.0], [10.0, 14.0], [32.0, 32.0], [102.0, 97.0], [37.0, 36.0], [22.0, 24.0], [169.0, 157.0], [41.0, 41.0], [58.0, 36.0], [159.0, 123.0], [157.0, 138.0], [29.0, 29.0], [79.0, 80.0], [40.0, 52.0], [158.0, 109.0], [106.0, 125.0], [145.0, 155.0], [192.0, 192.0], [13.0, 34.0], [30.0, 20.0], [76.0, 76.0], [171.0, 174.0], [46.0, 49.0], [42.0, 88.0], [26.0, 26.0], [80.0, 67.0], [31.0, 36.0], [50.0, 48.0], [68.0, 63.0], [33.0, 40.0], [57.0, 62.0], [61.0, 63.0], [11.0, 6.0], [177.0, 159.0], [120.0, 137.0], [28.0, 20.0], [66.0, 55.0], [22.0, 24.0], [173.0, 159.0], [63.0, 66.0], [7.0, 11.0], [213.0, 228.0], [30.0, 25.0], [99.0, 87.0], [158.0, 154.0], [3.0, 4.0], [24.0, 65.0], [72.0, 40.0], [31.0, 49.0], [123.0, 114.0], [80.0, 68.0], [40.0, 30.0], [16.0, 14.0], [284.0, 279.0], [247.0, 249.0], [6.0, 3.0], [25.0, 25.0], [235.0, 230.0], [44.0, 60.0], [4.0, 5.0], [65.0, 88.0], [106.0, 109.0], [73.0, 65.0], [195.0, 204.0], [15.0, 16.0], [13.0, 15.0], [281.0, 282.0], [20.0, 20.0], [18.0, 8.0], [17.0, 25.0], [22.0, 31.0], [15.0, 13.0], [62.0, 67.0], [103.0, 97.0], [54.0, 43.0], [14.0, 3.0], [145.0, 157.0], [25.0, 25.0], [12.0, 5.0], [28.0, 28.0], [72.0, 77.0], [80.0, 88.0], [52.0, 44.0], [6.0, 9.0], [31.0, 29.0], [198.0, 195.0], [214.0, 203.0], [20.0, 21.0], [81.0, 72.0], [127.0, 146.0], [163.0, 152.0], [90.0, 89.0], [44.0, 37.0], [22.0, 22.0], [44.0, 22.0], [298.0, 84.0], [83.0, 76.0], [141.0, 148.0], [33.0, 29.0], [119.0, 136.0], [124.0, 117.0], [153.0, 179.0], [68.0, 99.0], [71.0, 78.0], [13.0, 9.0], [60.0, 46.0], [107.0, 98.0], [66.0, 72.0], [60.0, 57.0], [4.0, 9.0], [9.0, 6.0], [43.0, 29.0], [129.0, 132.0], [45.0, 44.0], [85.0, 84.0], [105.0, 90.0], [141.0, 109.0], [89.0, 95.0], [8.0, 11.0], [5.0, 7.0], [82.0, 63.0], [139.0, 131.0], [15.0, 21.0], [19.0, 23.0], [5.0, 3.0], [47.0, 70.0], [5.0, 16.0], [141.0, 135.0], [37.0, 47.0], [229.0, 229.0], [31.0, 48.0], [110.0, 110.0], [37.0, 32.0], [80.0, 80.0], [27.0, 27.0], [66.0, 53.0], [70.0, 40.0], [71.0, 70.0], [45.0, 41.0], [9.0, 12.0], [53.0, 59.0], [168.0, 146.0], [22.0, 44.0], [136.0, 140.0], [183.0, 198.0], [106.0, 231.0], [73.0, 83.0], [9.0, 9.0], [88.0, 94.0], [74.0, 68.0], [20.0, 23.0], [123.0, 113.0], [88.0, 106.0], [77.0, 74.0], [56.0, 55.0], [237.0, 240.0], [91.0, 94.0], [3.0, 3.0], [10.0, 14.0], [157.0, 127.0], [91.0, 78.0], [49.0, 49.0], [114.0, 104.0], [132.0, 129.0], [18.0, 18.0], [24.0, 22.0], [50.0, 67.0], [36.0, 24.0], [50.0, 67.0], [4.0, 8.0], [45.0, 51.0], [25.0, 20.0], [10.0, 12.0], [41.0, 41.0]], "garis_lag": [0.9679, 2.49], "r_lag12": 0.968, "koef_fitur": ["lag 1", "lag 2", "lag 3", "lag 6", "rata 6j"], "koef": {"0": [-1.14, -0.14, -1.53, 0.16, 7.74], "0.1": [-1.14, -0.14, -1.53, 0.16, 7.74], "1": [-1.14, -0.14, -1.53, 0.16, 7.74], "10": [-1.13, -0.14, -1.52, 0.16, 7.71], "100": [-1.0, -0.12, -1.43, 0.19, 7.51], "1000": [0.04, -0.0, -0.86, 0.4, 6.15]}, "korelasi_5_min": 0.8, "korelasi_5_maks": 0.98, "pohon": [189.0, 88.0, 136.0, 94.0, 143.0], "rata_pohon": 132.6, "n_pohon": 100, "pohon_min": 62.0, "pohon_maks": 220.0, "kasus": {"judul": "Wanshouxigong, 17-12-2014 19.00", "aktual": 206.0, "fitur": [["PM2.5 jam ini", 104.0], ["PM2.5 1 jam lalu", 83.0], ["PM2.5 2 jam lalu", 72.0], ["rata-rata PM2.5 24 jam", 56.4], ["NO2", 106.0], ["tekanan udara", 1027.0], ["titik embun", -13.9], ["angin", 1.0]], "ridge_awal": 81.2, "ridge_langkah": [["tekanan udara", 23.6], ["NO2", 17.6], ["O3", -8.4], ["titik embun", -7.9], ["musim (bulan)", 6.8], ["fitur lain", 8.7]], "ridge_ramal": 121.5, "rf_jalur": [{"tanya": [{"fitur": "CO", "batas": 850.0, "nilai": 2600.0, "ya": false}, {"fitur": "PM2.5 2 jam lalu", "batas": 141.5, "nilai": 72.0, "ya": true}, {"fitur": "PM2.5 jam ini", "batas": 64.5, "nilai": 104.0, "ya": false}], "tebakan": 189.0}, {"tanya": [{"fitur": "PM2.5 jam ini", "batas": 72.3, "nilai": 104.0, "ya": false}, {"fitur": "tekanan udara", "batas": 1016.1, "nilai": 1027.0, "ya": false}, {"fitur": "PM2.5 1 jam lalu", "batas": 158.5, "nilai": 83.0, "ya": true}], "tebakan": 88.0}, {"tanya": [{"fitur": "SO2", "batas": 13.3, "nilai": 36.0, "ya": false}, {"fitur": "NO2", "batas": 89.8, "nilai": 106.0, "ya": false}, {"fitur": "PM2.5 1 jam lalu", "batas": 147.5, "nilai": 83.0, "ya": true}], "tebakan": 136.0}]}, "garis15": {"titik": [[14.0, 4.0], [49.0, 123.0], [68.0, 46.0], [18.0, 106.0], [45.0, 15.0], [28.0, 30.0], [41.0, 200.0], [6.0, 18.0], [7.0, 11.0], [35.0, 99.0], [191.0, 272.0], [22.0, 15.0], [71.0, 200.0], [172.0, 71.0], [16.0, 83.0]], "alpha": [0, 2, 5, 10, 20, 40], "a": [42.61, 47.74, 53.5, 60.04, 67.52, 74.31], "b": [0.8351, 0.7369, 0.6263, 0.5011, 0.3579, 0.2278]}, "n_baris_latih": 246798, "adit": {"peta_aditif": [[77.8, 107.2, 108.6, 93.2, 81.0], [69.6, 99.0, 100.5, 85.1, 72.9], [47.8, 77.2, 78.6, 63.3, 51.1], [43.1, 72.5, 73.9, 58.6, 46.4]], "selisih": [[8.9, 10.3, 4.2, -1.5, -10.8], [1.5, 5.0, 1.9, -6.2, -1.0], [1.2, -9.6, -7.4, 1.2, 20.1], [-13.1, -37.9, -25.5, -5.3, 8.4]], "rmse_aditif": 78.33, "rmse_sel": 78.01}, "embun_sampel": [[18.6, 47.0], [-21.2, 19.0], [-12.2, 98.0], [7.8, 155.0], [12.7, 21.0], [-4.5, 57.0], [-2.6, 213.0], [-27.5, 105.0], [14.2, 51.0], [14.2, 65.0], [-6.9, 39.0], [15.8, 17.0], [-18.4, 201.0], [-22.3, 20.0], [21.6, 92.0], [19.8, 56.0], [6.1, 11.0], [7.9, 39.0], [-14.0, 115.0], [-0.1, 81.0], [16.6, 292.0], [1.5, 118.0], [-9.7, 188.0], [23.8, 18.0], [9.0, 21.0], [21.8, 208.0], [-1.0, 278.0], [-12.5, 117.0], [20.7, 132.0], [20.9, 121.0], [-8.2, 12.0], [2.0, 43.0], [-6.1, 28.0], [-25.4, 11.0], [12.7, 111.0], [-20.7, 33.0], [22.7, 80.0], [-24.1, 35.0], [-1.9, 23.0], [11.8, 79.0], [-6.0, 318.0], [-5.3, 14.0], [20.3, 16.0], [-14.4, 56.0], [10.5, 55.0], [16.4, 96.0], [16.8, 63.0], [-1.1, 9.0], [-18.3, 10.0], [-10.2, 10.0], [2.8, 69.0], [14.3, 58.0], [16.8, 3.0], [14.1, 29.0], [20.6, 170.0], [16.9, 20.0], [13.7, 92.0], [8.0, 124.0], [17.9, 73.0], [10.4, 25.0], [-21.6, 18.0], [14.7, 17.0], [-6.6, 244.0], [0.9, 93.0], [15.0, 21.0], [4.0, 157.0], [2.8, 154.0], [18.7, 4.0], [-11.3, 18.0], [12.0, 245.0], [-15.2, 59.0], [4.1, 190.0], [19.3, 37.0], [5.6, 85.0], [3.1, 20.0], [-10.5, 93.0], [-3.1, 36.0], [1.7, 142.0], [-12.5, 35.0], [-23.9, 80.0], [16.1, 13.0], [-5.0, 47.0], [10.5, 102.0], [0.6, 101.0], [-13.4, 17.0], [7.5, 126.0], [19.0, 43.0], [9.4, 134.0], [18.2, 117.0], [22.1, 129.0], [18.7, 75.0], [-25.2, 105.0], [-3.9, 12.0], [4.8, 18.0], [2.3, 142.0], [13.2, 58.0], [-6.1, 146.0], [10.7, 299.0], [-22.6, 16.0], [-3.4, 303.0], [-2.1, 12.0], [16.3, 21.0], [-17.1, 42.0], [7.8, 122.0], [-23.4, 7.0], [-20.2, 9.0], [16.6, 37.0], [-1.5, 94.0], [-1.4, 116.0], [0.0, 42.0], [-5.4, 3.0], [10.4, 29.0], [15.2, 41.0], [-17.9, 203.0], [8.4, 91.0], [0.9, 42.0], [1.4, 51.0], [-7.8, 84.0], [20.1, 4.0], [-25.3, 20.0], [0.6, 158.0], [-15.3, 11.0], [13.0, 17.0], [19.1, 6.0], [15.3, 91.0], [13.3, 15.0], [22.1, 100.0], [10.6, 18.0], [18.7, 19.0], [-21.3, 26.0], [-20.1, 111.0], [-4.9, 34.0], [14.9, 113.0], [17.8, 87.0], [5.5, 19.0], [16.2, 30.0], [17.9, 73.0], [8.4, 33.0], [19.7, 96.0], [5.6, 101.0], [-13.6, 30.0], [-14.5, 10.0], [-7.0, 104.0], [13.3, 12.0], [-12.2, 65.0], [17.9, 139.0], [13.9, 187.0], [-2.9, 302.0], [-3.4, 72.0], [-1.7, 51.0], [-15.3, 249.0], [-8.2, 42.0], [-1.0, 49.0], [-22.1, 17.0], [-8.0, 340.0], [21.9, 239.0], [6.3, 100.0], [21.8, 8.0], [-10.1, 135.0], [11.0, 31.0], [4.3, 53.0], [3.7, 94.0], [-16.8, 20.0], [-19.9, 7.0], [-0.1, 24.0], [3.4, 70.0], [15.9, 145.0], [20.8, 51.0], [-3.2, 247.0], [-13.8, 16.0], [-4.4, 84.0], [17.0, 45.0], [-17.4, 6.0], [15.4, 79.0], [-16.4, 10.0], [-3.2, 264.0], [3.3, 127.0], [-10.7, 170.0], [23.0, 7.0], [-12.0, 87.0], [3.7, 27.0], [7.8, 184.0], [-18.7, 52.0], [6.7, 24.0], [-16.8, 38.0], [-6.2, 26.0], [-9.0, 106.0], [16.8, 90.0], [-8.1, 82.0], [-4.8, 45.0], [-22.4, 15.0], [18.4, 12.0], [-5.9, 33.0], [16.6, 58.0], [17.0, 114.0], [17.3, 42.0], [-3.6, 11.0], [8.1, 27.0], [13.5, 14.0], [-4.1, 111.0], [-11.2, 42.0], [20.9, 42.0], [6.0, 6.0], [-17.3, 14.0], [8.5, 20.0], [14.8, 17.0], [-3.9, 165.0], [-29.6, 15.0], [5.4, 293.0], [8.4, 84.0], [5.6, 41.0], [24.1, 12.0], [-17.9, 20.0], [-2.8, 10.0], [-7.7, 9.0], [6.8, 84.0], [7.8, 229.0], [0.6, 66.0], [1.9, 11.0], [23.9, 29.0], [12.8, 83.0], [-0.2, 38.0], [13.0, 24.0], [13.2, 95.0], [-5.8, 40.0], [-4.3, 369.0], [-8.9, 19.0], [-0.3, 52.0], [19.8, 83.0], [5.2, 51.0], [20.6, 120.0], [4.2, 41.0], [-12.1, 43.0], [17.5, 137.0], [8.5, 104.0], [-9.0, 23.0], [-6.8, 71.0], [14.9, 49.0], [-9.3, 100.0], [26.6, 59.0], [4.6, 77.0], [26.3, 184.0], [7.1, 188.0], [14.3, 207.0], [6.9, 172.0], [23.2, 3.0], [-22.6, 11.0], [-13.3, 96.0], [26.3, 64.0], [-9.7, 63.0], [-8.9, 136.0], [6.6, 80.0], [-15.0, 40.0], [-16.3, 23.0], [16.3, 90.0], [-23.0, 21.0], [1.3, 35.0], [-7.0, 84.0], [5.1, 355.0], [21.9, 61.0], [-5.6, 148.0], [-1.6, 314.0], [-12.8, 48.0], [12.7, 55.0], [-18.0, 11.0], [0.0, 5.0], [-25.6, 39.0], [-5.1, 85.0], [-19.0, 5.0], [-24.4, 6.0], [-3.3, 87.0], [6.5, 224.0], [-8.9, 30.0], [-4.6, 23.0], [15.0, 56.0], [28.3, 164.0], [-6.6, 132.0], [-20.8, 40.0], [-18.6, 191.0], [-9.8, 14.0], [20.6, 211.0], [7.6, 27.0], [24.5, 6.0], [17.0, 57.0], [20.0, 91.0], [-15.0, 42.0], [1.9, 6.0], [5.6, 50.0], [5.0, 41.0], [19.4, 3.0], [19.6, 49.0], [23.0, 111.0], [-3.8, 199.0], [-11.9, 9.0], [-7.2, 16.0], [9.4, 36.0], [21.0, 33.0], [17.4, 19.0], [14.3, 91.0], [-5.1, 115.0], [-12.2, 154.0], [23.2, 55.0], [21.4, 57.0], [16.6, 136.0], [1.4, 143.0], [-4.6, 48.0], [15.8, 78.0], [12.5, 6.0], [20.6, 181.0], [14.0, 131.0], [20.2, 132.0], [-6.9, 91.0], [16.0, 4.0], [18.1, 98.0], [-14.2, 43.0], [4.7, 90.0], [-4.7, 250.0], [-20.3, 63.0], [13.4, 71.0], [15.7, 10.0], [-26.6, 163.0], [-29.4, 6.0], [-8.2, 255.0], [-15.2, 17.0], [-16.5, 7.0], [7.4, 43.0], [-5.0, 130.0], [-3.2, 40.0], [-3.4, 185.0], [12.6, 28.0], [-10.3, 15.0], [-23.7, 131.0], [-10.8, 17.0], [21.8, 28.0], [-15.8, 93.0], [9.2, 61.0], [-5.3, 101.0], [23.4, 211.0], [-2.5, 629.0], [20.8, 89.0], [17.1, 49.0], [-15.3, 56.0], [17.6, 3.0], [19.1, 3.0], [-3.1, 16.0], [-5.6, 15.0], [-3.1, 85.0], [4.9, 25.0], [-16.8, 13.0], [-3.6, 102.0], [11.4, 107.0], [-18.8, 5.0], [11.3, 75.0], [-6.0, 56.0], [12.0, 52.0], [3.1, 170.0], [-8.4, 243.0], [-16.2, 138.0], [20.6, 24.0], [-10.0, 20.0], [-7.7, 155.0], [15.5, 162.0], [-9.7, 196.0], [4.2, 8.0], [19.9, 66.0], [-6.0, 197.0], [-13.9, 24.0], [-19.2, 186.0], [-22.4, 38.0], [18.7, 30.0], [3.4, 68.0], [-11.6, 154.0], [3.5, 33.0], [16.3, 46.0], [-7.9, 10.0], [-0.2, 137.0], [18.5, 62.0], [-14.3, 75.0], [19.7, 13.0], [-4.6, 6.0], [24.3, 14.0], [7.9, 52.0], [9.6, 5.0], [-3.3, 17.0], [13.5, 320.0], [-12.7, 104.0], [-12.3, 78.0], [-5.5, 379.0], [-6.8, 127.0], [-11.2, 107.0], [8.5, 4.0], [-3.2, 41.0], [13.3, 81.0], [-14.7, 314.0], [7.7, 87.0], [10.5, 67.0], [-4.2, 286.0], [-12.6, 13.0], [3.5, 18.0], [-9.0, 15.0], [8.4, 46.0], [-18.1, 80.0], [-10.3, 8.0], [16.2, 26.0], [18.7, 28.0], [17.2, 10.0], [12.9, 252.0], [18.7, 150.0], [16.3, 80.0], [-2.4, 26.0], [9.2, 151.0], [-3.9, 377.0], [20.8, 125.0], [13.7, 141.0], [-3.0, 209.0], [19.9, 101.0], [0.4, 35.0], [-11.2, 267.0], [22.1, 90.0], [18.9, 475.0], [6.2, 264.0], [-16.8, 61.0], [-16.0, 10.0], [19.0, 82.0], [-12.6, 148.0], [-10.5, 22.0], [3.8, 3.0], [-18.6, 38.0], [-18.3, 47.0], [13.0, 43.0], [5.6, 64.0], [9.1, 100.0], [17.6, 37.0], [23.1, 38.0], [-7.7, 314.0], [14.9, 51.0], [16.5, 60.0], [-7.6, 94.0], [-9.9, 57.0], [-18.7, 157.0], [-19.1, 68.0], [17.9, 29.0], [15.4, 11.0], [19.1, 77.0], [17.2, 17.0], [-9.0, 19.0], [-17.3, 17.0], [-18.4, 116.0], [-11.6, 27.0], [-2.4, 39.0], [0.3, 3.0], [-24.3, 5.0], [-26.6, 57.0], [15.1, 136.0], [4.1, 155.0], [-8.9, 322.0], [18.1, 46.0], [-8.3, 12.0], [25.4, 50.0], [17.1, 38.0], [-1.7, 29.0], [14.3, 52.0], [-25.6, 7.0], [0.9, 45.0], [13.5, 45.0], [-19.4, 34.0], [15.5, 68.0], [-11.5, 120.0], [-6.8, 32.0], [-13.5, 96.0], [13.7, 37.0], [11.0, 61.0], [-10.1, 18.0], [2.9, 92.0], [-3.5, 235.0], [-1.1, 36.0], [19.4, 78.0], [-19.2, 73.0], [-19.2, 130.0], [-16.1, 4.0], [7.9, 8.0], [-7.9, 96.0], [-7.7, 72.0], [-17.9, 70.0], [18.6, 81.0], [14.7, 93.0], [23.7, 13.0], [-17.3, 5.0], [15.8, 38.0], [12.4, 67.0], [-11.2, 95.0], [22.6, 54.0], [22.3, 87.0], [7.8, 13.0], [18.8, 80.0], [-21.7, 89.0], [-11.3, 10.0], [13.9, 14.0], [-2.3, 151.0], [-10.5, 40.0], [-30.7, 35.0], [-17.0, 35.0], [15.1, 126.0], [-25.1, 68.0], [3.3, 35.0], [-6.2, 16.0], [19.3, 49.0], [-13.9, 60.0], [-5.9, 136.0], [-8.5, 129.0], [21.9, 152.0], [4.9, 36.0], [-18.1, 12.0], [-4.3, 14.0], [-8.8, 160.0], [22.3, 53.0], [21.0, 33.0], [-10.8, 13.0], [-11.9, 19.0], [-10.3, 136.0], [-4.7, 400.0], [15.9, 42.0], [16.9, 47.0], [-12.7, 302.0], [4.0, 216.0], [0.5, 315.0], [-4.3, 52.0], [8.1, 46.0], [20.8, 44.0], [-3.3, 185.0], [25.9, 5.0], [-5.2, 70.0], [18.1, 11.0], [3.9, 57.0], [-0.4, 190.0], [18.9, 23.0], [5.7, 9.0], [16.1, 76.0], [18.3, 150.0], [20.1, 64.0], [-9.1, 140.0], [-17.2, 15.0], [18.5, 143.0], [-14.0, 129.0], [-11.8, 214.0], [8.8, 122.0], [-0.9, 42.0], [14.2, 139.0], [-11.3, 9.0], [19.4, 32.0], [0.2, 179.0], [-19.6, 6.0], [13.9, 57.0], [12.3, 33.0], [1.1, 98.0], [1.7, 206.0], [12.3, 19.0], [11.5, 3.0], [-18.7, 102.0], [19.5, 8.0], [-13.9, 84.0], [-17.2, 127.0], [-12.3, 27.0], [13.4, 37.0], [-0.2, 161.0], [13.7, 25.0], [12.6, 3.0], [-6.7, 173.0], [-1.5, 154.0], [15.8, 42.0], [18.1, 125.0], [5.6, 161.0], [0.9, 82.0], [19.5, 39.0], [-1.8, 76.0], [15.8, 4.0], [-8.2, 92.0], [-8.5, 34.0], [-23.2, 100.0], [19.0, 104.0], [-6.8, 35.0], [-9.4, 17.0], [3.5, 6.0], [-18.7, 15.0], [-24.3, 3.0], [-9.9, 176.0], [-24.3, 9.0], [15.9, 42.0], [14.8, 59.0], [-14.8, 294.0], [16.0, 10.0], [-3.1, 3.0], [11.5, 115.0], [15.9, 12.0], [-10.6, 31.0], [7.3, 237.0], [-16.5, 18.0], [1.6, 43.0], [-3.4, 43.0], [7.5, 110.0], [0.9, 19.0], [-8.1, 241.0], [19.9, 3.0], [-0.2, 23.0], [20.6, 23.0], [-12.2, 159.0], [-1.7, 15.0], [10.0, 9.0], [15.1, 36.0], [-6.9, 113.0], [23.9, 49.0], [13.6, 247.0], [12.1, 6.0], [-13.7, 217.0], [-14.2, 270.0], [28.7, 25.0], [9.8, 69.0], [-6.4, 254.0], [-1.1, 10.0], [15.1, 102.0], [20.2, 45.0], [6.8, 18.0], [20.5, 108.0], [17.2, 28.0], [-4.7, 3.0], [17.2, 205.0], [-20.5, 21.0], [20.9, 15.0], [17.9, 21.0], [-18.1, 104.0], [17.1, 10.0], [16.8, 51.0], [11.6, 92.0], [21.3, 31.0], [-2.7, 73.0], [-24.2, 12.0], [-12.0, 17.0], [22.4, 21.0], [22.5, 76.0], [-1.6, 52.0], [13.2, 106.0], [20.7, 160.0], [-14.4, 6.0], [-2.1, 27.0], [-9.1, 354.0], [-10.2, 152.0], [22.1, 15.0], [10.6, 17.0], [-5.5, 40.0], [21.7, 36.0], [-12.3, 77.0], [5.6, 16.0], [-10.5, 261.0], [18.7, 13.0], [7.5, 11.0], [4.5, 80.0], [10.6, 30.0], [-10.7, 13.0], [23.5, 72.0], [11.8, 218.0], [10.9, 95.0], [-6.6, 36.0], [17.9, 47.0], [-17.9, 5.0], [5.7, 206.0], [3.5, 255.0], [24.6, 43.0], [-12.4, 7.0], [15.3, 32.0], [-4.4, 27.0], [23.9, 88.0], [-22.6, 33.0], [-9.1, 122.0], [-3.1, 155.0], [-15.7, 3.0], [14.1, 58.0], [2.1, 89.0], [1.6, 3.0], [-20.3, 16.0], [-14.8, 67.0], [-10.0, 11.0], [-12.5, 38.0], [5.9, 239.0], [-2.6, 20.0], [-14.7, 6.0], [15.9, 97.0], [24.0, 54.0], [-30.5, 12.0], [4.5, 375.0], [15.9, 59.0], [19.2, 3.0], [-20.5, 10.0], [-19.6, 110.0], [-8.5, 16.0], [-4.2, 15.0], [1.2, 85.0], [22.6, 190.0], [3.6, 189.0], [-22.7, 26.0], [0.0, 88.0]], "angin": ["0-1", "1-2", "2-4", ">4"], "embun": ["<-15", "-15..-5", "-5..5", "5..15", ">15"], "peta": [[86.6, 117.4, 112.8, 91.7, 70.2], [71.1, 104.0, 102.4, 78.9, 72.0], [49.0, 67.6, 71.2, 64.5, 71.2], [30.0, 34.6, 48.4, 53.3, 54.8]], "peta_n": [[5036, 14835, 16403, 16289, 22246], [9979, 18788, 19301, 19627, 24807], [12203, 12230, 11781, 11313, 8815], [6331, 4459, 2988, 1378, 362]], "embun_x": [-32.5, -27.5, -22.5, -17.5, -12.5, -7.5, -2.5, 2.5, 7.5, 12.5, 17.5, 22.5, 27.5], "embun_rata": [20.6, 45.7, 46.3, 64.9, 82.9, 102.1, 104.0, 87.5, 81.5, 81.1, 65.0, 82.0, 75.0], "embun_n": [420, 2042, 9821, 20929, 24326, 26705, 26993, 25084, 21790, 28561, 37412, 21188, 1401], "garis_x": [-35.0, -34.0, -33.0, -32.0, -31.0, -30.0, -29.0, -28.0, -27.0, -26.0, -25.0, -24.0, -23.0, -22.0, -21.0, -20.0, -19.0, -18.0, -17.0, -16.0, -15.0, -14.0, -13.0, -12.0, -11.0, -10.0, -9.0, -8.0, -7.0, -6.0, -5.0, -4.0, -3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0, 24.0, 25.0, 26.0, 27.0, 28.0, 29.0, 30.0], "garis_linear": [81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2, 81.2], "garis_pohon": [52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 52.6, 79.5, 79.5, 79.5, 79.5, 79.5, 79.5, 96.0, 96.0, 96.0, 111.6, 111.6, 111.6, 111.6, 111.6, 88.3, 88.3, 88.3, 88.3, 88.3, 88.3, 88.3, 88.3, 88.3, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8, 74.8], "rmse_linear": 80.44, "rmse_pohon": 79.0, "sd_target": 80.44, "ridge": [{"alpha": 0.1, "rmse": 72.941}, {"alpha": 1.0, "rmse": 72.941}, {"alpha": 10.0, "rmse": 72.94}, {"alpha": 100.0, "rmse": 72.928}, {"alpha": 1000.0, "rmse": 72.834}], "rf": [{"leaf": 10, "mf": 0.33, "rmse": 74.322}, {"leaf": 10, "mf": 0.6, "rmse": 75.787}, {"leaf": 50, "mf": 0.33, "rmse": 73.694}, {"leaf": 50, "mf": 0.6, "rmse": 75.214}, {"leaf": 200, "mf": 0.33, "rmse": 72.913}, {"leaf": 200, "mf": 0.6, "rmse": 73.968}]};
+const fd3=v=>fd(v,3);
+const hov=(el,html)=>{ el.addEventListener('mousemove',ev=>tip(html,ev)); el.addEventListener('mouseleave',tipOff); };
+const panel=(g,x,y,w,h,col)=>mk('rect',{x:x,y:y,width:w,height:h,fill:'#07080b',stroke:col||'rgba(255,255,255,.2)','stroke-width':2},g);
+const ez=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const seg=(ms,a,b)=>ez((ms-a)/(b-a));
+const lin01=(ms,a,b)=>Math.max(0,Math.min(1,(ms-a)/(b-a)));
+/* animasi berulang: draw(ms) dipanggil tiap frame, siklus period ms, berhenti saat pindah langkah */
+function anim(period,draw){ const my=runId, t0=performance.now();
+  const loop=now=>{ if(my!==runId) return; draw((now-t0)%period); requestAnimationFrame(loop); };
+  draw(0); requestAnimationFrame(loop); }
+const alphaTxt=a=>String(a).replace('.',',');
+const KRF=D6.rf, KR=D6.ridge;
+
+/* ═════════ Gambar 18: pemilihan model lanjutan, satu studi kasus dari awal sampai hasil ═════════ */
+const sa=$('#svg-alasan'); const GA=[]; const gA=fade(sa); GA.push(gA);
+const K=D6.kasus; const CORAL='#ff8a80';
+panel(gA,24,16,894,494,'rgba(125,180,255,.55)');
+const SCN=[0,2000,5000,8000,11200,14800,17800];
+const scene=i=>mk('g',{opacity:0},gA);
+const S=[0,1,2,3,4,5,6].map(scene); const SS=[S[0],S[1],S[3],S[4],S[5],S[6]];
+const head=(g,t,sub)=>{ tx(g,t,[46,56],26,'#f1f2f6',{'font-family':SANS,'font-weight':600}); tx(g,sub,[46,84],12,BLUE,{'letter-spacing':'.1em'}); };
+/* penanda tahap di bawah */
+const NAMA_S=['1 Kasus','2 Garis','3 Bobot','4 Ridge 29','5 Pohon','6 Hasil'];
+const stg=NAMA_S.map((n,i)=>tx(gA,n,[46+i*150,494],13,GREY,{}));
+
+/* 1. kasus */
+head(S[0],'Studi kasus','SATU JAM NYATA DARI DATA LATIH');
+tx(S[0],K.judul.replace('-',' ').replace(/^(\D+), (\d+) (\d+)-(\d+) (\d+\.\d+)$/,'$1, $2-$3-$4 pukul $5'),[46,124],20,'#f1f2f6',{'font-family':SANS,'font-weight':500});
+tx(S[0],'Tugas: meramal PM2.5 pada jam yang sama keesokan harinya (24 jam ke depan).',[46,150],16,'#c4c7d4',{'font-family':SANS});
+const chipsK=K.fitur.map((f,i)=>{ const g=mk('g',{opacity:0},S[0]), x=46+(i%4)*216, y=186+Math.floor(i/4)*100;
+  mk('rect',{x:x,y:y,width:204,height:84,fill:'#0b0c11',stroke:'rgba(255,255,255,.22)'},g);
+  tx(g,f[0],[x+14,y+28],14,GREY,{'font-family':SANS}); tx(g,fd(f[1],f[1]%1===0?0:1),[x+14,y+66],30,'#f1f2f6',{'font-weight':500}); return g; });
+const noteK=tx(S[0],'Dua model akan meramal dari data yang sama ini.',[46,424],18,AMB,{'font-family':SANS,opacity:0});
+
+/* 2. Ridge: menjumlahkan sumbangan fitur */
+head(S[4],'Ridge dengan 29 fitur','GARIS LURUS MENJADI PENJUMLAHAN: RATA-RATA + SUMBANGAN TIAP FITUR (µg/m³)');
+const WX0=70, WCW=100, WBW=64, WY0=400, WYM=170, wy=v=>WY0-v/WYM*(WY0-130);
+const kolW=[['rata-rata',0,K.ridge_awal,'a']]; let cum=K.ridge_awal;
+K.ridge_langkah.forEach(s=>{ kolW.push([s[0],cum,cum+s[1],'s',s[1]]); cum+=s[1]; });
+kolW.push(['ramalan Ridge',0,K.ridge_ramal,'f']);
+mk('line',{x1:WX0,x2:WX0+kolW.length*WCW,y1:wy(0),y2:wy(0),stroke:'rgba(255,255,255,.3)'},S[4]);
+const barW=kolW.map((c,i)=>{ const g=mk('g',{opacity:0},S[4]), x=WX0+i*WCW+(WCW-WBW)/2;
+  const lo=Math.min(c[1],c[2]), hi=Math.max(c[1],c[2]), col=c[3]==='a'?GREY:(c[3]==='f'?AMB:(c[4]>=0?BLUE:CORAL));
+  mk('rect',{x:x,y:wy(hi),width:WBW,height:wy(lo)-wy(hi),fill:col,'fill-opacity':.9},g);
+  const lab=c[3]==='s'?(c[4]>=0?'+':'')+fd(c[4],1):fd(c[2],1);
+  tx(g,lab,[x+WBW/2,wy(hi)-10],17,c[3]==='f'?AMB:'#f1f2f6',{'text-anchor':'middle','font-weight':500});
+  tx(g,c[0],[x+WBW/2,WY0+22],12,'#c4c7d4',{'text-anchor':'middle','font-family':SANS});
+  if(i<kolW.length-1) mk('line',{x1:x+WBW,x2:x+WCW,y1:wy(c[2]),y2:wy(c[2]),stroke:'rgba(255,255,255,.35)','stroke-dasharray':'3 3'},g);
+  return g; });
+const noteW=tx(S[4],'Biru menaikkan ramalan, merah muda menurunkannya. Tiap fitur memberi sumbangan sesuai bobotnya.',[46,456],14,'#c4c7d4',{'font-family':SANS,opacity:0});
+
+/* 2 dan 3. Ridge sebagai garis lurus pada satu fitur, lalu penalti */
+const GL=D6.garis15, PX0=100, PX1=640, PY0=124, PY1=392, pxx=v=>PX0+v/250*(PX1-PX0), pyy=v=>PY1-v/350*(PY1-PY0);
+function scat(g,tt,sub){ head(g,tt,sub);
+  [0,100,200,300].forEach(v=>{ mk('line',{x1:PX0,x2:PX1,y1:pyy(v),y2:pyy(v),stroke:'rgba(255,255,255,.08)'},g); tx(g,String(v),[PX0-8,pyy(v)+4],11,GREY,{'text-anchor':'end'}); });
+  [0,50,100,150,200,250].forEach(v=>tx(g,String(v),[pxx(v),PY1+18],11,GREY,{'text-anchor':'middle'}));
+  tx(g,'PM2.5 jam ini (µg/m³)',[(PX0+PX1)/2,PY1+40],12,GREY,{'text-anchor':'middle'});
+  tx(g,'PM2.5 24 jam kemudian',[PX0-60,PY0-14],12,GREY,{});
+  return GL.titik.map(p=>mk('circle',{cx:pxx(p[0]),cy:pyy(p[1]),r:6,fill:'#f1f2f6',opacity:0},g)); }
+const dotsG=scat(S[1],'Ridge: garis lurus','SATU FITUR, 15 TITIK NYATA DARI DATA LATIH');
+const lnG=mk('line',{stroke:BLUE,'stroke-width':4,opacity:0},S[1]);
+const fG=tx(S[1],'ramalan = a + b × x',[664,200],22,'#f1f2f6',{'font-family':SANS,opacity:0});
+const fG2=tx(S[1],'x = PM2.5 jam ini',[664,228],15,GREY,{'font-family':SANS,opacity:0});
+const fG3=tx(S[1],'Garis ditarik sedekat mungkin',[664,268],15,BLUE,{'font-family':SANS,opacity:0});
+const fG4=tx(S[1],'ke semua titik (regresi linear).',[664,290],15,BLUE,{'font-family':SANS,opacity:0});
+const lineAt=(ln,a,b)=>{ ln.setAttribute('x1',pxx(0)); ln.setAttribute('y1',pyy(a)); ln.setAttribute('x2',pxx(250)); ln.setAttribute('y2',pyy(a+b*250)); };
+/* 3b. penalti pada bobot: balok mengecil saat alpha naik */
+head(S[3],'Ridge: bobot mengecil','PENALTI L2 MENGECILKAN BOBOT: 5 FITUR RIWAYAT, SEMUA DATA LATIH');
+const KO=D6.koef, KA=['0','0.1','1','10','100','1000'], NB=D6.koef_fitur.length;
+const BY0=130, BY1=380, BVH=8, BVL=-2, byy=v=>BY0+(BVH-v)/(BVH-BVL)*(BY1-BY0), BX0=110, BSL=(780-BX0)/NB, BW=64;
+mk('line',{x1:BX0,x2:780,y1:byy(0),y2:byy(0),stroke:'rgba(255,255,255,.35)'},S[3]);
+const barL=[], valL=[];
+D6.koef_fitur.forEach((nm,i)=>{ const cx=BX0+i*BSL+BSL/2, v0=KO['0'][i];
+  tx(S[3],nm,[cx,BY1+24],13,GREY,{'text-anchor':'middle'});
+  mk('rect',{x:cx-BW/2,y:Math.min(byy(v0),byy(0)),width:BW,height:Math.abs(byy(v0)-byy(0)),fill:'none',stroke:'rgba(255,255,255,.55)','stroke-dasharray':'4 3'},S[3]);
+  barL.push(mk('rect',{x:cx-BW/2,y:byy(0),width:BW,height:0,fill:BLUE,'fill-opacity':.9},S[3]));
+  valL.push(tx(S[3],'',[cx,0],15,'#f1f2f6',{'text-anchor':'middle',opacity:0})); });
+tx(S[3],'garis putus = bobot tanpa penalti',[BX0,BY1+54],13,GREY,{});
+tx(S[3],'alpha',[820,230],14,GREY,{'text-anchor':'middle'});
+const alN=tx(S[3],'0',[820,272],36,AMB,{'text-anchor':'middle','font-weight':500});
+function setBars(u,show){ const k=Math.min(KA.length-2,Math.floor(u)), f=u-k;
+  D6.koef_fitur.forEach((_,i)=>{ const v=(KO[KA[k]][i]*(1-f)+KO[KA[k+1]][i]*f)*show, y0=byy(0), y1=byy(v);
+    barL[i].setAttribute('y',Math.min(y0,y1)); barL[i].setAttribute('height',Math.abs(y1-y0));
+    valL[i].setAttribute('y',(v>=0?y1-8:byy(Math.min(v,KO['0'][i]))+20)); valL[i].textContent=fd(v,2); valL[i].setAttribute('opacity',show>.95?1:0); });
+  alN.textContent=alphaTxt(KA[Math.min(KA.length-1,Math.round(u))]); }
+
+/* 4. Random Forest: pohon bertanya */
+head(S[5],'Random Forest','KASUS YANG SAMA: 3 DARI 100 POHON, TIAP POHON BERTANYA LALU MENEBAK');
+const treeK=K.rf_jalur.map((t,i)=>{ const x=46+i*296, cx=x+135, items=[];
+  const hd=mk('g',{opacity:0},S[5]); tx(hd,'pohon '+(i+1),[cx,118],14,GREY,{'text-anchor':'middle'}); items.push(hd);
+  t.tanya.forEach((q,k)=>{ const g=mk('g',{opacity:0},S[5]), y=130+k*60;
+    mk('rect',{x:x,y:y,width:270,height:50,fill:'#0b0c11',stroke:'rgba(125,180,255,.5)'},g);
+    tx(g,q.fitur+' ≤ '+fd(q.batas,q.batas%1===0?0:1).replace(/\B(?=(\d{3})+(?!\d))/g,'')+' ?',[x+12,y+22],15,'#f1f2f6',{'font-family':SANS});
+    tx(g,'nilai kasus '+fd(q.nilai,q.nilai%1===0?0:1)+' → '+(q.ya?'ya':'tidak'),[x+12,y+42],13,q.ya?BLUE:AMB,{});
+    if(k<2) mk('line',{x1:cx,x2:cx,y1:y+50,y2:y+60,stroke:'rgba(125,180,255,.6)','stroke-width':2},g);
+    items.push(g); });
+  const lf=mk('g',{opacity:0},S[5]);
+  mk('line',{x1:cx,x2:cx,y1:310,y2:322,stroke:'rgba(125,180,255,.6)','stroke-width':2},lf);
+  mk('rect',{x:x+40,y:322,width:190,height:42,fill:'rgba(255,194,102,.10)',stroke:AMB},lf);
+  tx(lf,'tebakan '+fd(t.tebakan,0),[cx,350],20,AMB,{'text-anchor':'middle','font-weight':500}); items.push(lf);
+  return items; });
+const funK=mk('g',{opacity:0},S[5]);
+K.rf_jalur.forEach((t,i)=>mk('line',{x1:46+i*296+135,y1:364,x2:471,y2:396,stroke:'rgba(255,255,255,.3)','stroke-width':1.5},funK));
+tx(funK,'… dan 97 pohon lain',[760,380],14,GREY,{'text-anchor':'middle'});
+const resK=mk('g',{opacity:0},S[5]);
+mk('rect',{x:331,y:396,width:280,height:68,fill:'rgba(255,194,102,.10)',stroke:AMB,'stroke-width':2},resK);
+tx(resK,'RATA-RATA 100 POHON',[471,418],12,AMB,{'text-anchor':'middle','letter-spacing':'.12em'});
+const resKN=tx(resK,'0',[471,454],34,'#f1f2f6',{'text-anchor':'middle','font-weight':500});
+
+/* 5. hasil */
+head(S[6],'Hasil untuk kasus yang sama','RAMALAN PM2.5 24 JAM KE DEPAN (µg/m³)');
+const AX0=70, AX1=870, ax=v=>AX0+v/250*(AX1-AX0), AY=300;
+mk('line',{x1:AX0,x2:AX1,y1:AY,y2:AY,stroke:'rgba(255,255,255,.35)','stroke-width':2},S[6]);
+[0,50,100,150,200,250].forEach(v=>{ mk('line',{x1:ax(v),x2:ax(v),y1:AY,y2:AY+6,stroke:'rgba(255,255,255,.35)'},S[6]); tx(S[6],String(v),[ax(v),AY+24],12,GREY,{'text-anchor':'middle'}); });
+const mkP=(v,col,lab,dy,dash,an)=>{ an=an||'middle'; const ox=an==='end'?-12:(an==='start'?12:0); const g=mk('g',{opacity:0},S[6]);
+  mk('line',{x1:ax(v),x2:ax(v),y1:AY-dy,y2:AY,stroke:col,'stroke-width':4,'stroke-dasharray':dash||''},g);
+  mk('circle',{cx:ax(v),cy:AY,r:7,fill:col},g);
+  tx(g,lab,[ax(v)+ox,AY-dy-30],15,col,{'text-anchor':an,'font-family':SANS});
+  tx(g,fd(v,1),[ax(v)+ox,AY-dy-10],24,col,{'text-anchor':an,'font-weight':500}); return g; };
+const pR=mkP(K.ridge_ramal,BLUE,'Ridge',80,'','end'), pF=mkP(D6.rata_pohon,AMB,'Random Forest',80,'','start'), pA=mkP(K.aktual,'#f1f2f6','kenyataan 24 jam kemudian',90,'6 5');
+const noteH=tx(S[6],'Satu contoh, bukan ukuran akurasi. Keduanya meleset pada jam puncak (lihat Tahap 7).',[46,430],14,'#c4c7d4',{'font-family':SANS,opacity:0});
+
+function animA(){ anim(SCN[6],ms=>{
+  const win=i=>seg(ms,SCN[i],SCN[i]+400)*(i<5?1-seg(ms,SCN[i+1]-400,SCN[i+1]):1);
+  SS.forEach((gr,i)=>gr.setAttribute('opacity',win(i)));
+  let cur=0; for(let i=0;i<6;i++) if(ms>=SCN[i]) cur=i; stg.forEach((t,i)=>t.setAttribute('fill',i===cur?AMB:GREY));
+  let t=ms-SCN[0];
+  chipsK.forEach((c,i)=>c.setAttribute('opacity',seg(t,200+i*90,450+i*90))); noteK.setAttribute('opacity',seg(t,1200,1500));
+  t=ms-SCN[1];
+  dotsG.forEach((d,i)=>d.setAttribute('opacity',seg(t,100+i*35,250+i*35)));
+  const pull=seg(t,800,1800); const m0=GL.titik.reduce((s,p)=>s+p[1],0)/GL.titik.length;
+  lnG.setAttribute('opacity',seg(t,700,900)); lineAt(lnG,m0+(GL.a[0]-m0)*pull,GL.b[0]*pull);
+  fG.setAttribute('opacity',seg(t,1200,1500)); fG2.setAttribute('opacity',seg(t,1500,1800)); fG3.setAttribute('opacity',seg(t,1800,2100)); fG4.setAttribute('opacity',seg(t,1800,2100));
+  t=ms-SCN[2]; setBars(0,seg(t,200,600)); if(t>600) setBars(ez(lin01(t,700,2700))*(KA.length-1),1);
+  t=ms-SCN[3];
+  barW.forEach((c,i)=>c.setAttribute('opacity',seg(t,200+i*250,400+i*250))); noteW.setAttribute('opacity',seg(t,2300,2600));
+  t=ms-SCN[4];
+  treeK.forEach((it,i)=>it.forEach((c,k)=>c.setAttribute('opacity',seg(t,250+i*200+k*300,450+i*200+k*300))));
+  funK.setAttribute('opacity',seg(t,2200,2600)); resK.setAttribute('opacity',seg(t,2400,2700)); resKN.textContent=fd(D6.rata_pohon*seg(t,2500,3200),0);
+  t=ms-SCN[5];
+  pR.setAttribute('opacity',seg(t,300,600)); pF.setAttribute('opacity',seg(t,800,1100)); pA.setAttribute('opacity',seg(t,1400,1700)); noteH.setAttribute('opacity',seg(t,1900,2300));
+}); }
+
+/* ═════════ Gambar 19: linear lawan nonlinear pada satu fitur, dengan sebaran titik nyata ═════════ */
+const sb=$('#svg-banding'); const GB=[]; const gB=fade(sb); GB.push(gB);
+const CX0=84, CX1=900, CY0=44, CY1=350, CYM=300, cxx=v=>CX0+(v+35)/65*(CX1-CX0), cyy=v=>CY1-v/CYM*(CY1-CY0);
+tx(gB,'TITIK EMBUN DAN PM2.5 JAM t+24 (µg/m³)',[24,22],13,GREY,{'letter-spacing':'.1em'});
+[0,100,200,300].forEach(v=>{ mk('line',{x1:CX0,x2:CX1,y1:cyy(v),y2:cyy(v),stroke:'rgba(255,255,255,.1)'},gB); tx(gB,String(v),[CX0-10,cyy(v)+4],12,GREY,{'text-anchor':'end'}); });
+[-30,-20,-10,0,10,20,30].forEach(v=>tx(gB,String(v),[cxx(v),CY1+22],12,GREY,{'text-anchor':'middle'}));
+tx(gB,'titik embun (°C)',[(CX0+CX1)/2,CY1+42],13,GREY,{'text-anchor':'middle'});
+mk('line',{x1:CX0,x2:CX1,y1:CY1,y2:CY1,stroke:'rgba(255,255,255,.3)'},gB);
+const awan=D6.embun_sampel.filter(p=>p[1]<=300).map(p=>mk('circle',{cx:cxx(p[0]),cy:cyy(p[1]),r:2.6,fill:'#8fa3c8',opacity:0},gB));
+const dotsB=D6.embun_x.map((x,i)=>{ const c=mk('circle',{cx:cxx(x),cy:cyy(D6.embun_rata[i]),r:7,fill:'#f1f2f6',stroke:'#0a0b10','stroke-width':2,opacity:0},gB);
+  hov(c,'<b>titik embun sekitar '+fd1(x)+' °C</b><br>rata-rata target '+fd1(D6.embun_rata[i])+' µg/m³<br>'+fmt(D6.embun_n[i])+' baris latih'); return c; });
+const lineB=mk('polyline',{points:D6.garis_x.map((x,i)=>cxx(x)+','+cyy(D6.garis_linear[i])).join(' '),fill:'none',stroke:BLUE,'stroke-width':4},gB);
+const treeB=mk('polyline',{points:D6.garis_x.map((x,i)=>cxx(x)+','+cyy(D6.garis_pohon[i])).join(' '),fill:'none',stroke:AMB,'stroke-width':4},gB);
+const lenL=lineB.getTotalLength(), lenT=treeB.getTotalLength();
+[lineB,treeB].forEach((l,k)=>{ const L=k?lenT:lenL; l.setAttribute('stroke-dasharray',L); l.setAttribute('stroke-dashoffset',L); });
+const gLg1=mk('g',{opacity:0},gB), gLg2=mk('g',{opacity:0},gB), gNt=mk('g',{opacity:0},gB);
+mk('line',{x1:24,x2:62,y1:CY1+74,y2:CY1+74,stroke:BLUE,'stroke-width':4},gLg1);
+tx(gLg1,'Garis lurus (Ridge)',[72,CY1+79],15,BLUE,{'font-family':SANS});
+mk('line',{x1:24,x2:62,y1:CY1+100,y2:CY1+100,stroke:AMB,'stroke-width':4},gLg2);
+tx(gLg2,'Bertangga (pohon)',[72,CY1+105],15,AMB,{'font-family':SANS});
+tx(gNt,'Polanya ada, tetapi titik tersebar lebar.',[24,CY1+134],14,'#f1f2f6',{'font-family':SANS});
+tx(gB,'Ilustrasi satu fitur, bukan hasil model. Titik di atas 300 tidak digambar.',[24,CY1+158],12,GREY,{});
+function animB(){ anim(12000,ms=>{
+  awan.forEach((d,i)=>d.setAttribute('opacity',seg(ms,i*3,i*3+250)*.4)); 
+  dotsB.forEach((d,k)=>d.setAttribute('opacity',seg(ms,2600+k*90,2850+k*90)));
+  const a=seg(ms,4300,5500); lineB.setAttribute('stroke-dashoffset',lenL*(1-a)); gLg1.setAttribute('opacity',seg(ms,4300,4700));
+  const b=seg(ms,6300,8300); treeB.setAttribute('stroke-dashoffset',lenT*(1-b)); gLg2.setAttribute('opacity',seg(ms,6300,6700));
+  gNt.setAttribute('opacity',seg(ms,8800,9300));
+  const fo=1-seg(ms,11300,12000); gB.setAttribute('opacity',.3+.7*fo);
+}); }
+
+/* ═════════ Gambar 20: pengaturan hiperparameter ═════════ */
+const sg=$('#svg-grid'); const G2=[]; const gG=fade(sg); G2.push(gG);
+const minR=Math.min(...KR.map(k=>k.rmse),...KRF.map(k=>k.rmse));
+tx(gG,'5 NILAI ALPHA UNTUK RIDGE (KOTAK BIRU = 5 FOLD)',[24,24],13,BLUE,{'letter-spacing':'.12em'});
+tx(gG,'6 KOMBINASI UNTUK RANDOM FOREST (3 × 2)',[24,184],13,BLUE,{'letter-spacing':'.12em'});
+const CF=[];
+function cfg(x,y,w,h,l1,l2,rm,best,compact){
+  const g=mk('g',{opacity:0},gG);
+  mk('rect',{x:x,y:y,width:w,height:h,fill:'#07080b',stroke:'rgba(255,255,255,.22)'},g);
+  tx(g,l1,[x+12,y+26],16,'#f1f2f6',{'font-family':SANS,'font-weight':500});
+  if(l2) tx(g,l2,[x+12,y+48],16,'#c4c7d4',{'font-family':SANS});
+  const sy=compact?y+42:y+h-30, sq=[];
+  for(let k=0;k<5;k++){ mk('rect',{x:x+12+k*24,y:sy,width:20,height:20,fill:'none',stroke:'rgba(125,180,255,.4)'},g);
+    sq.push(mk('rect',{x:x+12+k*24,y:sy,width:20,height:20,fill:BLUE,opacity:0},g)); }
+  if(!compact) tx(g,'5 fold',[x+12+5*24+4,sy+15],12,GREY,{});
+  const v=compact?tx(g,fd2(rm),[x+12,y+h-14],26,'#f1f2f6',{'font-weight':500,opacity:0}):tx(g,fd2(rm),[x+w-12,y+h-12],22,'#f1f2f6',{'text-anchor':'end','font-weight':500,opacity:0});
+  const hl=mk('rect',{x:x,y:y,width:w,height:h,fill:'rgba(255,194,102,.10)',stroke:AMB,'stroke-width':3,opacity:0},g);
+  CF.push({g:g,sq:sq,v:v,hl:hl,best:best,rm:rm}); }
+KR.forEach((k,i)=>{ const w=166,x=24+i*(w+16); cfg(x,36,w,116,'alpha '+alphaTxt(k.alpha),'',k.rmse,i===4,true); });
+const ordRF=[[10,.33],[50,.33],[200,.33],[10,.6],[50,.6],[200,.6]];
+ordRF.forEach((o,i)=>{ const k=KRF.find(z=>z.leaf===o[0]&&z.mf===o[1]); const w=286,x=24+(i%3)*(w+18),y=196+Math.floor(i/3)*140;
+  cfg(x,y,w,126,'min_samples_leaf '+o[0],'max_features '+alphaTxt(o[1]),k.rmse,k.rmse===Math.min(...KRF.map(z=>z.rmse)),false); });
+const noteG=tx(gG,'Dipilih per model: RMSE rata-rata 5 fold paling rendah (kuning)',[24,498],13,AMB,{opacity:0});
+function animG(){ anim(12000,ms=>{
+  CF.forEach((c,n)=>{ const t0=300+n*500;
+    c.g.setAttribute('opacity',seg(ms,t0-250,t0));
+    c.sq.forEach((s,k)=>s.setAttribute('opacity',seg(ms,t0+k*110,t0+k*110+110)*.85));
+    c.v.setAttribute('opacity',seg(ms,t0+620,t0+800));
+    c.hl.setAttribute('opacity',c.best?(.55+.45*Math.sin(ms/260))*seg(ms,7600,8000):0);
+    c.v.setAttribute('fill',c.best&&ms>7800?AMB:'#f1f2f6'); });
+  noteG.setAttribute('opacity',seg(ms,7800,8300));
+  const fo=1-seg(ms,11300,12000); gG.setAttribute('opacity',.3+.7*fo);
+}); }
+
+/* ═════════ Gambar 21: hasil tuning Ridge dan random forest dalam satu gambar ═════════ */
+const s2=$('#svg-tuning'); const G3=[]; const gT=fade(s2); G3.push(gT);
+const TY0=110, TY1=400, TLO=70, THI=88, ty=v=>TY1-(v-TLO)/(THI-TLO)*(TY1-TY0);
+const TL=[96,420], TR=[540,880];
+tx(gT,'RMSE RATA-RATA 5 FOLD (µg/m³), MAKIN RENDAH MAKIN BAIK. SUMBU MULAI DARI 70',[24,26],12,GREY,{'letter-spacing':'.08em'});
+[70,75,80,85].forEach(v=>{ mk('line',{x1:TL[0],x2:TR[1],y1:ty(v),y2:ty(v),stroke:'rgba(255,255,255,.08)'},gT); tx(gT,String(v),[TL[0]-12,ty(v)+4],12,GREY,{'text-anchor':'end'}); });
+mk('line',{x1:TL[0],x2:TR[1],y1:TY1,y2:TY1,stroke:'rgba(255,255,255,.3)'},gT);
+const naiveG=mk('g',{},gT); mk('line',{x1:TL[0],x2:TR[1],y1:ty(86.82),y2:ty(86.82),stroke:'#fff','stroke-dasharray':'6 5',opacity:.7},naiveG);
+tx(naiveG,'naive 86,82',[TL[0]+4,ty(86.82)-8],13,'#fff',{});
+/* judul panel dan sumbu x */
+tx(gT,'Ridge',[TL[0],62],24,'#f1f2f6',{'font-family':SANS,'font-weight':600}); tx(gT,'5 nilai alpha',[TL[0],84],13,GREY,{});
+tx(gT,'Random Forest',[TR[0],62],24,'#f1f2f6',{'font-family':SANS,'font-weight':600}); tx(gT,'6 kombinasi pengaturan',[TR[0],84],13,GREY,{});
+const rx=i=>TL[0]+(i+.5)/5*(TL[1]-TL[0]), fx=j=>TR[0]+(j+.5)/3*(TR[1]-TR[0]);
+KR.forEach((k,i)=>tx(gT,alphaTxt(k.alpha),[rx(i),TY1+20],13,GREY,{'text-anchor':'middle'}));
+tx(gT,'alpha',[(TL[0]+TL[1])/2,TY1+42],13,GREY,{'text-anchor':'middle'});
+[10,50,200].forEach((l,j)=>tx(gT,String(l),[fx(j),TY1+20],13,GREY,{'text-anchor':'middle'}));
+tx(gT,'min_samples_leaf',[(TR[0]+TR[1])/2,TY1+42],13,GREY,{'text-anchor':'middle'});
+/* Ridge: lima titik hampir sejajar */
+const polyT=mk('polyline',{fill:'none',stroke:BLUE,'stroke-width':3,opacity:0,points:KR.map((k,i)=>rx(i)+','+ty(k.rmse)).join(' ')},gT);
+const ptsT=KR.map((k,i)=>{ const c=mk('circle',{cx:rx(i),cy:ty(k.rmse),r:7,fill:'#0a0b10',stroke:BLUE,'stroke-width':3,opacity:0},gT);
+  hov(c,'<b>alpha '+alphaTxt(k.alpha)+'</b><br>RMSE rata-rata '+fd3(k.rmse)+' µg/m³'); return c; });
+const rlab=[0,4].map(i=>tx(gT,fd2(KR[i].rmse),[rx(i),ty(KR[i].rmse)-18],16,'#f1f2f6',{'text-anchor':'middle',opacity:0}));
+const rnote=tx(gT,'hampir datar: '+fd2(KR[0].rmse)+' ke '+fd2(KR[4].rmse),[(TL[0]+TL[1])/2,ty(80)],17,'#c4c7d4',{'text-anchor':'middle','font-family':SANS,opacity:0});
+/* random forest: dua garis, satu per max_features */
+const MFS=[[.6,'#9aa0b4'],[.33,BLUE]];
+tx(gT,'● max_features 0,6',[TR[1]-170,TY0-4],13,'#9aa0b4',{'text-anchor':'end'}); tx(gT,'● max_features 0,33',[TR[1],TY0-4],13,BLUE,{'text-anchor':'end'});
+const fseries=MFS.map(([m,col],si)=>{ const pts=[10,50,200].map((l,j)=>({l:l,v:rfv2(l,m),x:fx(j),y:ty(rfv2(l,m))}));
+  const ln=mk('polyline',{fill:'none',stroke:col,'stroke-width':3,opacity:0,points:pts.map(p=>p.x+','+p.y).join(' ')},gT);
+  const dots=pts.map((p,j)=>{ const g=mk('g',{opacity:0},gT); const c=mk('circle',{cx:p.x,cy:p.y,r:7,fill:'#0a0b10',stroke:col,'stroke-width':3},g);
+    tx(g,fd2(p.v),[p.x,p.y+(si===0?-16:28)],15,'#f1f2f6',{'text-anchor':'middle'});
+    hov(c,'<b>min_samples_leaf '+p.l+', max_features '+alphaTxt(m)+'</b><br>RMSE rata-rata '+fd3(p.v)+' µg/m³'); return {g:g,c:c,p:p,m:m}; });
+  return {ln:ln,dots:dots}; });
+function rfv2(leaf,mf){ return KRF.find(z=>z.leaf===leaf&&z.mf===mf).rmse; }
+const fmax=Math.max(...KRF.map(z=>z.rmse)), fmin=Math.min(...KRF.map(z=>z.rmse));
+const fnote=tx(gT,'turun dari '+fd2(fmax)+' ke '+fd2(fmin),[(TR[0]+TR[1])/2,ty(80)],17,'#c4c7d4',{'text-anchor':'middle','font-family':SANS,opacity:0});
+/* terbaik: kuning, di tepi batas pencarian */
+const bestG=mk('g',{opacity:0},gT);
+mk('circle',{cx:rx(4),cy:ty(KR[4].rmse),r:12,fill:'none',stroke:AMB,'stroke-width':3},bestG);
+const bp=fseries[1].dots[2].p; mk('circle',{cx:bp.x,cy:bp.y,r:12,fill:'none',stroke:AMB,'stroke-width':3},bestG);
+tx(bestG,'terbaik: alpha 1000',[TL[0],TY1+72],14,AMB,{}); tx(bestG,'di batas atas rentang uji',[TL[0],TY1+92],13,AMB,{});
+tx(bestG,'terbaik: leaf 200, max_features 0,33',[TR[0],TY1+72],14,AMB,{}); tx(bestG,'keduanya di tepi batas pencarian',[TR[0],TY1+92],13,AMB,{});
+function animT(){ anim(10500,ms=>{
+  naiveG.setAttribute('opacity',seg(ms,200,700));
+  ptsT.forEach((c,i)=>c.setAttribute('opacity',seg(ms,700+i*230,950+i*230))); polyT.setAttribute('opacity',seg(ms,1400,1900));
+  rlab.forEach(t=>t.setAttribute('opacity',seg(ms,1900,2300))); rnote.setAttribute('opacity',seg(ms,2300,2700));
+  fseries.forEach(s=>{ s.dots.forEach((d,j)=>d.g.setAttribute('opacity',seg(ms,3300+j*450,3650+j*450))); s.ln.setAttribute('opacity',seg(ms,4700,5200)); });
+  fnote.setAttribute('opacity',seg(ms,5400,5800));
+  bestG.setAttribute('opacity',seg(ms,6600,7000)*(.7+.3*Math.sin(ms/240)));
+  const fo=1-seg(ms,9800,10500); gT.setAttribute('opacity',.3+.7*fo);
+}); }
+
+/* ═════════ V4: RMSE per fold dan rata-rata ═════════ */
+const s3=$('#svg-hasil'); const G4=[];
+const HX0=74, HX1=872, HY0=70, HY1=376, HYM=120, hy=v=>HY1-v/HYM*(HY1-HY0), HSLOT=(HX1-HX0)/6, HBW=36, HGAP=4;
+const gH=fade(s3); G4.push(gH);
+[0,40,80,120].forEach(v=>{ mk('line',{x1:HX0,x2:HX1,y1:hy(v),y2:hy(v),stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)'},gH); tx(gH,v,[HX0-12,hy(v)+1],14,GREY,{'text-anchor':'end','dominant-baseline':'central'}); });
+tx(gH,'RMSE (µg/m³)',[HX1,HY0-26],13,GREY,{'text-anchor':'end','letter-spacing':'.1em'});
+const SERH=[['Naive',NAIVE_F,GREY,NAIVE_M],['Ridge',RIDGE_F,BLUE,RIDGE_M],['Random forest',RF_F,AMB,RF_M]];
+for(let i=0;i<6;i++){
+  const g=fade(s3); G4.push(g); const mean=(i===5), gx=HX0+i*HSLOT+(HSLOT-(3*HBW+2*HGAP))/2;
+  if(mean){ mk('rect',{x:HX0+i*HSLOT+2,y:HY0-16,width:HSLOT-2,height:HY1-HY0+16,fill:'rgba(125,180,255,.06)',stroke:'rgba(125,180,255,.35)'},g); }
+  SERH.forEach(([nm,arr,col,mu],k)=>{ const v=mean?mu:arr[i], x=gx+k*(HBW+HGAP);
+    mk('rect',{x:x,y:hy(v),width:HBW,height:HY1-hy(v),fill:col,'fill-opacity':k===0?.55:.85},g);
+    tx(g,mean?fd2(v):fd1(v),[x+HBW/2,hy(v)-(mean&&k===2?26:8)],mean?13:12,'#f1f2f6',{'text-anchor':'middle','font-weight':mean?600:400}); });
+  tx(g,mean?'Rata-rata':'Fold '+(i+1),[HX0+i*HSLOT+HSLOT/2,HY1+26],mean?16:15,mean?'#c4dcff':'#c4c7d4',{'text-anchor':'middle','font-weight':mean?600:400});
+  const hr=mk('rect',{x:HX0+i*HSLOT,y:HY0-16,width:HSLOT,height:HY1-HY0+16,fill:'transparent',class:'hov'},g);
+  hr.addEventListener('mousemove',ev=>tip(mean?'<small>Rata-rata 5 fold</small>Naive '+fd2(NAIVE_M)+'<br>Ridge '+fd2(RIDGE_M)+'<br>Random forest '+fd2(RF_M):'<small>Fold '+(i+1)+'</small>Naive '+fd1(NAIVE_F[i])+'<br>Ridge '+fd1(RIDGE_F[i])+'<br>Random forest '+fd1(RF_F[i])+'<br><span class="hs">'+(RF_F[i]<RIDGE_F[i]?'Random forest lebih rendah dari Ridge':'Ridge lebih rendah dari random forest')+'</span>',ev));
+  hr.addEventListener('mouseleave',tipOff);
 }
-function lcRO(){ if(annOn){ const ck=D.lc_cek[lcM]; readoutNow('Selisih latih dan validasi, '+lbl[lcM],fd2(ck.selisih_latih_val)+' <span class="u">µg/m³</span>'); } else lcReadout(); }
-function lcCap(){ if(!annOn){ caption('<span class="cb">Biru</span> galat latih, <span class="ca">kuning</span> galat validasi. Ganti model dengan tombol, arahkan kursor ke kolom untuk angka dan sd.'); return; }
-  const ck=D.lc_cek[lcM];
-  caption(lcM==='ridge'?'Penurunan 50% ke 100% data (Ridge '+fd2(ck.turun_50_ke_100)+') lebih kecil dari sd selisih antar <em>fold</em> ('+fd2(ck.sd_selisih_berpasangan)+'). Garis putus = pola contoh hipotetis, bukan hasil model.'
-    :'<em>Random forest</em> berakhir di galat validasi yang hampir sama, tetapi selisih latih dan validasinya <b>'+fd2(ck.selisih_latih_val)+'</b>, lebih lebar dari Ridge ('+fd2(D.lc_cek.ridge.selisih_latih_val)+').'); }
-function lcReadout(){ const m=D.lc[lcM], e=m.val.length-1; readoutNow('RMSE validasi, 100% data, '+lbl[lcM],fd2(m.val[e])+' <span class="u">µg/m³</span>'); }
-$$('#sw-lc button').forEach(b=>b.addEventListener('click',()=>{ lcM=b.dataset.m; $$('#sw-lc button').forEach(x=>x.classList.toggle('on',x===b)); drawLC(); if(curStep===0){ lcRO(); lcCap(); } }));
+const gHL=fade(s3); G4.push(gHL);
+SERH.forEach(([nm,arr,col],k)=>{ const x=74+k*190; mk('rect',{x:x,y:430,width:16,height:16,fill:col,'fill-opacity':k===0?.55:.85},gHL); tx(gHL,nm,[x+26,443],15,'#c4c7d4',{'font-family':SANS}); });
+tx(gHL,'Naive sama dengan slide 6. Hasil validasi, bukan data uji.',[74,486],13,GREY);
 
-function setRef(r){ refM=r||null; $$('#sw-ref button').forEach(b=>b.classList.toggle('on',(b.dataset.r||null)===refM)); drawLC(); }
-$$('#sw-ref button').forEach(b=>b.addEventListener('click',()=>setRef(b.dataset.r)));
-/* ═════════ Gambar 25: alur pengujian ═════════ */
-const sp=$('#svg-prot'); const protG=[];
-(function(){
-  const cards=[
-    ['LANGKAH 1','Pilih model',['Ridge, alpha = 1000','29 fitur','validasi 5 fold di data latih','praproses di dalam pipeline'],BLUE,'Model dipilih hanya dari hasil validasi di data latih.'],
-    ['LANGKAH 2','Uji di data baru',['12 stasiun, 3 di antaranya baru','periode sesudah 12 Mei 2016','dibuka satu kali'],AMB,'Data uji tidak dipakai untuk melatih, memilih, atau mengubah model.'],
-    ['LANGKAH 3','Bandingkan',['dengan naive forecast','RMSE dan MAE','per kelompok dan per stasiun'],BLUE,'Naive forecast menjadi acuan, random forest pembanding.']];
-  cards.forEach(([k,t,ls,c,tp],i)=>{ const x=26+i*308, g=mk('g',{class:'fade',style:'opacity:0'},sp);
-    mk('rect',{x:x,y:34,width:280,height:226,fill:'rgba(255,255,255,.025)',stroke:c,'stroke-opacity':.7,'stroke-width':1.4},g);
-    tx(g,k,[x+22,70],13,c,{'letter-spacing':'.16em'}); tx(g,t,[x+22,112],28,TXT,{'font-family':SANS,'font-weight':700});
-    ls.forEach((l,j)=>tx(g,l,[x+22,154+j*30],16,j===0?TXT:BODY,{'font-family':SANS}));
-    if(i<2) tx(g,'›',[x+294,150],44,GREY,{'text-anchor':'middle'});
-    const h=mk('rect',{x:x,y:34,width:280,height:226,fill:'transparent',class:'hov'},g);
-    h.addEventListener('mousemove',ev=>tip('<small>'+k+'</small>'+tp,ev)); h.addEventListener('mouseleave',tipOff); protG.push(g); });
-  tx(sp,'TIGA MODEL DI DATA UJI',[26,310],13,GREY,{'letter-spacing':'.14em'});
-  const rows=[['Naive forecast','acuan, tidak dilatih',GREY],['Ridge (alpha = 1000)','model yang dipakai',BLUE],['Random forest (leaf = 200, max_features = 0,33)','pembanding',BR]];
-  rows.forEach(([n,r,c],i)=>{ const y=330+i*56, g=mk('g',{class:'fade',style:'opacity:0'},sp);
-    mk('rect',{x:26,y:y,width:890,height:44,fill:'rgba(255,255,255,.03)',stroke:'rgba(255,255,255,.13)'},g);
-    mk('rect',{x:26,y:y,width:6,height:44,fill:c},g);
-    tx(g,n,[50,y+29],19,TXT,{'font-family':SANS,'font-weight':i===1?700:500}); tx(g,r,[890,y+28],15,c,{'text-anchor':'end','letter-spacing':'.06em'}); protG.push(g); });
-  tx(sp,'Nilai terbaik Ridge dan random forest ada di tepi grid penyetelan. Grid tidak diperluas.',[26,506],12,GREY);
-})();
-function revealProt(){ protG.forEach(g=>g.style.opacity=0); protG.forEach((g,i)=>later(()=>{g.style.opacity=1;},180+i*260)); }
-
-/* ═════════ Gambar 26: RMSE dan MAE di data uji ═════════ */
-const su=$('#svg-uji'); let ujiM=0;
-const UX0=100, UX1=900, UY0=64, UY1=384, SLOTW=(UX1-UX0)/3, BWU=58;
-const GR=[['semua','12 stasiun (semua)',TXT],['stasiun_latih','9 stasiun latih',TXT],['stasiun_uji','3 stasiun uji',AMB]];
-const MODS=[['naive','Naive forecast',GREY],['ridge','Ridge',BLUE],['rf','Random forest',BR]];
-function drawUji(){
-  su.classList.remove('go'); clear(su); const mx=ujiM===0?100:70, uy=v=>UY1-v/mx*(UY1-UY0), nm=['RMSE','MAE'][ujiM];
-  (ujiM===0?[0,25,50,75,100]:[0,20,40,60]).forEach(v=>{ mk('line',{x1:UX0-14,x2:UX1,y1:uy(v),y2:uy(v),stroke:v===0?AX0:AXL},su); tx(su,v,[UX0-24,uy(v)+1],14,GREY,{'text-anchor':'end','dominant-baseline':'central'}); });
-  tx(su,nm+' (µg/m³)',[UX1,UY0-30],13,GREY,{'text-anchor':'end','letter-spacing':'.1em'});
-  GR.forEach(([k,nama,col],gi)=>{ const g=D.uji[k], x0=UX0+gi*SLOTW+(SLOTW-(BWU*3+16))/2;
-    MODS.forEach(([mk_,mn,c],j)=>{ const v=g[mk_][ujiM], x=x0+j*(BWU+8);
-      const r=mk('rect',{class:'bar',x:x,y:uy(v),width:BWU,height:UY1-uy(v),fill:c,'fill-opacity':mk_==='naive'?.55:.85},su); r.style.setProperty('--d',(gi*90+j*70)+'ms');
-      tx(su,fd1(v),[x+BWU/2,uy(v)-9],16,TXT,{'text-anchor':'middle','font-weight':500}); });
-    tx(su,nama,[UX0+gi*SLOTW+SLOTW/2,UY1+28],16,col,{'text-anchor':'middle','font-family':SANS,'font-weight':500});
-    const gain=ujiM===0?g.gain_ridge:(1-g.ridge[1]/g.naive[1])*100;
-    tx(su,'Ridge '+fd1(gain)+'% lebih baik',[UX0+gi*SLOTW+SLOTW/2,UY1+52],14,BLUE,{'text-anchor':'middle'});
-    const h=mk('rect',{x:UX0+gi*SLOTW,y:UY0-10,width:SLOTW,height:UY1-UY0+10,fill:'transparent',class:'hov'},su);
-    h.addEventListener('mousemove',ev=>tip('<small>'+nama+' · '+fmt(g.baris)+' jam-stasiun</small>naive '+fd2(g.naive[ujiM])+'<br>Ridge '+fd2(g.ridge[ujiM])+'<br>random forest '+fd2(g.rf[ujiM])+'<span class="hs">'+nm+', µg/m³</span>',ev));
-    h.addEventListener('mouseleave',tipOff); });
-  MODS.forEach(([k,n,c],i)=>{ mk('rect',{x:74+i*230,y:470,width:14,height:14,fill:c,'fill-opacity':k==='naive'?.6:.9},su); tx(su,n,[96+i*230,482],14,BODY); });
-  tx(su,'Perbaikan = 1 dikurangi (galat Ridge dibagi galat naive).',[74,510],12,GREY);
-  void su.getBoundingClientRect(); setTimeout(()=>su.classList.add('go'),60);
-}
-function ujiReadout(){ const g=D.uji.semua; readoutNow(['RMSE','MAE'][ujiM]+' uji, Ridge',fd2(g.ridge[ujiM])+' <span class="u">vs naive '+fd2(g.naive[ujiM])+'</span>'); }
-$$('#sw-uji button').forEach(b=>b.addEventListener('click',()=>{ ujiM=+b.dataset.m; $$('#sw-uji button').forEach(x=>x.classList.toggle('on',x===b)); drawUji(); if(curStep===2) ujiReadout(); }));
-
-/* ═════════ Gambar 27: naive, Ridge, dan random forest per stasiun, pada skala RMSE yang sama ═════════ */
-const sv=$('#svg-sel'); const selG=[];
-(function(){
-  const X0=214, X1=900, VMIN=40, VMAX=100, sx=v=>X0+(v-VMIN)/(VMAX-VMIN)*(X1-X0), RH=27;
-  tx(sv,'RMSE UJI PER STASIUN (µg/m³), SKALA SAMA UNTUK TIGA MODEL',[26,26],12,GREY,{'letter-spacing':'.1em'});
-  tx(sv,'makin kiri makin baik',[X1,54],13,GREY,{'text-anchor':'end'});
-  let y=72; const first=D.stasiun.findIndex(t=>t.uji), rows=[];
-  D.stasiun.forEach((t,i)=>{ if(i===first) y+=16; rows.push([t,y]); y+=RH; });
-  const yEnd=y;
-  [40,60,80,100].forEach(v=>{ mk('line',{x1:sx(v),x2:sx(v),y1:64,y2:yEnd,stroke:AXL},sv); tx(sv,v,[sx(v),yEnd+18],13,GREY,{'text-anchor':'middle'}); });
-  mk('line',{x1:26,x2:X1+10,y1:rows[first][1]-9,y2:rows[first][1]-9,stroke:AXL,'stroke-dasharray':'4 6'},sv);
-  rows.forEach(([t,yy])=>{ const g=mk('g',{style:'opacity:0;transition:opacity .45s ease'},sv), cy=yy+RH/2-2;
-    tx(g,t.n,[X0-18,cy+5],15,t.uji?AMB:TXT,{'text-anchor':'end','font-family':SANS,'font-weight':500});
-    mk('line',{x1:sx(t.ridge),x2:sx(t.naive),y1:cy,y2:cy,stroke:GREY,'stroke-opacity':.45,'stroke-width':2},g);
-    mk('circle',{cx:sx(t.naive),cy:cy,r:5,fill:GREY,'fill-opacity':.8},g);
-    mk('circle',{cx:sx(t.rf),cy:cy,r:8,fill:'none',stroke:BR,'stroke-width':2},g);
-    mk('circle',{cx:sx(t.ridge),cy:cy,r:4.5,fill:BLUE},g);
-    const h=mk('rect',{x:20,y:yy,width:900,height:RH,fill:'transparent',class:'hov'},g);
-    h.addEventListener('mousemove',ev=>tip('<small>'+t.n+(t.uji?' · stasiun uji':' · stasiun latih')+'</small>naive '+fd2(t.naive)+'<br>Ridge '+fd2(t.ridge)+'<br>random forest '+fd2(t.rf)+'<span class="hs">RMSE uji, µg/m³</span>',ev)); h.addEventListener('mouseleave',tipOff);
-    selG.push(g); });
-  const ly0=yEnd+44;
-  mk('circle',{cx:34,cy:ly0,r:5,fill:GREY,'fill-opacity':.8},sv); tx(sv,'naive',[48,ly0+5],14,BODY);
-  mk('circle',{cx:130,cy:ly0,r:4.5,fill:BLUE},sv); tx(sv,'Ridge',[144,ly0+5],14,BODY);
-  mk('circle',{cx:226,cy:ly0,r:8,fill:'none',stroke:BR,'stroke-width':2},sv); tx(sv,'random forest',[242,ly0+5],14,BODY);
-  tx(sv,'nama kuning = stasiun uji',[430,ly0+5],14,AMB);
-  const gn=D.stasiun.reduce((a,t)=>a+(t.naive-t.ridge),0)/D.stasiun.length, gr=D.stasiun.reduce((a,t)=>a+Math.abs(t.rf-t.ridge),0)/D.stasiun.length;
-  window.SELJARAK={naive:gn,rf:gr};
-  tx(sv,'Rata-rata jarak naive ke Ridge '+fd1(gn)+', Ridge ke random forest hanya '+fd2(gr)+'.',[26,ly0+34],13,GREY);
-})();
-function revealSel(){ selG.forEach(g=>g.style.opacity=0); selG.forEach((g,i)=>later(()=>{g.style.opacity=1;},160+i*90)); }
-
-/* ═════════ Gambar 28: RMSE uji per stasiun ═════════ */
-const ss=$('#svg-st');
-(function(){
-  const SX=232, SC=5.0, sx=v=>SX+v*SC, RH=34;
-  let y=40;
-  tx(ss,'9 STASIUN LATIH',[26,y-14],12,GREY,{'letter-spacing':'.14em'}); tx(ss,'PERBAIKAN RMSE',[900,y-14],12,GREY,{'text-anchor':'end','letter-spacing':'.1em'});
-  const rows=[], first=D.stasiun.findIndex(s=>s.uji);
-  D.stasiun.forEach((s,i)=>{ if(i===first){ y+=22; tx(ss,'3 STASIUN UJI (BELUM PERNAH DILIHAT SAAT MELATIH)',[26,y-12],12,AMB,{'letter-spacing':'.14em'}); }
-    rows.push([s,y]); y+=RH; });
-  [0,50,100].forEach(v=>{ mk('line',{x1:sx(v),x2:sx(v),y1:30,y2:y-4,stroke:v===0?AX0:AXL},ss); tx(ss,v,[sx(v),y+14],12,GREY,{'text-anchor':'middle'}); });
-  rows.forEach(([s,yy],i)=>{ const c=s.uji?AMB:BLUE;
-    tx(ss,s.n,[SX-12,yy+17],15,s.uji?AMB:TXT,{'text-anchor':'end','font-family':SANS,'font-weight':500});
-    const b1=mk('rect',{class:'hbar',x:sx(0),y:yy+2,width:s.naive*SC,height:11,fill:GREY,'fill-opacity':.6},ss); b1.style.setProperty('--d',(i*50)+'ms');
-    const b2=mk('rect',{class:'hbar',x:sx(0),y:yy+15,width:s.ridge*SC,height:11,fill:c,'fill-opacity':.9},ss); b2.style.setProperty('--d',(i*50+60)+'ms');
-    tx(ss,fd1(s.naive),[sx(s.naive)+8,yy+12],11,GREY); tx(ss,fd1(s.ridge),[sx(s.ridge)+8,yy+25],11,c);
-    tx(ss,fd1(s.gain)+'%',[900,yy+20],16,TXT,{'text-anchor':'end','font-weight':500});
-    const h=mk('rect',{x:20,y:yy,width:890,height:RH,fill:'transparent',class:'hov'},ss);
-    h.addEventListener('mousemove',ev=>tip('<small>'+s.n+(s.uji?' · stasiun uji':' · stasiun latih')+'</small>naive '+fd2(s.naive)+'<br>Ridge '+fd2(s.ridge)+'<span class="hs">RMSE uji, µg/m³. Ridge '+fd1(s.gain)+'% lebih baik</span>',ev)); h.addEventListener('mouseleave',tipOff); });
-  mk('rect',{x:560,y:y+30,width:14,height:14,fill:GREY,'fill-opacity':.6},ss); tx(ss,'naive',[582,y+42],13,BODY);
-  mk('rect',{x:660,y:y+30,width:14,height:14,fill:BLUE},ss); tx(ss,'Ridge',[682,y+42],13,BODY);
-  mk('rect',{x:760,y:y+30,width:14,height:14,fill:AMB},ss); tx(ss,'Ridge, stasiun uji',[782,y+42],13,BODY);
-})();
-
-/* ═════════ Gambar 29: batasan puncak polusi. Sedang dilepas dari alur slide (belum dipakai), kode dipertahankan ═════════ */
-const sb=$('#svg-bat');
-(function(){
-  const X0=84, X1=470, Y0=70, Y1=360, xr=v=>X0+(v-70)/(84-70)*(X1-X0), yr=v=>Y1-v/0.6*(Y1-Y0);
-  tx(sb,'UPAYA MEMPERBAIKI PUNCAK (VALIDASI 5 FOLD)',[26,30],12,GREY,{'letter-spacing':'.12em'});
-  [0,0.2,0.4,0.6].forEach(v=>{ mk('line',{x1:X0-8,x2:X1+10,y1:yr(v),y2:yr(v),stroke:v===0?AX0:AXL},sb); tx(sb,Math.round(v*100)+'%',[X0-16,yr(v)+1],13,GREY,{'text-anchor':'end','dominant-baseline':'central'}); });
-  [72,76,80,84].forEach(v=>{ mk('line',{x1:xr(v),x2:xr(v),y1:Y1,y2:Y1+6,stroke:AX0},sb); tx(sb,v,[xr(v),Y1+24],13,GREY,{'text-anchor':'middle'}); });
-  tx(sb,'RMSE validasi (makin kiri makin baik)',[(X0+X1)/2,Y1+50],13,BODY,{'text-anchor':'middle'});
-  const yt=tx(sb,'recall PM2.5 > 150',[0,0],13,BODY,{'text-anchor':'middle'}); yt.setAttribute('transform','translate(22,'+((Y0+Y1)/2)+') rotate(-90)');
-  const k0=D.under[0]; mk('line',{x1:xr(k0.rmse),x2:xr(k0.rmse),y1:Y0-8,y2:Y1,stroke:BLUE,'stroke-opacity':.4,'stroke-dasharray':'5 6'},sb);
-  D.under.forEach((p,i)=>{ const c=i===0?BLUE:AMB, x=xr(p.rmse), y=yr(p.recall150);
-    mk('circle',{cx:x,cy:y,r:i===0?10:8,fill:i===0?'rgba(125,180,255,.25)':'rgba(255,194,102,.22)',stroke:c,'stroke-width':2.6},sb);
-    tx(sb,p.k,[x+(i===4?-16:15),y+(i===4?-12:5)],15,c,{'font-weight':500,'text-anchor':i===4?'end':'start'});
-    const h=mk('circle',{cx:x,cy:y,r:22,fill:'transparent',class:'hov'},sb);
-    h.addEventListener('mousemove',ev=>tip('<small>'+p.nama+'</small>RMSE '+fd2(p.rmse)+'<br>recall > 150: '+fd1(p.recall150*100)+'%<br>alarm palsu: '+fd1(p.alarm*100)+'%',ev)); h.addEventListener('mouseleave',tipOff); });
-  tx(sb,'K0 = Ridge yang dipakai. K1 sampai K4 = upaya perbaikan.',[26,446],13,BODY);
-  tx(sb,'Tidak ada yang memperbaiki tanpa menaikkan RMSE.',[26,468],13,BODY);
-  tx(sb,'K1 dan K4: recall naik, RMSE dan alarm palsu ikut naik.',[26,490],13,GREY);
-  /* sisi kanan: data uji */
-  const RX=560, BW=270, T=D.tinggi;
-  tx(sb,'DATA UJI · JAM DENGAN PM2.5 NYATA > 250',[RX,30],12,AMB,{'letter-spacing':'.12em'});
-  const bars=[['jam kejadian nyata',T.n_aktual_250,T.n_aktual_250,AMB,fmt(T.n_aktual_250),96],['jam yang diprediksi Ridge > 250',T.n_ridge_250,T.n_aktual_250,BLUE,fmt(T.n_ridge_250),170]];
-  bars.forEach(([n,v,mx,c,s,y],i)=>{ tx(sb,n,[RX,y-12],14,BODY,{'font-family':SANS});
-    mk('rect',{x:RX,y:y,width:BW,height:30,fill:'rgba(255,255,255,.05)',stroke:'rgba(255,255,255,.13)'},sb);
-    const r=mk('rect',{class:'hbar',x:RX,y:y,width:Math.max(4,BW*v/mx),height:30,fill:c,'fill-opacity':.85},sb); r.style.setProperty('--d',(300+i*180)+'ms');
-    tx(sb,s,[RX+BW+14,y+23],22,TXT,{'font-weight':500}); });
-  tx(sb,'dari '+fmt(T.n_jam)+' jam-stasiun uji',[RX,226],12,GREY);
-  tx(sb,'RATA-RATA DI JAM-JAM ITU (µg/m³)',[RX,278],12,AMB,{'letter-spacing':'.12em'});
-  const b2=[['nyata',T.rata_aktual,AMB,320],['prediksi Ridge',T.rata_ridge,BLUE,380]];
-  b2.forEach(([n,v,c,y],i)=>{ tx(sb,n,[RX,y-10],14,BODY,{'font-family':SANS});
-    const r=mk('rect',{class:'hbar',x:RX,y:y,width:BW*v/T.rata_aktual,height:30,fill:c,'fill-opacity':.85},sb); r.style.setProperty('--d',(600+i*180)+'ms');
-    tx(sb,fmt(v),[RX+BW*v/T.rata_aktual+12,y+23],22,TXT,{'font-weight':500}); });
-  tx(sb,'Ridge memprediksi puncak terlalu rendah.',[RX,446],13,BODY); tx(sb,'Risiko nyata untuk peringatan dini.',[RX,468],13,GREY);
-})();
+/* ═════════ V5: total RMSE, MAE, dan selisih dengan naive ═════════ */
+const s5v=$('#svg-total'); const G5=[];
+const TOT=[
+ {nm:'RMSE',y:10,rows:[['Naive forecast',86.82,GREY,null,null],['Ridge',72.83,BLUE,13.99,16.1],['Random forest',72.91,AMB,13.91,16.0]]},
+ {nm:'MAE',y:244,rows:[['Naive forecast',59.39,GREY,null,null],['Ridge',54.51,BLUE,4.88,8.2],['Random forest',54.38,AMB,5.01,8.4]]}
+];
+const BX=206, BSC=520/90;
+TOT.forEach((T,ti)=>{
+  const g=fade(s5v); G5.push(g);
+  mk('rect',{x:24,y:T.y,width:894,height:226,fill:'#07080b',stroke:'rgba(255,255,255,.12)'},g);
+  tx(g,T.nm,[44,T.y+34],26,'#f1f2f6',{'font-family':SANS,'font-weight':700});
+  tx(g,'µg/m³, rata-rata 5 fold',[T.nm==='RMSE'?130:114,T.y+33],12,GREY,{});
+  T.rows.forEach((r,i)=>{ const y=T.y+52+i*56, w=r[1]*BSC;
+    tx(g,r[0],[BX-12,y+27],17,'#c4c7d4',{'text-anchor':'end','font-family':SANS});
+    mk('rect',{x:BX,y:y,width:w,height:40,fill:r[2],'fill-opacity':i===0?.55:.88},g);
+    tx(g,fd2(r[1]),[BX+w+12,y+28],22,'#f1f2f6',{'font-weight':500});
+    if(r[3]!==null){ tx(g,'−'+fd2(r[3])+'  ('+'−'+fd1(r[4])+'%)',[BX+w+92,y+28],19,AMB,{'font-weight':500});
+      const hr=mk('rect',{x:BX,y:y-4,width:700,height:48,fill:'transparent',class:'hov'},g);
+      hr.addEventListener('mousemove',ev=>tip('<small>'+r[0]+' · '+T.nm+'</small>Naive '+fd2(T.rows[0][1])+' → '+fd2(r[1])+'<br><span class="hs">Turun '+fd2(r[3])+' µg/m³ ('+fd1(r[4])+'%) dari naive</span>',ev)); hr.addEventListener('mouseleave',tipOff); } });
+});
+const gN=fade(s5v); G5.push(gN);
+tx(gN,'Selisih dan persen dihitung dari angka yang tampil. Kuning pada angka = penurunan dari naive.',[24,488],13,GREY,{});
+tx(gN,'Ridge dan random forest tidak terbedakan: selisih RMSE berpasangan rata-rata 0,08 (sd 1,15).',[24,508],13,AMB,{});
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 24 · Kurva belajar','Gambar 25 · Alur pengujian','Gambar 26 · RMSE dan MAE di data uji','Gambar 27 · Tiga model per stasiun','Gambar 28 · RMSE uji per stasiun'];
-const VIEWS=['v-lc','v-prot','v-uji','v-sel','v-st'];
-let curStep=0;
-function setView(i){ curStep=i; $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff();
-  ss.classList.remove('go'); sb.classList.remove('go'); void ss.getBoundingClientRect();
-  if(i===2) drawUji(); if(i===4) setTimeout(()=>ss.classList.add('go'),80); if(i===5) setTimeout(()=>sb.classList.add('go'),80); }
-const ST=D.uji.stasiun_uji, SL=D.uji.stasiun_latih, RV=D.rf_vs_ridge;
+const FIG=['Gambar 18 · Pemilihan model lanjutan','Gambar 19 · Mengapa dua model dibandingkan','Gambar 20 · Pengaturan hiperparameter','Gambar 21 · Hasil tuning Ridge dan random forest','Gambar 22 · RMSE tiap fold dan rata-rata','Gambar 23 · Total RMSE, MAE, dan selisih'];
+const VIEWS=['v-alasan','v-banding','v-grid','v-tuning','v-hasil','v-total'];
+const GRP=[GA,GB,G2,G3,G4,G5];
+const GAPS=[300,260,300,160,90,260];
+function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff(); play(GRP[i], GAPS[i]); }
 const STEPS=[
-  ()=>{ blocks(0); setView(0); refM=null; $('#sw-ref').style.display='none'; drawLC(); setAnn(false); lcRO(); lcCap();
-    later(()=>{ $('#sw-ref').style.display=''; setRef('under'); setAnn(true); lcRO(); lcCap(); },3400); },
-  ()=>{ blocks(1); setView(1); revealProt(); readoutNow('Stasiun diuji','12'); caption('Alur: <b>pilih model, uji di data baru, bandingkan dengan <em>naive</em></b>. Arahkan kursor ke kartu untuk penjelasan.'); },
-  ()=>{ blocks(2); setView(2); ujiReadout(); caption('Ridge lebih baik dari <em>naive</em> di ketiga kelompok. <em>Random forest</em> sedikit lebih rendah. Pilih RMSE atau MAE dengan tombol.'); },
-  ()=>{ blocks(3); setView(3); revealSel(); readoutNow('Selisih Ridge dan RF, RMSE',fd2(D.uji.semua.ridge[0]-D.uji.semua.rf[0])+' <span class="u">µg/m³</span>'); caption('Titik Ridge dan <em>random forest</em> nyaris berimpit di setiap stasiun, jauh lebih dekat satu sama lain daripada ke <em>naive</em> (rata-rata '+fd2(SELJARAK.rf)+' lawan '+fd1(SELJARAK.naive)+').'); },
-  ()=>{ blocks(4); setView(4); readoutNow('Ridge mengalahkan naive di',D.stasiun_menang+' <span class="u">dari 12 stasiun</span>'); caption('Stasiun uji (kuning) <b>'+fd1(ST.gain_ridge)+'%</b> lebih baik, stasiun latih <b>'+fd1(SL.gain_ridge)+'%</b>. Baru 3 stasiun dan satu periode, jadi belum cukup membuktikan model tahan terhadap pergeseran distribusi.'); }
+  ()=>{ blocks(0); setView(0); animA(); readoutNow('Studi kasus','satu <span class=\"u\">jam nyata</span>'); caption('Satu jam nyata diramal dua model. Ridge menjumlahkan sumbangan fitur, Random Forest merata-ratakan jawaban banyak pohon.'); },
+  ()=>{ blocks(1); setView(1); animB(); readoutNow('Dibandingkan','linear <span class="u">vs</span> nonlinear'); caption('Garis lurus tidak mengikuti pola naik lalu turun, pohon mengikutinya. Ilustrasi satu fitur, <b>bukan hasil model</b>.'); },
+  ()=>{ blocks(2); setView(2); animG(); readoutNow('Konfigurasi','11 <span class="u">diuji</span>'); caption('Tiap konfigurasi diuji di 5 <em>fold</em> validasi. Dipilih yang RMSE rata-ratanya paling rendah (kuning).'); },
+  ()=>{ blocks(3); setView(3); animT(); readoutNow('RMSE terbaik','72,83 · 72,91 <span class="u">µg/m³</span>'); caption('Ridge hampir tidak berubah terhadap <em>alpha</em>, <em>random forest</em> berubah jelas. Kedua yang terbaik ada di tepi batas pencarian, jadi nilai di luar daftar belum diuji.'); },
+  ()=>{ blocks(4); setView(4); readoutNow('Rata-rata 5 fold','86,82 · 72,83 · 72,91'); caption('Di <b>setiap</b> <em>fold</em>, kedua model lebih rendah dari <em>naive</em>. <em>Random forest</em> lebih rendah dari Ridge di fold 3, 4, dan 5.'); },
+  ()=>{ blocks(5); setView(5); readoutNow('RMSE turun','13,99 · 13,91 <span class="u">µg/m³</span>'); caption('Angka kuning = turun dari <em>naive</em>: RMSE sekitar <b>16%</b>, MAE sekitar <b>8%</b>. Ridge dan RF <b>tidak terbedakan</b>.'); }
 ];
-function RESET_HOOK(){ refM=null; $('#sw-ref').style.display='none'; lcM='ridge'; ujiM=0; annOn=false; $$('#sw-lc button').forEach((b,i)=>b.classList.toggle('on',i===0)); $$('#sw-uji button').forEach((b,i)=>b.classList.toggle('on',i===0));
-  $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); ss.classList.remove('go'); sb.classList.remove('go'); su.classList.remove('go'); protG.forEach(g=>g.style.opacity=0); selG.forEach(g=>g.style.opacity=0); }
+function RESET_HOOK(){ $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); }
 
 /* ═════════ Progres bawah ═════════ */
 const LAST = STEPS.length-1;
 let step = 0;
-const GROUPS=[["Pembuka", 1], ["Tahap 1", 1], ["Tahap 2", 1], ["Tahap 3", 1], ["Tahap 4", 1], ["Tahap 5", 1], ["Tahap 6", 1], ["Tahap 7", 1], ["Kesimpulan", 1]];
+const GROUPS=[["Pembuka", 1], ["Tahap 1", 1], ["Tahap 2", 1], ["Tahap 3", 1], ["Alur", 1], ["Tahap 4", 1], ["Tahap 5", 1], ["Tahap 6", 1], ["Tahap 7", 1], ["Kesimpulan", 1]];
 (function(){ const p=$('#prog'); GROUPS.forEach(([n,c])=>{const s=document.createElement('div');s.className='seg';s.style.flex=c;s.innerHTML='<div class="bar"><i></i></div><span>'+n+'</span>';p.appendChild(s);}); })();
 function progress(){
   let start=0;

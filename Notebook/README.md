@@ -2,7 +2,7 @@
 
 | Berkas | Isi |
 |---|---|
-| `Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb` | *Notebook* utama, tujuh tahap dengan urutan dan judul yang sama seperti presentasi (Slide 2 sampai 8). Tahap 1 sampai 5 hanya memakai data latih, data uji dibuka satu kali di Tahap 6. |
+| `Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb` | *Notebook* utama, tujuh tahap dengan urutan dan judul yang sama seperti presentasi (Slide 2 sampai 9, dengan slide 5 sebagai alur lengkap input sampai output). Tahap 1 sampai 5 hanya memakai data latih, data uji dibuka satu kali di Tahap 6. |
 | `Eksplorasi Diagnosis Horizon.ipynb` | *Notebook* terpisah (27 sel) untuk Percobaan 6D: RMSE dan *learning curve* per horizon (1, 3, 6, 12, 24, 48 jam), batas atas dengan cuaca aktual jam target, dan taksiran variasi lokal. Hanya validasi, data uji dan stasiun uji dibuang dari memori sebelum fitur dibuat. Berdiri sendiri, tidak memakai variabel *notebook* utama. D4 dan D5 bocor secara desain dan hanya alat ukur. |
 | `Eksplorasi Model dan Ensemble.ipynb` | *Notebook* terpisah (23 sel) untuk Percobaan 6E: 15 model tunggal (*ExtraTrees*, *kNN*, SVR, *Nystroem*+Ridge, *Bayesian Ridge*, MLP, *CatBoost*) dan rata-rata serta *stacking* berurutan pada F1, *learning curve*, dan uji kausalitas. Hanya validasi, berkas stasiun uji tidak dibaca dan baris sesudah batas data uji dibuang saat pemuatan. Berdiri sendiri, tidak memakai variabel *notebook* utama |
 | `Eksplorasi Target dan Bobot.ipynb` | *Notebook* terpisah (30 sel) untuk Percobaan 6C: perlakuan target (selisih, log1p, akar kuadrat dengan koreksi balik), bobot sampel, loss (Huber, median), cakupan pelatihan (per stasiun, ID stasiun), dan *winsorizing* target latih, pada F1 tanpa mengubah fitur. Hanya validasi, berkas stasiun uji tidak dibaca dan baris sesudah batas data uji dibuang saat pemuatan. Berdiri sendiri, tidak memakai variabel *notebook* utama |
@@ -12,10 +12,10 @@
 | 1. Rumusan masalah dan metrik | 2 | Rumusan, pengaturan, RMSE dan MAE |
 | 2. Eksplorasi dan praproses | 3 | Muat 12 stasiun, sisihkan data uji dan 3 stasiun uji, EDA data latih, fitur dan target, pemotongan fitur, *pipeline* praproses (2.1 sampai 2.8) |
 | 3. Skema validasi | 4 | Aturan pembagian dan *fold*, risiko kebocoran dan penjagaannya, penjaga pembukaan data uji, pemeriksaan desain 9/3, dasar keputusan nilai hilang (3.1 sampai 3.5) |
-| 4. *Baseline* | 5 | *Naive forecast* di lima *fold* (4.1) |
-| 5. Model lanjutan | 6 | Ridge dengan *tuning* `alpha`, pembanding *random forest* dengan 6 konfigurasi, perbandingan di lima *fold*, cara membaca hasil dan keterbatasan (5.1 sampai 5.5) |
-| 6. Evaluasi dan diagnosis | 7 | *Learning curve*, pembekuan konfigurasi, pembukaan data uji satu kali, pembacaan hasil (6.1 sampai 6.4) |
-| 7. Analisis kesalahan dan etika | 8 | Kepentingan fitur (pengecualian protokol, tercatat di log), galat menurut jam, musim, rentang, dan stasiun, residual, empat pertanyaan etis dan keterbatasan (7.1 sampai 7.6) |
+| 4. *Baseline* | 6 | *Naive forecast* di lima *fold* (4.1) |
+| 5. Model lanjutan | 7 | Ridge dengan *tuning* `alpha`, pembanding *random forest* dengan 6 konfigurasi, perbandingan di lima *fold*, cara membaca hasil dan keterbatasan (5.1 sampai 5.5) |
+| 6. Evaluasi dan diagnosis | 8 | *Learning curve*, pembekuan konfigurasi, pembukaan data uji satu kali, pembacaan hasil (6.1 sampai 6.4) |
+| 7. Analisis kesalahan dan etika | 9 | Kepentingan fitur (pengecualian protokol, tercatat di log), galat menurut jam, musim, rentang, dan stasiun, residual, empat pertanyaan etis dan keterbatasan (7.1 sampai 7.6) |
 
 **Tambahan 4 Des 2026:** bagian "Eksplorasi pasca-tahap 6, hanya validasi" (X1.1 sampai X1.6) di akhir *notebook*, di luar tujuh tahap. Menguji fitur *lag* dan *rolling* tambahan pada validasi saja, tanpa membuka data uji dan tanpa mengubah model final. Hasilnya: RMSE validasi tidak membaik, dan *learning curve* menunjukkan celah latih-validasi yang melebar.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slide 5 · Tahap 4 · Baseline</title>
+<title>Slide 5 · Alur data dari input sampai output</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -150,22 +150,116 @@ svg.vz{display:block;width:100%;height:526px}
 .tt{position:absolute;pointer-events:none;font-family:var(--mono);font-size:15px;background:#07080b;border:1px solid var(--accent);color:var(--text);padding:7px 12px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .15s ease;z-index:6}
 .tt.on{opacity:1}
 .tt small{display:block;font-size:12px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
-.tt .hs{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
 .sw{display:flex;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
 .sw button{font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:rgba(255,255,255,.02);border:0;border-right:1px solid var(--line);padding:9px 16px;cursor:pointer;transition:background .2s,color .2s}
 .sw button:last-child{border-right:0}
 .sw button:hover{color:var(--text)}
 .sw button.on{background:rgba(125,180,255,.16);color:var(--accent-bright)}
 
-.src{max-width:720px;text-align:right}
-svg .cs{transition:fill .5s ease,fill-opacity .5s ease}
-svg .hov{cursor:pointer}
-svg .bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .8s cubic-bezier(.3,.7,.2,1) var(--d,0ms)}
-svg.go .bar{transform:scaleY(1)}
-svg .hbar{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.3,.7,.2,1) var(--d,0ms)}
-svg.go .hbar{transform:scaleX(1)}
+.src{max-width:700px;text-align:right}
+.sw.pos{position:absolute;left:74px;top:14px;z-index:4}
+svg .c0 rect, svg rect.cs{transition:fill .55s ease,fill-opacity .55s ease}
 svg .fade{transition:opacity .45s ease}
+svg .hov{cursor:pointer}
 
+
+/* ───────── Khusus slide 5: alur lengkap dari input sampai output ───────── */
+.panel.wide{left:96px;top:222px;width:1728px;height:748px}
+.panel.wide .phead{height:66px}
+.panel.wide .pfoot{height:104px}
+.panel.wide .pfoot .cap{font-size:26px;line-height:1.38}
+.flow{position:absolute;left:0;right:0;top:66px;bottom:104px;padding:12px 20px 12px;display:grid;
+  grid-template-columns:1fr 34px 1fr 34px 1.15fr 34px 1.45fr 34px 1.65fr;align-items:stretch}
+.col{position:relative;min-width:0;border:1px solid var(--line);background:#07080b;padding:12px 14px 10px;overflow:hidden;
+  opacity:.16;border-style:dashed;pointer-events:none;
+  transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s}
+.col>:not(.ch){visibility:hidden}
+.col.vis>*{visibility:visible}
+.col.vis{opacity:.58;border-style:solid;pointer-events:auto;cursor:pointer}
+.col.all{opacity:1}
+.col.act{opacity:1;border-color:var(--accent);box-shadow:0 0 0 1px rgba(125,180,255,.22),0 0 44px rgba(125,180,255,.12)}
+.col em{font-style:italic;color:var(--text)}
+.ch{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line2)}
+.ch .n{font-family:var(--mono);font-size:17px;color:var(--accent);letter-spacing:.1em}
+.ch .t{font-family:var(--mono);font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--text);font-weight:500;line-height:1.2}
+.col .amb,.amb{color:var(--amber)}
+.col small{display:block;font-family:var(--mono);font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.col small.amb{color:var(--amber)}
+.big{font-size:23px;line-height:1.22;color:var(--body)}
+.big b{font-size:34px;font-weight:700;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big.sm{font-size:24px}.big.sm b{font-size:26px;color:var(--accent-bright)}
+.note{font-family:var(--mono);font-size:16px;color:var(--mute);margin:4px 0 8px}
+.grp{margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips i{font-style:normal;font-family:var(--mono);font-size:16px;color:var(--body);border:1px solid var(--line);background:rgba(255,255,255,.03);padding:1px 7px;border-radius:3px}
+.miss{margin-top:10px}
+.mr{display:flex;align-items:center;gap:7px;height:23px;font-family:var(--mono);font-size:15px;color:var(--body)}
+.mr span{width:56px;flex:none}
+.mr u{display:block;flex:1;height:10px;position:relative;text-decoration:none;background:rgba(255,255,255,.07);max-width:84px}
+.mr u::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--amber);opacity:.85}
+.mr em{font-style:normal;color:var(--text);width:58px;text-align:right;flex:none}
+.mx{display:block;width:100%;height:auto;margin:0 0 8px}
+.mx .mt{font-family:var(--mono);font-size:12px;fill:#80849a;letter-spacing:.08em}
+.mx .ml{font-family:var(--mono);font-size:16px;fill:#c4c7d4}
+.mx .ml.amb{fill:#ffc266}
+.lg{display:flex;align-items:center;gap:9px;font-size:19px;line-height:1.2;color:var(--body);margin:3px 0}
+.lg b{flex:none;width:15px;height:15px;background:var(--c)}
+.lg em{font-family:var(--mono);font-size:16px;font-style:normal;color:var(--text);margin-left:auto}
+.txt{font-size:20px;line-height:1.3;color:var(--body);margin-top:8px}
+.txt b{color:var(--text);font-weight:600}.txt b.amb{color:var(--amber)}
+.ft{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.ft b{font-size:44px;line-height:1;font-weight:700;color:var(--accent-bright);font-variant-numeric:tabular-nums}
+.ft span{font-size:21px;color:var(--body)}
+.fr{display:flex;align-items:center;gap:10px;min-height:34px;margin-bottom:3px}
+.fr i{font-style:normal;font-family:var(--mono);font-size:18px;font-weight:500;color:#06121f;background:var(--accent);min-width:34px;width:calc(34px + var(--w) * .0);padding:1px 0;text-align:center;border-radius:2px;flex:none}
+.fr span{font-size:19px;line-height:1.2;color:var(--body)}
+.tg{margin-top:8px;padding:6px 10px;border:1px solid rgba(255,194,102,.55);background:rgba(255,194,102,.07)}
+.tg small{margin:0 0 1px}
+.tg b{font-size:23px;color:var(--text);font-weight:600}
+.rules{list-style:none;margin-top:10px}
+.rules li{position:relative;padding-left:16px;font-size:20px;line-height:1.28;color:var(--body);margin-bottom:5px}
+.rules li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;background:var(--accent)}
+.rules li b{color:var(--text);font-weight:600}
+.sub{opacity:0;transform:translateY(10px);max-height:0;overflow:hidden;transition:opacity .6s ease,transform .6s ease,max-height .7s ease}
+.sub.show{opacity:1;transform:none;max-height:420px}
+.fd{display:block;width:100%;height:auto}
+.cp{font-size:19px;color:var(--body);margin:6px 0 2px;line-height:1.25}
+.mc{border:1px solid var(--line);padding:5px 11px 6px;margin-top:6px;background:rgba(255,255,255,.02)}
+.mc .tag2{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.mc b{display:block;font-size:22px;line-height:1.15;color:var(--text);font-weight:600}
+.mc p{font-size:18px;line-height:1.25;color:var(--body)}
+.mc.naive{border-color:rgba(128,132,154,.55)}
+.mc.ridge{border-color:var(--accent);background:rgba(125,180,255,.1)}
+.mc.ridge .tag2{color:var(--accent-bright)}
+.mc.rf{border-color:rgba(125,180,255,.45)}
+.mc.rf .tag2{color:var(--accent)}
+.mc.eks{border-style:dashed;border-color:rgba(255,255,255,.28)}
+.mc.eks p{font-size:18px}
+.mc.hl{box-shadow:0 0 0 1px var(--accent-bright)}
+.sw2{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;width:max-content;margin:2px 0 8px}
+.sw2 button{font-family:var(--mono);font-size:15px;letter-spacing:.08em;color:var(--mute);background:rgba(255,255,255,.02);border:0;border-right:1px solid var(--line);padding:6px 16px;cursor:pointer}
+.sw2 button:last-child{border-right:0}
+.sw2 button.on{background:rgba(125,180,255,.16);color:var(--accent-bright)}
+.rt{width:100%;border-collapse:collapse;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.rt th{font-size:14px;letter-spacing:.08em;font-weight:500;color:var(--mute);text-align:right;padding:0 0 4px;text-transform:uppercase}
+.rt th.rd{color:var(--accent-bright)}
+.rt td{font-size:20px;color:var(--text);text-align:right;padding:5px 0;border-top:1px solid var(--line2)}
+.rt td:first-child{text-align:left;font-family:var(--sans);font-size:19px;width:124px;color:var(--body);line-height:1.15}
+.rt td.rd{color:var(--accent-bright);font-weight:600}
+.rt td.cur{transition:opacity .2s}
+.note2{font-size:17px;line-height:1.3;color:var(--mute);margin-top:7px}
+.dg{margin-top:8px;padding:6px 10px;border:1px solid var(--line);font-size:19px;line-height:1.28;color:var(--body)}
+.dg small{margin-bottom:2px}
+
+/* panah antar kolom */
+.arr{position:relative;display:flex;align-items:center;justify-content:center;opacity:.2;transition:opacity .6s ease .25s}
+.arr.on{opacity:1}
+.arr svg{width:34px;height:40px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.arr .dot{position:absolute;left:0;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--accent-bright);box-shadow:0 0 12px var(--accent);opacity:0}
+.arr.on .dot{animation:fl 1.6s linear infinite}
+.arr.on .dot:nth-of-type(2){animation-delay:.8s}
+@keyframes fl{0%{transform:translateX(-4px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(30px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.arr.on .dot{animation:none}}
 </style>
 <link rel="stylesheet" href="ASET/tema.css">
 <script src="ASET/tema.js"></script>
@@ -179,34 +273,112 @@ svg .fade{transition:opacity .45s ease}
     <div class="tag">Proyek Individu Pembelajaran Mesin</div>
   </div>
 
-  <div class="kicker"><h1><em>Baseline</em></h1></div>
+  <div class="kicker"><h1>Alur Data: dari Input sampai Output</h1></div>
 
-  <div class="copy">
-    <div class="blk" id="b1"><span class="lbl">01 · <em>Naive Forecast</em> sebagai <em>Baseline</em></span>
-      <p><em>Naive forecast</em> memprediksi kadar PM2.5 pada jam t+24 <b>sama dengan kondisi jam t</b> (saat ini). Metode ini dijadikan acuan dasar sebelum menggunakan model yang lebih lanjut.</p></div>
-    <div class="blk" id="b2"><span class="lbl">02 · Performa di Tiap <em>Fold</em> (RMSE)</span>
-      <p>Rata-rata RMSE pada 5 <em>fold</em> validasi mencapai <b>86,82 ± 24,70</b> µg/m³ dengan variasi yang cukup lebar. Pada periode musim dingin (<em>fold</em> 1, 3, dan 5), nilai RMSE berkisar di angka 100, sedangkan pada musim hangat (<em>fold</em> 2 dan 4) turun hingga sekitar 60.</p></div>
-    <div class="blk" id="b3"><span class="lbl">03 · Metrik Pendamping (MAE)</span>
-      <p>Nilai MAE tercatat sebesar <b>59,39 ± 16,53</b> µg/m³. Nilai MAE yang jauh lebih rendah daripada RMSE mengindikasikan adanya sejumlah <b>galat ekstrem</b> yang memengaruhi peningkatan skor RMSE secara signifikan.</p></div>
-    <div class="blk" id="b4"><span class="lbl">04 · Kriteria Keberhasilan Model Lanjutan</span>
-      <p>Model lanjutan harus menghasilkan <b>RMSE lebih rendah daripada <em>baseline</em> pada setiap <em>fold</em> validasi</b>, bukan sekadar mengungguli rata-rata 86,82.</p></div>
-  </div>
-
-  <div class="panel">
+  <div class="panel wide">
     <i class="c1"></i><i class="c2"></i>
     <div class="phead">
-      <div class="fig" id="fig"></div>
+      <div class="fig"><b>Gambar 13A</b> · Alur lengkap dari input sampai output</div>
       <div class="readout" id="readout"><small id="ro-l"></small><strong id="ro-v"></strong></div>
     </div>
-    <div class="vwrap">
-      <div class="view" id="v-naive"><svg class="vz" id="svg-naive" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-fold"><svg class="vz" id="svg-fold" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-mae"><svg class="vz" id="svg-mae" viewBox="0 0 942 526"></svg></div>
-      <div class="view" id="v-pakai"><svg class="vz" id="svg-pakai" viewBox="0 0 942 526"></svg></div>
+
+    <div class="flow" id="flow">
+
+      <!-- 01 INPUT -->
+      <section class="col" id="c0">
+        <div class="ch"><span class="n">01</span><span class="t">Input</span></div>
+        <div class="big"><b>12</b> stasiun<br>× <b>35.064</b> jam</div>
+        <div class="note">= 420.768 baris</div>
+        <div class="grp"><small>Polutan</small><div class="chips"><i>PM2.5</i><i>PM10</i><i>SO2</i><i>NO2</i><i>CO</i><i>O3</i></div></div>
+        <div class="grp"><small>Cuaca</small><div class="chips"><i>TEMP</i><i>PRES</i><i>DEWP</i><i>RAIN</i><i>wd</i><i>WSPM</i></div></div>
+        <div class="grp"><small>Waktu</small><div class="chips"><i>tahun</i><i>bulan</i><i>hari</i><i>jam</i></div></div>
+        <div class="miss"><small class="amb">Nilai hilang</small>
+          <div class="mr"><span>CO</span><u style="--w:100%"></u><em>5,22%</em></div>
+          <div class="mr"><span>PM2.5</span><u style="--w:41%"></u><em>2,16%</em></div>
+          <div class="mr"><span>cuaca</span><u style="--w:3%"></u><em>≤0,16%</em></div>
+        </div>
+      </section>
+      <div class="arr" id="a0"><svg viewBox="0 0 36 40"><path d="M2 20H28M21 12l9 8-9 8" /></svg><b class="dot"></b></div>
+
+      <!-- 02 PEMBAGIAN -->
+      <section class="col" id="c1">
+        <div class="ch"><span class="n">02</span><span class="t">Pembagian</span></div>
+        <svg class="mx" viewBox="0 0 228 150">
+          <text x="0" y="14" class="mt">STASIUN</text>
+          <text x="82" y="14" class="mt">80% AWAL</text><text x="228" y="14" class="mt" text-anchor="end">20%</text>
+          <text x="0" y="52" class="ml">9 latih</text>
+          <rect x="82" y="26" width="116" height="40" fill="#7db4ff" fill-opacity=".72"/>
+          <rect x="201" y="26" width="27" height="40" fill="#ffc266" fill-opacity=".5"/>
+          <text x="0" y="120" class="ml amb">3 uji</text>
+          <rect x="82" y="94" width="116" height="40" fill="url(#hg)" stroke="rgba(128,132,154,.6)"/>
+          <rect x="201" y="94" width="27" height="40" fill="#ffc266" fill-opacity=".95" stroke="#fff" stroke-opacity=".7"/>
+          <defs><pattern id="hg" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="rgba(128,132,154,.6)" stroke-width="2"/></pattern></defs>
+          <line x1="199.5" x2="199.5" y1="20" y2="140" stroke="#f1f2f6" stroke-width="1.5" stroke-dasharray="4 4"/>
+        </svg>
+        <div class="lg"><b style="--c:#7db4ff"></b>Latih dan validasi <em>60%</em></div>
+        <div class="lg"><b style="--c:#ffc266;opacity:.55"></b>Uji, 9 stasiun latih <em>15%</em></div>
+        <div class="lg"><b style="--c:#ffc266"></b>Uji, 3 stasiun baru <em>5%</em></div>
+        <div class="lg"><b style="--c:#80849a;opacity:.5"></b>Tidak dipakai <em>20%</em></div>
+        <div class="txt"><b>9 latih</b> dan <b class="amb">3 uji</b>: Dingling, Wanliu, Shunyi</div>
+        <div class="txt">Batas <b>12 Mei 2016, 19.00</b>. Data uji disegel, dibuka satu kali.</div>
+      </section>
+      <div class="arr" id="a1"><svg viewBox="0 0 36 40"><path d="M2 20H28M21 12l9 8-9 8" /></svg><b class="dot"></b></div>
+
+      <!-- 03 PRAPROSES -->
+      <section class="col" id="c2">
+        <div class="ch"><span class="n">03</span><span class="t">Fitur dan praproses</span></div>
+        <div class="ft"><b>29</b><span>fitur sampai jam <em>t</em></span></div>
+        <div class="fr"><i style="--w:100%">11</i><span>kondisi jam t</span></div>
+        <div class="fr"><i style="--w:64%">7</i><span><em>lag</em> PM2.5</span></div>
+        <div class="fr"><i style="--w:28%">3</i><span>rata-rata bergulir</span></div>
+        <div class="fr"><i style="--w:18%">2</i><span>arah angin</span></div>
+        <div class="fr"><i style="--w:55%">6</i><span>kalender</span></div>
+        <div class="tg"><small class="amb">Target</small><b>PM2.5 jam t+24</b></div>
+        <ul class="rules">
+          <li>Target kosong: baris dibuang</li>
+          <li>Fitur kosong: <b>median</b> data latih</li>
+          <li>Skala: <em>StandardScaler</em> per <em>fold</em></li>
+        </ul>
+      </section>
+      <div class="arr" id="a2"><svg viewBox="0 0 36 40"><path d="M2 20H28M21 12l9 8-9 8" /></svg><b class="dot"></b></div>
+
+      <!-- 04 VALIDASI DAN MODEL -->
+      <section class="col" id="c3">
+        <div class="ch"><span class="n">04</span><span class="t">Validasi dan model</span></div>
+        <div class="sub" id="s-fold">
+          <svg class="fd" viewBox="0 0 330 90" id="fdsvg"></svg>
+          <div class="cp"><em>TimeSeriesSplit</em>, 5 <em>fold</em>, jeda 24 jam</div>
+        </div>
+        <div class="sub" id="s-model">
+          <div class="mc naive" data-m="naive"><span class="tag2">Baseline</span><b><em>Naive forecast</em></b><p>jam t+24 sama dengan jam t</p></div>
+          <div class="mc ridge" data-m="ridge"><span class="tag2">Model lanjutan, final</span><b>Ridge</b><p>linear, <em>alpha</em> 1000, 29 fitur</p></div>
+          <div class="mc rf" data-m="rf"><span class="tag2">Model lanjutan, pembanding</span><b><em>Random forest</em></b><p>100 pohon, daun 200, 0,33 fitur</p></div>
+        </div>
+        <div class="sub" id="s-eks">
+          <div class="mc eks"><span class="tag2">Eksplorasi pasca tahap 6</span><p>Hanya validasi: <em>gradient boosting</em>, jaringan saraf, <em>ensemble</em>. Tidak ada yang menggantikan Ridge</p></div>
+        </div>
+      </section>
+      <div class="arr" id="a3"><svg viewBox="0 0 36 40"><path d="M2 20H28M21 12l9 8-9 8" /></svg><b class="dot"></b></div>
+
+      <!-- 05 OUTPUT -->
+      <section class="col" id="c4">
+        <div class="ch"><span class="n">05</span><span class="t">Output</span></div>
+        <div class="big sm">Prediksi <b>PM2.5</b><br>24 jam ke depan</div>
+        <div class="note">µg/m³, tiap jam, tiap stasiun</div>
+        <div class="sw2" id="sw-met"><button data-k="r" class="on">RMSE</button><button data-k="m">MAE</button></div>
+        <table class="rt" id="rt">
+          <thead><tr><th></th><th>Naive</th><th class="rd">Ridge</th><th>RF</th></tr></thead>
+          <tbody id="rtb"></tbody>
+        </table>
+        <div class="note2">Validasi: rata-rata 5 <em>fold</em>. Uji: dibuka satu kali, 29 Nov 2026. Ridge dipilih sebelum uji dibuka.</div>
+        <div class="dg"><small class="amb">Diagnosis <em>learning curve</em></small>Bukan <em>overfitting</em>. Cenderung <em>underfitting</em> atau batas informasi fitur (keyakinan sedang).</div>
+      </section>
     </div>
+
     <div class="tt" id="tt"></div>
-    <div class="pfoot"><div class="pf" id="pf-cap"><div class="cap" id="cap"></div></div></div>
+    <div class="pfoot"><div class="pf show"><div class="cap" id="cap"></div></div></div>
   </div>
+
   <div class="footer"><div class="prog" id="prog"></div></div>
   <div id="dock"><div class="ctrl">
       <span class="cnt" id="cnt"></span>
@@ -222,196 +394,80 @@ const $$ = s => [...document.querySelectorAll(s)];
 const SVGNS = 'http://www.w3.org/2000/svg';
 const mk = (tag,attrs={},parent)=>{const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
 const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-const fd = (v,n=1) => v.toFixed(n).replace('.',',');
-let timers=[], ticker=null, runId=0;
+const fc = (v) => v.toFixed(2).replace('.',',');
+let timers=[];
 const later=(fn,ms)=>{timers.push(setTimeout(fn,ms));};
-function clearRuns(){timers.forEach(clearTimeout);timers=[];if(ticker){clearInterval(ticker);ticker=null;}runId++;}
-function readout(label,html){
-  const r=$('#readout'); if(!r)return; r.classList.add('swap');
-  setTimeout(()=>{ $('#ro-l').textContent=label; $('#ro-v').innerHTML=html; r.classList.remove('swap'); },200);
-}
-function readoutNow(label,html){ if(!$('#readout'))return; $('#ro-l').textContent=label; $('#ro-v').innerHTML=html; }
-function caption(html){ const c=$('#cap'); if(!c)return; c.innerHTML=html; $$('.pf').forEach(p=>p.classList.toggle('show',p.id==='pf-cap')); }
-function showFoot(id){ $$('.pf').forEach(p=>p.classList.toggle('show',p.id==='pf-'+id)); }
-/* blok teks bertahap: yang aktif terang, dua sebelumnya redup, yang lebih lama disembunyikan */
-function blocks(active){
-  $$('.copy .blk').forEach((el,i)=>{
-    el.classList.toggle('show',i<=active && i>=active-2);
-    el.classList.toggle('active',i===active);
-    el.classList.toggle('seen',i<active && i>=active-2);
-    el.classList.toggle('old',i<active-2);
-  });
-}
-/* titik layar ke koordinat SVG */
-function svgPt(svg,ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function clearRuns(){timers.forEach(clearTimeout);timers=[];}
+function readoutNow(label,html){ $('#ro-l').textContent=label; $('#ro-v').innerHTML=html; }
+function caption(html){ $('#cap').innerHTML=html; }
 
-
-/* ═════════ Deret waktu nyata: 14 hari (336 jam) PM2.5 Tiantan, 11 sampai 24 Nov 2013, data latih ═════════ */
-const EX=[24, 12, 15, 11, 16, 5, 12, 16, 16, 13, 10, 12, 22, 24, 34, 34, 34, 46, 56, 68, 83, 79, 79, 75, 87, 98, 97, 101, 107, 104, 94, 92, 72, 65, 50, 36, 18, 11, 27, 24, 24, 23, 22, 22, 33, 69, 88, 81, 89, 99, 93, 91, 97, 108, 113, 109, 114, 122, 122, 157, 86, 215, 228, 230, 220, 226, 221, 225, 232, 248, 239, 241, 222, 203, 169, 69, 52, 30, 17, 13, 16, 16, 21, 18, 22, 22, 20, 21, 53, 69, 55, 56, 70, 91, 85, 83, 73, 85, 81, 97, 115, 133, 141, 146, 136, 132, 157, 91, 63, 63, 99, 118, 88, 87, 73, 80, 81, 97, 113, 112, 129, 139, 138, 137, 135, 87, 46, 42, 32, 24, 15, 12, 5, 5, 12, 9, 6, 3, 6, 7, 11, 5, 10, 10, 8, 16, 15, 14, 4, 7, 27, 26, 7, 6, 7, 5, 3, 3, 9, 11, 4, 4, 7, 7, 11, 9, 6, 13, 18, 19, 6, 14, 6, 8, 3, 3, 9, 10, 13, 10, 7, 9, 8, 7, 6, 6, 9, 14, 11, 9, 6, 9, 6, 8, 8, 6, 8, 9, 7, 6, 13, 15, 18, 13, 19, 18, 25, 26, 48, 74, 62, 71, 73, 79, 73, 81, 91, 92, 107, 127, 119, 80, 65, 42, 48, 72, 52, 21, 28, 25, 18, 14, 17, 55, 25, 70, 81, 90, 102, 104, 108, 105, 109, 130, 148, 123, 80, 62, 67, 78, 56, 54, 43, 54, 54, 34, 51, 90, 137, 132, 150, 191, 214, 219, 213, 213, 194, 157, 156, 126, 98, 68, 46, 48, 47, 55, 65, 64, 100, 197, 159, 177, 168, 177, 267, 303, 316, 321, 331, 338, 347, 331, 277, 285, 277, 225, 183, 146, 140, 120, 121, 132, 177, 188, 206, 229, 229, 233, 233, 234, 256, 239, 226, 228, 222, 217, 149, 99, 46, 31, 31, 32, 35, 39, 44, 50, 47, 55, 59, 53, 52, 47, 45, 25, 23, 17];
-const EX_START=new Date(2013,10,11,0,0);
-const CX0=74, CX1=872, CY0=64, CY1=372, YMAX=360;
-const DXH=(CX1-CX0)/(EX.length-1);
-const xs=i=>CX0+i*DXH, ys=v=>CY1-v/YMAX*(CY1-CY0);
-const T_MIN=0, T_MAX=EX.length-25;           // jam t harus punya jam t+24
-const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const jamStr=i=>{const d=new Date(EX_START.getTime()+i*3600e3);return d.getDate()+' '+MON[d.getMonth()]+', '+String(d.getHours()).padStart(2,'0')+'.00';};
-function drawAxes(g){
-  for(const v of [0,100,200,300]){
-    mk('line',{x1:CX0,x2:CX1,y1:ys(v),y2:ys(v),stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)','stroke-width':1},g);
-    const t=mk('text',{x:CX0-12,y:ys(v)+1,'text-anchor':'end','dominant-baseline':'central',fill:'#80849a','font-size':14,'font-family':'JetBrains Mono,Consolas,monospace'},g);t.textContent=v;
-  }
-  const u=mk('text',{x:CX0-12,y:CY0-26,'text-anchor':'start',fill:'#80849a','font-size':13,'font-family':'JetBrains Mono,Consolas,monospace',},g);u.textContent='µg/m³';
-  for(let i=0;i<EX.length;i+=48){
-    const d=new Date(EX_START.getTime()+i*3600e3);
-    const t=mk('text',{x:xs(i),y:CY1+22,'text-anchor':'middle',fill:'#80849a','font-size':13,'font-family':'JetBrains Mono,Consolas,monospace'},g);t.textContent=d.getDate()+' '+MON[d.getMonth()];
-    mk('line',{x1:xs(i),x2:xs(i),y1:CY1,y2:CY1+6,stroke:'rgba(255,255,255,.28)'},g);
-  }
-}
-const linePath=(a,b)=>{let d='';for(let i=a;i<=b;i++)d+=(i===a?'M':'L')+xs(i).toFixed(1)+' '+ys(EX[i]).toFixed(1);return d;};
-const areaPath=(a,b)=>linePath(a,b)+'L'+xs(b).toFixed(1)+' '+CY1+'L'+xs(a).toFixed(1)+' '+CY1+'Z';
-
-const MONO='JetBrains Mono,Consolas,monospace', SANS='Space Grotesk,Segoe UI,sans-serif';
-const tx=(g,t,a,s=14,fill='#80849a',ex={})=>{const e=mk('text',Object.assign({x:a[0],y:a[1],fill,'font-size':s,'font-family':MONO},ex),g);e.textContent=t;return e;};
 const tt=$('#tt');
-function tip(html,ev){ const r=$('.panel').getBoundingClientRect(), sc=r.width/944; tt.innerHTML=html; tt.classList.add('on');
+function tip(html,ev){ const r=$('.panel').getBoundingClientRect(), sc=r.width/1728; tt.innerHTML=html; tt.classList.add('on');
   tt.style.left=((ev.clientX-r.left)/sc+14)+'px'; tt.style.top=((ev.clientY-r.top)/sc-12)+'px'; }
 const tipOff=()=>tt.classList.remove('on');
-const BLUE='#7db4ff', AMB='#ffc266', GREY='#80849a';
-const RF=[101.7, 62.2, 103.6, 57.7, 108.8], MEAN=86.82, SDV=24.70, MAEV=59.39, MAESD=16.53, PG={"n_pasang": 242768, "top5_porsi_kuadrat": 48.7, "top5_porsi_mutlak": 22.1, "rmse": 88.1, "mae": 59.2};
-const UTC0=Date.UTC(2013,2,1,0,0), MONID=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const dstr=h=>{const d=new Date(UTC0+h*3600e3);return d.getUTCDate()+' '+MONID[d.getUTCMonth()]+' '+d.getUTCFullYear();};
-const TRAIN=[4648,9319,13990,18661,23332], VAL=4671, GAPH=24;
-const fd1=v=>fd(v,1), fd2=v=>fd(v,2);
 
-/* ═════════ V0: naive di deret waktu nyata ═════════ */
-const sn=$('#svg-naive'); const defs=mk('defs',{},sn);
-const gr=mk('linearGradient',{id:'gA',x1:0,y1:0,x2:0,y2:1},defs); mk('stop',{offset:'0%','stop-color':'#7db4ff','stop-opacity':.22},gr); mk('stop',{offset:'100%','stop-color':'#7db4ff','stop-opacity':0},gr);
-drawAxes(mk('g',{},sn));
-mk('path',{d:areaPath(0,EX.length-1),fill:'url(#gA)'},sn);
-mk('path',{d:linePath(0,EX.length-1),fill:'none',stroke:'#c4dcff','stroke-width':2,'stroke-linejoin':'round'},sn);
-const tLine=mk('line',{y1:CY0-6,y2:CY1,stroke:'#f1f2f6','stroke-width':1.5,'stroke-dasharray':'5 6'},sn);
-const fcL=mk('line',{stroke:BLUE,'stroke-width':2.4,'stroke-dasharray':'7 6'},sn);
-const eL=mk('line',{stroke:AMB,'stroke-width':3.4},sn);
-const pDot=mk('circle',{r:7,fill:'#0a0b10',stroke:BLUE,'stroke-width':2.6},sn);
-const aDot=mk('circle',{r:9,fill:'rgba(255,194,102,.2)',stroke:AMB,'stroke-width':2.6},sn);
-const tDot=mk('circle',{r:7.5,fill:'#0a0b10',stroke:'#f1f2f6','stroke-width':2.5},sn);
-const HALO={stroke:'#0a0b0f','stroke-width':5,'paint-order':'stroke'};
-const tLab=tx(sn,'',[0,CY0-20],14,'#f1f2f6',Object.assign({'text-anchor':'middle','letter-spacing':'.12em'}));
-const pLab=tx(sn,'PREDIKSI',[0,0],13,BLUE,Object.assign({'letter-spacing':'.1em'},HALO));
-const aLab=tx(sn,'KENYATAAN',[0,0],13,AMB,Object.assign({'letter-spacing':'.1em'},HALO));
-const eLab=tx(sn,'',[0,0],15,AMB,Object.assign({'font-weight':500},HALO));
-const stat=[['PREDIKSI (NILAI JAM T)',BLUE],['KENYATAAN (JAM T+24)',AMB],['MELESET',AMB]].map(([l,c],i)=>{ tx(sn,l,[74+i*268,CY1+54],12,GREY,{'letter-spacing':'.1em'}); return tx(sn,'',[74+i*268,CY1+92],34,c,{'font-weight':500}); });
-let tIdx=106;
-function placeT(){
-  const x=xs(tIdx), x2=xs(tIdx+24), v1=EX[tIdx], v2=EX[tIdx+24], y1=ys(v1), y2=ys(v2), err=Math.abs(v2-v1);
-  tLine.setAttribute('x1',x); tLine.setAttribute('x2',x); tDot.setAttribute('cx',x); tDot.setAttribute('cy',y1);
-  tLab.setAttribute('x',x); tLab.textContent='JAM T · '+jamStr(tIdx).toUpperCase();
-  fcL.setAttribute('x1',x); fcL.setAttribute('x2',x2); fcL.setAttribute('y1',y1); fcL.setAttribute('y2',y1);
-  eL.setAttribute('x1',x2); eL.setAttribute('x2',x2); eL.setAttribute('y1',y1); eL.setAttribute('y2',y2);
-  pDot.setAttribute('cx',x2); pDot.setAttribute('cy',y1); aDot.setAttribute('cx',x2); aDot.setAttribute('cy',y2);
-  const right=x2>CX1-130, dx=right?-16:16, an=right?'end':'start', far=Math.abs(y1-y2)>=30;
-  pLab.setAttribute('x',x2+dx); pLab.setAttribute('y',far?y1+5:(y1<=y2?y1-8:y1+22)); pLab.setAttribute('text-anchor',an);
-  aLab.setAttribute('x',x2+dx); aLab.setAttribute('y',far?y2+5:(y1<=y2?y2+22:y2-8)); aLab.setAttribute('text-anchor',an);
-  eLab.setAttribute('x',x2+dx); eLab.setAttribute('y',(y1+y2)/2+5); eLab.setAttribute('text-anchor',an); eLab.textContent=Math.abs(y1-y2)>=80?'MELESET '+fmt(err):'';
-  stat[0].textContent=fmt(v1); stat[1].textContent=fmt(v2); stat[2].textContent=fmt(err);
-  readoutNow('Meleset di jam ini',fmt(err)+' <span class="u">µg/m³</span>');
+/* ═════════ Gambar kecil: lima fold (angka sama dengan slide 4) ═════════ */
+const NTOT=35064, BND=28051, TRAIN=[4648,9319,13990,18661,23332], VAL=4671, GAPH=24;
+const FW=330, FX0=22, FXW=FW-FX0-2, FXs=h=>FX0+h/NTOT*FXW;
+(function(){
+  const g=$('#fdsvg');
+  const df=mk('defs',{},g), p=mk('pattern',{id:'hG',width:8,height:8,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},df);
+  mk('line',{x1:0,y1:0,x2:0,y2:8,stroke:'rgba(128,132,154,.6)','stroke-width':2},p);
+  mk('rect',{x:FXs(BND),y:2,width:FXs(NTOT)-FXs(BND),height:82,fill:'url(#hG)',stroke:'rgba(128,132,154,.55)'},g);
+  TRAIN.forEach((n,k)=>{ const y=3+k*16, grp=mk('g',{style:'cursor:default'},g);
+    const t=mk('text',{x:FX0-6,y:y+11,fill:'#c4c7d4','font-size':14,'font-family':'JetBrains Mono,Consolas,monospace','text-anchor':'end'},grp); t.textContent=k+1;
+    mk('rect',{x:FXs(0),y:y,width:FXs(n)-FXs(0),height:13,fill:'#7db4ff','fill-opacity':.72},grp);
+    mk('rect',{x:FXs(n),y:y,width:Math.max(2.5,GAPH/NTOT*FXW),height:13,fill:'#fff','fill-opacity':.9},grp);
+    mk('rect',{x:FXs(n+GAPH),y:y,width:VAL/NTOT*FXW,height:13,fill:'#ffc266','fill-opacity':.85},grp);
+    const hit=mk('rect',{x:0,y:y-2,width:FW,height:16,fill:'transparent'},grp);
+    hit.addEventListener('mousemove',ev=>tip('<small>Fold '+(k+1)+'</small>latih '+fmt(n)+' jam, jeda 24 jam, validasi '+fmt(VAL)+' jam',ev));
+    hit.addEventListener('mouseleave',tipOff); });
+})();
+
+
+/* ═════════ Tabel output: angka dari slide 6 (validasi), slide 8 (uji), sumber Hasil/Tabel ═════════ */
+const RES={
+  r:[['Validasi, 5 <em>fold</em>',[86.82,72.83,72.91]],['Uji, 9 stasiun latih',[89.66,73.66,73.12]],['Uji, 3 stasiun baru',[83.48,67.88,67.31]]],
+  m:[['Validasi, 5 <em>fold</em>',[59.39,54.51,54.38]],['Uji, 9 stasiun latih',[58.51,51.23,49.84]],['Uji, 3 stasiun baru',[54.82,48.13,46.91]]]
+};
+let met='r';
+function drawRes(){
+  $('#rtb').innerHTML=RES[met].map(([l,v])=>'<tr><td>'+l+'</td><td class="cur">'+fc(v[0])+'</td><td class="rd cur">'+fc(v[1])+'</td><td class="cur">'+fc(v[2])+'</td></tr>').join('');
+  $$('#sw-met button').forEach(b=>b.classList.toggle('on',b.dataset.k===met));
 }
-const hit=mk('rect',{x:CX0,y:CY0-30,width:CX1-CX0,height:CY1-CY0+60,fill:'transparent',style:'cursor:ew-resize'},sn);
-let drag=false; const setFromEv=ev=>{const p=svgPt(sn,ev);tIdx=Math.max(T_MIN,Math.min(T_MAX,Math.round((p.x-CX0)/DXH)));placeT();};
-hit.addEventListener('pointerdown',e=>{drag=true;hit.setPointerCapture(e.pointerId);setFromEv(e);});
-hit.addEventListener('pointermove',e=>{if(drag)setFromEv(e);}); hit.addEventListener('pointerup',()=>{drag=false;}); hit.addEventListener('pointercancel',()=>{drag=false;});
-
-/* ═════════ V1: RMSE naive per fold ═════════ */
-const sf=$('#svg-fold'); const BX0=74, BX1=872, BY0=84, BY1=388, YM=120, by=v=>BY1-v/YM*(BY1-BY0), SLOT=(BX1-BX0)/5, BW=104;
-[0,40,80,120].forEach(v=>{ mk('line',{x1:BX0,x2:BX1,y1:by(v),y2:by(v),stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)'},sf); tx(sf,v,[BX0-12,by(v)+1],14,GREY,{'text-anchor':'end','dominant-baseline':'central'}); });
-tx(sf,'RMSE (µg/m³)',[BX1,BY0-30],13,GREY,{'text-anchor':'end','letter-spacing':'.1em'});
-mk('rect',{x:BX0,y:by(MEAN+SDV),width:BX1-BX0,height:by(MEAN-SDV)-by(MEAN+SDV),fill:BLUE,'fill-opacity':.07},sf);
-mk('line',{x1:BX0,x2:BX1,y1:by(MEAN),y2:by(MEAN),stroke:'#f1f2f6','stroke-width':1.6,'stroke-dasharray':'6 5'},sf);
-const WIN=[true,false,true,false,true];
-RF.forEach((v,i)=>{ const x=BX0+i*SLOT+(SLOT-BW)/2, h=BY1-by(v), col=WIN[i]?AMB:BLUE;
-  const r=mk('rect',{class:'bar',x:x,y:by(v),width:BW,height:h,fill:col,'fill-opacity':.78},sf); r.style.setProperty('--d',(i*110)+'ms');
-  tx(sf,fd1(v),[x+BW/2,by(v)-10],20,'#f1f2f6',{'text-anchor':'middle','font-weight':500});
-  tx(sf,'Fold '+(i+1),[x+BW/2,BY1+26],14,'#c4c7d4',{'text-anchor':'middle'});
-  const hr=mk('rect',{x:BX0+i*SLOT,y:BY0-10,width:SLOT,height:BY1-BY0+10,fill:'transparent',class:'hov'},sf);
-  const n=TRAIN[i];
-  hr.addEventListener('mousemove',ev=>tip('<small>Fold '+(i+1)+' · validasi '+dstr(n+GAPH)+' sampai '+dstr(n+GAPH+VAL-1)+'</small>RMSE '+fd1(v),ev)); hr.addEventListener('mouseleave',tipOff); });
-[['Musim dingin','sq',AMB],['Musim hangat','sq',BLUE],['Rata-rata','ln','#f1f2f6']].forEach(([t,k,c],n)=>{
-  const colW=(BX1-BX0)/3, iw=34, cw=t.length*10.4, x0=BX0+n*colW+(colW-(iw+cw))/2, cy=466;
-  if(k==='sq') mk('rect',{x:x0,y:cy-9,width:18,height:18,fill:c,'fill-opacity':.85},sf);
-  else mk('line',{x1:x0-4,x2:x0+24,y1:cy,y2:cy,stroke:c,'stroke-width':2.2,'stroke-dasharray':'6 4'},sf);
-  tx(sf,t,[x0+iw,cy],17,'#c4c7d4',{'dominant-baseline':'central'}); });
-
-/* ═════════ V2: RMSE dan MAE ═════════ */
-const sm=$('#svg-mae'); const MX0=150, MX1=840, MSC=(MX1-MX0)/120, mxv=v=>MX0+v*MSC;
-[0,30,60,90,120].forEach(v=>{ mk('line',{x1:mxv(v),x2:mxv(v),y1:70,y2:236,stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)'},sm); tx(sm,v,[mxv(v),262],14,GREY,{'text-anchor':'middle'}); });
-tx(sm,'µg/m³',[MX1,288],13,GREY,{'text-anchor':'end'});
-[['RMSE',MEAN,SDV,BLUE,84],['MAE',MAEV,MAESD,'#c4dcff',160]].forEach(([nm,m,s,c,y],i)=>{
-  tx(sm,nm,[MX0-22,y+36],24,'#f1f2f6',{'text-anchor':'end','font-weight':500,'font-family':SANS});
-  const r=mk('rect',{class:'hbar',x:mxv(0),y:y,width:mxv(m)-mxv(0),height:56,fill:c,'fill-opacity':.75},sm); r.style.setProperty('--d',(i*160)+'ms');
-  tx(sm,fd2(m),[mxv(m)-16,y+38],26,'#0a0b10',{'text-anchor':'end','font-weight':600});
-  const hr=mk('rect',{x:mxv(0),y:y-6,width:mxv(120)-mxv(0),height:68,fill:'transparent',class:'hov'},sm);
-  hr.addEventListener('mousemove',ev=>tip('<small>'+nm+' naive, 5 fold</small>'+fd2(m)+' ± '+fd2(s)+' µg/m³<br><span class="hs">± 1 simpangan baku antar fold:<br>'+fd2(m-s)+' hingga '+fd2(m+s)+' µg/m³</span>',ev));
-  hr.addEventListener('mouseleave',tipOff); });
-tx(sm,'5% GALAT TERBESAR MENYUMBANG',[74,336],14,'#c4dcff',{'letter-spacing':'.12em'});
-const SB0=150, SBW=722;
-[['RMSE',PG.top5_porsi_kuadrat,AMB,358],['MAE',PG.top5_porsi_mutlak,BLUE,418]].forEach(([nm,p,c,y],i)=>{
-  tx(sm,nm,[SB0-22,y+24],20,'#f1f2f6',{'text-anchor':'end','font-weight':500,'font-family':SANS});
-  mk('rect',{x:SB0,y:y,width:SBW,height:34,fill:'rgba(255,255,255,.05)',stroke:'rgba(255,255,255,.13)'},sm);
-  const r=mk('rect',{class:'hbar',x:SB0,y:y,width:SBW*p/100,height:34,fill:c,'fill-opacity':.85},sm); r.style.setProperty('--d',(500+i*160)+'ms');
-  tx(sm,fd(p,1)+'%',[SB0+SBW*p/100+14,y+25],22,'#f1f2f6',{'font-weight':500}); });
-
-/* ═════════ V3: kriteria keberhasilan: lebih rendah di setiap fold ═════════ */
-const sp=$('#svg-pakai'); const KX0=74, KX1=872, KY0=70, KY1=336, KYM=120, ky=v=>KY1-v/KYM*(KY1-KY0), KSLOT=(KX1-KX0)/5, KW=62;
-[0,40,80,120].forEach(v=>{ mk('line',{x1:KX0,x2:KX1,y1:ky(v),y2:ky(v),stroke:v===0?'rgba(255,255,255,.28)':'rgba(255,255,255,.07)'},sp); tx(sp,v,[KX0-12,ky(v)+1],14,GREY,{'text-anchor':'end','dominant-baseline':'central'}); });
-tx(sp,'RMSE (µg/m³)',[KX1,KY0-34],13,GREY,{'text-anchor':'end','letter-spacing':'.1em'});
-const CORAL='#ff8a80', kModel=[];
-RF.forEach((v,i)=>{ const cx=KX0+i*KSLOT+KSLOT/2, xn=cx-KW-3, xm=cx+3;
-  mk('rect',{x:xn,y:ky(v),width:KW,height:KY1-ky(v),fill:GREY,'fill-opacity':.5},sp);
-  kModel.push(mk('rect',{x:xm,width:KW,fill:BLUE,'fill-opacity':.85},sp));
-  tx(sp,'Fold '+(i+1),[cx,KY1+28],15,'#c4c7d4',{'text-anchor':'middle'}); });
-const kLine=mk('line',{x1:KX0,x2:KX1,stroke:BLUE,'stroke-width':2.2,'stroke-dasharray':'8 6'},sp);
-const kTri=mk('path',{d:'M0 0l17 -11v22z',fill:BLUE},sp);
-const kHit=mk('rect',{x:KX0,y:KY0-20,width:KX1-KX0+40,height:KY1-KY0+30,fill:'transparent',style:'cursor:ns-resize'},sp);
-[['RMSE naive',GREY,.6],['Model lanjutan',BLUE,.85]].forEach(([t,c,o],n)=>{
-  const x0=KX0+n*250+(n?40:0), cy=KY1+72;
-  mk('rect',{x:x0,y:cy-9,width:18,height:18,fill:c,'fill-opacity':o},sp);
-  tx(sp,t,[x0+30,cy],17,'#c4c7d4',{'dominant-baseline':'central'}); });
-const kR1=tx(sp,'',[KX0,KY1+132],28,'#f1f2f6',{'font-family':SANS,'font-weight':500});
-let mv=70;
-function setM(v){ mv=Math.max(30,Math.min(125,v)); const y=ky(mv);
-  let k=0;
-  RF.forEach((r,i)=>{ const win=mv<r; if(win)k++;
-    kModel[i].setAttribute('y',y); kModel[i].setAttribute('height',Math.max(0,KY1-y)); kModel[i].setAttribute('fill',win?BLUE:CORAL); });
-  kLine.setAttribute('y1',y); kLine.setAttribute('y2',y); kTri.setAttribute('transform','translate('+(KX1+6)+','+y+')');
-  const ok=k===5;
-  kR1.setAttribute('fill',ok?BLUE:CORAL); kR1.textContent=ok?'Lebih rendah di 5 dari 5 fold: syarat terpenuhi':'Lebih rendah di '+k+' dari 5 fold: syarat belum terpenuhi';
-  readoutNow('RMSE contoh',fd(mv,0)+' <span class="u">µg/m³</span>'); }
-let dm=false, pauseUntil=0; const sm2=ev=>{pauseUntil=Date.now()+3500;const p=svgPt(sp,ev);setM((KY1-p.y)/(KY1-KY0)*KYM);};
-function autoM(){ const t0=Date.now(); /* turun pelan dari 115 ke 45 (8 detik), lalu naik cepat kembali (1 detik) */
-  ticker=setInterval(()=>{ if(dm||Date.now()<pauseUntil){return;} const ms=(Date.now()-t0)%9000; let v;
-    if(ms<8000) v=115-70*(ms/8000); else { const u=(ms-8000)/1000; v=45+70*(1-Math.pow(1-u,3)); }
-    setM(v); },40); }
-kHit.addEventListener('pointerdown',e=>{dm=true;kHit.setPointerCapture(e.pointerId);sm2(e);}); kHit.addEventListener('pointermove',e=>{if(dm)sm2(e);}); kHit.addEventListener('pointerup',()=>{dm=false;}); kHit.addEventListener('pointercancel',()=>{dm=false;});
+$$('#sw-met button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();met=b.dataset.k;drawRes();}));
+drawRes();
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 14 · Naive forecast','Gambar 15 · RMSE tiap fold','Gambar 16 · RMSE dan MAE','Gambar 17 · Kriteria keberhasilan model lanjutan'];
-const VIEWS=['v-naive','v-fold','v-mae','v-pakai'];
-function setView(i){ $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff();
-  sf.classList.remove('go'); sm.classList.remove('go'); void sf.getBoundingClientRect();
-  if(i===1) setTimeout(()=>sf.classList.add('go'),80); if(i===2) setTimeout(()=>sm.classList.add('go'),80); }
-const STEPS=[
-  ()=>{ blocks(0); setView(0); placeT(); caption('Prediksi <em>naive</em> = nilai sekarang (biru). Kenyataan 24 jam kemudian di lingkaran kuning. Seret garis putih. Korelasi jam t dan t+24 hanya <b>0,40</b>.'); },
-  ()=>{ blocks(1); setView(1); readoutNow('RMSE rata-rata','86,82 <span class="u">±</span> 24,70'); caption('RMSE <em>naive</em> per <em>fold</em> pada data latih 9 stasiun. Arahkan kursor ke batang untuk melihat periode validasi.'); },
-  ()=>{ blocks(2); setView(2); readoutNow('MAE rata-rata','59,39 <span class="u">±</span> 16,53'); caption('MAE jauh di bawah RMSE. Pada seluruh data latih, <b>5%</b> galat terbesar menyumbang <b>48,7%</b> jumlah kuadrat galat, tetapi <b>22,1%</b> galat mutlak.'); },
-  ()=>{ blocks(3); setView(3); setM(115); caption('Model lanjutan harus <b>lebih rendah di setiap <em>fold</em></b>. Garis biru bergerak sendiri, atau seret untuk mencoba.'); autoM(); }
+const COLS=$$('.col'), ARR=$$('.arr');
+/* langkah: [jumlah kolom tampil, kolom aktif (-1 = semua terang), tampil fold, tampil model, tampil eksplorasi, nama, keterangan] */
+const DEF=[
+ [1,0,0,0,0,'Input','<b>Input:</b> 12 stasiun pemantau Beijing, data per jam Maret 2013 sampai Februari 2017, 18 kolom: polutan, cuaca, waktu. Tiap kolom sensor punya <b>nilai hilang</b>.'],
+ [2,1,0,0,0,'Pembagian','<b>Pembagian berurutan waktu:</b> 80% awal untuk belajar, 20% akhir disegel sebagai data uji. <b>9 stasiun</b> melatih model, <b>3 stasiun uji</b> tidak pernah dilihat sebelum diuji.'],
+ [3,2,0,0,0,'Praproses','<b>Praproses tanpa kebocoran:</b> tiap baris berisi 29 fitur sampai jam t dan target PM2.5 jam t+24. Pengisian nilai hilang dan penskalaan hanya belajar dari data latih.'],
+ [4,3,1,0,0,'Validasi','<b>Validasi berurutan:</b> lima <em>fold</em>, jendela latih terus melebar, blok validasi selalu lebih baru, dan ada jeda 24 jam agar target latih tidak masuk ke validasi.'],
+ [4,3,1,1,1,'Model','<b>Model:</b> <em>naive</em> sebagai acuan, Ridge (final) dan <em>random forest</em> (pembanding) dituning di 5 <em>fold</em> (11 konfigurasi). Eksplorasi lanjutan hanya di validasi dan tidak mengubah pilihan.'],
+ [5,4,1,1,1,'Output','<b>Output:</b> prediksi PM2.5 24 jam ke depan, dinilai dengan <b>RMSE</b> dan <b>MAE</b>, dilaporkan terpisah untuk validasi, 9 stasiun latih, dan 3 stasiun uji.'],
+ [5,-1,1,1,1,'Seluruh alur','<b>Seluruh alur:</b> data masuk, dibagi, diolah tanpa kebocoran, divalidasi berurutan, dilatih, lalu dinilai. Klik kolom atau tekan panah untuk melihat tiap bagian.']
 ];
-function RESET_HOOK(){ tIdx=106; mv=70; $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); sf.classList.remove('go'); sm.classList.remove('go'); }
-
+function setStep(i){
+  const [n,act,sf,sm,se,nm,cp]=DEF[i];
+  COLS.forEach((c,k)=>{ c.classList.toggle('vis',k<n); c.classList.toggle('act',k===act); c.classList.toggle('all',act<0&&k<n); });
+  ARR.forEach((a,k)=>a.classList.toggle('on',k<n-1));
+  $('#s-fold').classList.toggle('show',!!sf); $('#s-model').classList.toggle('show',!!sm);
+  $('#s-eks').style.transitionDelay=se&&sm?'.7s':'0s'; $('#s-eks').classList.toggle('show',!!se);
+  readoutNow('Langkah '+(i+1)+' dari '+DEF.length,nm); caption(cp); tipOff();
+}
+COLS.forEach((c,k)=>c.addEventListener('click',e=>{ e.stopPropagation(); if(!c.classList.contains('vis')) return;
+  const target=DEF.findIndex(d=>d[1]===k); if(target>=0){ step=target; render(); } }));
+const STEPS=DEF.map((d,i)=>()=>setStep(i));
+function RESET_HOOK(){ COLS.forEach(c=>c.classList.remove('vis','act','all')); ARR.forEach(a=>a.classList.remove('on'));
+  $$('.sub').forEach(s=>{s.classList.remove('show');s.style.transitionDelay='0s';}); }
 
 /* ═════════ Progres bawah ═════════ */
 const LAST = STEPS.length-1;
 let step = 0;
-const GROUPS=[["Pembuka", 1], ["Tahap 1", 1], ["Tahap 2", 1], ["Tahap 3", 1], ["Tahap 4", 1], ["Tahap 5", 1], ["Tahap 6", 1], ["Tahap 7", 1], ["Kesimpulan", 1]];
+const GROUPS=[["Pembuka", 1], ["Tahap 1", 1], ["Tahap 2", 1], ["Tahap 3", 1], ["Alur", 1], ["Tahap 4", 1], ["Tahap 5", 1], ["Tahap 6", 1], ["Tahap 7", 1], ["Kesimpulan", 1]];
 (function(){ const p=$('#prog'); GROUPS.forEach(([n,c])=>{const s=document.createElement('div');s.className='seg';s.style.flex=c;s.innerHTML='<div class="bar"><i></i></div><span>'+n+'</span>';p.appendChild(s);}); })();
 function progress(){
   let start=0;
