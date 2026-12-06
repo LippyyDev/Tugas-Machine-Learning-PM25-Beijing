@@ -49,15 +49,17 @@ html,body{width:100%;height:100%;background:#050507;overflow:hidden;font-family:
 
 /* ───────── Kolom teks ───────── */
 .copy{position:absolute;left:96px;top:322px;width:740px;height:620px;display:flex;flex-direction:column;justify-content:flex-start;gap:18px}
-.blk{opacity:0;transform:translateY(14px);margin-top:0;transition:opacity .6s ease,transform .6s ease,max-height .7s ease,margin-top .7s ease;position:relative}
-.blk.show{opacity:1;transform:none}
+.blk{opacity:0;transform:translateY(14px);max-height:0;overflow:hidden;margin-top:0;transition:opacity .6s ease,transform .6s ease,max-height .7s ease,margin-top .7s ease;position:relative}
+.blk.show{opacity:1;transform:none;max-height:460px;margin-top:26px}
+.blk.show:first-child{margin-top:0}
 .blk .lbl{font-family:var(--mono);font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;display:block;transition:color .4s}
 .blk p{font-size:30px;line-height:1.45;color:var(--body);font-weight:400;transition:font-size .5s ease,color .5s ease}
 .blk b{color:var(--text);font-weight:600}
 .blk em{font-style:italic;color:var(--text)}
 .blk.active .lbl{color:var(--accent)}
 .blk.active p{color:#e4e6ee}
-.blk.seen{opacity:.4}
+.blk.seen{opacity:.5}
+.blk.seen p{font-size:23px}
 .blk .more{display:inline;opacity:0;transition:opacity .7s ease .15s}
 .blk .more.show{opacity:1}
 
@@ -151,9 +153,9 @@ svg.vz{display:block;width:100%;height:526px}
 .sw button.on{background:rgba(125,180,255,.16);color:var(--accent-bright)}
 
 .kicker{top:152px}
-.copy{top:236px;height:716px;justify-content:space-between;gap:0}
-.copy .blk p{font-size:24px;line-height:1.38}
-.copy .blk{flex-shrink:0}
+.copy{top:236px;height:716px}
+.copy .blk p{font-size:28px;line-height:1.42}
+.copy .blk.seen p{font-size:21px}
 .sent{position:absolute;left:44px;right:70px;top:44px;font-size:27px;line-height:2.6;color:var(--body)}
 .sent .t{position:relative;display:inline;padding:2px 8px 3px;border-radius:3px;color:var(--text);font-weight:500;border-bottom:2px solid var(--accent);background:rgba(125,180,255,.1);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .sent .t i{position:absolute;left:0;top:-23px;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
@@ -288,10 +290,10 @@ function showFoot(id){ $$('.pf').forEach(p=>p.classList.toggle('show',p.id==='pf
 /* blok teks bertahap: yang aktif terang, dua sebelumnya redup, yang lebih lama disembunyikan */
 function blocks(active){
   $$('.copy .blk').forEach((el,i)=>{
-    el.classList.toggle('show',i<=active);
+    el.classList.toggle('show',i<=active && i>=active-2);
     el.classList.toggle('active',i===active);
-    el.classList.toggle('seen',i<active);
-    el.classList.remove('old');
+    el.classList.toggle('seen',i<active && i>=active-2);
+    el.classList.toggle('old',i<active-2);
   });
 }
 /* titik layar ke koordinat SVG */
@@ -743,7 +745,7 @@ const STEPS=[
   ()=>{ blocks(4); setView(4); playRisk(); readoutNow('Galat terlalu rendah', (R_REAL-R_PRED)+'<span class="u">µg/m³</span>'); caption('Prediksi <b>'+R_PRED+'</b> padahal kenyataannya <b>'+R_REAL+'</b>. Kesalahan jenis ini paling merugikan karena warga tidak diingatkan saat udara buruk.'); },
   ()=>{ blocks(5); setView(5); readoutNow('Contoh hipotetis','RMSE<span class="u">lawan MAE</span>'); caption('Seret batang kuning: <b>satu galat besar membuat RMSE naik jauh</b>. Contoh hipotetis, bukan data.'); }
 ];
-function RESET_HOOK(){ tIdx=82; futureOn=true; markOn=true; $$('.copy .blk').forEach(b=>b.classList.remove('active','seen')); $$('.view').forEach(v=>v.classList.remove('on')); }
+function RESET_HOOK(){ tIdx=82; futureOn=true; markOn=true; $$('.copy .blk').forEach(b=>b.classList.remove('show','active','seen','old')); $$('.view').forEach(v=>v.classList.remove('on')); }
 
 
 /* ═════════ Progres bawah ═════════ */
