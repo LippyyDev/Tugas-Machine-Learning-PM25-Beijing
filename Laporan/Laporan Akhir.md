@@ -229,7 +229,7 @@ Penelitian lanjutan dapat menempuh empat arah yang belum dikerjakan pada penelit
 
 ## 9. Lampiran: deklarasi penggunaan alat AI
 
-*[Belum diisi. Sumbernya `Laporan/Deklarasi Penggunaan AI.md`.]*
+Penggunaan alat AI selama penyusunan penelitian ini dideklarasikan pada [Deklarasi Penggunaan AI](https://github.com/LippyyDev/Tugas-Machine-Learning-PM25-Beijing/blob/main/Laporan/Deklarasi%20Penggunaan%20AI.md).
 
 ## 10. Daftar pustaka
 
