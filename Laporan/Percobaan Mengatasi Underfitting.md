@@ -64,9 +64,6 @@ Pada 6D, *skill* Ridge turun dari 0,94 (h=1) ke 0,20 (h=24) dan 0,05 (h=48). Den
 
 ![Learning curve Percobaan 6E](../Hasil/Gambar/x6e_02_learning_curve_model_ensemble.png)
 
-## Percobaan lain
-Percobaan 6B (jaringan saraf), 6C (target, bobot sampel, *loss*), dan 6D (diagnosis per horizon dan batas atas cuaca) juga dicoba (angkanya ada di tabel ringkasan) tetapi tidak dijabarkan per percobaan di bawah karena lebih sulit dijelaskan singkat. Tidak ada yang menurunkan RMSE secara bermakna: 6B dan 6C hanya memberi selisih kecil yang tidak meyakinkan (+0,6 sampai +0,7), dan 6D adalah diagnosis, bukan perbaikan. Rinciannya ada di versi lengkap catatan ini (riwayat git), `Notebook/` dan `Hasil/`.
-
 ## Kesimpulan
 * **Tidak ada perbaikan bermakna.** Yang lolos aturan baca (selisih positif, lebih besar daripada sd selisih berpasangan, dan membaik di minimal 4 dari 5 *fold*) hanya +0,13 sampai +1,0, kecil dibanding sd antar *fold* sekitar 19. Keyakinan tinggi bahwa tidak ada perbaikan besar (di atas 1 µg/m³), sedang untuk efek di bawah 1.
 * **Dugaan batas informasi pada 24 jam, belum terbukti.** Model lebih lentur tidak membantu, dan celah Ridge kecil (5,86), jadi bukan *overfitting*. Konfigurasi tidak disetel per horizon dan hanya tiga keluarga model dicoba.
