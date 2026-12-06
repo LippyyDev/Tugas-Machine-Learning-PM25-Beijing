@@ -187,7 +187,7 @@ svg.go .dot{opacity:1}
 
 /* ───────── Kesimpulan: teks penuh tanpa visualisasi ───────── */
 .kes{position:absolute;left:96px;right:96px;top:240px;height:680px;display:flex;flex-direction:column;justify-content:flex-start}
-.row{display:grid;grid-template-columns:80px 440px 1fr;column-gap:24px;align-items:start;padding:15px 0;border-top:1px solid var(--line2);opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.row{display:grid;grid-template-columns:80px 440px 1fr;column-gap:24px;align-items:start;padding:11px 0;border-top:1px solid var(--line2);opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .row:last-child{border-bottom:1px solid var(--line2)}
 .row.show{opacity:1;transform:none}
 .row.seen{opacity:.55}
@@ -218,8 +218,9 @@ svg.go .dot{opacity:1}
     <div class="row" id="r1"><div class="no">01</div><div class="ttl">Tujuan Pemodelan</div><p>Memprediksi PM2.5 <b>24 jam ke depan</b> di Beijing untuk mendukung peringatan dini yang membatasi paparan polusi bagi warga dan otoritas kesehatan.</p></div>
     <div class="row" id="r2"><div class="no">02</div><div class="ttl">Dataset dan Pembagian Data</div><p><b>29</b> fitur historis dari <b>12</b> stasiun pemantauan (<b>246.798</b> baris latih dan <b>82.151</b> baris uji), dibagi menurut urutan waktu. <b>80%</b> pertama dipakai untuk validasi 5 lipatan pada 9 stasiun, <b>20%</b> terakhir disisihkan sebagai data uji, termasuk 3 stasiun baru.</p></div>
     <div class="row" id="r3"><div class="no">03</div><div class="ttl">Perbandingan dengan Baseline</div><p>Pada validasi 5 lipatan, <em>naive forecast</em> memiliki RMSE <b>86,82</b> dan MAE <b>59,39</b> µg/m³. Kedua model lanjutan mengalahkannya di setiap lipatan dengan skor hampir sama: Ridge (alpha = 1000) RMSE <b>72,83</b> (MAE 54,51) dan <em>random forest</em> <b>72,91</b> (MAE 54,38).</p></div>
-    <div class="row" id="r4"><div class="no">04</div><div class="ttl">Model Final dan Diagnosis</div><p>Ridge ditetapkan sebagai model final dan diuji satu kali: RMSE uji <b>72,27</b>, lebih baik <b>18,0%</b> dari <em>naive</em>, unggul di <b>12 dari 12</b> stasiun. Pola <em>underfitting</em> dan skor <em>random forest</em> yang nyaris sama (<b>71,72</b>) diduga berasal dari keterbatasan informasi fitur, bukan cacat model. Ridge dipilih karena lebih sederhana.</p></div>
-    <div class="row" id="r5"><div class="no">05</div><div class="ttl">Pola Kesalahan dan Penggunaan</div><p>Kesalahan terbesar menumpuk di musim dingin dan lonjakan di atas <b>250</b> µg/m³ (hanya <b>1,2%</b> puncak terdeteksi). Model sebaiknya menjadi alat bantu keputusan bagi otoritas bersama prakiraan cuaca sinoptik, bukan sistem peringatan otomatis penuh.</p></div>
+    <div class="row" id="r4"><div class="no">04</div><div class="ttl">Model Final dan Hasil Uji</div><p>Ridge ditetapkan sebagai model final dan diuji satu kali: RMSE uji <b>72,27</b>, lebih baik <b>18,0%</b> dari <em>naive</em>, unggul di <b>12 dari 12</b> stasiun. Ridge dipilih karena lebih sederhana dari <em>random forest</em> (<b>71,72</b>).</p></div>
+    <div class="row" id="r5"><div class="no">05</div><div class="ttl">Penyebab Pola Kurva</div><p>Pola <em>underfitting</em> dan skor Ridge dan <em>random forest</em> yang hampir sama diduga berasal dari <b>keterbatasan informasi fitur</b>, bukan kapasitas model (keyakinan sedang). Delapan upaya memperbaiki RMSE paling banyak <b>0,83</b>, model lentur memperlebar celah, dan cuaca aktual t+24 (diagnostik bocor) menurunkan RMSE Ridge ke <b>60,36</b>.</p></div>
+    <div class="row" id="r6"><div class="no">06</div><div class="ttl">Pola Kesalahan dan Penggunaan</div><p>Kesalahan terbesar menumpuk di musim dingin dan lonjakan di atas <b>250</b> µg/m³ (hanya <b>1,2%</b> puncak terdeteksi). Model sebaiknya menjadi alat bantu keputusan bagi otoritas bersama prakiraan cuaca sinoptik, bukan sistem peringatan otomatis penuh.</p></div>
   </div>
 
   <div class="footer"><div class="prog" id="prog"></div></div>
@@ -242,7 +243,7 @@ function blocks(active){
     el.classList.toggle('seen',i<active);
   });
 }
-const STEPS=[0,1,2,3,4].map(k=>()=>blocks(k));
+const STEPS=[0,1,2,3,4,5].map(k=>()=>blocks(k));
 function RESET_HOOK(){ $$('.kes .row').forEach(b=>b.classList.remove('show','active','seen')); }
 
 /* ═════════ Progres bawah ═════════ */
