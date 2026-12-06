@@ -4,11 +4,9 @@
 
 **Nama:** Muhammad Alif Qadri | **NIM:** D082261018 | **Program:** Magister Teknik Informatika, Universitas Hasanuddin | **Mata kuliah:** Pembelajaran Mesin
 
-> **Status berkas:** draf bertahap. Bagian 1 (Abstrak), 2 (Pendahuluan), 3 (Tinjauan pustaka), 4 (Data dan metodologi), 5 (Hasil), 6 (Pembahasan), 7 (Etika dan keterbatasan), dan 8 (Kesimpulan dan saran) sudah ditulis. Bagian 9 baru kerangka judul dan ditandai belum diisi. Bagian 10 (Daftar pustaka) sudah memuat rujukan yang dikutip dan diletakkan paling akhir atas permintaan penulis.
-
 ## 1. Abstrak
 
-Peramalan konsentrasi PM2.5 untuk 24 jam ke depan berguna bagi pembatasan paparan polusi udara. Evaluasinya menghadapi tiga tantangan, yaitu nilai hilang pada sensor, validasi berurutan waktu, dan pergeseran distribusi antarstasiun. Penelitian ini mengkaji peramalan tersebut sebagai tugas regresi deret waktu pada *dataset* Beijing Multi-Site Air Quality (UCI), yang berisi data per jam dari 12 stasiun (Maret 2013 sampai Februari 2017). Nilai hilang pada fitur diisi median di dalam *pipeline* pada setiap *fold*, model dipilih dengan `TimeSeriesSplit` lima *fold* berjeda 24 jam, dan pelatihan memakai 9 stasiun. Pengujian dilakukan pada 20% periode terakhir dari seluruh 12 stasiun, termasuk 3 stasiun yang tidak dipakai dalam pelatihan. Pada validasi, RMSE Ridge adalah 72,83 ± 19,38 µg/m³ dan *naive forecast* 86,82 ± 24,70. Pada data uji, RMSE Ridge 72,27 dan *naive* 88,16, dengan Ridge lebih rendah di semua 12 stasiun. *Random forest* mencapai 71,72, selisih kecil yang jauh di bawah simpangan baku antar-*fold*. Eksplorasi tambahan model hanya menurunkan RMSE validasi sekitar 1 µg/m³ atau kurang, sehingga galat diduga bersumber dari keterbatasan informasi pada fitur, meskipun belum terbukti. Galat terbesar muncul pada musim dingin (RMSE 106,2 lawan 39,0 pada musim panas). Temuan ini terbatas pada satu periode uji sekitar 9,5 bulan dan tiga stasiun uji.
+Peramalan konsentrasi PM2.5 untuk 24 jam ke depan berguna bagi pembatasan paparan polusi udara. Evaluasinya menghadapi tiga tantangan, yaitu nilai hilang pada sensor, validasi berurutan waktu, dan pergeseran distribusi antarstasiun. Penelitian ini mengkaji peramalan tersebut sebagai tugas regresi deret waktu pada *dataset* Beijing Multi-Site Air Quality (UCI), yang berisi data per jam dari 12 stasiun (Maret 2013 sampai Februari 2017). Nilai hilang pada fitur diisi median di dalam *pipeline* pada setiap *fold*, model dipilih dengan `TimeSeriesSplit` lima *fold* berjeda 24 jam, dan pelatihan memakai 9 stasiun. Pengujian dilakukan pada 20% periode terakhir dari seluruh 12 stasiun, termasuk 3 stasiun yang tidak dipakai dalam pelatihan. Pada validasi, RMSE Ridge adalah 72,83 ± 19,38 µg/m³ dan *naive forecast* 86,82 ± 24,70. Pada data uji, RMSE Ridge 72,27 dan *naive* 88,16, dengan Ridge lebih rendah di semua 12 stasiun. *Random forest* mencapai 71,72, selisih kecil yang jauh di bawah simpangan baku antar-*fold*. Eksplorasi tambahan model hanya menurunkan RMSE validasi sekitar 1 µg/m³ atau kurang, sehingga galat diduga bersumber dari keterbatasan informasi pada fitur, meskipun belum terbukti. Galat terbesar muncul pada musim dingin (RMSE 106,17 lawan 39,05 pada musim panas). Temuan ini terbatas pada satu periode uji sekitar 9,5 bulan dan tiga stasiun uji.
 
 ## 2. Pendahuluan
 
@@ -30,7 +28,7 @@ Di antara penelitian tersebut, belum ada yang pada horizon 24 jam sekaligus mema
 
 ## 4. Data dan metodologi
 
-### 4.1 Dataset dan pembagian data
+### 4.1 *Dataset* dan pembagian data
 
 Penelitian ini memakai *dataset* Beijing Multi-Site Air Quality [12], yaitu data per jam dari 12 stasiun pemantau (1 Maret 2013 sampai 28 Februari 2017) sebanyak 420.768 baris dan 18 kolom (Tabel 1). Targetnya PM2.5. Pada data latih, PM2.5 kosong pada 2,16% jam (rentang terpanjang 343 jam) dan sebarannya miring ke kanan (median 57, rata-rata 81,1 µg/m³). Nilai ekstrem dipertahankan karena lonjakan terjadi serempak di banyak stasiun.
 
@@ -174,7 +172,7 @@ Pada perbandingan stasiun, Ridge lebih rendah daripada *naive* di semua 12 stasi
 
 Pada horizon yang makin panjang, kemampuan fitur dasar menjelaskan variasi PM2.5 menurun cepat. Tabel 7 menunjukkan bahwa *skill* Ridge, yaitu fraksi varians yang dijelaskan relatif terhadap tebakan konstan berupa rerata data latih, turun dari 0,94 pada horizon 1 jam menjadi 0,20 pada 24 jam dan 0,05 pada 48 jam. Untuk menguji apakah informasi cuaca masa depan berperan, Ridge dilatih ulang dengan tambahan cuaca aktual pada jam target (t+h). RMSE pada horizon 24 jam turun dari 72,83 menjadi 60,36 (17,1%) pada kelima *fold*, hampir seluruhnya berasal dari `TEMP`, `DEWP`, dan `PRES`, dan penurunannya bertambah besar seiring horizon (0,09 pada 1 jam).
 
-**Tabel 7.** Ridge dengan fitur dasar dan dengan tambahan cuaca aktual pada jam t+h, hanya pada validasi (µg/m³). Cuaca aktual tidak tersedia saat prediksi dibuat, sehingga tabel ini adalah alat ukur dan bukan model yang dapat dipakai. Sumber: `Notebook/Eksplorasi Diagnosis Horizon.ipynb` dan `Hasil/Tabel/x6d_*`.
+**Tabel 7.** Ridge dengan fitur dasar dan dengan tambahan cuaca aktual pada jam t+h, hanya pada validasi (µg/m³). Cuaca aktual tidak tersedia saat prediksi dibuat, sehingga tabel ini adalah alat ukur dan bukan model yang dapat dipakai.
 
 | Horizon (jam) | *Skill* terhadap tebakan konstan | RMSE fitur dasar | RMSE + cuaca aktual t+h | Penurunan |
 |---|---|---|---|---|
@@ -185,7 +183,7 @@ Pada horizon yang makin panjang, kemampuan fitur dasar menjelaskan variasi PM2.5
 | 24 | 0,20 | 72,83 | 60,36 | 12,47 |
 | 48 | 0,05 | 79,38 | 64,53 | 14,85 |
 
-Penurunan ini cenderung terlalu optimistis, karena cuaca pada jam yang sama berpasangan langsung dengan PM2.5 jam itu, sedangkan prakiraan cuaca yang nyata mengandung galat. Percobaan ini hanya dijalankan pada validasi, dengan konfigurasi yang tidak disetel ulang untuk horizon lain dan satu nilai *random seed*. Hasilnya mendukung dugaan bahwa batas kinerja pada 24 jam terutama berasal dari cuaca yang belum diketahui saat prediksi dibuat, tetapi tidak membuktikan hubungan sebab akibat. Dugaan ini sejalan secara umum dengan [10] dan [11], yang melaporkan galat naik seiring horizon dan selisih antaralgoritma yang kecil pada 24 jam. Apakah prakiraan cuaca eksternal dapat menurunkan galat pada 24 jam belum diuji, sehingga hal itu hanya dapat disebut sebagai arah penelitian lanjutan.
+Penurunan ini cenderung terlalu optimistis, karena cuaca pada jam yang sama berpasangan langsung dengan PM2.5 jam itu, sedangkan prakiraan cuaca yang nyata mengandung galat. Analisis ini hanya dijalankan pada validasi, dengan konfigurasi yang tidak disetel ulang untuk horizon lain dan satu nilai *random seed*. Hasilnya mendukung dugaan bahwa batas kinerja pada 24 jam terutama berasal dari cuaca yang belum diketahui saat prediksi dibuat, tetapi tidak membuktikan hubungan sebab akibat. Dugaan ini sejalan secara umum dengan [10] dan [11], yang melaporkan galat naik seiring horizon dan selisih antaralgoritma yang kecil pada 24 jam. Apakah prakiraan cuaca eksternal dapat menurunkan galat pada 24 jam belum diuji, sehingga hal itu hanya dapat disebut sebagai arah penelitian lanjutan.
 
 ## 7. Etika dan keterbatasan
 
@@ -211,7 +209,7 @@ Galat terkonsentrasi pada musim dingin (RMSE 106,17 lawan 39,05 pada musim panas
 
 ### 8.2 Saran
 
-Penelitian lanjutan dapat menguji lima gagasan yang seluruhnya belum diuji pada penelitian ini. Gagasan pertama adalah penambahan data prakiraan cuaca eksternal, misalnya arsip prakiraan numerik seperti GFS atau data reanalisis, karena cuaca pada jam target menurunkan RMSE dalam percobaan diagnostik (Bagian 6.3). Ketersediaan periodenya perlu diperiksa lebih dahulu, sebab data pada penelitian ini dimulai pada Maret 2013. Gagasan kedua adalah perluasan ke kota dan periode lain untuk menilai kemampuan generalisasi model, dan skema validasi tambahan, misalnya pembagian per musim, dapat dipakai untuk memeriksa kestabilan hasil. Selain itu, evaluasi pada horizon lain dan regresi kuantil dapat diuji untuk menurunkan prediksi yang terlalu rendah pada puncak polusi. Terakhir, pergeseran distribusi perlu dipantau apabila model dipakai pada stasiun atau periode baru.
+Penelitian lanjutan dapat menguji lima gagasan yang seluruhnya belum diuji pada penelitian ini. Gagasan pertama adalah penambahan data prakiraan cuaca eksternal, misalnya arsip prakiraan numerik seperti GFS atau data reanalisis, karena cuaca pada jam target menurunkan RMSE dalam analisis diagnostik (Bagian 6.3). Ketersediaan periodenya perlu diperiksa lebih dahulu, sebab data pada penelitian ini dimulai pada Maret 2013. Gagasan kedua adalah perluasan ke kota dan periode lain untuk menilai kemampuan generalisasi model, dan skema validasi tambahan, misalnya pembagian per musim, dapat dipakai untuk memeriksa kestabilan hasil. Selain itu, evaluasi pada horizon lain dan regresi kuantil dapat diuji untuk menurunkan prediksi yang terlalu rendah pada puncak polusi. Terakhir, pergeseran distribusi perlu dipantau apabila model dipakai pada stasiun atau periode baru.
 
 ## 9. Lampiran: deklarasi penggunaan alat AI
 
