@@ -1,50 +1,56 @@
 # Percobaan Mengatasi *Underfitting*
 
-Enam kelompok cara dicoba untuk menurunkan galat prediksi PM2.5 24 jam ke depan: fitur tambahan, fitur stasiun tetangga, model yang lebih lentur, perlakuan target, gabungan model, dan diagnosis per horizon. Tidak satu pun menurunkan RMSE secara bermakna. Perbaikan terbaik hanya sekitar 0,8 dari 72,83, jauh di bawah simpangan baku RMSE antar *fold* yang sekitar 19. Dugaannya, galat itu berasal dari terbatasnya informasi pada fitur, bukan dari model yang kurang kuat. Ini belum terbukti.
+Beberapa cara dicoba untuk menurunkan galat prediksi PM2.5 24 jam ke depan. Tidak satu pun menurunkan RMSE secara bermakna. Perbaikan terbaik hanya sekitar 0,8 dari 72,83, jauh di bawah simpangan baku RMSE antar *fold* yang sekitar 19. Dugaannya, galat itu berasal dari terbatasnya informasi pada fitur, bukan dari model yang kurang kuat. Ini belum terbukti.
 
-Semua angka disalin dari versi lengkap catatan ini (riwayat git) dan dari keluaran *notebook* masing-masing, tanpa angka baru. Percobaan dijalankan pada validasi berurutan (5 *fold*, `gap=24`, fitur F1 29 kolom, Ridge `alpha=1000`, RF konfigurasi beku 6.2) dan bukan hasil final. Data uji dan tiga stasiun uji tidak dibuka.
+Semua angka disalin dari keluaran *notebook* masing-masing, tanpa angka baru. Percobaan dijalankan pada validasi berurutan (5 *fold*, `gap=24`, fitur F1 29 kolom, Ridge `alpha=1000`, RF konfigurasi beku) dan bukan hasil final. Data uji dan tiga stasiun uji tidak dibuka.
 
-## 1. Latar dan aturan baca
-*Learning curve* adalah grafik galat model terhadap jumlah data latih. Pada fitur awal (S0), kurva validasi Ridge dan RF mendatar sejak sekitar 50 persen data di RMSE 72,83 dan 72,91. Angka itu jauh di atas RMSE latih, tetapi di bawah model *naive* (86,82). Kurva datar setinggi ini bisa berarti *underfitting* atau keterbatasan informasi untuk horizon 24 jam. Suatu perbaikan dianggap lolos "aturan baca" bila selisih rata-rata RMSE terhadap S0 positif, lebih besar daripada sd selisih berpasangan, dan membaik di minimal 4 dari 5 *fold*.
+**Cara membaca kurva.** Sumbu x adalah persen data latih (yang terbaru) yang dipakai, sumbu y adalah RMSE (µg/m³, makin rendah makin baik). Garis putus-putus adalah galat pada data latih, garis tegas galat pada data validasi, dan pita adalah sd antar *fold*. S0 di bawah adalah acuan: kurva percobaan yang tidak lebih rendah dari S0 berarti tidak ada perbaikan.
 
-## 2. Ringkasan percobaan
-| Percobaan | Yang diuji | RMSE validasi (S0: Ridge 72,83, RF 72,91) | Lolos aturan baca |
-|---|---|---|---|
-| 1 | *Lag* dan *rolling* tambahan (S1 sampai S3) | Ridge 73,10 sampai 74,27; RF 72,81 sampai 73,31 | Tidak |
-| 2 | Siklik tambahan dan kalender (K1 sampai K3) | Ridge 73,06 sampai 73,48; RF 73,11 sampai 74,28 | Tidak |
-| 3 | `TEMP` dikurangi `DEWP` (T1) | Ridge 72,83; RF 73,01 | Tidak |
-| 4 | Interaksi musim dan model per musim (M1 sampai M4, P) | Ridge 73,09 sampai 73,62; RF 73,09 sampai 73,98 | Tidak |
-| 5 | PM2.5 stasiun tetangga (N1 sampai N3) | Ridge 72,48 sampai 72,72; RF 72,89 sampai 73,08 | Ridge N1 dan N3 saja (+0,35 dan +0,13) |
-| 6A | *Gradient boosting* tertala, validasi bersarang | LightGBM terpilih 72,89; pemilihan bersarang 74,00 sampai 74,41 | Tidak |
-| 6B | Jaringan saraf: MLP, GRU, TCN, MLP horizon bantu | MLP 72,66 sampai 75,45; GRU 74,82 sampai 76,04; TCN 79,47 sampai 84,17; MLP horizon bantu 72,11 sampai 73,07 | Hanya MLP horizon bantu (+0,6 sampai +0,7) |
-| 6C | Target, bobot sampel, *loss* (24 teknik, 50 perbandingan) | Terbaik c3 Ridge 72,35 dan RF 72,55; k1 pasca-hoc Ridge 72,22; log1p sekitar 79 | Tidak |
-| 6D | Diagnosis per horizon dan batas atas cuaca (bukan perbaikan) | Lihat bagian 3 | Tidak berlaku |
-| 6E | Keragaman model dan *ensemble* | Tunggal terbaik MLP 72,20; E1 Ridge+RF 72,00; E2 +MLP 71,86 | E1, E2, E4 (+0,8 sampai +1,0) |
+## S0: fitur awal (acuan)
+**Yang dicoba:** tidak ada tambahan. Ini fitur dasar yang menjadi pembanding semua percobaan: Ridge 72,83, RF 72,91, dan tebakan sederhana (*naive*) 86,82.
 
-Pembacaan singkat:
-* **1 sampai 4.** Semua selisih terhadap S0 negatif, kecuali RF pada S1 (+0,10, di bawah sd selisihnya 0,45). Fitur tambahan menurunkan RMSE latih, bukan RMSE validasi, sehingga celah latih-validasi melebar.
-* **5.** Perbaikan Ridge setara selisih akibat memilih `alpha` lain (0,31), dan rata-rata tetangga berkorelasi 0,937 dengan PM2.5 stasiun sendiri. Fitur ini butuh PM2.5 stasiun lain saat prediksi, jadi makna "stasiun uji tidak terlihat" berubah dan belum diuji di stasiun uji.
-* **6A.** Kapasitas lebih besar hanya menurunkan galat latih (66,97 menjadi 60,37), sehingga celah melebar.
-* **6B.** MLP lebar tanpa berhenti dini mencapai RMSE latih 20 sampai 50 dengan validasi 89 sampai 104, yaitu *overfitting*. MLP horizon bantu (16 unit, `weight_decay=1`, *dropout* 0,3) mencapai 72,11 dengan celah 4,5 lawan 5,1 pada Ridge, tetapi dipilih dari 42 konfigurasi, dan terhadap kontrol satu keluaran (72,67) selisihnya 0,57 dengan sd selisih 0,92. Tidak meyakinkan.
-* **6C.** Log1p dan akar kuadrat memburuk walau bias rata-rata dikoreksi (*smearing*). RF per stasiun menyempitkan celah hanya karena RMSE latih naik, dan tidak berlaku untuk stasiun baru.
-* **6E.** Model lentur melebarkan celah (0,26 sampai 0,43) dengan validasi 74 sampai 85. Rata-rata Ridge+RF membaik 0,83 di 5 dari 5 *fold*, sedangkan *stacking* berurutan tidak membantu (72,70, bobot tidak stabil).
+![Learning curve S0](../Hasil/Gambar/t6_02_learning_curve.png)
 
-## 3. Diagnosis per horizon dan batas atas (6D)
-Konfigurasi dibekukan untuk semua horizon. *Skill* Ridge, yaitu fraksi varians yang dijelaskan dibanding tebakan konstan, turun dari 0,94 (h=1) ke 0,20 (h=24) dan 0,05 (h=48). Kurvanya mendatar di semua horizon, termasuk h=1 yang sehat, sehingga kurva datar saja belum bukti *underfitting* (panel J).
+## Percobaan 1: *lag* dan *rolling*
+**Yang dicoba:** menambah PM2.5 beberapa jam lalu dan rata-rata bergulirnya. **Hasil:** Ridge 73,10 sampai 74,27, RF 72,81 sampai 73,31. Tidak membaik, celah latih-validasi justru melebar.
 
-Untuk batas atas, cuaca aktual jam t+24 ditambahkan ke F1. Cara ini **bocor secara desain** (nilai itu belum ada saat prediksi) dan hanya alat ukur, bukan kinerja model. RMSE h=24 turun dari 72,83 ke 60,36 (Ridge) dan dari 72,91 ke 61,51 (RF), sekitar 59 sampai 62 pada tiga keluarga model, hampir seluruhnya dari `TEMP`, `DEWP`, `PRES` (panel K). Angka ini optimistis, sebab prakiraan cuaca nyata punya galat sendiri yang tidak diuji.
+![Learning curve Percobaan 1](../Hasil/Gambar/x1_02_learning_curve_lag_rolling.png)
 
-## 4. Seluruh kurva dalam satu gambar
-![Learning curve semua percobaan](../Hasil/Gambar/x_kurva_gabungan_percobaan.png)
+## Percobaan 2: siklik dan kalender
+**Yang dicoba:** menambah pola jam, hari, dan bulan. **Hasil:** Ridge 73,06 sampai 73,48, RF 73,11 sampai 74,28. Tidak membaik. F1 sudah memuat siklik jam, hari, dan bulan, jadi yang diuji hanya tambahannya.
 
-*Gambar 1. Learning curve semua percobaan (rata-rata dan sd antar fold, validasi berurutan; garis putus-putus RMSE latih), dengan definisi singkat di tiap panel. Panel A adalah S0 (acuan), B sampai F Percobaan 1 sampai 5, G sampai I Percobaan 6A sampai 6C, J dan K Percobaan 6D (K bocor secara desain, hanya alat ukur), L Percobaan 6E. Pita sd lebar dan saling menutupi, jadi selisih kecil antar titik tidak terbaca sebagai perbedaan. Panel disusun dari PNG di `Hasil/Gambar/` oleh `susun_kurva_gabungan.py`, tanpa angka baru.*
+![Learning curve Percobaan 2](../Hasil/Gambar/x2_02_learning_curve_siklik_kalender.png)
 
-## 5. Kesimpulan
-* **Tidak ada perbaikan bermakna.** Yang lolos aturan baca (Ridge N1 dan N3, E1, E2, E4, MLP horizon bantu) hanya +0,13 sampai +1,0, kecil dibanding sd antar *fold* sekitar 19. Keyakinan tinggi bahwa tidak ada perbaikan besar (di atas 1 µg/m³), sedang untuk efek di bawah 1.
-* **Dugaan batas informasi pada 24 jam, belum terbukti.** Model lebih lentur tidak membantu, celah Ridge kecil (5,86) sehingga bukan *overfitting*, dan cuaca aktual t+24 (diagnostik, bocor) menurunkan RMSE ke sekitar 60. Keyakinan sedang sampai tinggi. Konfigurasi tidak disetel per horizon dan hanya tiga keluarga model dicoba.
-* **Jaringan saraf tidak membuat kurva seimbang pada galat lebih rendah.** Makin lentur, makin lebar celah dan makin tinggi RMSE validasi.
-* **E1 (Ridge+RF, 72,00, celah 0,14) optimistis.** Ada 19 pembanding di 6E pada validasi yang sama, jadi keyakinan rendah bahwa selisihnya bertahan di stasiun uji. Tidak disarankan sebagai pengganti model final.
-* **Kelemahan.** Validasi yang sama dipakai berkali-kali (50 perbandingan di 6C, 19 di 6E, 42 konfigurasi di 6B, dua kombinasi 6C dipilih sesudah melihat hasil). F1 sudah memuat siklik, jadi Percobaan 2 hanya menguji tambahan. Hiperparameter tidak ditala ulang dan umumnya hanya satu *seed*.
+## Percobaan 3: `TEMP` dikurangi `DEWP`
+**Yang dicoba:** menambah ukuran kelembapan udara (suhu dikurangi titik embun). **Hasil:** Ridge 72,83, RF 73,01. Tidak membaik.
+
+![Learning curve Percobaan 3](../Hasil/Gambar/xd_02_learning_curve_temp_dewp.png)
+
+## Percobaan 4: interaksi musim
+**Yang dicoba:** membuat model berperilaku beda di tiap musim. **Hasil:** Ridge 73,09 sampai 73,62, RF 73,09 sampai 73,98. Tidak membaik.
+
+![Learning curve Percobaan 4](../Hasil/Gambar/x_musim_02_learning_curve.png)
+
+## Percobaan 5: stasiun tetangga
+**Yang dicoba:** memakai PM2.5 stasiun lain sebagai fitur. **Hasil:** Ridge 72,48 sampai 72,72, RF 72,89 sampai 73,08. Hanya Ridge membaik kecil (+0,35 dan +0,13), setara selisih akibat memilih `alpha` lain (0,31). Fitur ini butuh PM2.5 stasiun lain saat prediksi, sehingga makna "stasiun uji tidak terlihat" berubah, dan belum diuji di stasiun uji.
+
+![Learning curve Percobaan 5](../Hasil/Gambar/xn_02_learning_curve_tetangga.png)
+
+## Percobaan 6A: *gradient boosting*
+**Yang dicoba:** model pohon bertahap yang lebih lentur (LightGBM, XGBoost, HGB) dengan pemilihan konfigurasi di dalam tiap *fold*. **Hasil:** LightGBM terpilih 72,89, pemilihan bersarang 74,00 sampai 74,41. Kapasitas lebih besar hanya menurunkan galat latih (66,97 menjadi 60,37), sehingga celah melebar.
+
+![Learning curve Percobaan 6A](../Hasil/Gambar/gb_01_learning_curve_lgbm_vs_ridge_rf.png)
+
+## Percobaan 6E: *ensemble*
+**Yang dicoba:** merata-ratakan beberapa model. **Hasil:** rata-rata Ridge+RF (E1) 72,00, dan ditambah MLP (E2) 71,86, lawan Ridge 72,83. E1 membaik 0,83 di 5 dari 5 *fold*, tetapi ada 19 pembanding pada validasi yang sama, jadi keyakinan rendah bahwa selisihnya bertahan di data baru.
+
+![Learning curve Percobaan 6E](../Hasil/Gambar/x6e_02_learning_curve_model_ensemble.png)
+
+## Percobaan lain
+Percobaan 6B (jaringan saraf), 6C (target, bobot sampel, *loss*), dan 6D (diagnosis per horizon dan batas atas cuaca) juga dicoba tetapi tidak dijabarkan di sini karena lebih sulit dijelaskan singkat. Tidak ada yang menurunkan RMSE secara bermakna: 6B dan 6C hanya memberi selisih kecil yang tidak meyakinkan (+0,6 sampai +0,7), dan 6D adalah diagnosis, bukan perbaikan. Rinciannya ada di versi lengkap catatan ini (riwayat git), `Notebook/` dan `Hasil/`.
+
+## Kesimpulan
+* **Tidak ada perbaikan bermakna.** Yang lolos aturan baca (selisih positif, lebih besar daripada sd selisih berpasangan, dan membaik di minimal 4 dari 5 *fold*) hanya +0,13 sampai +1,0, kecil dibanding sd antar *fold* sekitar 19. Keyakinan tinggi bahwa tidak ada perbaikan besar (di atas 1 µg/m³), sedang untuk efek di bawah 1.
+* **Dugaan batas informasi pada 24 jam, belum terbukti.** Model lebih lentur tidak membantu, dan celah Ridge kecil (5,86), jadi bukan *overfitting*. Konfigurasi tidak disetel per horizon dan hanya tiga keluarga model dicoba.
+* **Kelemahan.** Validasi yang sama dipakai berkali-kali, sehingga ada risiko seleksi. Hiperparameter tidak ditala ulang dan umumnya hanya satu *seed*.
 * **Status.** Eksplorasi validasi, bukan hasil final. Data uji tidak dibuka. Model final (Ridge 29 fitur, `alpha=1000`) tidak berubah.
-
-Gambar per percobaan tetap ada di `Hasil/Gambar/` dan tabel lengkap di `Hasil/Tabel/`.
