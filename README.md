@@ -19,17 +19,3 @@ Proyek individu mata kuliah Pembelajaran Mesin, S2 Teknik Informatika, Universit
 | `Presentasi` | Slide web 9 halaman (Tahap 1 sampai 7 dan kesimpulan) dan peragaan interaktif input, output, dan RMSE |
 | `Hasil` | Gambar dan tabel keluaran (`Gambar`, `Tabel`) |
 | `Konteks` | Ringkasan panduan tugas, panduan dosen (PDF), dan catatan kerja |
-
-## Cara menjalankan
-
-1. Pasang Python 3.10 atau lebih baru dengan `numpy`, `pandas`, `scikit-learn`, `matplotlib`, dan `jupyter`.
-2. Buka `Notebook/Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb`.
-3. Pilih *Restart & Run All*.
-
-`SEED = 42` ditetapkan di sel pertama, dan versi pustaka dicetak di sana.
-
-*Notebook* ini (tujuh tahap, Tahap 1 sampai 7) membaca data dari folder Google Drive pemilik jika ada, lalu dari `Data/Data Mentah` (bisa dijalankan dari akar repo atau dari folder `Notebook`), dan jika keduanya tidak ada mengunduh repositori ini secara otomatis. Keluarannya langsung ditulis ke `Hasil/Gambar`, `Hasil/Tabel`, dan `Data/Data Olahan`. Hasil ringkasnya ada di `Laporan/Laporan Akhir.md`.
-
-## Catatan
-
-Berkas yang dikumpulkan nanti diberi nama sesuai ketentuan dosen (`NIM_Nama_ProyekML`).
