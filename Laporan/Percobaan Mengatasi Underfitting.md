@@ -6,6 +6,24 @@ Semua angka disalin dari keluaran *notebook* masing-masing, tanpa angka baru. Pe
 
 **Cara membaca kurva.** Sumbu x adalah persen data latih (yang terbaru) yang dipakai, sumbu y adalah RMSE (µg/m³, makin rendah makin baik). Garis putus-putus adalah galat pada data latih, garis tegas galat pada data validasi, dan pita adalah sd antar *fold*. S0 di bawah adalah acuan: kurva percobaan yang tidak lebih rendah dari S0 berarti tidak ada perbaikan.
 
+## Ringkasan
+Pembanding (S0): Ridge 72,83 dan RF 72,91. Angka di kolom RMSE adalah RMSE validasi, makin rendah makin baik.
+
+| Percobaan | Yang diuji | RMSE validasi | Kategori |
+|---|---|---|---|
+| 1 | *Lag* dan *rolling*: PM2.5 beberapa jam lalu dan rata-rata bergulirnya | Ridge 73,10 sampai 74,27; RF 72,81 sampai 73,31 | Ubah fitur |
+| 2 | Siklik dan kalender: pola jam, hari, bulan | Ridge 73,06 sampai 73,48; RF 73,11 sampai 74,28 | Ubah fitur |
+| 3 | `TEMP` dikurangi `DEWP`: ukuran kelembapan udara | Ridge 72,83; RF 73,01 | Ubah fitur |
+| 4 | Interaksi musim: model berperilaku beda tiap musim | Ridge 73,09 sampai 73,62; RF 73,09 sampai 73,98 | Ubah fitur dan pisah data per musim |
+| 5 | Stasiun tetangga: PM2.5 stasiun lain sebagai fitur | Ridge 72,48 sampai 72,72; RF 72,89 sampai 73,08 | Ubah fitur (data lintas stasiun) |
+| 6A | *Gradient boosting*: pohon bertahap, lebih lentur | LightGBM terpilih 72,89; pemilihan bersarang 74,00 sampai 74,41 | Model baru |
+| 6B | Jaringan saraf (MLP, GRU, TCN) | MLP 72,66 sampai 75,45; GRU 74,82 sampai 76,04; TCN 79,47 sampai 84,17; MLP horizon bantu 72,11 sampai 73,07 | Model baru |
+| 6C | Target, bobot, *loss*: mengubah cara belajar | Terbaik c3 Ridge 72,35 dan RF 72,55; k1 pasca-hoc Ridge 72,22; log1p sekitar 79 | Ubah cara belajar |
+| 6D | Diagnosis per jam ke depan dan batas atas bila cuaca t+24 diketahui (bocor secara desain, hanya alat ukur) | Lihat keterangan di bawah | Diagnosis, bukan perbaikan |
+| 6E | *Ensemble*: rata-rata beberapa model | Tunggal terbaik MLP 72,20; E1 Ridge+RF 72,00; E2 +MLP 71,86 | Model baru dan gabungan |
+
+Pada 6D, *skill* Ridge turun dari 0,94 (h=1) ke 0,20 (h=24) dan 0,05 (h=48). Dengan cuaca aktual t+24 (bocor, bukan kinerja model), RMSE h=24 turun dari 72,83 ke 60,36 (Ridge) dan dari 72,91 ke 61,51 (RF).
+
 ## S0: fitur awal (acuan)
 **Yang dicoba:** tidak ada tambahan. Ini fitur dasar yang menjadi pembanding semua percobaan: Ridge 72,83, RF 72,91, dan tebakan sederhana (*naive*) 86,82.
 
@@ -47,7 +65,7 @@ Semua angka disalin dari keluaran *notebook* masing-masing, tanpa angka baru. Pe
 ![Learning curve Percobaan 6E](../Hasil/Gambar/x6e_02_learning_curve_model_ensemble.png)
 
 ## Percobaan lain
-Percobaan 6B (jaringan saraf), 6C (target, bobot sampel, *loss*), dan 6D (diagnosis per horizon dan batas atas cuaca) juga dicoba tetapi tidak dijabarkan di sini karena lebih sulit dijelaskan singkat. Tidak ada yang menurunkan RMSE secara bermakna: 6B dan 6C hanya memberi selisih kecil yang tidak meyakinkan (+0,6 sampai +0,7), dan 6D adalah diagnosis, bukan perbaikan. Rinciannya ada di versi lengkap catatan ini (riwayat git), `Notebook/` dan `Hasil/`.
+Percobaan 6B (jaringan saraf), 6C (target, bobot sampel, *loss*), dan 6D (diagnosis per horizon dan batas atas cuaca) juga dicoba (angkanya ada di tabel ringkasan) tetapi tidak dijabarkan per percobaan di bawah karena lebih sulit dijelaskan singkat. Tidak ada yang menurunkan RMSE secara bermakna: 6B dan 6C hanya memberi selisih kecil yang tidak meyakinkan (+0,6 sampai +0,7), dan 6D adalah diagnosis, bukan perbaikan. Rinciannya ada di versi lengkap catatan ini (riwayat git), `Notebook/` dan `Hasil/`.
 
 ## Kesimpulan
 * **Tidak ada perbaikan bermakna.** Yang lolos aturan baca (selisih positif, lebih besar daripada sd selisih berpasangan, dan membaik di minimal 4 dari 5 *fold*) hanya +0,13 sampai +1,0, kecil dibanding sd antar *fold* sekitar 19. Keyakinan tinggi bahwa tidak ada perbaikan besar (di atas 1 µg/m³), sedang untuk efek di bawah 1.
