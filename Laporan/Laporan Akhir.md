@@ -4,7 +4,7 @@
 
 **Nama:** Muhammad Alif Qadri | **NIM:** D082261018 | **Program:** Magister Teknik Informatika, Universitas Hasanuddin | **Mata kuliah:** Pembelajaran Mesin
 
-> **Status berkas:** draf bertahap. Bagian 1 (Abstrak) dan 2 (Pendahuluan) sudah ditulis. Bagian 3 sampai 9 baru kerangka judul dan ditandai belum diisi. Bagian 10 (Daftar pustaka) sudah memuat rujukan yang dikutip dan diletakkan paling akhir atas permintaan penulis.
+> **Status berkas:** draf bertahap. Bagian 1 (Abstrak), 2 (Pendahuluan), dan 3 (Tinjauan pustaka) sudah ditulis. Bagian 4 sampai 9 baru kerangka judul dan ditandai belum diisi. Bagian 10 (Daftar pustaka) sudah memuat rujukan yang dikutip dan diletakkan paling akhir atas permintaan penulis.
 
 ## 1. Abstrak
 
@@ -18,7 +18,21 @@ Penelitian ini bertujuan meramalkan PM2.5 pada 24 jam ke depan dengan regresi de
 
 ## 3. Tinjauan pustaka
 
-*[Belum diisi]*
+Lima penelitian terdekat ditinjau pada Tabel 1, yang semuanya meramalkan PM2.5 dengan data stasiun pemantau Beijing. Empat di antaranya memakai *dataset* Beijing Multi-Site Air Quality dari UCI, dan empat berupa artikel jurnal sedangkan satu berupa *preprint*.
+
+**Tabel 1.** Perbandingan lima penelitian terkait. RMSE antarpenelitian tidak sebanding secara langsung karena horizon, periode uji, stasiun, dan metrik berbeda.
+
+| Rujukan | Data | Horizon | Metode | Metrik dan hasil | Jenis sumber |
+|---|---|---|---|---|---|
+| Cui dkk., 2023 [4] | 12 stasiun Beijing dari China Meteorological Data Network, 2013 sampai 2017 | PM2.5 per jam diperkirakan dari 24 jam sebelumnya | *Transformer* dan CNN-LSTM-*attention* | MAPE dan MSE. *Transformer* menghasilkan galat lebih rendah | Artikel jurnal |
+| Zhang dan Awang, 2025 [5] | UCI Beijing Multi-Site, 12 stasiun. Nilai hilang diisi rata-rata hari sebelum dan sesudahnya. Pembagian 7:1:2, urutan kronologis tidak dinyatakan | 24 langkah waktu dari jendela 96 langkah | ST-*iTransformer* dibandingkan dengan LSTM, CNN-LSTM, GNN-LSTM, DLinear, *Informer*, dan *iTransformer* | RMSE, MAE, MAPE, dan SMAPE. RMSE 2,57% dan MAE 2,70% lebih rendah daripada *iTransformer*. Pembandingnya tidak memuat *naive forecast*. Jumlah stasiun pelatihan divariasikan (3, 6, 9, 12) dan RMSE hanya berbeda 2,8% antara 3 dan 12 stasiun | Artikel jurnal |
+| Chauhan dkk., 2026 [9] | UCI Beijing Multi-Site, 12 stasiun. Interpolasi linear dua arah sebelum pembentukan sekuens. Pembagian 80/20 | 1 langkah waktu dari jendela 12 langkah | Jaringan saraf graf dengan atensi fitur dan GRU | R² 93,23%, RMSE 21,66, MAE 12,08. Tanpa uji signifikansi | Artikel jurnal |
+| Li dkk., 2022 [10] | UCI Beijing Multi-Site, 12 stasiun. Nilai hilang diisi rata-rata nilai sebelum dan sesudahnya. Pembagian 80/20 tanpa set validasi, urutan acak atau kronologis tidak dinyatakan | 1 sampai 12 jam dan 13 sampai 48 jam | CNN-BiLSTM dengan CBAM, dibandingkan dengan CNN, LSTM, Bi-LSTM, dan CNN-LSTM | RMSE 18,90 pada satu langkah dan 37,33 pada jam ke-13 sampai ke-18 (R² 0,9397 dan 0,6981) | Artikel jurnal |
+| Wang dan Du, 2026 [11] | UCI Beijing Multi-Site, 12 stasiun. Pembagian kronologis 70/15/15 pada stempel waktu unik, imputer median di dalam *fold* | 1, 6, dan 24 jam | Ridge, *Elastic Net*, dan XGBoost, dibandingkan dengan *persistence* | RMSE 24 jam: *persistence* 98,151, Ridge 81,872, *Elastic Net* 80,829, XGBoost 82,660. Uji *leave-one-station-out* dengan Ridge: 82,076 | *Preprint* (arXiv) |
+
+Penelitian pada data Beijing didominasi model *deep learning*, yaitu *transformer*, jaringan saraf graf, dan CNN-BiLSTM [4], [5], [9], [10]. Kinerja yang dilaporkan sangat bergantung pada horizon. RMSE sekitar 19 sampai 22 pada satu langkah [9], [10] naik menjadi 37,33 pada jam ke-13 sampai ke-18 [10], sehingga angka pada horizon pendek tidak dapat dijadikan acuan untuk horizon 24 jam. Hanya [5] dan [11] yang meramalkan sekitar 24 langkah ke depan. Pada [11], model linear (Ridge dan *Elastic Net*) setara atau sedikit lebih baik daripada XGBoost, dan perbaikan atas *persistence* berkisar 15,78% sampai 17,65%. Temuan itu menunjukkan bahwa model sederhana dengan acuan *naive* layak untuk dipakai sebagai pembanding, dan pola serupa itulah yang mendasari pemilihan Ridge pada penelitian ini.
+
+Praktik evaluasi pada penelitian-penelitian tersebut beragam. Urutan pembagian data tidak dinyatakan pada [5] dan [10], dan [10] tidak memakai set validasi. Imputasi yang memakai nilai sesudah celah dipakai pada [5], [9], dan [10], padahal urutannya terhadap pembagian data tidak dinyatakan secara jelas, sehingga risiko kebocoran informasi masa depan belum dapat dikesampingkan. Hanya [11] yang menerapkan pembagian kronologis, imputasi di dalam *fold*, dan pengujian pada stasiun yang dikeluarkan dari pelatihan, tetapi [11] tidak melaporkan jeda antara data latih dan uji serta berstatus *preprint*. Dari rujukan yang dibaca, belum ada penelitian yang pada horizon 24 jam sekaligus memakai jeda validasi sebesar horizon, imputasi kausal di dalam *pipeline*, pembanding *naive*, pengujian pada stasiun yang tidak dipakai untuk pelatihan, dan pelaporan hasil negatif. Penelitian ini mengisi celah tersebut. Tinjauan ini berasal dari sampel pencarian dan tidak mencakup seluruh literatur.
 
 ## 4. Data dan metodologi
 
@@ -61,3 +75,9 @@ Penelitian ini bertujuan meramalkan PM2.5 pada 24 jam ke depan dengan regresi de
 [7] V. Hua, T. Nguyen, M.-S. Dao, H. D. Nguyen, and B. T. Nguyen, "The impact of data imputation on air quality prediction problem," *PLOS ONE*, vol. 19, no. 9, Art. no. e0306303, 2024, doi: 10.1371/journal.pone.0306303.
 
 [8] S. Kapoor and A. Narayanan, "Leakage and the reproducibility crisis in machine-learning-based science," *Patterns*, vol. 4, no. 9, Art. no. 100804, 2023, doi: 10.1016/j.patter.2023.100804.
+
+[9] A. Chauhan, G. Kumar, and H. K. Shakya, "Interpretable spatio-temporal graph neural networks for air quality prediction under real-world multi-station monitoring data," *Sci. Rep.*, vol. 16, Art. no. 40038, 2026, doi: 10.1038/s41598-026-66494-1.
+
+[10] D. Li, J. Liu, and Y. Zhao, "Prediction of multi-site PM2.5 concentrations in Beijing using CNN-Bi LSTM with CBAM," *Atmosphere*, vol. 13, no. 10, Art. no. 1719, 2022, doi: 10.3390/atmos13101719.
+
+[11] Y. Wang and R. Du, "Same-hour estimation and multi-horizon forecasting of PM2.5 in Beijing: Model comparison and feature-group contributions," arXiv:2607.07279, 2026. [Online]. Available: https://arxiv.org/abs/2607.07279
