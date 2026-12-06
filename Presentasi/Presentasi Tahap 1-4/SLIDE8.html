@@ -210,14 +210,12 @@ svg .fade{transition:opacity .45s ease}
       <p>Ridge (α = 1000) ditetapkan sebagai model final dari validasi 5 <em>fold</em> berurutan waktu, lalu diuji <b>satu kali</b> pada data uji bersama <em>naive</em> dan <em>random forest</em> sebagai pembanding.</p></div>
     <div class="blk" id="b3"><span class="lbl">03 · Seberapa Akurat Hasilnya?</span>
       <p>Ridge mencatat RMSE <b>72,27</b> dan MAE <b>50,46</b> µg/m³, sedangkan <em>random forest</em> 71,72 dan 49,11 µg/m³; perbaikan RMSE terhadap <em>naive</em> masing-masing 18,0% dan 18,7%.</p></div>
-    <div class="blk" id="b4"><span class="lbl">04 · Mengapa Ridge & RF Kembar?</span>
-      <p>Selisih keduanya tipis (0,55 µg/m³ pada RMSE, 1,35 pada MAE), diduga karena batas informasi yang sama, jadi pilihan pada Ridge tetap dipertahankan karena lebih sederhana.</p></div>
-    <div class="blk" id="b5"><span class="lbl">05 · Apakah Stabil di Semua Lokasi?</span>
+    <div class="blk" id="b4"><span class="lbl">04 · Apakah Stabil di Semua Lokasi?</span>
       <p>Ridge mengalahkan <em>naive</em> di <b>12 dari 12</b> stasiun, dengan perbaikan 18,7% di stasiun baru dan 17,8% di stasiun latih, tetapi baru mencakup 3 stasiun dan satu periode.</p></div>
-    <div class="blk" id="b6"><span class="lbl">06 · Apa yang Sudah Dicoba?</span>
+    <div class="blk" id="b5"><span class="lbl">05 · Apa yang Sudah Dicoba?</span>
       <p>Delapan upaya mengatasi <em>underfitting</em> dicoba <b>hanya di validasi</b>, tanpa data uji:</p>
       <p class="sub"><b>Fitur:</b> <em>lag</em> dan <em>rolling</em>, siklik dan kalender, interaksi musim, PM2.5 stasiun tetangga</p>
-      <p class="sub"><b>Model lebih lentur:</b> <em>gradient boosting</em>, jaringan saraf</p>
+      <p class="sub"><b>Model lain:</b> <em>gradient boosting</em>, jaringan saraf</p>
       <p class="sub"><b>Cara belajar dan gabungan:</b> bobot sampel, rata-rata Ridge dan <em>random forest</em></p>
       <p class="sub">Perbaikan terbesar hanya <b id="up-max"></b> µg/m³ (sekitar 1%), jadi model final tidak diganti.</p></div>
   </div>
@@ -300,7 +298,7 @@ const fd1=v=>fd(v,1), fd2=v=>fd(v,2);
 const clear=g=>{while(g.firstChild)g.removeChild(g.firstChild);};
 const lbl={ridge:'Ridge',rf:'Random forest'};
 
-/* Pola contoh hipotetis (ilustrasi, bukan hasil model), dipakai Gambar 24 dan Gambar 30 */
+/* Pola contoh hipotetis (ilustrasi, bukan hasil model), dipakai Gambar 24 dan Gambar 28 */
 const REFP={under:{t:'underfitting',d:'kedua galat tinggi dan berdekatan',tr:[60,66,70,72,72],va:[90,80,76,74,73]},
   pas:{t:'seimbang',d:'kedua galat rendah dan berdekatan',tr:[35,38,40,41,42],va:[75,60,50,46,44]},
   over:{t:'overfitting',d:'galat latih rendah, galat validasi tinggi, selisih lebar',tr:[10,14,16,18,19],va:[105,95,90,87,86]}};
@@ -408,7 +406,7 @@ function drawUji(){
 function ujiReadout(){ const g=D.uji.semua; readoutNow(['RMSE','MAE'][ujiM]+' uji, Ridge',fd2(g.ridge[ujiM])+' <span class="u">vs naive '+fd2(g.naive[ujiM])+'</span>'); }
 $$('#sw-uji button').forEach(b=>b.addEventListener('click',()=>{ ujiM=+b.dataset.m; $$('#sw-uji button').forEach(x=>x.classList.toggle('on',x===b)); drawUji(); if(curStep===2) ujiReadout(); }));
 
-/* ═════════ Gambar 27: naive, Ridge, dan random forest per stasiun, pada skala RMSE yang sama ═════════ */
+/* ═════════ (dilepas dari alur slide) naive, Ridge, dan random forest per stasiun, skala RMSE sama; kode dipertahankan ═════════ */
 const sv=$('#svg-sel'); const selG=[];
 (function(){
   const X0=214, X1=900, VMIN=40, VMAX=100, sx=v=>X0+(v-VMIN)/(VMAX-VMIN)*(X1-X0), RH=27;
@@ -439,7 +437,7 @@ const sv=$('#svg-sel'); const selG=[];
 })();
 function revealSel(){ selG.forEach(g=>g.style.opacity=0); selG.forEach((g,i)=>later(()=>{g.style.opacity=1;},160+i*90)); }
 
-/* ═════════ Gambar 28: RMSE uji per stasiun ═════════ */
+/* ═════════ Gambar 27: RMSE uji per stasiun ═════════ */
 const ss=$('#svg-st');
 (function(){
   const SX=232, SC=5.0, sx=v=>SX+v*SC, RH=32;
@@ -497,7 +495,7 @@ const sb=$('#svg-bat');
   tx(sb,'Ridge memprediksi puncak terlalu rendah.',[RX,446],13,BODY); tx(sb,'Risiko nyata untuk peringatan dini.',[RX,468],13,GREY);
 })();
 
-/* ═════════ Gambar 30: upaya mengatasi underfitting (validasi 5 fold saja, tidak ada data uji) ═════════ */
+/* ═════════ Gambar 28: upaya mengatasi underfitting (validasi 5 fold saja, tidak ada data uji) ═════════ */
 const sup=$('#svg-up'); let upM=0, upSel=0, upRef=null;
 const UPO=['lag','siklik','musim','tetangga','boosting','saraf','bobot','ensemble'];
 const UPN={lag:'Lag dan rolling',siklik:'Siklik dan kalender',musim:'Interaksi musim',tetangga:'PM2.5 tetangga',boosting:'Gradient boosting',saraf:'Jaringan saraf',bobot:'Bobot sampel',ensemble:'Rata-rata Ridge + RF'};
@@ -568,21 +566,20 @@ $$('#sw-up-ref button').forEach(b=>b.addEventListener('click',()=>{ clearRuns();
 $$('#sw-up button').forEach(b=>b.addEventListener('click',()=>{ clearRuns(); upM=+b.dataset.m; $$('#sw-up button').forEach(x=>x.classList.toggle('on',x===b)); drawUp(); upRO(); upCap(); }));
 
 /* ═════════ Langkah ═════════ */
-const FIG=['Gambar 24 · Kurva belajar','Gambar 25 · Alur pengujian','Gambar 26 · RMSE dan MAE di data uji','Gambar 27 · Tiga model per stasiun','Gambar 28 · RMSE uji per stasiun','Gambar 30 · Upaya mengatasi underfitting'];
-const VIEWS=['v-lc','v-prot','v-uji','v-sel','v-st','v-up'];
+const FIG=['Gambar 24 · Kurva belajar','Gambar 25 · Alur pengujian','Gambar 26 · RMSE dan MAE di data uji','Gambar 27 · RMSE uji per stasiun','Gambar 28 · Upaya mengatasi underfitting'];
+const VIEWS=['v-lc','v-prot','v-uji','v-st','v-up'];
 let curStep=0;
 function setView(i){ curStep=i; $$('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[i])); $('#fig').innerHTML=FIG[i].replace(/^(Gambar \d+)/,'<b>$1</b>'); tipOff();
   ss.classList.remove('go'); sb.classList.remove('go'); void ss.getBoundingClientRect();
-  if(i===2) drawUji(); if(i===4) setTimeout(()=>ss.classList.add('go'),80); }
+  if(i===2) drawUji(); if(i===3) setTimeout(()=>ss.classList.add('go'),80); }
 const ST=D.uji.stasiun_uji, SL=D.uji.stasiun_latih, RV=D.rf_vs_ridge;
 const STEPS=[
   ()=>{ blocks(0); setView(0); refM=null; $('#sw-ref').style.display='none'; drawLC(); setAnn(false); lcRO(); lcCap();
     later(()=>{ $('#sw-ref').style.display=''; setRef('under'); setAnn(true); lcRO(); lcCap(); },3400); },
   ()=>{ blocks(1); setView(1); revealProt(); readoutNow('Stasiun diuji','12'); caption('Alur: <b>pilih model, uji di data baru, bandingkan dengan <em>naive</em></b>. Arahkan kursor ke kartu untuk penjelasan.'); },
   ()=>{ blocks(2); setView(2); ujiReadout(); caption('Ridge lebih baik dari <em>naive</em> di ketiga kelompok. <em>Random forest</em> sedikit lebih rendah. Pilih RMSE atau MAE dengan tombol.'); },
-  ()=>{ blocks(3); setView(3); revealSel(); readoutNow('Selisih Ridge dan RF, RMSE',fd2(D.uji.semua.ridge[0]-D.uji.semua.rf[0])+' <span class="u">µg/m³</span>'); caption('Titik Ridge dan <em>random forest</em> nyaris berimpit di setiap stasiun, jauh lebih dekat satu sama lain daripada ke <em>naive</em> (rata-rata '+fd2(SELJARAK.rf)+' lawan '+fd1(SELJARAK.naive)+').'); },
-  ()=>{ blocks(4); setView(4); readoutNow('Ridge mengalahkan naive di',D.stasiun_menang+' <span class="u">dari 12 stasiun</span>'); caption('Stasiun uji (kuning) <b>'+fd1(ST.gain_ridge)+'%</b> lebih baik, stasiun latih <b>'+fd1(SL.gain_ridge)+'%</b>. Baru 3 stasiun dan satu periode, belum cukup membuktikan tahan pergeseran distribusi.'); },
-  ()=>{ blocks(5); setView(5); upM=0; upSel=0; upRef=null; $$('#sw-up button').forEach((b,i)=>b.classList.toggle('on',i===0)); drawUp(); upRO(); upCap();
+  ()=>{ blocks(3); setView(3); readoutNow('Ridge mengalahkan naive di',D.stasiun_menang+' <span class="u">dari 12 stasiun</span>'); caption('Stasiun uji (kuning) <b>'+fd1(ST.gain_ridge)+'%</b> lebih baik, stasiun latih <b>'+fd1(SL.gain_ridge)+'%</b>. Baru 3 stasiun dan satu periode, belum cukup membuktikan tahan pergeseran distribusi.'); },
+  ()=>{ blocks(4); setView(4); upM=0; upSel=0; upRef=null; $$('#sw-up button').forEach((b,i)=>b.classList.toggle('on',i===0)); drawUp(); upRO(); upCap();
     UP.forEach((u,i)=>{ if(i>0) later(()=>{ upSel=i; drawUp(); upRO(); },1700*i); }); }
 ];
 function RESET_HOOK(){ upRef=null; refM=null; $('#sw-ref').style.display='none'; lcM='ridge'; ujiM=0; annOn=false; $$('#sw-lc button').forEach((b,i)=>b.classList.toggle('on',i===0)); $$('#sw-uji button').forEach((b,i)=>b.classList.toggle('on',i===0));
