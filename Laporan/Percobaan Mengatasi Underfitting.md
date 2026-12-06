@@ -37,7 +37,7 @@ Untuk batas atas, cuaca aktual jam t+24 ditambahkan ke F1. Cara ini **bocor seca
 ## 4. Seluruh kurva dalam satu gambar
 ![Learning curve semua percobaan](../Hasil/Gambar/x_kurva_gabungan_percobaan.png)
 
-*Gambar 1. Learning curve semua percobaan (rata-rata dan sd antar fold, validasi berurutan; garis putus-putus RMSE latih). A: S0. B sampai F: Percobaan 1 sampai 5. G: 6A. H: 6B. I: 6C. J dan K: 6D (K bocor, alat ukur). L: 6E. Di semua panel pita sd lebar dan saling menutupi, jadi selisih kecil antar titik tidak terbaca sebagai perbedaan. Panel disusun dari PNG di `Hasil/Gambar/` oleh `susun_kurva_gabungan.py`.*
+*Gambar 1. Learning curve semua percobaan, dengan definisi singkat dan cara membaca kurva di bagian atas gambar. Panel A adalah S0 (acuan), B sampai F Percobaan 1 sampai 5, G sampai I Percobaan 6A sampai 6C, J dan K Percobaan 6D (K bocor secara desain, hanya alat ukur), L Percobaan 6E. Pita sd lebar dan saling menutupi, jadi selisih kecil antar titik tidak terbaca sebagai perbedaan. Panel disusun dari PNG di `Hasil/Gambar/` oleh `susun_kurva_gabungan.py`, tanpa angka baru.*
 
 ## 5. Kesimpulan
 * **Tidak ada perbaikan bermakna.** Yang lolos aturan baca (Ridge N1 dan N3, E1, E2, E4, MLP horizon bantu) hanya +0,13 sampai +1,0, kecil dibanding sd antar *fold* sekitar 19. Keyakinan tinggi bahwa tidak ada perbaikan besar (di atas 1 µg/m³), sedang untuk efek di bawah 1.
