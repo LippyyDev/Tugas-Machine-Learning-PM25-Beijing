@@ -1,12 +1,11 @@
 # Gambar
 
-Dua puluh grafik dari *notebook* (`Notebook/Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb`). Awalan `t2_` sampai `t7_` menandai tahap, nomor mengikuti urutan kerja sebelumnya, bukan tahap pada presentasi (misalnya `t7_01` memuat evaluasi final yang kini ada di Tahap 6, bagian 6.4). Gambar dibuat dari eksekusi *notebook* 9/3 pada 16 Nov 2026 dan ditimpa setiap *notebook* dijalankan.
+Sembilan belas grafik dari *notebook* (`Notebook/Peramalan PM2.5 Beijing 24 Jam ke Depan.ipynb`). Awalan `t2_` sampai `t7_` menandai tahap, nomor mengikuti urutan kerja sebelumnya, bukan tahap pada presentasi (misalnya `t7_01` memuat evaluasi final yang kini ada di Tahap 6, bagian 6.4). Gambar dibuat dari eksekusi *notebook* 9/3 pada 16 Nov 2026 dan ditimpa setiap *notebook* dijalankan.
 
-**Data uji tidak divisualisasikan nilainya.** Grafik yang menyebut data uji (`t2_01`, `t2_02`, `t3_01`) hanya memakai waktu dan jumlah baris. Nilai PM2.5 data uji dibuka satu kali di akhir proyek.
+**Data uji tidak divisualisasikan nilainya.** Grafik yang menyebut data uji (`t2_02`, `t3_01`) hanya memakai waktu dan jumlah baris. Nilai PM2.5 data uji dibuka satu kali di akhir proyek.
 
 | Berkas | Langkah | Isi |
 |---|---|---|
-| `t2_01_jam_per_stasiun.png` | Muat data | Jumlah jam tercatat per stasiun (12 stasiun) |
 | `t2_02_pembagian_data.png` | Sisihkan data uji | Pembagian latih, uji, dan stasiun uji, luas sebanding jumlah baris |
 | `t2_03_jarak_stasiun_uji.png` | Pilih stasiun uji | Jarak Wasserstein PM2.5 tiap stasiun, tiga stasiun uji diberi warna |
 | `t2_04_sebaran_pm25.png` | EDA data latih | Sebaran PM2.5 per jam dengan median dan rata-rata |
