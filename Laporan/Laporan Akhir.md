@@ -91,7 +91,7 @@ Konfigurasi dibekukan pada *commit* `f3b811f` sebelum data uji dibuka satu kali 
 
 ### 5.1 Perbandingan model
 
-Pada validasi lima *fold*, *naive forecast* menghasilkan RMSE 86,82 ± 24,70 dan MAE 59,39 ± 16,53 (Tabel 4). Ridge dan *random forest* mengungguli *naive* pada kelima *fold*, dengan RMSE 72,83 ± 19,38 dan 72,91 ± 19,40, atau penurunan sekitar 16%. Selisih antara keduanya kecil: selisih RMSE berpasangan rata-rata 0,08 (simpangan baku 1,15), dan *random forest* lebih baik pada 3 dari 5 *fold*. RMSE Ridge antar *fold* berkisar 50 sampai 93 dan lebih tinggi pada *fold* musim dingin.
+Tabel 4 merangkum kinerja ketiga model pada validasi dan pada data uji. Pada validasi lima *fold*, *naive forecast* menghasilkan RMSE 86,82 ± 24,70 µg/m³ dan MAE 59,39 ± 16,53 µg/m³. Ridge dan *random forest* mengungguli *naive* pada kelima *fold*, dengan RMSE masing-masing 72,83 ± 19,38 dan 72,91 ± 19,40, atau penurunan sekitar 16%. Kedua model hampir setara: selisih RMSE berpasangan antara keduanya rata-rata 0,08 (simpangan baku 1,15), dan *random forest* lebih baik pada 3 dari 5 *fold*. RMSE Ridge antar *fold* berkisar 50 sampai 93 dan lebih tinggi pada *fold* musim dingin.
 
 **Tabel 4.** Perbandingan model pada validasi (rata-rata ± simpangan baku lima *fold*, 9 stasiun latih) dan pada data uji menurut kelompok stasiun. Satuan RMSE dan MAE adalah µg/m³. Perbaikan adalah penurunan RMSE relatif terhadap *naive*.
 
@@ -110,13 +110,13 @@ Pada validasi lima *fold*, *naive forecast* menghasilkan RMSE 86,82 ± 24,70 dan
 | | Ridge (final) | 72,27 | 50,46 | 18,0 |
 | | *Random forest* | 71,72 | 49,11 | 18,7 |
 
-*Learning curve* pada validasi disajikan pada Gambar 3. Pada Ridge, RMSE validasi turun dari 74,22 dengan 50% data latih menjadi 72,83 dengan 100% data, sedangkan RMSE latihnya 66,97. Pada *random forest*, RMSE validasi 72,91 dan RMSE latih 58,56 pada 100% data.
+Gambar 3 memperlihatkan *learning curve*, yaitu RMSE latih dan validasi terhadap persentase data latih yang dipakai. Pada Ridge, RMSE validasi turun dari 74,22 dengan 50% data latih menjadi 72,83 dengan 100% data, sedangkan RMSE latihnya 66,97 pada 100% data. Pada *random forest*, RMSE validasi 72,91 dan RMSE latih 58,56 pada 100% data.
 
 ![Learning curve RMSE latih dan validasi untuk Ridge dan random forest](../Hasil/Gambar/t6_02_learning_curve.png)
 
 **Gambar 3.** *Learning curve* Ridge (kiri) dan *random forest* (kanan): rata-rata ± simpangan baku antar *fold* validasi. Garis putus-putus oranye adalah RMSE validasi *naive*.
 
-Pada data uji, Ridge menghasilkan RMSE 72,27 dan MAE 50,46 pada 80.704 baris dari 12 stasiun, atau 18,0% lebih rendah daripada *naive* (88,16 dan 57,59), dan lebih rendah di semua 12 stasiun. Perbaikannya 17,8% pada 9 stasiun latih dan 18,7% pada 3 stasiun uji. *Random forest* sedikit lebih rendah daripada Ridge (RMSE 71,72, selisih 0,55 atau 0,8%), dengan RMSE lebih kecil di 11 dari 12 stasiun dan MAE lebih kecil di 12 dari 12 stasiun. Selisih itu jauh di bawah simpangan baku antar *fold*, dan Ridge tetap menjadi model final sesuai aturan yang ditetapkan sebelum data uji dibuka. Pada tiga stasiun uji (Tabel 5), RMSE Ridge sebesar 58,62 di Dingling, 71,00 di Wanliu, dan 73,02 di Shunyi, ketiganya di bawah *naive*. Interpretasi hasil dibahas pada Bagian 6.
+Pada data uji, Ridge menghasilkan RMSE 72,27 µg/m³ dan MAE 50,46 µg/m³ pada 80.704 baris dari 12 stasiun. RMSE itu 18,0% lebih rendah daripada *naive* (88,16 dan 57,59 untuk RMSE dan MAE), dan Ridge lebih rendah di semua 12 stasiun. Penurunan RMSE terhadap *naive* sebesar 17,8% pada 9 stasiun latih dan 18,7% pada 3 stasiun uji. *Random forest* sedikit lebih rendah daripada Ridge (RMSE 71,72, selisih 0,55 atau 0,8%), dengan RMSE lebih kecil di 11 dari 12 stasiun dan MAE lebih kecil di 12 dari 12 stasiun. Selisih itu jauh di bawah simpangan baku antar *fold*, dan Ridge tetap menjadi model final sesuai aturan yang ditetapkan sebelum data uji dibuka. Tabel 5 menyajikan hasil pada tiga stasiun uji. Ridge lebih rendah daripada *naive* di ketiganya, dengan RMSE terendah di Dingling (58,62) dan tertinggi di Shunyi (73,02). Interpretasi hasil dibahas pada Bagian 6.
 
 **Tabel 5.** RMSE dan MAE data uji pada tiga stasiun uji (µg/m³).
 
@@ -134,7 +134,7 @@ Pada data uji, Ridge menghasilkan RMSE 72,27 dan MAE 50,46 pada 80.704 baris dar
 
 ### 5.2 Eksplorasi tambahan
 
-Enam eksplorasi tambahan dijalankan hanya pada validasi (Tabel 6) dan tidak mengubah model final. Hasilnya tetap berada dekat dengan acuan Ridge 72,83 dan *random forest* 72,91. Perbaikan terbaik hanya 0,35, yaitu pada Ridge dengan PM2.5 stasiun tetangga sebagai fitur, jauh di bawah simpangan baku RMSE antar *fold* yang sekitar 19.
+Enam eksplorasi tambahan, yaitu lima perubahan fitur dan satu model yang lebih lentur (*gradient boosting*), dijalankan hanya pada validasi (Tabel 6) dan tidak mengubah model final. RMSE validasi semuanya berada dekat dengan acuan Ridge 72,83 dan *random forest* 72,91. Perbaikan terbaik hanya 0,35, yaitu pada Ridge dengan PM2.5 stasiun tetangga sebagai fitur, jauh di bawah simpangan baku RMSE antar *fold* yang sekitar 19.
 
 **Tabel 6.** Eksplorasi tambahan pada validasi lima *fold*. RMSE validasi dalam µg/m³ (acuan: Ridge 72,83, *random forest* 72,91).
 
