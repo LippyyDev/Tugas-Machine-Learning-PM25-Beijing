@@ -23,7 +23,7 @@ Tujuan: membuat pembukaan data uji terjadi satu kali dengan aturan yang sudah di
 4. **Satu kali buka lewat `buka_data_uji()`** di *notebook* bagian 3.3. Prediksi uji disimpan ke berkas pada pembukaan pertama. Analisis kesalahan (Tahap 7) memakai prediksi tersimpan itu, bukan membuka berkas uji lagi. **Satu pengecualian ditetapkan penulis 30 Nov 2026** (bagian di bawah).
 5. **Bila skor uji buruk.** Skor pertama dilaporkan. Boleh ditambahkan analisis penyebab (misalnya pergeseran musim atau distribusi), tetapi tanpa melatih ulang untuk memperbaiki skor.
 6. **Pembukaan 3 stasiun uji** memakai model yang sama, tanpa dilatih ulang pada stasiun itu, dan dicatat di log dalam satu pembukaan `fitur_uji.csv` (12 stasiun sekaligus, kolom `kelompok_uji` memisahkan 9 stasiun latih dan 3 stasiun uji; diselaraskan 29 Nov 2026). Stasiun uji tidak boleh dipakai untuk latih, *tuning*, imputasi, *scaling*, atau pemilihan fitur, dan harus ditetapkan sebelum periode uji dibuka.
-7. **Keterbukaan.** Dua hal sudah tercatat di `Laporan/Ringkasan Hasil Per Tahapan.md`: statistik ringkas periode uji pernah terlihat (profil awal 7 Nov dan ringkasan berkas fitur uji 15 Nov), dan tidak dipakai untuk keputusan apa pun.
+7. **Keterbukaan.** Dua hal sudah diakui di `Laporan/Laporan Akhir.md` (Bagian 7): statistik ringkas periode uji pernah terlihat (profil awal 7 Nov dan ringkasan berkas fitur uji 15 Nov), dan tidak dipakai untuk keputusan apa pun.
 
 ## Keputusan penulis 29 Nov 2026
 

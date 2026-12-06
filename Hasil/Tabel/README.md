@@ -19,7 +19,7 @@ Tabel CSV keluaran *notebook* (Tahap 2 sampai 7). Tabel yang ditandai "tidak lag
 | `t5_tabel_rf_vs_ridge_per_fold.csv` | RMSE tiap *fold* untuk *naive*, Ridge, RF, dan selisih RF dikurangi Ridge (bagian 5.4) |
 | `t5_tabel_rf_seed.csv` | RMSE RF terpilih dengan 4 *seed* (dibuat versi *notebook* sebelum 1 Des 2026, tidak lagi dibuat *notebook*) |
 | `t5_tabel_galat_rentang.csv` | Bias dan RMSE *naive*, Ridge, RF menurut rentang PM2.5 sebenarnya, data validasi (dibuat versi *notebook* sebelum 1 Des 2026, tidak lagi dibuat *notebook*) |
-| `t5_tabel_semua_eksperimen.csv` | 7 konfigurasi Ridge (nilai `alpha` dan fitur) dan *naive forecast* dengan RMSE, MAE, sd, perbaikan terhadap *naive*, dan RMSE tiap *fold*. Konfigurasi *random forest* ada di `t5_tabel_tuning_rf.csv`. Tabel gabungan 13 konfigurasi dan *naive* ada di `Laporan/Tabel Hasil Percobaan Tahap 5.md` |
+| `t5_tabel_semua_eksperimen.csv` | 7 konfigurasi Ridge (nilai `alpha` dan fitur) dan *naive forecast* dengan RMSE, MAE, sd, perbaikan terhadap *naive*, dan RMSE tiap *fold*. Konfigurasi *random forest* ada di `t5_tabel_tuning_rf.csv`. |
 | `t6_tabel_percobaan_underestimasi.csv` | Lima model (Ridge acuan dan empat kandidat) pada validasi 5 *fold*: RMSE, MAE, selisih terhadap Ridge, RMSE dan bias di atas 250, *recall* dan alarm palsu di atas 150 (dibuat versi *notebook* sebelum 1 Des 2026, tidak lagi dibuat *notebook*) |
 | `t6_tabel_percobaan_per_fold.csv` | RMSE tiap *fold* untuk kelima model (dibuat versi *notebook* sebelum 1 Des 2026, tidak lagi dibuat *notebook*) |
 | `t6_tabel_kalibrasi.csv` | Rata-rata prediksi dan rata-rata sebenarnya menurut rentang prediksi, untuk kelima model (dibuat versi *notebook* sebelum 1 Des 2026, tidak lagi dibuat *notebook*) |

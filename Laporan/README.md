@@ -9,6 +9,5 @@
 | `Penelitian Terkait.md` | Tabel lima kolom penelitian terkait yang memakai *dataset* UCI Beijing Multi-Site, daftar pustaka, satu paragraf konteks di luar *dataset*, dan kesimpulan: tidak ada penelitian sebanding yang jelas lebih baik |
 | `Percobaan Mengatasi Underfitting.md` | Ringkasan satu halaman eksplorasi pasca-tahap 6 untuk mengatasi *underfitting* (Percobaan 1 sampai 6), satu *learning curve* per percobaan, hanya validasi: satu tabel per percobaan, diagnosis per horizon dan batas atas cuaca aktual jam target (bocor secara desain, hanya alat ukur), dan kesimpulan. Tidak ada percobaan yang memperbaiki RMSE secara bermakna. Versi lengkap ada di riwayat git |
 | `Protokol Evaluasi Data Uji.md` | [Disetujui penulis 29 Nov 2026] aturan pemilihan model, metrik, dan penjaga agar data uji dibuka satu kali |
-| `Ringkasan Hasil Per Tahapan.md` | Catatan hasil tiap tahap yang sudah dikerjakan. Bahan laporan, bukan laporan akhir |
 
 Laporan akhir (PDF, 8 sampai 12 halaman) belum dibuat. Drafnya dikerjakan bertahap di `Laporan Akhir.md` (Bagian 1 dan 2 sudah ditulis).
