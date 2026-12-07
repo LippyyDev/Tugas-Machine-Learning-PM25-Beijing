@@ -14,6 +14,8 @@ Buka `INDEX.html` (daftar slide dan pratinjau) atau langsung `SLIDE1.html`. Slid
 | `M` (hanya slide 5) | Ganti mode animasi atau mode nilai nyata (`?mode=2` langsung ke nilai nyata); di mode nilai nyata panah langsung pindah slide |
 | `?step=N` di akhir alamat | Langsung ke langkah N (mulai dari 0) |
 
+Tombol Mulai presentasi di `INDEX.html` (klik, Enter, atau Spasi) memutar intro 16 detik `ASET/intro-ai.mp4` layar penuh lalu pindah ke `SLIDE1.html`; Esc atau `S` melewatinya, `?intro=0` di alamat menonaktifkannya, dan kartu slide di indeks langsung membuka slide tanpa intro. Sumber dan cara membangunnya ada di `Intro Remotion/README.md`.
+
 Maju di langkah terakhir pindah ke slide berikutnya, mundur di langkah pertama ke slide sebelumnya. Panggung tetap 1920 × 1080 dan diskalakan otomatis. Tema dan transisi tirai ada di `ASET/tema.css` dan `ASET/tema.js`. Aturan desain dan asal angka ada di `DESIGN.md`.
 
 ## Isi per slide

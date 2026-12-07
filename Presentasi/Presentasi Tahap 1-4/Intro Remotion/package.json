@@ -1,0 +1,24 @@
+{
+  "name": "intro-ai-pm25",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Intro 16 detik untuk presentasi PM2.5 Beijing (Remotion)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts IntroAI out/video_senyap.mp4 --crf=22 --pixel-format=yuv420p",
+    "suara": "python3 audio/sintesis_suara.py out/intro_suara.wav",
+    "gabung": "ffmpeg -y -i out/video_senyap.mp4 -i out/intro_suara.wav -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart ../ASET/intro-ai.mp4"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^5.6.0"
+  }
+}
