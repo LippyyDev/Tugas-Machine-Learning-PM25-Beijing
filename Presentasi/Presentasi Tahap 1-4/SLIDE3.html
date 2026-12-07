@@ -200,7 +200,7 @@ svg .cd.on .cbar{transform:none}
     <div class="blk" id="b4"><span class="lbl">04 · Penanganan Data Hilang</span>
       <p>Terdapat nilai kosong di tiap kolom sensor, mulai dari <b>0,04%</b> (cuaca), <b>2,16%</b> (PM2.5), hingga <b>5,22%</b> (CO). Untuk menanganinya, fitur yang kosong diisi menggunakan <b>median data latih</b>, sedangkan baris dengan target kosong langsung dibuang.</p></div>
     <div class="blk" id="b5"><span class="lbl">05 · Hasil Praproses</span>
-      <p>Tahap ini menghasilkan <b>246.798</b> baris data latih (dari 9 stasiun, 29 fitur), sementara <b>82.151</b> baris data uji disisihkan dan tidak disentuh dalam proses eksplorasi.</p></div>
+      <p>Tahap ini menghasilkan <b>246.798</b> baris data latih (dari 9 stasiun, 29 fitur), sementara <b>82.151</b> baris data uji disisihkan dan tidak disentuh dalam proses eksplorasi. Selisih dari jam mentah (252.459 latih, 84.156 uji) adalah baris bertarget kosong atau bertarget di periode uji.</p></div>
   </div>
 
   <div class="panel">
@@ -428,7 +428,7 @@ function leakLoop(rid){ setLeak(false); later(()=>{ if(rid!==runId)return; setLe
   const cl=rz(g,900); const yb=rowY(11)+22;
   mk('line',{x1:CUT,x2:CUT,y1:46,y2:yb,stroke:C.text,'stroke-width':1.5,'stroke-dasharray':'5 5',class:'flow'},cl);
   tx(cl,'12 Mei 2016, 19.00',[CUT,yb+20],13,C.text,{'text-anchor':'middle'});
-  const OUT=[['LATIH','246.798','baris latih',['9 stasiun · 29 fitur','dipakai di Tahap 3 sampai 5'],C.blue,false],['UJI · TIDAK DISENTUH','82.151','baris disisihkan',['61.686 stasiun latih','+ 20.465 stasiun uji'],C.mute,true]];
+  const OUT=[['LATIH','246.798','baris latih',['9 stasiun · 29 fitur','dari 252.459 jam, 5.661 dibuang'],C.blue,false],['UJI · TIDAK DISENTUH','82.151','baris disisihkan',['61.686 stasiun latih + 20.465 uji','dari 84.156 jam, 2.005 dibuang'],C.mute,true]];
   OUT.forEach(([l,v,d1,d2,col,uji],i)=>{ const x=44+i*434, y=388, r=rz(g,1100+i*200);
     card(r,x,y,420,112,col,{fill:uji?'rgba(255,255,255,.03)':'rgba(125,180,255,.08)',stroke:uji?'rgba(255,255,255,.3)':'rgba(125,180,255,.55)',dash:uji?'6 5':'0'});
     tx(r,l,[x+20,y+30],13,col,{'letter-spacing':'.14em'}); tx(r,v,[x+20,y+80],40,uji?C.body:C.bright,{'font-weight':500}); sx(r,d1,[x+200,y+56],16,C.text,{'font-weight':600}); d2.forEach((t,j)=>sx(r,t,[x+200,y+78+j*20],14,C.mute));
